@@ -8,7 +8,6 @@ Per Phase 8 / Section 14A.5 of Master Specification:
 """
 from __future__ import annotations
 
-import json
 import logging
 import shutil
 import tempfile
@@ -220,7 +219,7 @@ def run_all_regression_benchmarks(benchmarks: list[dict[str, Any]] | None = None
     avg_duration = round(sum(r["duration_ms"] for r in results) / total_count, 2) if total_count > 0 else 0.0
 
     return {
-        "suite": "HERMES_BUILDER_REGRESSION_SUITE_V2",
+        "suite": "FALTU_BUILDER_REGRESSION_SUITE_V2",
         "total_benchmarks": total_count,
         "passed_benchmarks": passed_count,
         "failed_benchmarks": total_count - passed_count,
@@ -287,7 +286,7 @@ async def benchmark_inference_backends(
             results["mock"] = {"status": "ONLINE", "latency_ms": duration_ms, "model": "heuristic-mock"}
 
     return {
-        "benchmark": "HERMES_INFERENCE_ENGINE_COMPARISON",
+        "benchmark": "FALTU_INFERENCE_ENGINE_COMPARISON",
         "backends": results,
     }
 

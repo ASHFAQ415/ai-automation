@@ -13,20 +13,16 @@ import tempfile
 import uuid
 from pathlib import Path
 import pytest
-from sqlalchemy import select, text
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import text
 
 from app.database import AsyncSessionLocal, init_db
-from app.models import AuditEntry
 from app.services.audit_logger import (
-    GENESIS_HASH,
     log_audit_event,
     verify_audit_integrity,
 )
 from app.services.sbom_inspector import (
     generate_cyclonedx_sbom,
     inspect_project_licenses,
-    parse_requirements_file,
 )
 
 
@@ -160,8 +156,10 @@ def test_commercial_readiness_and_license_manifests():
     """Verify COMMERCIAL_READINESS.md and LICENSE_INVENTORY.md exist and contain required sections."""
     root_dir = Path(__file__).resolve().parent.parent.parent
 
-    comm_file = root_dir / "COMMERCIAL_READINESS.md"
-    assert comm_file.exists(), "COMMERCIAL_READINESS.md must exist in root"
+    comm_file = root_dir / "docs" / "COMMERCIAL_READINESS.md"
+    if not comm_file.exists():
+        comm_file = root_dir / "COMMERCIAL_READINESS.md"
+    assert comm_file.exists(), "COMMERCIAL_READINESS.md must exist in docs/ or root"
     comm_text = comm_file.read_text(encoding="utf-8")
     assert "Terms of Service" in comm_text
     assert "STATEMENT OF WORK" in comm_text
@@ -170,8 +168,10 @@ def test_commercial_readiness_and_license_manifests():
     assert "Intellectual Property" in comm_text
     assert "GST" in comm_text
 
-    lic_file = root_dir / "LICENSE_INVENTORY.md"
-    assert lic_file.exists(), "LICENSE_INVENTORY.md must exist in root"
+    lic_file = root_dir / "docs" / "LICENSE_INVENTORY.md"
+    if not lic_file.exists():
+        lic_file = root_dir / "LICENSE_INVENTORY.md"
+    assert lic_file.exists(), "LICENSE_INVENTORY.md must exist in docs/ or root"
     lic_text = lic_file.read_text(encoding="utf-8")
     assert "FastAPI" in lic_text
     assert "Permissive" in lic_text

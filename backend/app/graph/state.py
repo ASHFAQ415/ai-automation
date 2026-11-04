@@ -28,6 +28,7 @@ class NodeID(str, Enum):
     DELIVERY_DISPATCHER  = "delivery_dispatcher"
     ERROR_RECOVERY       = "error_recovery"
     HEALTH_MONITOR       = "health_monitor"        # NEW — system health agent
+    SPATIAL_INTEL_ANALYZER = "spatial_intel_analyzer"  # NEW — God's Eye View Spatial Intelligence dot
 
 
 class WorkflowStatus(str, Enum):
@@ -90,6 +91,7 @@ class LeadGraphState(BaseModel):
     core_features: list[str] = Field(default_factory=list)
     tech_stack: list[str] = Field(default_factory=list)
     architecture_overview: str | None = None
+    spatial_intelligence_spec: dict[str, Any] | None = None  # NEW — from SpatialIntelligenceNode
 
     # Approvals
     stage1_approved: bool = False

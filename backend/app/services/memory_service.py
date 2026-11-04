@@ -34,7 +34,7 @@ async def record_message(
         db.add(mem)
         await db.commit()
         await db.refresh(mem)
-        return mem.id
+        return int(mem.id)
 
 
 async def get_history(session_id: str, limit: int = 10) -> list[dict[str, Any]]:
@@ -43,7 +43,7 @@ async def get_history(session_id: str, limit: int = 10) -> list[dict[str, Any]]:
         stmt = (
             select(ConversationMemory)
             .where(ConversationMemory.session_id == str(session_id))
-            .order_by(desc(ConversationMemory.created_at))
+            .order_by(desc(ConversationMemory.created_at), desc(ConversationMemory.id))
             .limit(limit)
         )
         result = await db.execute(stmt)

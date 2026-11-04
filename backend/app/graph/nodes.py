@@ -6,9 +6,11 @@ from __future__ import annotations
 import json
 import logging
 import py_compile
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -447,6 +449,64 @@ class DeliveryDispatcherNode(BaseNode):
             node_id=self.node_id, duration_ms=round(duration, 2),
             details="Dispatched completed build deliverable to Hermes channels",
             output_summary={"status": state.workflow_status.value},
+        ))
+        state.current_node = self.node_id
+        return state
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Node 8: Spatial Intelligence & God's Eye Reconnaissance Dot (NEW)
+# ─────────────────────────────────────────────────────────────────────────────
+
+class SpatialIntelligenceNode(BaseNode):
+    """Analyzes and enriches leads requiring geospatial, satellite, or spatial intelligence.
+    Integrates God's Eye View photorealistic 3D globe and real-time OSINT telemetry.
+    """
+    node_id = NodeID.SPATIAL_INTEL_ANALYZER
+
+    _SPATIAL_KEYWORDS = re.compile(
+        r"\b(spatial|geospatial|satellite|orbit|reconnaissance|globe|map|radar|flight|aviation|"
+        r"maritime|vessel|ais|seismic|earthquake|wildfire|hazard|telemetry|gods eye|god's eye|cctv)\b",
+        re.IGNORECASE,
+    )
+
+    async def execute(self, state: LeadGraphState, db: AsyncSession) -> LeadGraphState:
+        t0 = time.time()
+        logger.info("[%s] Evaluating spatial intelligence requirements for Lead #%s", self.node_id.value, state.lead_id)
+
+        req_text = f"{state.requirement} {state.plan_title or ''} {' '.join(state.core_features)}"
+        is_spatial = bool(self._SPATIAL_KEYWORDS.search(req_text))
+
+        spec: dict[str, Any] = {
+            "spatial_enabled": is_spatial,
+            "engine": "God's Eye View Photorealistic 3D Globe (WebGL/Cesium compatible)",
+            "layers": [
+                "Orbital Satellites & ISS Telemetry",
+                "OpenSky Commercial & Recon Aviation",
+                "Maritime AIS Global Vessel Tracking",
+                "USGS Real-Time Seismic Network",
+                "NASA FIRMS Thermal Hotspots",
+                "Optical Surveillance & CCTV Grid",
+            ] if is_spatial else [],
+            "vision_modes": ["OPTICAL", "FLIR_THERMAL", "NIGHT_VISION", "RADAR"],
+            "recommended_port": 8090,
+            "deliverable_template": "projects/gods_eye_view",
+        }
+
+        if is_spatial:
+            if "God's Eye View 3D Globe" not in state.tech_stack:
+                state.tech_stack.extend(["God's Eye View 3D Globe", "WebGL Canvas Shaders", "Spatial OSINT Feeds"])
+            if "Real-time 3D Geospatial Reconnaissance HUD" not in state.core_features:
+                state.core_features.append("Real-time 3D Geospatial Reconnaissance HUD")
+
+        state.spatial_intelligence_spec = spec
+        duration = (time.time() - t0) * 1000
+
+        state.execution_history.append(NodeExecutionRecord(
+            node_id=self.node_id,
+            duration_ms=round(duration, 2),
+            details=f"Spatial Intelligence Dot evaluated. Spatial requirements detected: {is_spatial}",
+            output_summary={"spatial_enabled": is_spatial, "layers_count": len(spec["layers"])},
         ))
         state.current_node = self.node_id
         return state

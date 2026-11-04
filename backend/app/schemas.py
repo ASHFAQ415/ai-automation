@@ -6,6 +6,7 @@ from datetime import datetime
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from app.services.session_ids import validate_session_id
 
 
 def _parse_json_if_str(v: Any) -> Any:
@@ -129,3 +130,52 @@ class ActivityLogResponse(BaseModel):
     details: str | None = None
     channel: str
     created_at: datetime
+
+
+# ── Dot Registry & Dispatch Schemas (Phase 2) ─────────────────────────────────
+
+class DotMetadata(BaseModel):
+    name: str
+    title: str
+    provider: str | None = None
+    preferred_model: str | None = None
+    max_steps: int
+    block_ids: list[str]
+    skills: list[str]
+    route: str
+    writes: bool = False
+
+
+class DotDispatchRequest(BaseModel):
+    dot_name: str = Field(..., min_length=1, description="Dot identifier, e.g. 'lead', 'web_design'")
+    user_message: str = Field(..., min_length=1, description="Task or prompt to execute")
+    session_id: str = Field(default="default_session", pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$", description="Session identifier")
+    model_override: str | None = Field(default=None, description="Optional model override")
+    dry_run: bool = Field(default=True, description="When true, write-capable dots plan actions without touching disk or git")
+    approval_id: str | None = Field(default=None, description="Approved record ID required for real write execution")
+
+    @field_validator("session_id")
+    @classmethod
+    def validate_sid(cls, v: str) -> str:
+        return validate_session_id(v)
+
+
+class DotChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, description="Chat message for the specified dot")
+    session_id: str = Field(default="default_session", pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$", description="Session identifier")
+    model_override: str | None = Field(default=None, description="Optional model override")
+    dry_run: bool = Field(default=True, description="When true, write-capable dots plan actions without touching disk or git")
+    approval_id: str | None = Field(default=None, description="Approved record ID required for real write execution")
+
+    @field_validator("session_id")
+    @classmethod
+    def validate_sid(cls, v: str) -> str:
+        return validate_session_id(v)
+
+
+class DotDispatchResponse(BaseModel):
+    dot_name: str
+    title: str
+    session_id: str
+    response: str
+    request_id: str

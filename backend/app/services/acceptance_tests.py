@@ -22,6 +22,8 @@ def detect_domain(requirement: str, title: str = "") -> str:
         return "restaurant"
     if any(k in text for k in ["inventory", "stock", "warehouse", "supply", "sku", "product"]):
         return "inventory"
+    if any(k in text for k in ["helpdesk", "ticket", "support", "incident", "sla"]):
+        return "helpdesk"
     if any(k in text for k in ["crm", "customer", "pipeline", "client", "sales", "prospect"]):
         return "crm"
     return "generic"
@@ -258,6 +260,63 @@ def run_crm_acceptance_tests(client: TestClient) -> list[AcceptanceTestResult]:
     return results
 
 
+def run_helpdesk_acceptance_tests(client: TestClient) -> list[AcceptanceTestResult]:
+    """Helpdesk / Ticket Routing: health, tickets listing, ticket creation, status update, metrics."""
+    results = []
+
+    # 1. Health check
+    try:
+        resp = client.get("/api/health")
+        results.append(AcceptanceTestResult("helpdesk_health_check", resp.status_code == 200))
+    except Exception as e:
+        results.append(AcceptanceTestResult("helpdesk_health_check", False, str(e)))
+
+    # 2. List tickets
+    try:
+        resp = client.get("/api/tickets")
+        results.append(AcceptanceTestResult("helpdesk_ticket_listing", resp.status_code == 200 and isinstance(resp.json(), list)))
+    except Exception as e:
+        results.append(AcceptanceTestResult("helpdesk_ticket_listing", False, str(e)))
+
+    # 3. Create ticket
+    ticket_id = None
+    try:
+        payload = {
+            "title": "Deterministic API Probe Ticket",
+            "customer_name": "CloudPulse Systems",
+            "customer_email": "ops@cloudpulse.io",
+            "category": "Infrastructure",
+            "priority": "P2-High",
+            "assigned_agent": "Alex Vance",
+        }
+        resp = client.post("/api/tickets", json=payload)
+        data = resp.json()
+        ticket_id = data.get("id")
+        results.append(AcceptanceTestResult("helpdesk_ticket_creation", resp.status_code in [200, 201] and bool(ticket_id)))
+    except Exception as e:
+        results.append(AcceptanceTestResult("helpdesk_ticket_creation", False, str(e)))
+
+    # 4. Update ticket status
+    if ticket_id:
+        try:
+            resp = client.patch(f"/api/tickets/{ticket_id}", json={"status": "In Progress"})
+            data = resp.json()
+            passed = resp.status_code == 200 and data.get("status") == "In Progress"
+            results.append(AcceptanceTestResult("helpdesk_status_transition", passed))
+        except Exception as e:
+            results.append(AcceptanceTestResult("helpdesk_status_transition", False, str(e)))
+
+    # 5. Metrics reporting
+    try:
+        resp = client.get("/api/metrics")
+        passed = resp.status_code == 200 and "total_tickets" in resp.json()
+        results.append(AcceptanceTestResult("helpdesk_metrics_reporting", passed))
+    except Exception as e:
+        results.append(AcceptanceTestResult("helpdesk_metrics_reporting", False, str(e)))
+
+    return results
+
+
 def run_generic_acceptance_tests(client: TestClient) -> list[AcceptanceTestResult]:
     """Generic Automation / Task Suite: health, items/tasks listing, creation, deletion."""
     results = []
@@ -269,18 +328,14 @@ def run_generic_acceptance_tests(client: TestClient) -> list[AcceptanceTestResul
     except Exception as e:
         results.append(AcceptanceTestResult("generic_health_check", False, str(e)))
 
-    # Determine collection endpoint: /api/tasks, /api/items, or /api/records
+    # Determine collection endpoint: /api/tasks, /api/items, /api/tickets, or /api/records
     endpoint = "/api/items"
     try:
-        r = client.get("/api/items")
-        if r.status_code != 200:
-            r2 = client.get("/api/tasks")
-            if r2.status_code == 200:
-                endpoint = "/api/tasks"
-            else:
-                r3 = client.get("/api/records")
-                if r3.status_code == 200:
-                    endpoint = "/api/records"
+        for candidate in ["/api/items", "/api/tickets", "/api/tasks", "/api/records"]:
+            r = client.get(candidate)
+            if r.status_code == 200 and isinstance(r.json(), list):
+                endpoint = candidate
+                break
     except Exception:
         endpoint = "/api/items"
 
@@ -301,6 +356,14 @@ def run_generic_acceptance_tests(client: TestClient) -> list[AcceptanceTestResul
                 "priority": "High",
                 "due_date": "2026-09-23",
                 "status": "To Do",
+            }
+        elif endpoint == "/api/tickets":
+            payload = {
+                "title": "Autonomous Verification Ticket",
+                "customer_name": "Test Client",
+                "customer_email": "test@domain.com",
+                "category": "General",
+                "priority": "P3-Medium",
             }
         else:
             payload = {
@@ -346,6 +409,12 @@ def run_deterministic_acceptance_tests(app: Any, requirement: str = "", title: s
         menu_resp = client.get("/api/menu")
         if menu_resp.status_code != 404:
             results = run_restaurant_acceptance_tests(client)
+        else:
+            results = run_generic_acceptance_tests(client)
+    elif domain == "helpdesk":
+        tickets_resp = client.get("/api/tickets")
+        if tickets_resp.status_code != 404:
+            results = run_helpdesk_acceptance_tests(client)
         else:
             results = run_generic_acceptance_tests(client)
     elif domain == "crm":

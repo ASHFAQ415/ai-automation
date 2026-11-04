@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, Column, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import relationship
 
 from app.database import Base
@@ -86,7 +86,7 @@ class PaymentRecord(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     lead_id = Column(Integer, ForeignKey("leads.id", ondelete="CASCADE"), nullable=False, index=True)
-    provider = Column(String(50), nullable=False, default="RAZORPAY")  # RAZORPAY | STRIPE | MOCK
+    provider = Column(String(50), nullable=False, default="RAZORPAY")  # RAZORPAY | YOUPI | STRIPE | MOCK
     provider_event_id = Column(String(255), unique=True, index=True, nullable=False)
     provider_order_id = Column(String(255), index=True, nullable=True)
     provider_payment_id = Column(String(255), nullable=True)
@@ -143,6 +143,7 @@ class ProjectBuild(Base):
     # Normalized status set — "COMPILING" removed (was inconsistent with code)
     status = Column(String(50), default="QUEUED")
     # Status lifecycle: QUEUED → SCAFFOLDING → GENERATING_CODE → VERIFYING → COMPLETED | FAILED | CANCELLED
+    BUILD_DONE = ("COMPLETED", "VERIFIED")
     progress_percent = Column(Integer, default=0)
     version = Column(Integer, default=1)
     artifact_checksum = Column(String(64), nullable=True)  # SHA-256 hex digest
@@ -247,3 +248,52 @@ class ConversationMemory(Base):
     created_at = Column(DateTime(timezone=True), default=_now, index=True)
 
 
+class AgentSkill(Base):
+    """Reusable parameterized multi-step workflow learned or defined for Hermes."""
+    __tablename__ = "agent_skills"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(100), unique=True, index=True, nullable=False)
+    title = Column(String(200), nullable=False)
+    description = Column(Text, nullable=False)
+    trigger_pattern = Column(String(255), nullable=True)  # Regex or phrase match
+    params_schema = Column(Text, default="{}")            # JSON dict of parameter definitions
+    steps_json = Column(Text, nullable=False)             # JSON array of step dictionaries
+    max_side_effect = Column(String(20), default="READ")  # READ | WRITE | IRREVERSIBLE
+    created_at = Column(DateTime(timezone=True), default=_now)
+    updated_at = Column(DateTime(timezone=True), default=_now, onupdate=_now)
+
+
+class ScheduledJob(Base):
+    """Automated recurring cron or interval execution schedule."""
+    __tablename__ = "scheduled_jobs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(100), unique=True, index=True, nullable=False)
+    skill_name = Column(String(100), nullable=True)       # Name of skill to execute
+    block_id = Column(String(100), nullable=True)         # Or direct block ID
+    input_json = Column(Text, default="{}")               # Default parameter input
+    schedule_type = Column(String(50), default="WEEKLY_MONDAY_9AM")  # HOURLY | DAILY_9AM | WEEKLY_MONDAY_9AM
+    last_run_at = Column(DateTime(timezone=True), nullable=True)
+    last_status = Column(String(50), nullable=True)
+    is_active = Column(Boolean, default=True)
+    created_at = Column(DateTime(timezone=True), default=_now)
+
+
+
+
+
+class DotExecution(Base):
+    """Execution telemetry record for specialist dots (Phase 3)."""
+    __tablename__ = "dot_executions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    request_id = Column(String(100), nullable=False, index=True)
+    session_id = Column(String(100), nullable=False, index=True)
+    dot_name = Column(String(100), nullable=False, index=True)
+    provider = Column(String(100), nullable=True)
+    model = Column(String(100), nullable=True)
+    status = Column(String(50), nullable=False)  # completed | failed | timed_out
+    error_code = Column(String(50), nullable=True)  # e.g. DOT_NOT_FOUND, TIMEOUT, PROVIDER_ERROR
+    latency_ms = Column(Float, nullable=False, default=0.0)
+    created_at = Column(DateTime(timezone=True), default=_now, index=True)

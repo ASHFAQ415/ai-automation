@@ -1,4 +1,4 @@
-"""Main FastAPI application entry point — Hermes AI Automation Platform v2.0.
+"""Main FastAPI application entry point — FALTU AI Automation Platform v2.0.
 Lifespan orchestrates: DB init, Telegram bot, HealthMonitor, FollowUpAgent,
 WhatsApp webhook, and all API routes.
 """
@@ -7,7 +7,7 @@ import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
-from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -15,14 +15,17 @@ from app.config import settings
 from app.database import init_db
 from app.routers import (
     leads_router, approvals_router, projects_router,
-    stats_router, graph_router, whatsapp_router, payments_router,
-    observability_router,
+    stats_router, graph_router, whatsapp_router, instagram_router, web_design_router, payments_router,
+    observability_router, dots_router,
 )
+from app.routers.faltu import router as faltu_router
+from app.routers.agent_tools import router as agent_tools_router
 from app.services.notifier import register_ws_client, unregister_ws_client
 from app.services.telegram_bot import start_telegram_bot, stop_telegram_bot
 from app.services.health_monitor import start_health_monitor, stop_health_monitor
 from app.services.followup_agent import start_followup_agent, stop_followup_agent
 from app.services.observability import setup_logging, ObservabilityMiddleware
+from app.services.scheduler import start_scheduler, stop_scheduler
 
 # H-5 Fix: Rate limiting via SlowAPI to prevent lead/webhook flooding
 try:
@@ -43,7 +46,7 @@ logger = logging.getLogger("server")
 async def lifespan(app: FastAPI):
     # ── Startup ───────────────────────────────────────────────────────────────
     logger.info("=" * 55)
-    logger.info("  Hermes AI Automation Platform v%s — Starting Up", settings.APP_VERSION)
+    logger.info("  FALTU AI Automation Platform v%s — Starting Up", settings.APP_VERSION)
     logger.info("=" * 55)
 
     # 1. Initialize DB (create tables if not exist)
@@ -55,10 +58,10 @@ async def lifespan(app: FastAPI):
     settings.PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
     logger.info("Projects output directory: %s", settings.PROJECTS_DIR)
 
-    # 3. Start Hermes Telegram Bot (@Preetikaa_bot — Authorized: %s)
+    # 3. Start FALTU Telegram Bot (@Preetikaa_bot — Authorized: %s)
     if settings.TELEGRAM_BOT_TOKEN:
         start_telegram_bot()
-        logger.info("Hermes Telegram Bot polling started — Authorized user: %s", settings.TELEGRAM_CHAT_ID)
+        logger.info("FALTU Telegram Bot polling started — Authorized user: %s", settings.TELEGRAM_CHAT_ID)
     else:
         logger.warning("Telegram bot DISABLED — TELEGRAM_BOT_TOKEN not set in hermes/.env")
 
@@ -70,7 +73,11 @@ async def lifespan(app: FastAPI):
     start_followup_agent()
     logger.info("ClientFollowUpAgent started (interval: 30 min)")
 
-    # 6. Log Hermes engine configuration
+    # 6. Start Autonomous Scheduler (Weekly Lead Report, scheduled skills)
+    start_scheduler()
+    logger.info("Autonomous Automation Scheduler started.")
+
+    # 6. Log FALTU engine configuration
     logger.info("Primary AI: Ollama %s at %s", settings.OLLAMA_MODEL, settings.OLLAMA_BASE_URL)
     logger.info("Fallback AI: Groq %s (%s)", settings.GROQ_MODEL, "ENABLED" if settings.GROQ_API_KEY else "DISABLED")
     logger.info("Discord: %s | WhatsApp: %s | Email: %s",
@@ -96,7 +103,7 @@ async def lifespan(app: FastAPI):
         logger.info("[CRED-AUDIT] ✅ All critical credentials present")
 
     logger.info("=" * 55)
-    logger.info("  ✅ Hermes Platform ready: http://%s:%s", settings.HOST, settings.PORT)
+    logger.info("  ✅ FALTU Platform ready: http://%s:%s", settings.HOST, settings.PORT)
     logger.info("  📖 API Docs: http://%s:%s/docs", settings.HOST, settings.PORT)
     logger.info("=" * 55)
 
@@ -108,6 +115,7 @@ async def lifespan(app: FastAPI):
         await stop_telegram_bot()
     await stop_health_monitor()
     await stop_followup_agent()
+    stop_scheduler()
     logger.info("Hermes Platform shutdown complete.")
 
 
@@ -115,8 +123,8 @@ app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
     description=(
-        "Autonomous AI Lead-to-Sales & Project Builder Platform — "
-        "Powered by Hermes (Qwen3:4b on RTX 3050 + Groq Cloud fallback)"
+        "FALTU: Autonomous AI Lead-to-Sales & Project Builder Platform — "
+        "Powered by Qwen3:4b on RTX 3050 with Groq Cloud fallback"
     ),
     lifespan=lifespan,
 )
@@ -148,9 +156,14 @@ app.include_router(approvals_router)
 app.include_router(projects_router)
 app.include_router(stats_router)
 app.include_router(graph_router)
+app.include_router(dots_router)
 app.include_router(whatsapp_router)
+app.include_router(instagram_router)
+app.include_router(web_design_router)
 app.include_router(payments_router)
 app.include_router(observability_router)
+app.include_router(faltu_router)
+app.include_router(agent_tools_router)
 
 
 # ── WebSocket: Live Dashboard Notifications ───────────────────────────────────
@@ -183,13 +196,12 @@ async def health_check():
     }
 
 
-@app.get("/api/auth/token", tags=["System"])
-async def get_client_auth_token(request: Request):
-    """Provide API secret key for local dashboard sessions."""
-    client_host = request.client.host if request.client else None
-    if client_host in ("127.0.0.1", "::1", "localhost", "testclient"):
-        return {"api_key": settings.API_SECRET_KEY}
-    return {"api_key": ""}
+@app.get("/api/auth/token", tags=["System"], include_in_schema=False)
+async def retired_client_auth_token():
+    """Do not disclose the administrator API key to loopback/browser callers."""
+    from fastapi import HTTPException
+
+    raise HTTPException(status_code=410, detail="Automatic API-key disclosure is disabled. Enter the key in the local dashboard.")
 
 
 @app.get("/api/health/live", tags=["System"])
@@ -246,7 +258,7 @@ async def readiness_probe():
 
 
 # ── Hermes Brain Hub — Command Center ────────────────────────────────────────
-HERMES_BRAIN_HTML = Path(__file__).resolve().parent.parent / "frontend" / "brain_hub.html"
+HERMES_BRAIN_HTML = Path(__file__).resolve().parent.parent / "frontend" / "command_center.html"
 
 @app.get("/brain", tags=["Hermes Brain"])
 async def hermes_brain_hub():
@@ -255,6 +267,34 @@ async def hermes_brain_hub():
     if HERMES_BRAIN_HTML.exists():
         return HTMLResponse(content=HERMES_BRAIN_HTML.read_text(encoding="utf-8"))
     return HTMLResponse(content="<h1>Hermes Brain Hub UI not found</h1>", status_code=404)
+
+
+@app.get("/docs/operator-guide.pdf", tags=["Documentation"])
+async def download_operator_guide():
+    """Download the current Hermes operator guide PDF."""
+    from fastapi.responses import FileResponse
+
+    guide_path = Path(__file__).resolve().parent.parent / "docs" / "HERMES_OPERATOR_GUIDE.pdf"
+    if not guide_path.is_file():
+        from fastapi import HTTPException
+        raise HTTPException(status_code=404, detail="Operator guide PDF has not been generated")
+    return FileResponse(
+        path=guide_path,
+        media_type="application/pdf",
+        filename="HERMES_OPERATOR_GUIDE.pdf",
+        content_disposition_type="attachment",
+    )
+
+
+@app.get("/orbital", tags=["Visualization"])
+@app.get("/3d", tags=["Visualization"])
+async def faltu_orbital_3d():
+    """Serve the F.A.L.T.U 3D Cybernetic Orbital Swarm Cockpit."""
+    from fastapi.responses import FileResponse, HTMLResponse
+    orbital_html = STATIC_DIR / "orbital_3d_graph.html"
+    if orbital_html.exists():
+        return FileResponse(orbital_html)
+    return HTMLResponse("<h1>Orbital 3D graph not found</h1>", status_code=404)
 
 
 # ── Static Frontend (served last — after all API routes) ─────────────────────

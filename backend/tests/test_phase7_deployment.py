@@ -13,7 +13,7 @@ from starlette.testclient import TestClient
 
 from app.database import init_db
 from main import app
-from scripts.supervise_hermes import HermesProcessSupervisor
+from scripts.supervise_hermes import FaltuProcessSupervisor
 
 
 @pytest.mark.asyncio
@@ -42,7 +42,7 @@ async def test_liveness_and_readiness_probes():
 def test_supervisor_crash_restart_simulation():
     # Use dedicated test port
     test_port = 8899
-    supervisor = HermesProcessSupervisor(port=test_port, host="127.0.0.1", poll_interval=1.0)
+    supervisor = FaltuProcessSupervisor(port=test_port, host="127.0.0.1", poll_interval=1.0)
 
     try:
         # 1. Start process
@@ -51,10 +51,15 @@ def test_supervisor_crash_restart_simulation():
         assert proc1.poll() is None
 
         # Give process time to bind port
-        time.sleep(2.0)
+        healthy = False
+        msg = ""
+        for _ in range(15):
+            time.sleep(0.5)
+            healthy, msg = supervisor.check_health()
+            if healthy:
+                break
 
         # 2. Check health
-        healthy, msg = supervisor.check_health()
         assert healthy is True
         assert msg == "APPLICATION_HEALTHY"
 
@@ -70,10 +75,15 @@ def test_supervisor_crash_restart_simulation():
         assert pid2 != pid1
         assert proc2.poll() is None
 
-        time.sleep(2.0)
+        healthy_after = False
+        msg_after = ""
+        for _ in range(15):
+            time.sleep(0.5)
+            healthy_after, msg_after = supervisor.check_health()
+            if healthy_after:
+                break
 
         # 5. Confirm newly restarted process is healthy
-        healthy_after, msg_after = supervisor.check_health()
         assert healthy_after is True
         assert msg_after == "APPLICATION_HEALTHY"
 

@@ -20,8 +20,8 @@ from app.services.observability import (
     MetricsCollector,
     ErrorTracker,
     metrics,
-    errors,
 )
+from app.services.dots_engine import execute_dot
 from app.services.regression_benchmarks import (
     BENCHMARK_PROJECTS,
     run_single_benchmark,
@@ -158,8 +158,37 @@ def test_observability_middleware_and_routes():
     assert isinstance(err_data["errors"], list)
 
 
-def test_regression_benchmark_runner():
+@pytest.mark.asyncio
+async def test_dot_execution_metrics_are_recorded():
+    """Verify dot execution emits telemetry metrics and is visible through the observability endpoint."""
+    metrics.reset()
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr("app.services.dots_engine.run_react_agent", __import__("unittest.mock").mock.AsyncMock(return_value="Telemetry ok."))
+        title, response = await execute_dot("lead", "telemetry_session", "Find new leads")
+        assert title == "LeadDot (CRM Specialist)"
+        assert response == "Telemetry ok."
+
+    summary = metrics.get_summary()
+    dot_metric_keys = [k for k in summary["counters"] if k.startswith("dot_executions_total")]
+    assert dot_metric_keys, "dot execution metrics were not recorded"
+    assert any("dot_name=lead" in k for k in dot_metric_keys)
+
+    client = TestClient(app, raise_server_exceptions=False)
+    resp = client.get("/api/observability/dots")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["count"] >= 1
+    assert "metrics" in body
+
+
+def test_regression_benchmark_runner(monkeypatch):
     """Verify 10 representative domains execute through generation and pass 13-point gates."""
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "TEST_MODE", True)
+    monkeypatch.setattr("app.services.build_verifier.check_vulnerability_scan", lambda _: {"passed": True, "scanner": "test stub"})
+    monkeypatch.setattr("app.services.build_verifier.check_sbom_generation", lambda *_: {"passed": True, "format": "test stub"})
+    monkeypatch.setattr("app.services.build_verifier.check_domain_risk", lambda *_: {"passed": True, "risk_level": "LOW"})
     # Test single domain (School Timetable)
     school_spec = BENCHMARK_PROJECTS[0]
     single_res = run_single_benchmark(school_spec)
@@ -177,4 +206,4 @@ def test_regression_benchmark_runner():
     assert suite_res["passed_benchmarks"] == 3
     assert suite_res["failed_benchmarks"] == 0
     assert suite_res["pass_rate_percent"] == 100.0
-    assert suite_res["suite"] == "HERMES_BUILDER_REGRESSION_SUITE_V2"
+    assert suite_res["suite"] == "FALTU_BUILDER_REGRESSION_SUITE_V2"

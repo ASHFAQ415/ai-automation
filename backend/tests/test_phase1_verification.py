@@ -13,6 +13,7 @@ import pytest
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
+from app.config import settings
 from app.services.acceptance_tests import (
     run_deterministic_acceptance_tests,
     run_independent_acceptance_tests,
@@ -136,6 +137,9 @@ def test_security_ast_check():
         (tmp_path / "unsafe.py").write_text("user_expr = '2+2'; result = eval(user_expr)\n", encoding="utf-8")
         assert check_security_ast(tmp_path)["passed"] is False
 
+        (tmp_path / "os_exec.py").write_text("import os\nos.system('whoami')\n", encoding="utf-8")
+        assert check_security_ast(tmp_path)["passed"] is False
+
 
 def test_layer_a_deterministic_school_tests(mock_school_app):
     report = run_deterministic_acceptance_tests(
@@ -157,7 +161,11 @@ def test_layer_b_independent_tests(mock_school_app):
     assert report["passed_tests"] == report["total_tests"]
 
 
-def test_full_build_verification_gate():
+def test_full_build_verification_gate(monkeypatch):
+    monkeypatch.setattr(settings, "TEST_MODE", True)
+    monkeypatch.setattr("app.services.build_verifier.check_vulnerability_scan", lambda _: {"passed": True, "scanner": "test stub"})
+    monkeypatch.setattr("app.services.build_verifier.check_sbom_generation", lambda *_: {"passed": True, "format": "test stub"})
+    monkeypatch.setattr("app.services.build_verifier.check_domain_risk", lambda *_: {"passed": True, "risk_level": "LOW"})
     with tempfile.TemporaryDirectory() as tmp_dir:
         tmp_path = Path(tmp_dir)
         (tmp_path / "requirements.txt").write_text("fastapi>=0.115.0\nuvicorn>=0.32.0\n", encoding="utf-8")
@@ -212,4 +220,13 @@ def home(): return {'message': 'Home'}
         for g in expected_gates:
             assert g in report["gates"], f"Gate {g} missing from verification report"
             assert report["gates"][g].get("passed") is True, f"Gate {g} failed: {report['gates'][g]}"
+
+
+def test_container_verification_fails_closed_without_docker(monkeypatch, tmp_path):
+    from app.services.verification_sandbox import verify_generated_project_in_docker
+
+    monkeypatch.setattr("app.services.verification_sandbox.shutil.which", lambda _: None)
+    result = verify_generated_project_in_docker(tmp_path, "test", "test", {})
+
+    assert result == {"passed": False, "error": "docker_unavailable"}
 

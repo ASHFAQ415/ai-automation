@@ -5,90 +5,32 @@ import json
 import logging
 from typing import Any
 
-import httpx
 
-from app.config import settings
 
 logger = logging.getLogger("ai_engine")
 
 
-async def call_llm(prompt: str, system_prompt: str | None = None, max_tokens: int = 4096) -> str:
-    """Call LLM with fallback: Ollama (Local Qwen) -> Groq Multi-Model API."""
-    # Tier 1: Local Ollama (Qwen on RTX 3050)
-    try:
-        payload = {
-            "model": settings.OLLAMA_MODEL,
-            "prompt": f"{system_prompt}\n\n{prompt}" if system_prompt else prompt,
-            "stream": False,
-            "options": {
-                "temperature": 0.2,
-                "num_predict": max_tokens,
-            }
-        }
-        ollama_base = str(settings.OLLAMA_BASE_URL).replace("/v1", "").rstrip("/")
-        timeout_cfg = httpx.Timeout(connect=3.0, read=90.0, write=10.0, pool=5.0)
-        async with httpx.AsyncClient(timeout=timeout_cfg) as client:
-            resp = await client.post(f"{ollama_base}/api/generate", json=payload)
-
-            if resp.status_code == 200:
-                result = resp.json().get("response", "").strip()
-                if result:
-                    logger.info("Generated via Local Ollama (%s)", settings.OLLAMA_MODEL)
-                    return result
-    except Exception as e:
-        logger.warning("Local Ollama failed: %s. Falling back to Groq Cloud API.", e)
-
-    # Tier 2: Groq Cloud API with Multi-Model Fallback Ladder
-    if settings.GROQ_API_KEY:
-        messages = []
-        if system_prompt:
-            messages.append({"role": "system", "content": system_prompt})
-        messages.append({"role": "user", "content": prompt})
-
-        headers = {
-            "Authorization": f"Bearer {settings.GROQ_API_KEY}",
-            "Content-Type": "application/json"
-        }
-        # Multi-model Groq fallback cascade
-        models_to_try = [settings.GROQ_MODEL]
-        for m in ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]:
-            if m not in models_to_try:
-                models_to_try.append(m)
-
-        for model in models_to_try:
-            try:
-                # qwen3.8-27b has a strict 1000 OTPM rate limit on Groq
-                token_limit = min(max_tokens, 1000) if "qwen" in model.lower() else min(max_tokens, 4096)
-                payload = {
-                    "model": model,
-                    "messages": messages,
-                    "temperature": 0.2,
-                    "max_tokens": token_limit,
-                }
-                async with httpx.AsyncClient(timeout=45.0) as client:
-                    resp = await client.post("https://api.groq.com/openai/v1/chat/completions", json=payload, headers=headers)
-                    if resp.status_code == 200:
-                        data = resp.json()
-                        choice = data["choices"][0]["message"]
-                        result = choice.get("content", "").strip()
-                        if not result and choice.get("reasoning"):
-                            result = choice["reasoning"].strip()
-                        if result:
-                            logger.info("Generated via Groq API (%s)", model)
-                            return result
-                    elif resp.status_code == 429:
-                        logger.warning("Groq rate limit on %s (429), trying next fallback model...", model)
-                    else:
-                        logger.warning("Groq model %s returned HTTP %s: %s", model, resp.status_code, resp.text[:120])
-            except Exception as e:
-                logger.warning("Groq model %s failed: %s", model, e)
-
-    # Tier 3: Return empty string if both fail
-    logger.error("All AI LLM tiers failed.")
-    return ""
+from app.services.llm_provider import llm_registry
 
 
-def clean_json_response(raw: str) -> dict[str, Any]:
+async def call_llm(
+    prompt: str,
+    system_prompt: str | None = None,
+    max_tokens: int = 4096,
+    preferred_provider: str | None = None,
+    preferred_model: str | None = None,
+) -> str:
+    """Call LLM with extensible multi-tier provider cascade (Ollama -> OpenCode -> DeepSeek -> Nvidia -> Groq)."""
+    return await llm_registry.generate_with_fallback(
+        prompt=prompt,
+        system_prompt=system_prompt,
+        preferred_provider=preferred_provider,
+        preferred_model=preferred_model,
+        max_tokens=max_tokens,
+    )
+
+
+def clean_json_response(raw: str) -> dict[str, Any] | list[Any]:
     """Strip markdown code blocks and parse JSON (handles objects and arrays)."""
     raw = raw.strip()
     if raw.startswith("```"):
@@ -309,6 +251,44 @@ AI Analysis Summary: {json.dumps(analysis)}
                     {"step": 4, "title": "Runner", "description": "Run script and documentation", "files": ["README.md", "run_local.bat"]}
                 ]
             }
+        elif any(k in req for k in ["ticket", "helpdesk", "support", "triage", "sla", "customer service"]):
+            return {
+                "title": f"{comp} AI Customer Helpdesk & Ticket Routing Suite",
+                "target_deliverable": "Enterprise Helpdesk, Real-Time Ticket Triage & SLA Routing Suite",
+                "core_features": [
+                    "Real-Time Ticket Ingestion & Automated Priority Scoring (P1-P4)",
+                    "Dynamic SLA Countdown & Escalation Engine",
+                    "Live Filterable Ticket Board with Status Tabs (Open, In Progress, Resolved)",
+                    "Resolution Analytics Dashboard & Instant CSV Exporter"
+                ],
+                "tech_stack": ["FastAPI", "Pydantic v2", "Vanilla JS (ES6+)", "Glassmorphism CSS", "Uvicorn"],
+                "architecture_overview": "A modern, asynchronous customer support and ticket management suite featuring automated priority escalation, SLA tracking, and resolution analytics.",
+                "implementation_steps": [
+                    {"step": 1, "title": "Scaffold & Config", "description": "FastAPI dependencies and environment configuration", "files": ["requirements.txt"]},
+                    {"step": 2, "title": "Helpdesk Backend & APIs", "description": "Ticket lifecycle, SLA calculation, and resolution metrics API", "files": ["main.py"]},
+                    {"step": 3, "title": "Interactive Helpdesk UI", "description": "Glassmorphism ticket board, SLA timers, and analytics dashboard", "files": ["index.html"]},
+                    {"step": 4, "title": "Documentation & Runner", "description": "README guide and one-click local startup bat", "files": ["README.md", "run_local.bat"]}
+                ]
+            }
+        elif any(k in req for k in ["login", "signin", "sign-in", "auth", "portal", "password", "session"]):
+            return {
+                "title": f"{comp} Professional Authentication & Access Portal",
+                "target_deliverable": "Enterprise Secure Authentication & User Access Portal",
+                "core_features": [
+                    "Glassmorphic Dark Mode Authentication Card",
+                    "Password Reveal Toggle & Input Validation",
+                    "Session Token Issuance & Demo Account Switcher",
+                    "Interactive Feedback, Shake Animation & Status Toast"
+                ],
+                "tech_stack": ["FastAPI", "Pydantic v2", "Vanilla JS (ES6+)", "Glassmorphism CSS", "Uvicorn"],
+                "architecture_overview": "A sleek, production-grade authentication gateway featuring modern glassmorphic aesthetics, instant credentials validation, and session management.",
+                "implementation_steps": [
+                    {"step": 1, "title": "Scaffold & Config", "description": "FastAPI dependencies and environment configuration", "files": ["requirements.txt"]},
+                    {"step": 2, "title": "Authentication Backend", "description": "Login authentication, credentials verification, and health probe API", "files": ["main.py"]},
+                    {"step": 3, "title": "Professional Frontend UI", "description": "Glassmorphism login card with password toggle, demo pills, and animated states", "files": ["index.html"]},
+                    {"step": 4, "title": "Documentation & Runner", "description": "README guide and one-click local startup bat", "files": ["README.md", "run_local.bat"]}
+                ]
+            }
         else:
             return {
                 "title": f"{comp} Enterprise Operations & Workflow Suite",
@@ -331,54 +311,103 @@ AI Analysis Summary: {json.dumps(analysis)}
 
 
 async def generate_file_content(file_name: str, file_desc: str, project_plan: dict[str, Any], lead: dict[str, Any]) -> str:
-    """Generate complete, non-placeholder, enterprise-grade functional code for a file."""
-    system_prompt = (
-        "You are an elite Lead Enterprise Software Architect & Senior Full-Stack Engineer.\n"
-        "You build top-notch, fully scalable, production-grade commercial software products for enterprise clients.\n\n"
-        "STRICT PRODUCTION MANDATES:\n"
-        "1. Write FULLY COMPLETE, FUNCTIONAL, HIGH-QUALITY CODE. NEVER generate placeholder text, dummy landing cards, or 'Test Connection' buttons.\n"
-        "2. DOMAIN FIDELITY RULE (CRITICAL):\n"
-        "   - You MUST tailor your data structures, APIs, and UI directly to the specific client requirement:\n"
-        "     * If requirement is a SCHOOL TIMETABLE / SCHEDULE:\n"
-        "       - Data Model: TimetableSlot (id, day [Monday..Friday], period [1..7], time_range, class_group [Grade 10-A, Grade 10-B], subject, teacher, room, color_type).\n"
-        "       - Backend Routes: GET /api/timetable?class_group=..., POST /api/timetable, DELETE /api/timetable/{id}, GET /api/conflicts, GET /api/export/csv, GET /api/health.\n"
-        "       - Frontend UI: A true Weekly Schedule Grid! (Columns: Mon-Fri, Rows: Periods 1-7 with times, lunch break bar, colored subject chips with teacher and room, class group dropdown filter, 'Add Period' modal, conflict alerts, and CSV export).\n"
-        "       - NEVER use a generic 'Item' or 'Task' table with 'assignee' when the client asked for a School Timetable!\n"
-        "     * If requirement is a TO-DO LIST / TASK MANAGER:\n"
-        "       - Data Model: Task (id, title, category, priority, due_date, status, subtasks).\n"
-        "       - Frontend UI: Kanban or Task board with status columns and checkboxes.\n"
-        "     * If requirement is a CRM / LEAD SYSTEM:\n"
-        "       - Data Model: Lead/Deal (id, contact_name, company, value, stage, source, notes).\n"
-        "       - Frontend UI: Deal Pipeline Kanban with stages (New, Qualified, Proposal, Won, Lost).\n"
-        "     * If requirement is E-COMMERCE / STORE:\n"
-        "       - Data Model: Product (id, name, price, category, stock, image_url, description).\n"
-        "       - Frontend UI: Product catalog grid with category filters, shopping cart drawer, and checkout.\n"
-        "     * If requirement is RESTAURANT POS:\n"
-        "       - Data Model: Table, MenuItem, Order, OrderItem, Bill.\n"
-        "       - Frontend UI: Floor plan table selector, item menu grid, live order ticket with tax calculation.\n"
-        "3. If generating HTML/Frontend (index.html):\n"
-        "   - Provide complete, modern glassmorphism styling with dark theme, Outfit font, responsive flex/grid layouts.\n"
-        "   - Include working, clean ES6 JavaScript that connects to the exact backend routes defined in main.py.\n"
-        "   - Ensure all interactive modals, forms, filters, and export buttons function out-of-the-box.\n"
-        "4. If generating Backend (Python / FastAPI / main.py):\n"
-        "   - Implement complete FastAPI application with CORS middleware, Pydantic v2 schemas, REST endpoints, and pre-seeded realistic domain records.\n"
-        "   - Ensure `uvicorn.run('main:app', host='0.0.0.0', port=8080, reload=False)` runs smoothly and serves `index.html` at `/`.\n"
-        "5. Output ONLY clean, executable raw code for the file without markdown code fences or explanatory conversational text."
+    """Generate complete, non-placeholder, enterprise-grade functional code for a file using domain-specialist Dots."""
+    from app.services.dots_engine import get_specialist_dot_for_file
+    specialist_dot = get_specialist_dot_for_file(file_name, file_desc)
+
+    # 1. Base Domain Mandate
+    domain_guidance = (
+        "DOMAIN FIDELITY MANDATES:\n"
+        "- Tailor data structures, APIs, and UI directly to client requirement.\n"
+        "- If School Timetable: TimetableSlot (id, day [Mon..Fri], period [1..7], subject, teacher, room, color_type). Weekly matrix grid UI.\n"
+        "- If Task Manager / Kanban: Task (id, title, category, priority, due_date, status, subtasks). Board UI.\n"
+        "- If CRM / Leads: Lead/Deal (id, contact_name, company, value, stage, source, notes). Deal Pipeline Kanban.\n"
+        "- If E-Commerce: Product (id, name, price, category, stock, image_url, description). Cart & Checkout.\n"
+        "- If POS: Table, MenuItem, Order, Bill. Floor plan and live order ticket.\n"
+        "- If Authentication / Portal: User (id, email, hashed_password, role, created_at). Glassmorphic card, toggle password, JWT/session response.\n"
     )
+
+    # 2. Specialized Persona & Rules per Agent Domain
+    if specialist_dot.name == "web_design":
+        system_prompt = (
+            f"You are {specialist_dot.title}.\n"
+            f"{specialist_dot.persona}\n\n"
+            "STRICT FRONTEND & DESIGN ENGINEERING MANDATES:\n"
+            "1. MODERN LUXURY AESTHETICS: Dark obsidian glassmorphic card (backdrop-filter: blur(16px), border: 1px solid rgba(255,255,255,0.08), deep radial glow).\n"
+            "2. TYPOGRAPHY: Import and use Google Fonts (Outfit and Inter). Optical letter-spacing (-0.025em).\n"
+            "3. EMIL KOWALSKI MOTION CRAFT: 60fps animations (transform & opacity only, NO transition: all), physics-driven cubic-bezier transitions, hover scales, active presses.\n"
+            "4. PAUL BAKAUS IMPECCABLE DESIGN: Generous padding (>=32px), clean visual hierarchy, WCAG contrast compliance, responsive Bento grids.\n"
+            "5. INTERACTIVE ES6 JS: Full client-side JavaScript. Connect directly to backend endpoints, handle input validation, form submission, password visibility toggling, error shakes, and toast alerts.\n"
+            "6. Zero placeholder skeletons or dummy buttons. Write the COMPLETE HTML file with closing </html> and </script> tags.\n"
+            "7. Output ONLY clean executable raw code without markdown fences or chat text.\n\n"
+            f"{domain_guidance}"
+        )
+    elif specialist_dot.name in ("opencode", "github_dev"):
+        system_prompt = (
+            f"You are {specialist_dot.title}.\n"
+            f"{specialist_dot.persona}\n\n"
+            "STRICT BACKEND & ARCHITECTURE MANDATES:\n"
+            "1. FASTAPI & PYDANTIC V2: Implement clean, asynchronous FastAPI routes with CORS middleware, Pydantic v2 schemas, and robust error handlers.\n"
+            "2. ENDPOINTS: Include GET /, GET /api/health, and complete domain REST routes (CRUD, search, export).\n"
+            "3. DATA INTEGRITY: Pre-seed 3-5 realistic domain records so the application is completely functional out of the box.\n"
+            "4. STATIC MOUNTING: Mount static files or serve index.html directly from /.\n"
+            "5. SELF-CONTAINED RUNNER: Ensure `uvicorn.run('main:app', host='0.0.0.0', port=8080, reload=False)` works cleanly.\n"
+            "6. Output ONLY clean executable Python code without markdown fences or chat text.\n\n"
+            f"{domain_guidance}"
+        )
+    elif specialist_dot.name == "tester":
+        system_prompt = (
+            f"You are {specialist_dot.title}.\n"
+            f"{specialist_dot.persona}\n\n"
+            "STRICT CONTRACT TEST MANDATES:\n"
+            "1. Test-first contract tests using Starlette TestClient / Pytest.\n"
+            "2. Assert real status codes, content-type headers, and JSON structure on all endpoints.\n"
+            "3. Zero mocks where real client calls can verify behavior.\n"
+            "4. Output ONLY clean executable test code without markdown fences."
+        )
+    elif specialist_dot.name == "doc_engineer":
+        system_prompt = (
+            f"You are {specialist_dot.title}.\n"
+            f"{specialist_dot.persona}\n\n"
+            "STRICT DIATAXIS DOCUMENTATION MANDATES:\n"
+            "1. Clear, structured Markdown documentation.\n"
+            "2. Include Quickstart instructions, API endpoint reference tables, environment variables, and architecture summary.\n"
+            "3. Output ONLY the raw Markdown document without markdown code block wrapping."
+        )
+    else:
+        system_prompt = (
+            f"You are {specialist_dot.title}.\n"
+            f"{specialist_dot.persona}\n\n"
+            "STRICT PRODUCTION MANDATE: Write fully complete, functional, high-quality code with zero placeholders.\n"
+            f"{domain_guidance}"
+        )
+
+    from app.services.context7_researcher import context7_researcher
+    doc_context = context7_researcher.get_docs_for_stack(project_plan.get("tech_stack", []))
+
     user_prompt = f"""
-Project Title: {project_plan.get('title')}
-Target Deliverable: {project_plan.get('target_deliverable')}
-Client: {lead.get('name')} ({lead.get('company') or 'Enterprise Client'})
-Client Requirement: {lead.get('requirement')}
-Core Features: {json.dumps(project_plan.get('core_features', []))}
-Tech Stack: {json.dumps(project_plan.get('tech_stack', []))}
+SPECIALIST AGENT: {specialist_dot.title}
+PROJECT TITLE: {project_plan.get('title')}
+TARGET DELIVERABLE: {project_plan.get('target_deliverable')}
+CLIENT: {lead.get('name')} ({lead.get('company') or 'Enterprise Client'})
+CLIENT REQUIREMENT: {lead.get('requirement')}
+CORE FEATURES: {json.dumps(project_plan.get('core_features', []))}
+TECH STACK: {json.dumps(project_plan.get('tech_stack', []))}
+
+{doc_context}
 
 FILE TO GENERATE: {file_name}
-PURPOSE: {file_desc}
+PURPOSE & STEP: {file_desc}
 
 Generate the complete, production-grade, domain-accurate code for {file_name} now:
 """
-    raw = await call_llm(user_prompt, system_prompt, max_tokens=4096)
+    raw = await call_llm(
+        user_prompt,
+        system_prompt,
+        max_tokens=4096,
+        preferred_provider=specialist_dot.default_model_provider,
+        preferred_model=specialist_dot.preferred_model,
+    )
     raw = raw.strip()
     # Strip any accidental markdown fences if LLM included them
     if raw.startswith("```"):

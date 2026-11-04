@@ -1,27 +1,23 @@
 """Tests for Phase 2 & Phase 3: Persistent Memory, Tool Registry, and ReAct Agent."""
-import asyncio
-import json
 import pytest
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 
-from app.database import AsyncSessionLocal, init_db
-from app.models import Lead, ConversationMemory
+from app.database import init_db
 from app.services.memory_service import clear_history, format_history_for_prompt, get_history, record_message
 from app.services.agent_tools import (
     execute_tool,
     tool_get_daily_brief,
-    tool_get_lead_details,
     tool_get_revenue_summary,
     tool_get_system_telemetry,
-    tool_query_leads,
 )
 from app.services.react_agent import _extract_final_answer, _parse_action_and_input, run_react_agent
 
 
 @pytest.mark.asyncio
 async def test_conversation_memory_crud():
+    import uuid
     await init_db()
-    session_id = "test_sess_42"
+    session_id = f"test_sess_{uuid.uuid4().hex[:8]}"
     # Clean previous
     await clear_history(session_id)
 

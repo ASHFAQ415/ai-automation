@@ -201,7 +201,7 @@ async def notify_plan_approval_request(lead: dict[str, Any], plan: dict[str, Any
 async def notify_build_started(lead: dict[str, Any], project_name: str) -> None:
     tg_text = (
         f"🚀 *BUILD STARTED*\n"
-        f"Hermes Autonomous Engine building: *{project_name}* for {lead.get('name')}.\n"
+        f"FALTU Autonomous Engine building: *{project_name}* for {lead.get('name')}.\n"
         f"Scaffolding full-stack application and generating production code..."
     )
     await send_telegram(tg_text)
@@ -294,7 +294,7 @@ async def notify_duplicate_lead(lead_id: int, existing_id: int, name: str) -> No
 async def notify_health_alert(issue: str, details: str) -> None:
     """Send system health alert from SystemHealthMonitorAgent to Hermes."""
     tg_text = (
-        f"🚨 *HERMES HEALTH ALERT*\n"
+        f"🚨 *FALTU HEALTH ALERT*\n"
         f"━━━━━━━━━━━━━━━━━━━\n"
         f"⚠️ *Issue:* {issue}\n"
         f"📋 *Details:* {details}\n\n"

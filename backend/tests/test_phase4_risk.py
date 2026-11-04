@@ -12,7 +12,6 @@ import pytest
 from app.database import AsyncSessionLocal, init_db
 from app.models import Lead, ProjectGoalPlan
 from app.services.risk_assessor import (
-    apply_risk_assessment_to_plan,
     assess_project_risk,
     record_human_acceptance,
     verify_delivery_clearance,

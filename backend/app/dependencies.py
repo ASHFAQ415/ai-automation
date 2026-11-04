@@ -6,10 +6,11 @@ The API key is set via API_SECRET_KEY in hermes/.env or backend/.env.
 from __future__ import annotations
 
 import logging
+import secrets
 
 from fastapi import Header, HTTPException, Request, status
 
-from app.config import settings
+from app.config import bypass_allowed, settings
 
 logger = logging.getLogger("dependencies")
 
@@ -27,25 +28,18 @@ async def require_api_key(
 
     Clients must include:
         X-Api-Key: <value of API_SECRET_KEY from hermes/.env>
-    Local loopback dashboard requests (127.0.0.1 / localhost) are permitted.
     """
-    if not settings.API_SECRET_KEY or settings.API_SECRET_KEY == "hermes-dev-key-change-me":
-        # In dev/test mode with the default key, log a prominent warning but allow
-        # so local development still works without extra config. Reject in non-test prod.
-        if not settings.TEST_MODE and not settings.DEBUG:
-            logger.critical(
-                "API_SECRET_KEY is the default dev value. Authentication is DISABLED. "
-                "Set a real API_SECRET_KEY in hermes/.env immediately."
-            )
-        return  # allow through when running with default dev key
-
-    # Allow valid API key
-    if x_api_key and x_api_key == settings.API_SECRET_KEY:
+    if bypass_allowed():
         return
 
-    # Allow local dashboard requests from localhost / loopback
-    client_host = request.client.host if request.client else None
-    if client_host in ("127.0.0.1", "::1", "localhost", "testclient"):
+    if not settings.API_SECRET_KEY or settings.API_SECRET_KEY == "hermes-dev-key-change-me":
+        logger.critical("Rejected protected request because API_SECRET_KEY is not configured")
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Server authentication is not configured.",
+        )
+
+    if x_api_key and secrets.compare_digest(x_api_key, settings.API_SECRET_KEY):
         return
 
     if not x_api_key:
@@ -61,3 +55,34 @@ async def require_api_key(
         detail="Invalid API key.",
         headers={"WWW-Authenticate": "ApiKey"},
     )
+
+
+async def require_faltu_agent_api_key(
+    x_faltu_agent_key: str | None = Header(None, alias="X-FALTU-Agent-Key"),
+) -> None:
+    """Authenticate the dedicated, read-only FALTU agent tool credential."""
+    expected = settings.FALTU_AGENT_API_KEY
+    if not expected:
+        logger.error("Rejected FALTU agent tool request because FALTU_AGENT_API_KEY is not configured")
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="FALTU typed API tools are not configured.",
+        )
+    if x_faltu_agent_key and secrets.compare_digest(x_faltu_agent_key, expected):
+        return
+
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Invalid or missing Hermes service credential.",
+        headers={"WWW-Authenticate": "ApiKey"},
+    )
+
+
+async def require_dots_execution_enabled() -> None:
+    """Verify DOTS_EXECUTION_ENABLED flag is turned on before executing dots."""
+    if not getattr(settings, "DOTS_EXECUTION_ENABLED", False):
+        logger.warning("Rejected dot execution because DOTS_EXECUTION_ENABLED is false")
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="EXECUTION_DISABLED",
+        )

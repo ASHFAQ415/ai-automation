@@ -17,14 +17,14 @@ from app.schemas import BuildResponse
 router = APIRouter(prefix="/api/projects", tags=["Projects"])
 
 
-@router.get("", response_model=list[BuildResponse])
+@router.get("", response_model=list[BuildResponse], dependencies=[Depends(require_api_key)])
 async def list_projects(db: AsyncSession = Depends(get_db)):
     """List all autonomous projects."""
     query = await db.execute(select(ProjectBuild).order_by(desc(ProjectBuild.created_at)))
     return query.scalars().all()
 
 
-@router.get("/{build_id}")
+@router.get("/{build_id}", dependencies=[Depends(require_api_key)])
 async def get_project(build_id: int, db: AsyncSession = Depends(get_db)):
     """Get project build details with file list."""
     query = await db.execute(select(ProjectBuild).where(ProjectBuild.id == build_id))
@@ -47,7 +47,7 @@ async def get_project(build_id: int, db: AsyncSession = Depends(get_db)):
     }
 
 
-@router.get("/{build_id}/file")
+@router.get("/{build_id}/file", dependencies=[Depends(require_api_key)])
 async def get_project_file_content(
     build_id: int,
     file_name: str = Query(..., description="Relative file path"),
@@ -77,7 +77,7 @@ async def get_project_file_content(
         return {"file_name": file_name, "content": "[Binary file]", "size": target_path.stat().st_size}
 
 
-@router.get("/{build_id}/download-zip")
+@router.get("/{build_id}/download-zip", dependencies=[Depends(require_api_key)])
 async def download_project_zip(build_id: int, db: AsyncSession = Depends(get_db)):
     """Package project directory as a downloadable ZIP."""
     import io
@@ -164,4 +164,3 @@ async def delete_project(build_id: int, db: AsyncSession = Depends(get_db)):
     await db.commit()
     await broadcast_ws("PROJECT_DELETED", {"build_id": build_id})
     return {"status": "success", "message": f"Project #{build_id} deleted."}
-

@@ -15,7 +15,7 @@ from sqlalchemy import desc, func, or_, select
 
 from app.config import settings
 from app.database import AsyncSessionLocal
-from app.models import ActivityLog, Lead, PaymentRecord, ProjectBuild, ProjectGoalPlan
+from app.models import Lead, PaymentRecord, ProjectBuild, ProjectGoalPlan
 from app.services.invoice_service import create_invoice_pdf, generate_invoice_number, generate_quote_number
 
 logger = logging.getLogger("agent_tools")
@@ -229,6 +229,8 @@ async def tool_trigger_build(lead_id: int) -> dict[str, Any]:
         plan = plan_q.scalar_one_or_none()
         if not plan or plan.approval_status != "APPROVED":
             return {"error": f"Lead #{lead_id} does not have an approved plan. Approve plan first."}
+        if lead.payment_status not in ("ADVANCE_PAID", "FULLY_PAID") or not lead.advance_amount:
+            return {"error": f"Lead #{lead_id} requires a verified advance payment before building."}
 
         lead.status = "BUILDING"
         await db.commit()

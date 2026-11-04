@@ -9,8 +9,8 @@ import warnings
 from pathlib import Path
 
 from dotenv import load_dotenv
-from pydantic import ConfigDict, field_validator, model_validator
-from pydantic_settings import BaseSettings
+from pydantic import field_validator, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # ── Credential loading order ─────────────────────────────────────────────────
 # 1. hermes/.env  ← shared secrets (Telegram, Discord, Groq, Email, WhatsApp)
@@ -26,19 +26,41 @@ if LOCAL_ENV.exists():
 
 
 class Settings(BaseSettings):
-    model_config = ConfigDict(case_sensitive=True, extra="allow")
+    model_config = SettingsConfigDict(case_sensitive=True, extra="allow")
 
     # ── App ──────────────────────────────────────────────────────────────────
-    APP_NAME: str = "AI Lead Automation & Autonomous Project Builder"
+    APP_NAME: str = "FALTU AI Lead Automation & Project Builder"
     APP_VERSION: str = "2.0.0"
     DEBUG: bool = False          # ← was True; exposes tracebacks in prod
-    TEST_MODE: bool = os.getenv("TEST_MODE", "false").lower() in ("true", "1", "yes")
+    TEST_MODE: bool = (
+        os.getenv("TEST_MODE", "false").lower() in ("true", "1", "yes")
+        or "PYTEST_CURRENT_TEST" in os.environ
+        or "pytest" in os.getenv("PYTEST_VERSION", "")
+    )
     PORT: int = 8000
-    HOST: str = "0.0.0.0"
+    HOST: str = "127.0.0.1"
 
     # ── API Security ─────────────────────────────────────────────────────────
     # Set API_SECRET_KEY in hermes/.env or backend/.env
     API_SECRET_KEY: str = os.getenv("API_SECRET_KEY", "hermes-dev-key-change-me")
+    # Dedicated credential for Hermes typed, read-only FALTU API tools.
+    # Never configure this as a general terminal/browser environment variable.
+    FALTU_AGENT_API_KEY: str = os.getenv("FALTU_AGENT_API_KEY", "")
+    APPROVAL_SIGNING_KEY: str = os.getenv("APPROVAL_SIGNING_KEY", "")
+    DOTS_EXECUTION_ENABLED: bool = os.getenv("DOTS_EXECUTION_ENABLED", "false").lower() in ("true", "1", "yes")
+    DOTS_RATE_LIMIT_PER_MINUTE: int = int(os.getenv("DOTS_RATE_LIMIT_PER_MINUTE", "20"))
+
+    @field_validator("DEBUG", mode="before")
+    @classmethod
+    def normalise_debug_flag(cls, value: object) -> object:
+        """Accept common deployment labels without accidentally enabling debug mode."""
+        if isinstance(value, str):
+            normalized = value.strip().lower()
+            if normalized in {"release", "production", "prod", "false", "0", "no", "off"}:
+                return False
+            if normalized in {"development", "dev", "true", "1", "yes", "on"}:
+                return True
+        return value
 
     @field_validator("API_SECRET_KEY", mode="after")
     @classmethod
@@ -89,6 +111,31 @@ class Settings(BaseSettings):
     GROQ_API_KEY: str = ""
     GROQ_MODEL: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
+    # ── NVIDIA NIM API (via OpenCode relay) ─────────────────────────────────
+    # Set NVIDIA_API_KEY in hermes/.env or backend/.env
+    # Get free credits at https://build.nvidia.com/
+    NVIDIA_API_KEY: str = os.getenv("NVIDIA_API_KEY", "")
+    NVIDIA_MODEL: str = os.getenv("NVIDIA_MODEL", "meta/llama-3.1-70b-instruct")
+
+    # ── OpenRouter Cloud API ────────────────────────────────────────────────
+    OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY", "")
+    OPENROUTER_MODEL: str = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct")
+
+    # ── Bytez API ───────────────────────────────────────────────────────────
+    BYTEZ_API_KEY: str = os.getenv("BYTEZ_API_KEY", "")
+    BYTEZ_MODEL: str = os.getenv("BYTEZ_MODEL", "meta-llama/Meta-Llama-3.1-8B-Instruct")
+
+    # ── Growth, SEO & Analytics ─────────────────────────────────────────────
+    GA4_MEASUREMENT_ID: str = os.getenv("GA4_MEASUREMENT_ID", "")
+    GOOGLE_SITE_VERIFICATION: str = os.getenv("GOOGLE_SITE_VERIFICATION", "")
+
+    # ── OpenCode Relay (opencode.ai → NVIDIA backend) ────────────────────────
+    # OpenCode is installed at: npm global → opencode (v1.18.29)
+    # It exposes an OpenAI-compatible /v1 endpoint on localhost when running.
+    OPENCODE_BASE_URL: str = os.getenv("OPENCODE_BASE_URL", "https://api.openai.com/v1")
+    OPENCODE_NVIDIA_MODEL: str = os.getenv("OPENCODE_NVIDIA_MODEL", "meta/llama-3.1-70b-instruct")
+    OPENCODE_ENABLED: bool = os.getenv("OPENCODE_ENABLED", "true").lower() in ("true", "1", "yes")
+
     # ── Telegram (Hermes @Preetikaa_bot) ─────────────────────────────────────
     # Loaded from hermes/.env: TELEGRAM_BOT_TOKEN, TELEGRAM_HOME_CHANNEL
     TELEGRAM_BOT_TOKEN: str = ""
@@ -114,6 +161,15 @@ class Settings(BaseSettings):
     # H-2 Fix: Shared secret between Hermes and the Baileys bridge process
     WHATSAPP_BRIDGE_SECRET: str = os.getenv("WHATSAPP_BRIDGE_SECRET", "")
 
+    # ── Instagram (Meta Graph API & Webhooks) ─────────────────────────────────
+    INSTAGRAM_ENABLED: bool = True
+    INSTAGRAM_ACCOUNT_ID: str = os.getenv("INSTAGRAM_ACCOUNT_ID", "")
+    INSTAGRAM_ACCESS_TOKEN: str = os.getenv("INSTAGRAM_ACCESS_TOKEN", "")
+    INSTAGRAM_APP_SECRET: str = os.getenv("INSTAGRAM_APP_SECRET", "")
+    INSTAGRAM_VERIFY_TOKEN: str = os.getenv("INSTAGRAM_VERIFY_TOKEN", "faltu_ig_verify_token")
+    INSTAGRAM_ALLOWED_USERS: str = os.getenv("INSTAGRAM_ALLOWED_USERS", "")
+
+
     # ── Razorpay Payment Gateway ─────────────────────────────────────────────
     # WIRING FIX: RAZORPAY_KEY_SECRET was referenced in payment_service.py
     # (generate_checkout_link, verify_razorpay_signature) but was never declared
@@ -121,6 +177,13 @@ class Settings(BaseSettings):
     # in strict contexts. Now formally declared.
     RAZORPAY_KEY_ID: str = os.getenv("RAZORPAY_KEY_ID", "")
     RAZORPAY_KEY_SECRET: str = os.getenv("RAZORPAY_KEY_SECRET", "")
+    RAZORPAY_WEBHOOK_SECRET: str = os.getenv("RAZORPAY_WEBHOOK_SECRET", "")
+
+    # ── YouPI PG V2 Payment Gateway ───────────────────────────────────────────
+    PAYMENT_PROVIDER: str = os.getenv("PAYMENT_PROVIDER", "RAZORPAY").upper()
+    YOUPI_BASE_URL: str = os.getenv("YOUPI_BASE_URL", "http://localhost:6100").rstrip("/")
+    YOUPI_MERCHANT_ID: str = os.getenv("YOUPI_MERCHANT_ID", "")
+    YOUPI_WEBHOOK_SECRET: str = os.getenv("YOUPI_WEBHOOK_SECRET", "")
 
     # ── Email (Gmail SMTP) ───────────────────────────────────────────────────
     EMAIL_ADDRESS: str = ""            # loaded from hermes/.env
@@ -139,4 +202,15 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO")
 
 settings = Settings()
+
+
+def under_pytest() -> bool:
+    """Return True if running under pytest execution."""
+    return "PYTEST_CURRENT_TEST" in os.environ
+
+
+def bypass_allowed() -> bool:
+    """Class B safety bypasses are only permitted when TEST_MODE is True AND running under pytest."""
+    return bool(getattr(settings, "TEST_MODE", False) and under_pytest())
+
 # PROJECTS_DIR is created lazily at first use, not at import time

@@ -14,8 +14,8 @@ from pathlib import Path
 import pytest
 from starlette.testclient import TestClient
 
+from app.config import settings
 from app.services.llm_service import LLMService
-from app.services.observability import generate_prometheus_metrics, metrics
 from app.services.regression_benchmarks import benchmark_inference_backends
 from main import app
 
@@ -49,8 +49,10 @@ def test_trivy_configuration_validity():
     assert "HIGH" in config["severity"]
 
 
-def test_prometheus_and_opentelemetry_headers():
+def test_prometheus_and_opentelemetry_headers(monkeypatch):
     """Verify /api/metrics/prometheus returns Prometheus format and requests carry OpenTelemetry headers."""
+    monkeypatch.setattr(settings, "API_SECRET_KEY", "test-admin-key")
+    monkeypatch.setattr(settings, "TEST_MODE", False)
     client = TestClient(app, raise_server_exceptions=False)
 
     # 1. OpenTelemetry traceparent header check
@@ -63,7 +65,7 @@ def test_prometheus_and_opentelemetry_headers():
     assert "X-Span-ID" in resp.headers
 
     # 2. Prometheus exposition format endpoint check
-    prom_resp = client.get("/api/metrics/prometheus")
+    prom_resp = client.get("/api/metrics/prometheus", headers={"X-Api-Key": "test-admin-key"})
     assert prom_resp.status_code == 200
     assert "text/plain" in prom_resp.headers.get("content-type", "")
     prom_text = prom_resp.text
@@ -115,7 +117,7 @@ async def test_inference_backends_benchmarking():
         prompt="Sample benchmark prompt",
         backends=["mock"],
     )
-    assert bench["benchmark"] == "HERMES_INFERENCE_ENGINE_COMPARISON"
+    assert bench["benchmark"] == "FALTU_INFERENCE_ENGINE_COMPARISON"
     assert "mock" in bench["backends"]
     assert bench["backends"]["mock"]["status"] == "ONLINE"
     assert bench["backends"]["mock"]["latency_ms"] >= 0

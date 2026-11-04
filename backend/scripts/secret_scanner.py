@@ -13,10 +13,13 @@ SECRET_PATTERNS = [
     (re.compile(r"-----BEGIN (RSA|EC|DSA|OPENSSH|PGP) PRIVATE KEY-----"), "Private Key Block"),
 ]
 
+# Explicit file-path allowlist for fixture/example files containing mock test tokens
 ALLOWLIST_FILES = {
     ".env.example",
     "secret_scanner.py",
     "EXTERNAL_PREREQUISITES.md",
+    "test_llm_provider.py",
+    "test_instagram_provider.py",
 }
 
 IGNORE_DIRS = {
@@ -37,7 +40,8 @@ def scan_file(file_path: Path):
     
     for line_num, line in enumerate(content.splitlines(), start=1):
         low = line.lower()
-        if "your_" in low or "example" in low or "change-me" in low or "settings." in line or "process.env" in line:
+        # Narrow exclusion: code referencing settings/process.env attributes or placeholder templates
+        if "your_" in low or "change-me" in low or "settings." in line or "process.env" in line:
             continue
         for pattern, desc in SECRET_PATTERNS:
             if pattern.search(line):

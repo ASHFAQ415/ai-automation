@@ -16,9 +16,7 @@ from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
 
 from app.config import settings
 from app.database import AsyncSessionLocal
-from app.graph.engine import workflow_graph
-from app.models import Lead
-from app.services.notifier import broadcast_ws, send_telegram
+from app.services.notifier import send_telegram
 
 logger = logging.getLogger("whatsapp_webhook")
 router = APIRouter(prefix="/api/webhooks", tags=["Webhooks"])
@@ -119,18 +117,19 @@ async def whatsapp_webhook(
 
     logger.info("[WhatsApp] Incoming lead from %s (%s): %s", sender_name, sender_phone, message_text[:100])
 
-    # Create lead
+    # Create lead via Deep Ingress Dispatcher
+    from app.services.ingress_dispatcher import ingress_dispatcher
     async with AsyncSessionLocal() as db:
-        lead = Lead(
-            name=sender_name,
-            phone=f"+{sender_phone}",
-            source="whatsapp",
-            requirement=message_text[:2000],
-            status="NEW",
+        lead = await ingress_dispatcher.ingest_lead(
+            db=db,
+            payload={
+                "name": sender_name,
+                "phone": f"+{sender_phone}",
+                "source": "whatsapp",
+                "requirement": message_text[:2000],
+            },
+            background_tasks=background_tasks,
         )
-        db.add(lead)
-        await db.commit()
-        await db.refresh(lead)
         lead_id = lead.id
 
     # Notify Hermes owner via Telegram
@@ -143,11 +142,6 @@ async def whatsapp_webhook(
         f"🔄 Hermes pipeline running... Lead #{lead_id}"
     )
     await send_telegram(tg_msg)
-    await broadcast_ws("WHATSAPP_LEAD_RECEIVED", {"lead_id": lead_id, "from": sender_name})
-
-    # M-3 Fix: Use BackgroundTasks instead of asyncio.create_task
-    # BackgroundTasks runs after response is sent, errors are captured by FastAPI
-    background_tasks.add_task(workflow_graph.run_pipeline_for_lead_bg, lead_id)
 
     return {"status": "accepted", "lead_id": lead_id, "message": f"Lead #{lead_id} created and queued for processing"}
 

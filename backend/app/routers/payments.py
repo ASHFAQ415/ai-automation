@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.config import settings
+from app.config import bypass_allowed, settings
 from app.database import get_db
 from app.dependencies import require_api_key
 from app.models import Lead
@@ -37,12 +37,16 @@ async def create_payment_link(req: PaymentLinkRequest, db: AsyncSession = Depend
     if not lead:
         raise HTTPException(status_code=404, detail="Lead not found")
 
-    link = payment_service.generate_checkout_link(
-        lead_id=req.lead_id,
-        amount=req.amount,
-        currency=req.currency,
-        description=req.description or "Software Deposit"
-    )
+    try:
+        link = await payment_service.generate_checkout_link(
+            lead_id=req.lead_id,
+            amount=req.amount,
+            currency=req.currency,
+            description=req.description or "Software Deposit"
+        )
+    except RuntimeError as exc:
+        logger.error("Payment-link creation failed for lead #%s: %s", req.lead_id, exc)
+        raise HTTPException(status_code=503, detail="Payment provider is unavailable") from exc
 
     lead.payment_link = link
     lead.payment_status = "ADVANCE_PENDING"
@@ -65,36 +69,112 @@ async def payment_webhook(
     db: AsyncSession = Depends(get_db),
     x_razorpay_signature: str | None = Header(None),
     stripe_signature: str | None = Header(None),
+    x_gateway_signature: str | None = Header(None, alias="X-Gateway-Signature"),
+    x_gateway_delivery_id: str | None = Header(None, alias="X-Gateway-Delivery-Id"),
 ):
-    """Unified webhook endpoint for Razorpay and Stripe with signature & idempotency checks."""
+    """Accept signed payment events from configured gateways with idempotency checks."""
     body = await request.body()
     try:
         payload = json.loads(body.decode("utf-8"))
     except Exception:
         raise HTTPException(status_code=400, detail="Invalid JSON body")
+    if not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="Payment event must be a JSON object")
 
-    # Detect provider and extract parameters
-    if x_razorpay_signature or "razorpay_payment_id" in str(payload):
+    # Provider identity comes from a verifiable provider-specific signature, not
+    # from an untrusted JSON field. Stripe is deliberately rejected until its
+    # timestamped Stripe-Signature verification is implemented.
+    if stripe_signature or str(payload.get("provider", "")).upper() == "STRIPE":
+        raise HTTPException(status_code=501, detail="Stripe webhooks are not currently supported")
+
+    if x_razorpay_signature or str(payload.get("provider", "")).upper() == "RAZORPAY":
         provider = "RAZORPAY"
-        event_id = payload.get("event_id") or payload.get("id") or payload.get("payload", {}).get("payment", {}).get("entity", {}).get("id", "evt_unknown")
-        payment_entity = payload.get("payload", {}).get("payment", {}).get("entity", {})
-        order_id = payment_entity.get("order_id") or payload.get("order_id")
-        payment_id = payment_entity.get("id") or payload.get("payment_id")
-        amount = int(payment_entity.get("amount", payload.get("amount", 0)))
-        currency = payment_entity.get("currency", payload.get("currency", "INR"))
-        notes = payment_entity.get("notes", payload.get("notes", {}))
-        lead_id = int(notes.get("lead_id", payload.get("lead_id", 0)))
+        if not x_razorpay_signature or not payment_service.verify_razorpay_signature(
+            body, x_razorpay_signature, settings.RAZORPAY_WEBHOOK_SECRET
+        ):
+            raise HTTPException(status_code=401, detail="Invalid or missing Razorpay webhook signature")
+
+        event_type = payload.get("event")
+        if event_type not in {"payment.captured", "payment_link.paid"}:
+            return JSONResponse(status_code=200, content={"status": "ignored_non_success_event"})
+
+        event_data = payload.get("payload")
+        if not isinstance(event_data, dict):
+            raise HTTPException(status_code=422, detail="Malformed Razorpay event")
+        payment_data = event_data.get("payment")
+        payment_entity = payment_data.get("entity") if isinstance(payment_data, dict) else None
+        if not isinstance(payment_entity, dict):
+            raise HTTPException(status_code=422, detail="Razorpay success event has no payment entity")
+
+        payment_link_data = event_data.get("payment_link")
+        payment_link_entity = payment_link_data.get("entity") if isinstance(payment_link_data, dict) else {}
+        notes = payment_entity.get("notes") or {}
+        if not isinstance(notes, dict):
+            notes = {}
+        link_notes = payment_link_entity.get("notes") if isinstance(payment_link_entity, dict) else {}
+        if not isinstance(link_notes, dict):
+            link_notes = {}
+        reference_id = payment_link_entity.get("reference_id", "") if isinstance(payment_link_entity, dict) else ""
+        lead_value = notes.get("lead_id") or link_notes.get("lead_id")
+        if not lead_value and isinstance(reference_id, str):
+            for prefix in ("faltu_lead_", "hermes_lead_"):
+                if reference_id.startswith(prefix):
+                    lead_value = reference_id[len(prefix):]
+                    break
+        try:
+            lead_id = int(lead_value or 0)
+            amount = int(payment_entity.get("amount", 0))
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=422, detail="Invalid Razorpay lead or amount")
+        payment_id = payment_entity.get("id")
+        if not isinstance(payment_id, str) or not payment_id:
+            raise HTTPException(status_code=422, detail="Razorpay event has no payment ID")
+        # Derive idempotency only from the signed raw body. Provider headers are
+        # not covered by Razorpay's body signature and must not influence replay keys.
+        event_id = f"razorpay:{event_type}:{payment_id}"
+        order_id = payment_entity.get("order_id") or reference_id or None
+        currency = payment_entity.get("currency", "INR")
         signature = x_razorpay_signature
-    else:
-        # Generic / Stripe / Mock event
-        provider = payload.get("provider", "MOCK").upper()
+    elif x_gateway_signature:
+        provider = "YOUPI"
+        secret = settings.YOUPI_WEBHOOK_SECRET
+        if not payment_service.verify_youpi_signature(body, x_gateway_signature, secret):
+            raise HTTPException(status_code=401, detail="Invalid YouPI webhook signature")
+        if not x_gateway_delivery_id:
+            raise HTTPException(status_code=422, detail="Missing YouPI delivery ID")
+        if not isinstance(payload.get("event"), str) or payload["event"].upper() != "SUCCESS":
+            return JSONResponse(status_code=200, content={"status": "ignored_non_success_event"})
+        metadata = payload.get("metadata")
+        try:
+            lead_id = int(metadata.get("lead_id", 0)) if isinstance(metadata, dict) else 0
+            amount = int(payload.get("amountPaise", 0))
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=422, detail="Invalid YouPI lead or amount")
+        order_id = payload.get("orderId")
+        payment_id = payload.get("paymentId")
+        currency = payload.get("currency", "INR")
+        signature = x_gateway_signature
+        if not isinstance(payment_id, str) or not payment_id:
+            raise HTTPException(status_code=422, detail="Missing YouPI payment ID")
+        event_id = f"youpi_{payment_id}"
+        if order_id != f"FALTU-LEAD-{lead_id}" or not isinstance(currency, str) or currency.upper() != "INR":
+            raise HTTPException(status_code=422, detail="YouPI order or currency does not match FALTU checkout")
+    elif str(payload.get("provider", "")).upper() == "MOCK":
+        if not bypass_allowed():
+            raise HTTPException(status_code=401, detail="Mock payments are disabled outside test mode")
+        provider = "MOCK"
         event_id = payload.get("event_id") or payload.get("id", "evt_mock_001")
         order_id = payload.get("order_id")
         payment_id = payload.get("payment_id", f"pay_{event_id}")
-        amount = int(payload.get("amount", 0))
+        try:
+            amount = int(payload.get("amount", 0))
+            lead_id = int(payload.get("lead_id", 0))
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=422, detail="Invalid mock payment amount or lead ID")
         currency = payload.get("currency", "INR")
-        lead_id = int(payload.get("lead_id", 0))
-        signature = stripe_signature
+        signature = None
+    else:
+        raise HTTPException(status_code=400, detail="Unsupported or unverifiable payment provider")
 
     if not lead_id or amount <= 0:
         raise HTTPException(status_code=422, detail="Missing lead_id or positive amount in payment payload")
@@ -110,7 +190,7 @@ async def payment_webhook(
         signature=signature,
         raw_body=body,
         db=db,
-        test_mode=getattr(settings, "TEST_MODE", False) or getattr(settings, "DEBUG", False)
+        test_mode=bypass_allowed()
     )
 
     if not success:
@@ -121,9 +201,9 @@ async def payment_webhook(
 
 @router.get("/simulate/{lead_id}", response_class=HTMLResponse)
 async def payment_simulation_page(lead_id: int, amount: int = 100000, currency: str = "INR", db: AsyncSession = Depends(get_db)):
-    """Interactive Sandbox Payment Simulator. Only available in DEBUG or TEST_MODE."""
+    """Interactive Sandbox Payment Simulator. Only available in TEST_MODE."""
     # C-4 Fix: restrict sandbox to dev/test environments only
-    if not settings.DEBUG and not settings.TEST_MODE:
+    if not bypass_allowed():
         raise HTTPException(status_code=404, detail="Not found")
     lead = (await db.execute(select(Lead).where(Lead.id == lead_id))).scalar_one_or_none()
     if not lead:

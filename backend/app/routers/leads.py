@@ -11,9 +11,10 @@ from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.graph.engine import workflow_graph
+from app.dependencies import require_api_key
 from app.models import Lead
 from app.schemas import LeadCreate, LeadResponse
+from app.services.ingress_dispatcher import ingress_dispatcher
 from app.services.notifier import broadcast_ws
 
 logger = logging.getLogger("leads_router")
@@ -33,7 +34,7 @@ except ImportError:
         return decorator
 
 
-@router.post("", response_model=LeadResponse)
+@router.post("", response_model=LeadResponse, dependencies=[Depends(require_api_key)])
 @rate_limit("10/minute")
 async def create_lead(
     request: Request,
@@ -42,36 +43,12 @@ async def create_lead(
     db: AsyncSession = Depends(get_db),
 ):
     """Inbound lead intake — web forms, webhooks, WhatsApp bridge, Hermes integrations.
-    Rate-limited: 10 submissions per minute per IP.
+    Rate-limited: 10 submissions per minute per IP. Delegated to IngressDispatcher.
     """
-    lead = Lead(
-        name=payload.name,
-        company=payload.company,
-        email=payload.email,
-        phone=payload.phone,
-        source=payload.source or "website",
-        requirement=payload.requirement,
-        budget=payload.budget or "Flexible",
-        timeline=payload.timeline or "Immediate",
-        status="NEW",
-    )
-    db.add(lead)
-    await db.commit()
-    await db.refresh(lead)
-
-    # Broadcast lead receipt immediately to dashboard
-    await broadcast_ws("LEAD_RECEIVED", {"lead_id": lead.id, "name": lead.name, "source": lead.source})
-
-    # Run the unified Graph Engine pipeline (Dedup → Qualify → Budget → Plan → Gate)
-    # Uses run_pipeline_for_lead_bg which opens its own DB session safely
-    background_tasks.add_task(workflow_graph.run_pipeline_for_lead_bg, lead.id)
-
-    # Re-fetch with selectin-loaded relationships for the response
-    q = await db.execute(select(Lead).where(Lead.id == lead.id))
-    return q.scalar_one()
+    return await ingress_dispatcher.ingest_lead(db=db, payload=payload, background_tasks=background_tasks)
 
 
-@router.get("", response_model=list[LeadResponse])
+@router.get("", response_model=list[LeadResponse], dependencies=[Depends(require_api_key)])
 async def list_leads(
     temperature: str | None = Query(None, description="Filter: HOT | WARM | COLD"),
     status: str | None = Query(None, description="Filter by status string"),
@@ -88,7 +65,7 @@ async def list_leads(
     return result.scalars().all()
 
 
-@router.get("/{lead_id}", response_model=LeadResponse)
+@router.get("/{lead_id}", response_model=LeadResponse, dependencies=[Depends(require_api_key)])
 async def get_lead(lead_id: int, db: AsyncSession = Depends(get_db)):
     """Get single lead details with embedded plan and builds."""
     q = await db.execute(select(Lead).where(Lead.id == lead_id))
@@ -98,7 +75,7 @@ async def get_lead(lead_id: int, db: AsyncSession = Depends(get_db)):
     return lead
 
 
-@router.post("/{lead_id}/generate-plan", response_model=LeadResponse)
+@router.post("/{lead_id}/generate-plan", response_model=LeadResponse, dependencies=[Depends(require_api_key)])
 async def generate_plan_for_lead(lead_id: int, db: AsyncSession = Depends(get_db)):
     """Manually re-trigger plan generation for any lead (re-runs architect node only)."""
     import json

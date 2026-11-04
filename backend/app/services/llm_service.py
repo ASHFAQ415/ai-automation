@@ -12,7 +12,6 @@ import logging
 import re
 from typing import Any
 import httpx
-from pydantic import BaseModel
 
 from app.config import settings
 from app.services.mock_providers import MockLLMProvider
@@ -43,7 +42,7 @@ class LLMService:
     @staticmethod
     async def generate_structured(
         prompt: str,
-        system_prompt: str = "You are Hermes, an autonomous AI software agency engine. Respond with valid JSON.",
+        system_prompt: str = "You are FALTU, an autonomous AI software agency engine. Respond with valid JSON.",
         max_context_tokens: int = DEFAULT_MAX_CONTEXT_TOKENS,
     ) -> dict[str, Any]:
         """Generate structured JSON output with context pre-flight and multi-tier fallback."""
@@ -64,7 +63,7 @@ class LLMService:
                 "stream": False,
                 "format": "json",
             }
-            async with httpx.AsyncClient(timeout=30.0) as client:
+            async with httpx.AsyncClient(timeout=90.0) as client:
                 resp = await client.post(ollama_url, json=payload)
                 if resp.status_code == 200:
                     data = resp.json()
@@ -80,7 +79,6 @@ class LLMService:
             logger.info("Tier 1 (Ollama) failed or unavailable (%s), trying Tier 1.5 (llama.cpp)...", e)
 
         # Tier 1.5: Local llama.cpp (High-Performance GGUF C++ Server)
-        llama_cpp_url = getattr(settings, "LLAMA_CPP_BASE_URL", "http://localhost:8001/v1")
         if getattr(settings, "LLAMA_CPP_ENABLED", False):
             try:
                 result = await LLMService.query_llama_cpp(safe_prompt, system_prompt)
@@ -89,7 +87,7 @@ class LLMService:
             except Exception as e:
                 logger.info("Tier 1.5 (llama.cpp) failed or unavailable (%s), falling back to Tier 2 (Groq Cloud)...", e)
 
-        # Tier 2: Groq Cloud (Qwen 3.8 27B)
+        # Tier 2: Groq Cloud
         groq_api_key = getattr(settings, "GROQ_API_KEY", "")
         if groq_api_key and not groq_api_key.startswith("your_"):
             try:
@@ -98,7 +96,7 @@ class LLMService:
                     "Content-Type": "application/json",
                 }
                 groq_payload = {
-                    "model": "qwen/qwen3.8-27b",
+                    "model": getattr(settings, "GROQ_MODEL", "openai/gpt-oss-120b") or "openai/gpt-oss-120b",
                     "messages": [
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": safe_prompt},
@@ -122,7 +120,7 @@ class LLMService:
     @staticmethod
     async def query_llama_cpp(
         prompt: str,
-        system_prompt: str = "You are Hermes, an autonomous AI software agency engine. Respond with valid JSON.",
+        system_prompt: str = "You are FALTU, an autonomous AI software agency engine. Respond with valid JSON.",
         base_url: str | None = None,
         model: str | None = None,
         timeout: float = 25.0,

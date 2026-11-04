@@ -129,6 +129,8 @@ async def trigger_build(
         raise HTTPException(status_code=400, detail="No implementation plan — run generate-plan first")
     if plan.approval_status != "APPROVED":
         raise HTTPException(status_code=400, detail="Plan must be approved before building")
+    if lead.payment_status not in ("ADVANCE_PAID", "FULLY_PAID") or not lead.advance_amount:
+        raise HTTPException(status_code=402, detail="Verified advance payment is required before building")
 
     # FIX: Double-build guard — prevent concurrent builds for same lead
     if lead.status == "BUILDING":

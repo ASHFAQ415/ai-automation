@@ -1,5 +1,9 @@
 """Workflow Durability, State Machine, and Transactional Integrity Engine.
 
+# DEPRECATED: See docs/decisions/ADR-002-orchestrator-selection.md.
+# The canonical runtime orchestrator for the platform is app.graph.engine.workflow_graph.
+# Do not route new pipeline state transitions through legacy workflow_engine.
+
 Implements Phase 3 of Master Specification:
 - Explicit State Transition Matrix for Lead, Payment, and Build states
 - Durable Node Execution Ledger with SHA-256 input hashing for idempotency
@@ -18,7 +22,7 @@ from typing import Any
 from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import FailedEvent, Lead, NodeExecution
+from app.models import FailedEvent, NodeExecution
 
 logger = logging.getLogger("workflow_engine")
 

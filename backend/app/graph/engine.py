@@ -19,6 +19,7 @@ from app.graph.nodes import (
     LeadDeduplicationNode,
     PlanArchitectNode,
     ProjectBuilderNode,
+    SpatialIntelligenceNode,
     Stage1ApprovalGateNode,
 )
 from app.graph.state import LeadGraphState, NodeID, WorkflowStatus
@@ -38,29 +39,31 @@ _BUILD_KEYWORDS = re.compile(
 
 
 class WorkflowGraphEngine:
-    """Deterministic DAG for Hermes Autonomous Lead-to-Code Pipelines."""
+    """Deterministic DAG for FALTU Autonomous Lead-to-Code Pipelines."""
 
     def __init__(self):
         self.dedup_node    = LeadDeduplicationNode()
         self.qualifier_node = AIQualifierNode()
         self.budget_node   = BudgetEstimatorNode()
         self.architect_node = PlanArchitectNode()
+        self.spatial_intel_node = SpatialIntelligenceNode()
         self.stage1_gate   = Stage1ApprovalGateNode()
         self.builder_node  = ProjectBuilderNode()
         self.verifier_node = CodeVerifierNode()
         self.delivery_node = DeliveryDispatcherNode()
 
     def get_topology(self) -> dict[str, Any]:
-        """Return the complete DAG specification for Hermes reviewers and dashboards."""
+        """Return the complete DAG specification for FALTU reviewers and dashboards."""
         return {
-            "graph_name": "Hermes Autonomous Lead Qualification & Software Synthesis DAG",
-            "version": "3.0.0",
+            "graph_name": "FALTU Autonomous Lead Qualification & Software Synthesis DAG",
+            "version": "3.1.0",
             "nodes": [
                 {"id": NodeID.LEAD_INGESTION.value,       "name": "Lead Ingestion Node",             "type": "Ingress"},
                 {"id": NodeID.LEAD_DEDUP.value,            "name": "Lead Deduplication Agent",         "type": "Validation Gate"},
                 {"id": NodeID.AI_QUALIFIER.value,          "name": "AI Qualification & Scoring Agent", "type": "Compute", "engine": "Local Qwen3:4b (RTX 3050)"},
                 {"id": NodeID.BUDGET_ESTIMATOR.value,      "name": "Budget Estimator Agent",           "type": "Enrichment", "engine": "Local Qwen3:4b"},
                 {"id": NodeID.PLAN_ARCHITECT.value,        "name": "Technical Architecture Agent",     "type": "Compute", "engine": "Local Qwen3:4b"},
+                {"id": NodeID.SPATIAL_INTEL_ANALYZER.value,"name": "Spatial Intelligence Recon Dot",    "type": "Specialized Compute", "engine": "God's Eye View 3D Recon Engine"},
                 {"id": NodeID.STAGE1_APPROVAL_GATE.value,  "name": "Stage 1 Plan Review Gate",        "type": "Human-in-the-loop", "channels": ["Telegram @Preetikaa_bot", "Discord", "Web Dashboard"]},
                 {"id": NodeID.STAGE2_BUILD_GATE.value,     "name": "Stage 2 Build Authorization Gate","type": "Human-in-the-loop"},
                 {"id": NodeID.PROJECT_BUILDER.value,       "name": "Autonomous Project Builder",       "type": "Synthesis", "engine": "Qwen3:4b Compiler"},
@@ -72,7 +75,8 @@ class WorkflowGraphEngine:
                 {"from": NodeID.LEAD_DEDUP.value,           "to": NodeID.AI_QUALIFIER.value,          "type": "Conditional", "condition": "Not duplicate"},
                 {"from": NodeID.AI_QUALIFIER.value,         "to": NodeID.BUDGET_ESTIMATOR.value,      "type": "Deterministic"},
                 {"from": NodeID.BUDGET_ESTIMATOR.value,     "to": NodeID.PLAN_ARCHITECT.value,        "type": "Conditional", "condition": "Score >= 70 OR explicit build request"},
-                {"from": NodeID.PLAN_ARCHITECT.value,       "to": NodeID.STAGE1_APPROVAL_GATE.value,  "type": "Deterministic"},
+                {"from": NodeID.PLAN_ARCHITECT.value,       "to": NodeID.SPATIAL_INTEL_ANALYZER.value,"type": "Deterministic"},
+                {"from": NodeID.SPATIAL_INTEL_ANALYZER.value,"to": NodeID.STAGE1_APPROVAL_GATE.value,  "type": "Deterministic"},
                 {"from": NodeID.STAGE1_APPROVAL_GATE.value, "to": NodeID.STAGE2_BUILD_GATE.value,     "type": "Human Decision"},
                 {"from": NodeID.STAGE2_BUILD_GATE.value,    "to": NodeID.PROJECT_BUILDER.value,       "type": "Human Trigger"},
                 {"from": NodeID.PROJECT_BUILDER.value,      "to": NodeID.CODE_VERIFIER.value,         "type": "Deterministic"},
@@ -140,7 +144,7 @@ class WorkflowGraphEngine:
         state = await self.dedup_node.execute(state, db)
         if state.is_duplicate:
             _active_states[lead_id] = state
-            return state   # halt pipeline — duplicate notified via Hermes
+            return state   # halt pipeline — duplicate notified through configured channels
 
         # Node 1: AI Qualification
         state = await self.qualifier_node.execute(state, db)
@@ -152,6 +156,7 @@ class WorkflowGraphEngine:
         is_build_request = bool(_BUILD_KEYWORDS.search(state.requirement))
         if state.score >= 70 or is_build_request:
             state = await self.architect_node.execute(state, db)
+            state = await self.spatial_intel_node.execute(state, db)
             state = await self.stage1_gate.execute(state, db)
         else:
             state.workflow_status = WorkflowStatus.IDLE
@@ -168,7 +173,7 @@ class WorkflowGraphEngine:
         async with AsyncSessionLocal() as db:
             try:
                 # force_reload=True ensures retries read fresh state from DB
-                state = await self.initialize_lead_state(lead_id, db, force_reload=True)
+                await self.initialize_lead_state(lead_id, db, force_reload=True)
                 await self.run_pipeline_for_lead(lead_id, db)
             except Exception as e:
                 logger.exception("Pipeline failed for Lead #%s: %s", lead_id, e)
@@ -207,6 +212,21 @@ class WorkflowGraphEngine:
 
         _active_states[lead_id] = state
         return state
+
+    def create_block_dag(self, dag_id: str = "custom_dag", name: str = "Custom Block DAG"):
+        """Create and return a new typed BlockDAG instance."""
+        from app.graph.block_dag import BlockDAG
+        return BlockDAG(dag_id=dag_id, name=name)
+
+    async def execute_block_dag(
+        self,
+        dag,
+        initial_inputs: dict[str, Any] | None = None,
+        db: AsyncSession | None = None,
+        lead_id: int | None = None,
+    ):
+        """Execute a typed BlockDAG with parallel branch execution and NodeLedger tracking."""
+        return await dag.execute(initial_inputs=initial_inputs, db=db, lead_id=lead_id)
 
     def get_state(self, lead_id: int) -> LeadGraphState | None:
         return _active_states.get(lead_id)

@@ -11,7 +11,6 @@ from __future__ import annotations
 import collections
 import json
 import logging
-import os
 import sys
 import time
 import traceback
@@ -346,7 +345,7 @@ class ObservabilityMiddleware(BaseHTTPMiddleware):
 
         except Exception as exc:
             duration_ms = (time.perf_counter() - start_time) * 1000.0
-            error_id = errors.capture_exception(exc, context={"path": path, "method": method, "request_id": req_id, "trace_id": trace_id})
+            _error_id = errors.capture_exception(exc, context={"path": path, "method": method, "request_id": req_id, "trace_id": trace_id})
             metrics.increment("http_requests_total", tags={"method": method, "status": "500"})
             metrics.increment("unhandled_exceptions_total")
 

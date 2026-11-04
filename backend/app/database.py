@@ -55,6 +55,7 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
 
 async def init_db() -> None:
     """Create all tables and ensure SQLite WAL mode and column migrations are active."""
+    from app import models  # noqa: F401 - ensure all models are registered on Base
     async with engine.begin() as conn:
         await conn.execute(text("PRAGMA journal_mode=WAL"))
         await conn.execute(text("PRAGMA synchronous=NORMAL"))
@@ -113,3 +114,19 @@ async def init_db() -> None:
             await conn.execute(text("ALTER TABLE project_goal_plans ADD COLUMN human_accepted_at DATETIME"))
         if "human_review_notes" not in existing_plan_cols:
             await conn.execute(text("ALTER TABLE project_goal_plans ADD COLUMN human_review_notes TEXT"))
+
+        # Phase 3: Ensure dot_executions table exists
+        await conn.execute(text("""
+            CREATE TABLE IF NOT EXISTS dot_executions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                request_id VARCHAR(100) NOT NULL,
+                session_id VARCHAR(100) NOT NULL,
+                dot_name VARCHAR(100) NOT NULL,
+                provider VARCHAR(100),
+                model VARCHAR(100),
+                status VARCHAR(50) NOT NULL,
+                error_code VARCHAR(50),
+                latency_ms FLOAT NOT NULL DEFAULT 0.0,
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+            )
+        """))

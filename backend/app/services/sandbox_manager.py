@@ -15,6 +15,7 @@ import socket
 import subprocess
 import sys
 import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -39,7 +40,7 @@ DISALLOWED_ENV_PATTERNS = {
     "API_KEY",
     "WEBHOOK",
     "WHATSAPP",
-    "HERMES",
+    "FALTU",
 }
 
 
@@ -51,7 +52,9 @@ class PortAllocator:
         self.end = end
         self.allocated: dict[int, int] = {}  # project_id -> port
         self.reverse_allocated: dict[int, int] = {}  # port -> project_id
-        self._lock = threading.Lock()
+        # allocate() may release an expired allocation while holding this lock.
+        # A re-entrant lock avoids deadlocking that recovery path.
+        self._lock = threading.RLock()
 
     def is_port_available(self, port: int) -> bool:
         """Check if port is actually free on host."""
@@ -150,6 +153,24 @@ class SandboxProcessManager:
         self.active_processes: dict[int, dict[str, Any]] = {}
         self._lock = threading.Lock()
 
+    @staticmethod
+    def _wait_until_listening(proc: subprocess.Popen, port: int, timeout_seconds: float = 10.0) -> None:
+        """Wait until the child owns its TCP port, or fail with useful diagnostics."""
+        deadline = time.monotonic() + timeout_seconds
+        while time.monotonic() < deadline:
+            exit_code = proc.poll()
+            if exit_code is not None:
+                stderr = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""
+                raise RuntimeError(
+                    f"Demo process exited before becoming ready (exit {exit_code}): {stderr[-500:]}"
+                )
+            try:
+                with socket.create_connection(("127.0.0.1", port), timeout=0.25):
+                    return
+            except OSError:
+                time.sleep(0.1)
+        raise RuntimeError(f"Demo process did not bind to port {port} within {timeout_seconds:.0f} seconds")
+
     def start_demo_process(
         self,
         project_id: int,
@@ -219,6 +240,12 @@ class SandboxProcessManager:
             self.active_processes[project_id] = process_info
             logger.info("Spawned sandboxed demo for project %d on port %d (PID %d)", project_id, port, proc.pid)
 
+            try:
+                self._wait_until_listening(proc, port)
+            except Exception:
+                self._stop_internal(project_id)
+                raise
+
             return {
                 "project_id": project_id,
                 "port": port,
@@ -242,6 +269,16 @@ class SandboxProcessManager:
                 except subprocess.TimeoutExpired:
                     proc.kill()
                     proc.wait(timeout=2)
+            if proc.stdout:
+                try:
+                    proc.stdout.close()
+                except Exception:
+                    pass
+            if proc.stderr:
+                try:
+                    proc.stderr.close()
+                except Exception:
+                    pass
         except Exception as e:
             logger.warning("Error terminating process for project %d: %s", project_id, e)
         finally:
@@ -282,3 +319,67 @@ class SandboxProcessManager:
 
 # Global singleton sandbox process manager
 sandbox_manager = SandboxProcessManager()
+
+
+# ---------------------------------------------------------------------------
+# Phase 5: Filesystem Sandbox Staging & Promotion
+# ---------------------------------------------------------------------------
+
+SANDBOX_ROOT_DIR = Path("projects/.sandbox")
+
+
+def get_sandbox_dir(session_id: str) -> Path:
+    """Return an isolated sandbox directory for the session."""
+    from app.services.session_ids import validate_session_id, resolve_inside, PathEscapeError, InvalidSessionId
+    try:
+        clean_id = validate_session_id(session_id)
+        sdir = resolve_inside(SANDBOX_ROOT_DIR, clean_id)
+    except (PathEscapeError, InvalidSessionId) as exc:
+        raise ValueError(f"Invalid sandbox session_id: {exc}") from exc
+    sdir.mkdir(parents=True, exist_ok=True)
+    return sdir
+
+
+def stage_sandbox_write(session_id: str, relative_path: str, content: str | bytes) -> Path:
+    """Stage a file write into the sandbox first. Enforces strict path confinement."""
+    sdir = get_sandbox_dir(session_id)
+    from app.services.session_ids import resolve_inside, PathEscapeError
+    try:
+        target = resolve_inside(sdir, relative_path)
+    except PathEscapeError as exc:
+        raise ValueError(f"Path traversal detected in sandbox write: {relative_path} ({exc})") from exc
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if isinstance(content, str):
+        target.write_text(content, encoding="utf-8")
+    else:
+        target.write_bytes(content)
+    logger.info("Staged sandboxed write: %s (session %s)", relative_path, session_id)
+    return target
+
+
+def promote_sandbox_write(
+    session_id: str,
+    relative_path: str,
+    destination_dir: Path,
+    approval_id: str,
+) -> Path:
+    """Promote a staged sandbox file to the destination directory. Requires valid approval."""
+    import shutil
+    sdir = get_sandbox_dir(session_id)
+    from app.services.session_ids import resolve_inside, PathEscapeError
+    try:
+        source = resolve_inside(sdir, relative_path)
+    except PathEscapeError as exc:
+        raise ValueError(f"Path traversal detected in sandbox source: {relative_path} ({exc})") from exc
+    if not source.exists():
+        raise FileNotFoundError(f"Staged file not found in sandbox: {relative_path}")
+
+    try:
+        dest = resolve_inside(destination_dir, relative_path)
+    except PathEscapeError as exc:
+        raise ValueError(f"Path traversal detected in destination: {relative_path} ({exc})") from exc
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, dest)
+    logger.info("Promoted sandbox file %s -> %s under approval %s", source, dest, approval_id)
+    return dest

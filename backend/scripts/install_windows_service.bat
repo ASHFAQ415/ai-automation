@@ -2,7 +2,7 @@
 setlocal enabledelayedexpansion
 
 echo =======================================================
-echo   Hermes Windows Service Installer (NSSM Automation)
+echo   FALTU Windows Service Installer (NSSM Automation)
 echo =======================================================
 
 :: 1. Verify administrative privileges
@@ -18,7 +18,7 @@ if %errorlevel% neq 0 (
 set "SCRIPT_DIR=%~dp0"
 set "BACKEND_DIR=%SCRIPT_DIR%.."
 set "PYTHON_EXE=%BACKEND_DIR%\.venv\Scripts\python.exe"
-set "SERVICE_NAME=HermesAutomationEngine"
+set "SERVICE_NAME=FALTUAutomationEngine"
 
 where nssm >nul 2>&1
 if %errorlevel% neq 0 (
@@ -40,10 +40,10 @@ nssm remove %SERVICE_NAME% confirm >nul 2>&1
 nssm install %SERVICE_NAME% "%PYTHON_EXE%"
 nssm set %SERVICE_NAME% AppParameters "%SCRIPT_DIR%supervise_hermes.py --port 8000"
 nssm set %SERVICE_NAME% AppDirectory "%BACKEND_DIR%"
-nssm set %SERVICE_NAME% Description "Hermes Autonomous AI Automation Engine - Supervised Production Service"
+nssm set %SERVICE_NAME% Description "FALTU Autonomous AI Automation Engine - Supervised Production Service"
 nssm set %SERVICE_NAME% Start SERVICE_AUTO_START
-nssm set %SERVICE_NAME% AppStdout "%BACKEND_DIR%\hermes_stdout.log"
-nssm set %SERVICE_NAME% AppStderr "%BACKEND_DIR%\hermes_stderr.log"
+nssm set %SERVICE_NAME% AppStdout "%BACKEND_DIR%\faltu_stdout.log"
+nssm set %SERVICE_NAME% AppStderr "%BACKEND_DIR%\faltu_stderr.log"
 nssm set %SERVICE_NAME% AppRotateFiles 1
 nssm set %SERVICE_NAME% AppRotateOnline 1
 nssm set %SERVICE_NAME% AppRotateSeconds 86400

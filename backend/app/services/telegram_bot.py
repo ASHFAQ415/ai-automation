@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 from datetime import datetime, timezone
 from typing import Any
 
@@ -13,10 +14,10 @@ from sqlalchemy import desc, select
 from app.config import settings
 from app.database import AsyncSessionLocal
 from app.models import ActivityLog, Lead, ProjectBuild, ProjectGoalPlan
-from app.services.ai_engine import call_llm
+from app.services.dots_engine import route_and_execute
 from app.services.notifier import broadcast_ws
 from app.services.project_builder import execute_autonomous_build
-from app.services.react_agent import run_react_agent
+from app.services.task_spawner import spawn_background_task
 
 logger = logging.getLogger("telegram_bot")
 
@@ -34,8 +35,30 @@ async def send_tg_message(
     parse_mode: str | None = "Markdown",
     reply_markup: dict[str, Any] | None = None
 ) -> bool:
-    """Send a message to a specific chat with markdown fallback."""
+    """Send a message to a specific chat with markdown fallback and automatic length chunking."""
     url = get_telegram_api_url("sendMessage")
+
+    # If text exceeds Telegram 4096 character limit, break into safe chunks
+    if len(text) > 4000:
+        chunks = [text[i : i + 3950] for i in range(0, len(text), 3950)]
+        success = True
+        for idx, chunk in enumerate(chunks[:4]):  # Cap at 4 chunks to avoid flood
+            markup = reply_markup if idx == len(chunks[:4]) - 1 else None
+            ok = await _send_single_tg_message(url, chat_id, chunk, parse_mode, markup)
+            if not ok:
+                success = False
+        return success
+
+    return await _send_single_tg_message(url, chat_id, text, parse_mode, reply_markup)
+
+
+async def _send_single_tg_message(
+    url: str,
+    chat_id: str | int,
+    text: str,
+    parse_mode: str | None = "Markdown",
+    reply_markup: dict[str, Any] | None = None,
+) -> bool:
     payload: dict[str, Any] = {
         "chat_id": chat_id,
         "text": text,
@@ -95,7 +118,7 @@ def _now() -> datetime:
 
 async def handle_start_or_help(chat_id: int):
     text = (
-        "👋 *Greetings, Ashfaq! I am Hermes.*\n"
+        "👋 *Greetings, Ashfaq! I am FALTU.*\n"
         "Your autonomous AI Engineering Director & Lead Project Architect.\n\n"
         "I monitor high-value business leads, architect technical implementation plans, "
         "and build production-grade applications autonomously using local *Qwen 3 (4B)*.\n\n"
@@ -109,8 +132,10 @@ async def handle_start_or_help(chat_id: int):
         "• `/audit <lead_id>` — Detailed AI scoring breakdown for a lead\n"
         "• `/daily` — Today's business intelligence digest\n"
         "• `/leads` — List qualified enterprise leads\n"
-        "• `/projects` — List generated software projects\n"
+        "• `/scale` — Scalability diagnostics, concurrency hotspots & fix rates\n"
         "• `/status` — System telemetry & local Ollama health\n\n"
+        "🧬 *Autonomous Self-Improvement:* Report any bug, error, or unexpected behavior directly in chat. "
+        "SelfImprovingDot will diagnose, patch, test, and permanently record lessons in FALTU memory!\n\n"
         "💬 *Chat with me:* You can also send me any message to discuss code, "
         "review architecture, or check pipeline status!"
     )
@@ -142,7 +167,7 @@ async def handle_status(chat_id: int):
         )).scalar() or 0
 
     text = (
-        "📊 *HERMES SYSTEM STATUS & TELEMETRY*\n"
+        "📊 *FALTU SYSTEM STATUS & TELEMETRY*\n"
         "━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         f"🤖 *Active Model:* `{settings.OLLAMA_MODEL}` (Local Ollama)\n"
         f"🚀 *Inference Engine:* NVIDIA RTX 3050 (Port 11434)\n"
@@ -224,7 +249,7 @@ async def handle_pipeline(chat_id: int):
         )
         return
 
-    msg = ["📋 *HERMES APPROVAL & BUILD PIPELINE*\n━━━━━━━━━━━━━━━━━━━━━━━━━━"]
+    msg = ["📋 *FALTU APPROVAL & BUILD PIPELINE*\n━━━━━━━━━━━━━━━━━━━━━━━━━━"]
     inline_buttons = []
 
     if pending_approval:
@@ -395,13 +420,12 @@ async def execute_build_lead(lead_id: int, chat_id: int):
             await send_tg_message(chat_id, f"❌ Cannot build: no plan found for Lead #{lead_id}.")
             return
 
-        # Auto-approve plan if pending
         if plan.approval_status != "APPROVED":
-            plan.approval_status = "APPROVED"
-            plan.approved_at = datetime.now(timezone.utc)
-
-        lead.status = "BUILDING"
-        await db.commit()
+            await send_tg_message(chat_id, f"❌ Cannot build Lead #{lead_id}: the plan needs explicit approval first.")
+            return
+        if lead.payment_status not in ("ADVANCE_PAID", "FULLY_PAID") or not lead.advance_amount:
+            await send_tg_message(chat_id, f"❌ Cannot build Lead #{lead_id}: verified advance payment is required first.")
+            return
 
     # Launch build in background task
     async def _run():
@@ -412,15 +436,15 @@ async def execute_build_lead(lead_id: int, chat_id: int):
                 logger.error("Build failed in background: %s", e)
                 await send_tg_message(chat_id, f"⚠️ Build error for Lead #{lead_id}: {str(e)[:200]}")
 
-    asyncio.create_task(_run())
+    spawn_background_task(_run())
 
     text = (
         f"🚀 *AUTONOMOUS BUILD INITIATED!*\n"
         f"━━━━━━━━━━━━━━━━━━━\n"
         f"📦 *Project:* {plan.title}\n"
         f"👤 *Client:* {lead.name}\n"
-        f"🤖 *Compiler:* Hermes Local `{settings.OLLAMA_MODEL}`\n\n"
-        f"Hermes is scaffolding files, writing production code, and running compilation checks.\n"
+        f"🤖 *Compiler:* FALTU Local `{settings.OLLAMA_MODEL}`\n\n"
+        f"FALTU is scaffolding files, writing production code, and running compilation checks.\n"
         f"You will receive live milestone updates as code is created."
     )
     keyboard = {
@@ -433,25 +457,13 @@ async def execute_build_lead(lead_id: int, chat_id: int):
 
 
 async def execute_rebuild_lead(lead_id: int, chat_id: int):
-    """Regenerate domain-faithful implementation plan and execute clean autonomous rebuild."""
-    from app.services.ai_engine import generate_project_plan
+    """Rebuild from the already approved plan after rechecking payment authorization."""
     async with AsyncSessionLocal() as db:
         lead_query = await db.execute(select(Lead).where(Lead.id == lead_id))
         lead = lead_query.scalar_one_or_none()
         if not lead:
             await send_tg_message(chat_id, f"❌ Lead #{lead_id} not found.")
             return
-
-        lead_data = {
-            "id": lead.id,
-            "name": lead.name,
-            "company": lead.company,
-            "requirement": lead.requirement,
-            "budget": lead.budget,
-            "timeline": lead.timeline,
-        }
-        analysis = json.loads(lead.ai_analysis) if lead.ai_analysis else {}
-        new_plan = await generate_project_plan(lead_data, analysis)
 
         # BUG #4 FIX (rebuild): Use .scalars().first() with ORDER BY
         plan_query = await db.execute(
@@ -460,20 +472,12 @@ async def execute_rebuild_lead(lead_id: int, chat_id: int):
             .order_by(ProjectGoalPlan.id.desc())
         )
         plan = plan_query.scalars().first()
-        if not plan:
-            plan = ProjectGoalPlan(lead_id=lead_id)
-            db.add(plan)
-
-        plan.title = new_plan.get("title", f"{lead.name} Application")
-        plan.target_deliverable = new_plan.get("target_deliverable", "Full-Stack System")
-        plan.core_features = json.dumps(new_plan.get("core_features", []))
-        plan.tech_stack = json.dumps(new_plan.get("tech_stack", []))
-        plan.architecture_overview = new_plan.get("architecture_overview", "")
-        plan.implementation_steps = json.dumps(new_plan.get("implementation_steps", []))
-        plan.approval_status = "APPROVED"
-        plan.approved_at = _now()
-        lead.status = "BUILDING"
-        await db.commit()
+        if not plan or plan.approval_status != "APPROVED":
+            await send_tg_message(chat_id, f"❌ Cannot rebuild Lead #{lead_id}: an explicitly approved plan is required.")
+            return
+        if lead.payment_status not in ("ADVANCE_PAID", "FULLY_PAID") or not lead.advance_amount:
+            await send_tg_message(chat_id, f"❌ Cannot rebuild Lead #{lead_id}: verified advance payment is required.")
+            return
 
         plan_title = plan.title
         target_del = plan.target_deliverable
@@ -489,7 +493,7 @@ async def execute_rebuild_lead(lead_id: int, chat_id: int):
 
     # BUG #10 FIX: asyncio.get_event_loop() is deprecated in Python 3.10+ inside
     # async contexts and raises RuntimeError in Python 3.12+. Use asyncio.create_task() directly.
-    asyncio.create_task(_run())
+    spawn_background_task(_run())
 
     text = (
         f"⚡ *AUTONOMOUS REBUILD INITIATED!*\n"
@@ -497,8 +501,8 @@ async def execute_rebuild_lead(lead_id: int, chat_id: int):
         f"📦 *Project:* {plan_title}\n"
         f"👤 *Client:* {client_name}\n"
         f"🎯 *Deliverable:* {target_del}\n"
-        f"🤖 *Compiler:* Hermes Local `{settings.OLLAMA_MODEL}` on NVIDIA RTX 3050\n\n"
-        f"Hermes is executing a clean domain-accurate rebuild. All data structures and UI components are locked to the specific client requirement."
+        f"🤖 *Compiler:* FALTU Local `{settings.OLLAMA_MODEL}` on NVIDIA RTX 3050\n\n"
+        f"FALTU is executing a clean domain-accurate rebuild. All data structures and UI components are locked to the specific client requirement."
     )
     keyboard = {
         "inline_keyboard": [
@@ -633,7 +637,7 @@ async def handle_daily_digest(chat_id: int):
     ) or "  None today"
 
     text = (
-        f"📅 *HERMES DAILY INTELLIGENCE DIGEST*\n"
+        f"📅 *FALTU DAILY INTELLIGENCE DIGEST*\n"
         f"━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         f"🗓 {_now().strftime('%A, %d %B %Y %H:%M')} IST\n\n"
         f"*📊 Lead Pipeline:*\n"
@@ -646,7 +650,7 @@ async def handle_daily_digest(chat_id: int):
         f"*🤖 Engine Status:*\n"
         f"  Local AI: `{settings.OLLAMA_MODEL}` on RTX 3050\n"
         f"  Fallback: Groq Cloud Active\n\n"
-        f"All systems nominal. Type any message to discuss work with Hermes."
+        f"All systems nominal. Type any message to discuss work with FALTU."
     )
     keyboard = {
         "inline_keyboard": [
@@ -658,36 +662,140 @@ async def handle_daily_digest(chat_id: int):
     await send_tg_message(chat_id, text, reply_markup=keyboard)
 
 
+async def handle_design_command(user_prompt: str, chat_id: int):
+    """Generate modern web design deliverable via WebDesignDot."""
+    from app.services.web_design.engine import audit_web_design, generate_landing_page
+    await send_typing_action(chat_id)
+
+    prompt = user_prompt.strip() or "Modern AI Automation Agency Platform"
+    business_name = prompt.split()[0].capitalize() if prompt else "Apex"
+
+    page = generate_landing_page(
+        business_name=f"{business_name} Systems",
+        niche="Autonomous Software Engineering",
+        value_proposition=f"State-of-the-art web and automation systems: {prompt}",
+        theme="dark_glassmorphic",
+    )
+    audit = audit_web_design(page["html"])
+
+    designs_dir = settings.PROJECTS_DIR / "designs"
+    designs_dir.mkdir(parents=True, exist_ok=True)
+    slug = re.sub(r"[^a-zA-Z0-9]+", "_", business_name.lower())[:20]
+    out_file = designs_dir / f"design_{slug}_{int(datetime.now().timestamp())}.html"
+    out_file.write_text(page["html"], encoding="utf-8")
+
+    text = (
+        f"🎨 *WEBDESIGNDOT — DESIGN SYNTHESIS COMPLETE*\n"
+        f"━━━━━━━━━━━━━━━━━━━\n"
+        f"🌐 *Theme:* Dark Glassmorphism\n"
+        f"📊 *UX/UI Rubric Score:* {audit['score']}/100 (Grade: {audit['grade']})\n"
+        f"✨ *Design Highlights:*\n"
+        f"  • Translucent acrylic cards with backdrop blur\n"
+        f"  • Responsive Bento Grid feature showcase\n"
+        f"  • Google Fonts typography hierarchy\n"
+        f"  • Smooth micro-interactions & zero-bloat vanilla JS/CSS\n\n"
+        f"📁 *Saved Deliverable:* `{out_file.name}`\n"
+        f"Path: `{out_file.as_posix()}`\n\n"
+        f"Open the file directly in your browser to preview live!"
+    )
+    await send_tg_message(chat_id, text)
+
+
 # ---------------------------------------------------------------------------
 # Conversational Work Chat Engine (Autonomous ReAct Agent)
 # ---------------------------------------------------------------------------
 
 async def handle_work_chat(user_msg: str, chat_id: int):
     """Handle natural language conversation via the autonomous ReAct agent."""
+    lower_msg = user_msg.lower().strip()
+
+    # 1. Fast conversational pleasantry & greeting interceptor (<50ms response)
+    casual_pattern = re.compile(
+        r"^(hi|hello|hey|greetings|hola|nice|cool|awesome|great|good|ok|okay|thanks|thank you|thx|yo|sup|help|who are you|what can you do)[\s!.]*$",
+        re.I,
+    )
+    if casual_pattern.match(lower_msg):
+        help_text = (
+            "👋 *Hermes Autonomous Swarm is online on RTX 3050!*\n\n"
+            "I am your multi-agent autonomous engineering engine. Here are my specialized agents:\n\n"
+            "• 🧬 *SelfImprovingDot*: Master Autonomous Self-Healing, Bug Fixing & Scalability Agent\n"
+            "  _Try: 'Solve issues in repo', 'Heal auth bug', 'Refactor test utils', 'Improve scalability'_\n"
+            "• 🛠 *GitDevDot*: Autonomous Git version control & PR workflows\n"
+            "  _Try: 'Check git status', 'Create branch feat-x', 'Commit changes'_\n"
+            "• 🔍 *InvestigatorDot*: Deep codebase symbol tracing & search\n"
+            "  _Try: 'Search codebase for BlockRegistry', 'Trace route_and_execute'_\n"
+            "• 🧪 *TestingDot*: Autonomous pytest test runner & QA suites\n"
+            "  _Try: 'Run automated tests', 'Run pytest on test_developer_dots'_\n"
+            "• 🎨 *WebDesignDot*: Autonomous UX/UI Architect & Modern Webpage Builder\n"
+            "  _Try: '/design Luxury AI agency landing page' or 'Design glassmorphic portfolio'_\n"
+            "• 📸 *InstagramDot*: Autonomous Instagram Growth, Hooks, Reels & DM Engine\n"
+            "  _Try: 'Score reel hooks', 'Audit instagram bio', 'Write 10-slide carousel'_\n"
+            "• 💼 *LeadDot / BuildDot / SalesDot / OpsDot*: CRM leads, project builds, billing, telemetry\n\n"
+            "💬 *Send me any command or prompt to start building!*"
+        )
+        await send_tg_message(chat_id, help_text)
+        return
+
     await send_typing_action(chat_id)
 
-    # Check for direct rebuild intent shortcut
-    lower_msg = user_msg.lower().strip()
+    # 2. Check for direct rebuild intent shortcut
     if "rebuild" in lower_msg:
-        import re
         m = re.search(r"rebuild\s+(?:lead\s+|project\s+)?(\d+)", lower_msg)
         if m:
             lead_id = int(m.group(1))
             await execute_rebuild_lead(lead_id, chat_id)
             return
 
+    # 3. Direct Scalability Report Shortcut
+    scalability_query_pattern = re.compile(
+        r"^(scalability|scale|hotspots?|scaling\s+status|scalability\s+report|system\s+scale)[\s?!.]*$",
+        re.I,
+    )
+    if scalability_query_pattern.match(lower_msg):
+        from app.services.self_improving_hub import get_scalability_report
+        report = await get_scalability_report()
+        await send_tg_message(chat_id, f"📈 *FALTU Scalability & Hotspot Intelligence*\n━━━━━━━━━━━━━━━━━━━\n```\n{report}\n```")
+        return
+
     async def _on_status(status_msg: str):
         await send_typing_action(chat_id)
         logger.info("Bot ReAct Status [%s]: %s", chat_id, status_msg)
 
     session_id = f"tg_{chat_id}"
+
+    # 4. Direct Autonomous Self-Healing on Reported Errors / Wrong Behavior
+    report_issue_pattern = re.compile(
+        r"\b(wrong|bug\w*|error\w*|exception\w*|fail\w*|broken|broke\b|crash\w*|traceback|not\s+working|problem\w*|heal|repair)\b",
+        re.I,
+    )
+    if report_issue_pattern.search(lower_msg) and not lower_msg.startswith("/"):
+        from app.services.self_improving_hub import handle_telegram_report
+        await _on_status("🧬 SelfImprovingDot activated: diagnosing reported issue...")
+        try:
+            reply = await handle_telegram_report(
+                message_text=user_msg,
+                session_id=session_id,
+                on_status=_on_status,
+            )
+            formatted_reply = f"🧬 *SelfImprovingDot (Self-Healing)*\n━━━━━━━━━━━━━━━━━━━\n{reply}"
+            await send_tg_message(chat_id, formatted_reply)
+            return
+        except Exception as e:
+            logger.warning("handle_telegram_report failed, falling back to route_and_execute: %s", e)
+
+    dot_title = "Hermes Agent"
     try:
-        reply = await run_react_agent(session_id=session_id, user_message=user_msg, on_status=_on_status)
+        dot_title, reply = await route_and_execute(
+            base_session_id=session_id,
+            user_message=user_msg,
+            on_status=_on_status,
+        )
     except Exception as e:
-        logger.exception("Hermes ReAct work chat failed: %s", e)
+        logger.exception("Hermes Dot routing work chat failed: %s", e)
         reply = f"❌ Encountered an agent execution error: {str(e)[:200]}"
 
-    await send_tg_message(chat_id, reply)
+    formatted_reply = f"🤖 *{dot_title}*\n━━━━━━━━━━━━━━━━━━━\n{reply}"
+    await send_tg_message(chat_id, formatted_reply)
 
 
 
@@ -802,6 +910,13 @@ async def process_update(update: dict[str, Any]):
                 await send_tg_message(chat_id, "Usage: `/audit <lead_id>` — shows AI scoring breakdown")
         elif lower_text == "/daily":
             await handle_daily_digest(chat_id)
+        elif lower_text in ["/scale", "/hotspots"]:
+            from app.services.self_improving_hub import get_scalability_report
+            report = await get_scalability_report()
+            await send_tg_message(chat_id, f"📈 *FALTU Scalability & Hotspot Intelligence*\n━━━━━━━━━━━━━━━━━━━\n```\n{report}\n```")
+        elif lower_text.startswith("/design"):
+            prompt = text[7:].strip()
+            await handle_design_command(prompt, chat_id)
         else:
             # Conversational Chat about work with Hermes
             await handle_work_chat(text, chat_id)

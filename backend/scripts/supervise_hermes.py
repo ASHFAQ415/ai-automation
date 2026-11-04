@@ -1,4 +1,4 @@
-"""Windows Process Supervisor for Hermes Platform.
+"""Windows Process Supervisor for FALTU Platform.
 
 Implements Phase 7 and Section 14A.5 of Master Specification:
 - Supervises FastAPI control-plane process on Windows
@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import logging
 import os
-import signal
 import subprocess
 import sys
 import time
@@ -30,7 +29,7 @@ if str(BACKEND_DIR) not in sys.path:
 PYTHON_EXE = sys.executable
 
 
-class HermesProcessSupervisor:
+class FaltuProcessSupervisor:
     def __init__(self, port: int = 8000, host: str = "127.0.0.1", poll_interval: float = 3.0):
         self.port = port
         self.host = host
@@ -40,7 +39,7 @@ class HermesProcessSupervisor:
         self.should_run = True
 
     def start_process(self) -> subprocess.Popen:
-        """Spawn Hermes FastAPI backend process."""
+        """Spawn FALTU FastAPI backend process."""
         # Ensure local Ollama is active if installed
         try:
             from run_server import ensure_ollama_running
@@ -55,7 +54,7 @@ class HermesProcessSupervisor:
             "--host", self.host,
             "--port", str(self.port),
         ]
-        logger.info("Spawning Hermes backend: %s", " ".join(cmd))
+        logger.info("Spawning FALTU backend: %s", " ".join(cmd))
         env = os.environ.copy()
         env["PYTHONUNBUFFERED"] = "1"
 
@@ -65,13 +64,13 @@ class HermesProcessSupervisor:
             env=env,
             creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == "win32" else 0,
         )
-        logger.info("Hermes spawned with PID: %d (Restart count: %d)", self.process.pid, self.restart_count)
+        logger.info("FALTU backend spawned with PID: %d (Restart count: %d)", self.process.pid, self.restart_count)
         return self.process
 
     def stop_process(self) -> None:
-        """Terminate Hermes process cleanly."""
+        """Terminate FALTU process cleanly."""
         if self.process and self.process.poll() is None:
-            logger.info("Stopping Hermes PID %d...", self.process.pid)
+            logger.info("Stopping FALTU PID %d...", self.process.pid)
             try:
                 self.process.terminate()
                 self.process.wait(timeout=5)
@@ -109,12 +108,12 @@ class HermesProcessSupervisor:
                 # 1. Check if process is running
                 if self.process.poll() is not None:
                     exit_code = self.process.poll()
-                    logger.error("Hermes process (PID %d) terminated unexpectedly with code %s!", self.process.pid, exit_code)
+                    logger.error("FALTU process (PID %d) terminated unexpectedly with code %s!", self.process.pid, exit_code)
                     self.restart_count += 1
                     if self.restart_count > max_restarts:
                         logger.critical("Maximum restarts exceeded (%d). Exiting supervisor.", max_restarts)
                         break
-                    logger.info("Supervisor restarting Hermes process...")
+                    logger.info("Supervisor restarting FALTU process...")
                     self.start_process()
                     consecutive_failures = 0
                     continue
@@ -139,10 +138,10 @@ class HermesProcessSupervisor:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Hermes Windows Process Supervisor")
+    parser = argparse.ArgumentParser(description="FALTU Windows Process Supervisor")
     parser.add_argument("--port", type=int, default=8000, help="Backend port")
     parser.add_argument("--host", type=str, default="127.0.0.1", help="Backend host")
     args = parser.parse_args()
 
-    supervisor = HermesProcessSupervisor(port=args.port, host=args.host)
+    supervisor = FaltuProcessSupervisor(port=args.port, host=args.host)
     supervisor.run_supervisor()

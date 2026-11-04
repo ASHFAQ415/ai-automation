@@ -38,7 +38,7 @@ def _send_followup_email(lead_name: str, lead_email: str, requirement: str) -> b
     try:
         msg = MIMEMultipart("alternative")
         msg["Subject"] = f"Following up on your enquiry — {lead_name}"
-        msg["From"] = f"Hermes AI Studio <{settings.EMAIL_ADDRESS}>"
+        msg["From"] = f"FALTU AI Studio <{settings.EMAIL_ADDRESS}>"
         msg["To"] = lead_email
 
         plain_text = (
@@ -75,7 +75,7 @@ def _send_followup_email(lead_name: str, lead_email: str, requirement: str) -> b
             Reply with Details
           </a>
           <p style="color:#94a3b8; font-size:12px; margin-top:24px;">
-            Sent by Hermes AI — Autonomous Project Builder | Mohd Ashfaq
+            Sent by FALTU AI — Autonomous Project Builder | Mohd Ashfaq
           </p>
         </div>
         </body></html>

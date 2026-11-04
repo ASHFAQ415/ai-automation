@@ -49,8 +49,9 @@ def ensure_ollama_running():
 if __name__ == "__main__":
     ensure_ollama_running()
     print("==================================================")
-    print(">> 🧠 HERMES BRAIN AI AUTOMATION ENGINE ACTIVE")
+    print(">> 🧠 FALTU BRAIN AI AUTOMATION ENGINE ACTIVE")
     print("   Brain Hub:   http://localhost:8000/brain")
+    print("   Orbital 3D:  http://localhost:8000/orbital")
     print("   Pitch Demo:  http://localhost:8000")
     print("   Search:      http://localhost:8000/search")
     print("   API Docs:    http://localhost:8000/docs")

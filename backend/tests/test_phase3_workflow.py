@@ -9,15 +9,13 @@ Per Section 6 of Master Specification:
 from __future__ import annotations
 
 import pytest
-from sqlalchemy import select
 
 from app.database import AsyncSessionLocal, init_db
-from app.models import FailedEvent, Lead, NodeExecution
+from app.models import Lead
 from app.services.workflow_engine import (
     DeadLetterQueue,
     InvalidStateTransitionError,
     NodeLedger,
-    compute_payload_hash,
     validate_lead_transition,
     validate_payment_transition,
 )

@@ -13,6 +13,8 @@ import json
 import logging
 import os
 import re
+import shutil
+import subprocess
 import sys
 import threading
 from pathlib import Path
@@ -22,6 +24,7 @@ from app.services.acceptance_tests import (
     run_deterministic_acceptance_tests,
     run_independent_acceptance_tests,
 )
+from app.config import bypass_allowed
 
 logger = logging.getLogger("build_verifier")
 
@@ -129,6 +132,9 @@ def check_security_ast(project_dir: Path) -> dict[str, Any]:
                         dangerous_findings.append(
                             f"{func.id}() call at {fname}:{node.lineno}"
                         )
+                    if isinstance(func, _ast.Attribute) and func.attr in ("system", "popen"):
+                        if isinstance(func.value, _ast.Name) and func.value.id == "os":
+                            dangerous_findings.append(f"os.{func.attr} call at {fname}:{node.lineno}")
                     # subprocess with shell=True
                     if isinstance(func, (_ast.Name, _ast.Attribute)):
                         for kw in node.keywords:
@@ -152,6 +158,9 @@ def load_fastapi_app(project_dir: Path) -> Any:
     M-6 Fix: Serialized under _load_lock to prevent concurrent builds from
     corrupting each other's sys.path state.
     """
+    if not bypass_allowed():
+        raise RuntimeError("In-process generated-code loading is restricted to explicit TEST_MODE under pytest")
+
     main_py = project_dir / "main.py"
     if not main_py.exists():
         raise FileNotFoundError(f"main.py not found at {main_py}")
@@ -159,6 +168,8 @@ def load_fastapi_app(project_dir: Path) -> Any:
     module_name = f"generated_project_{abs(hash(str(project_dir)))}"
 
     with _load_lock:   # ← M-6: serialise sys.path mutation
+        from app.services.sandbox_manager import SecretSanitizer
+
         spec = importlib.util.spec_from_file_location(module_name, str(main_py))
         if not spec or not spec.loader:
             raise ImportError(f"Cannot load module spec from {main_py}")
@@ -170,7 +181,16 @@ def load_fastapi_app(project_dir: Path) -> Any:
             sys.path.insert(0, str_path)
             sys_path_inserted = True
 
+        # S-2 Security Quarantine: strip agency secrets from environment during module load
+        original_env = os.environ.copy()
         try:
+            isolated_env = SecretSanitizer.get_isolated_env(
+                project_name=project_dir.name,
+                port=8080,
+            )
+            os.environ.clear()
+            os.environ.update(isolated_env)
+
             mod = importlib.util.module_from_spec(spec)
             sys.modules[module_name] = mod
             spec.loader.exec_module(mod)
@@ -178,6 +198,8 @@ def load_fastapi_app(project_dir: Path) -> Any:
                 raise AttributeError(f"Module {main_py} does not export an 'app' instance")
             return mod.app
         finally:
+            os.environ.clear()
+            os.environ.update(original_env)
             if sys_path_inserted and str_path in sys.path:
                 sys.path.remove(str_path)
             sys.modules.pop(module_name, None)
@@ -211,7 +233,7 @@ def check_port_conflict(start_port: int = 8081) -> dict[str, Any]:
                 return {"passed": True, "verified_free_port": p}
         return {"passed": False, "error": "No available ports in test range"}
     except Exception as e:
-        return {"passed": True, "notice": f"Socket check completed: {e}"}
+        return {"passed": False, "error": f"Port check failed: {type(e).__name__}"}
 
 
 def check_domain_risk(requirement: str, title: str, plan_dict: dict[str, Any]) -> dict[str, Any]:
@@ -222,18 +244,36 @@ def check_domain_risk(requirement: str, title: str, plan_dict: dict[str, Any]) -
         risk = assess_project_risk(requirement=requirement, title=title, core_features=features)
         return {"passed": True, "risk_level": risk["risk_level"], "total_score": risk["total_score"]}
     except Exception as e:
-        return {"passed": True, "risk_level": "LOW", "warning": str(e)}
+        return {"passed": False, "risk_level": "UNKNOWN", "error": f"Risk assessment failed: {type(e).__name__}"}
 
 
 def check_vulnerability_scan(project_dir: Path) -> dict[str, Any]:
-    """Gate 10: Vulnerability & CVE Scan on dependencies."""
-    req_file = project_dir / "requirements.txt"
-    if not req_file.exists():
-        return {"passed": True, "notice": "No requirements.txt to scan"}
-    content = req_file.read_text(encoding="utf-8", errors="ignore").lower()
-    unsafe_patterns = ["telnetlib", "pycrypto<", "urllib3<1.26.5"]
-    findings = [p for p in unsafe_patterns if p in content]
-    return {"passed": len(findings) == 0, "findings": findings}
+    """Gate 10: Run Trivy filesystem vulnerability scanning on the deliverable."""
+    trivy = shutil.which("trivy")
+    if not trivy:
+        return {"passed": False, "error": "Trivy executable is not installed"}
+    try:
+        result = subprocess.run(
+            [trivy, "fs", "--quiet", "--format", "json", "--exit-code", "1", "--severity", "HIGH,CRITICAL", str(project_dir)],
+            capture_output=True,
+            text=True,
+            timeout=180,
+            check=False,
+        )
+    except subprocess.TimeoutExpired:
+        return {"passed": False, "error": "Trivy scan timed out"}
+    except OSError as exc:
+        return {"passed": False, "error": f"Trivy could not run: {type(exc).__name__}"}
+
+    try:
+        scan = json.loads(result.stdout or "{}")
+    except json.JSONDecodeError:
+        return {"passed": False, "error": "Trivy returned invalid JSON"}
+    findings = []
+    for target in scan.get("Results", []):
+        for vuln in target.get("Vulnerabilities", []) or []:
+            findings.append({"target": target.get("Target", ""), "id": vuln.get("VulnerabilityID", ""), "severity": vuln.get("Severity", "")})
+    return {"passed": result.returncode == 0 and not findings, "findings": findings, "scanner": "trivy"}
 
 
 def check_sbom_generation(project_dir: Path, title: str) -> dict[str, Any]:
@@ -244,7 +284,7 @@ def check_sbom_generation(project_dir: Path, title: str) -> dict[str, Any]:
         comp_count = len(sbom.get("components", []))
         return {"passed": True, "component_count": comp_count, "format": "CycloneDX 1.5 JSON"}
     except Exception as e:
-        return {"passed": True, "warning": f"SBOM generation skipped: {e}"}
+        return {"passed": False, "error": f"SBOM generation failed: {type(e).__name__}"}
 
 
 def check_audit_ledger_gate(checksum: str) -> dict[str, Any]:
@@ -302,34 +342,49 @@ def run_full_build_verification(
     report["gates"]["security_ast"] = ast_result
     report["gates"]["gate_4_security_ast"] = ast_result
 
-    # 5 & 6. Runtime App Boot & Test Execution
+    # 5 & 6. Generated-code execution is in Docker in production. In-process
+    # imports are permitted only for explicitly enabled test runs.
     app_boot_ok = False
-    layer_a_result = {"passed": False, "error": "App could not be booted"}
-    layer_b_result = {"passed": False, "error": "App could not be booted"}
+    layer_a_result: dict[str, Any] = {"passed": False, "error": "App could not be booted"}
+    layer_b_result: dict[str, Any] = {"passed": False, "error": "App could not be booted"}
 
     try:
-        app = load_fastapi_app(project_dir)
-        app_boot_ok = True
-        report["gates"]["app_boot"] = {"passed": True}
+        if bypass_allowed():
+            report["verification_mode"] = "test_only_in_process"
+            app = load_fastapi_app(project_dir)
+            app_boot_ok = True
+            report["gates"]["app_boot"] = {"passed": True, "mode": "test_only_in_process"}
+            layer_a = run_deterministic_acceptance_tests(app, requirement=requirement, title=title)
+            layer_b = run_independent_acceptance_tests(app, plan=plan_dict)
+            layer_a_result = {"passed": layer_a["success"], "details": layer_a}
+            layer_b_result = {"passed": layer_b["success"], "details": layer_b}
+        else:
+            report["verification_mode"] = "docker_isolated"
+            from app.services.verification_sandbox import verify_generated_project_in_docker
 
-        # Gate 5: Layer A Deterministic Acceptance Tests
-        layer_a = run_deterministic_acceptance_tests(app, requirement=requirement, title=title)
-        layer_a_result = {"passed": layer_a["success"], "details": layer_a}
+            isolated = verify_generated_project_in_docker(project_dir, requirement, title, plan_dict)
+            app_boot_ok = bool(isolated.get("app_boot"))
+            report["gates"]["app_boot"] = {
+                "passed": app_boot_ok,
+                "mode": "docker_isolated",
+                "error": isolated.get("error"),
+            }
+            layer_a = isolated.get("layer_a") or {}
+            layer_b = isolated.get("layer_b") or {}
+            layer_a_result = {"passed": bool(layer_a.get("success")), "details": layer_a or None, "error": isolated.get("error")}
+            layer_b_result = {"passed": bool(layer_b.get("success")), "details": layer_b or None, "error": isolated.get("error")}
+
         report["gates"]["layer_a_acceptance"] = layer_a_result
         report["gates"]["gate_5_layer_a_domain"] = layer_a_result
-
-        # Gate 6: Layer B Independent Acceptance Tests
-        layer_b = run_independent_acceptance_tests(app, plan=plan_dict)
-        layer_b_result = {"passed": layer_b["success"], "details": layer_b}
         report["gates"]["layer_b_acceptance"] = layer_b_result
         report["gates"]["gate_6_layer_b_contract"] = layer_b_result
-
     except Exception as e:
-        report["gates"]["app_boot"] = {"passed": False, "error": str(e)}
-        report["gates"]["layer_a_acceptance"] = {"passed": False, "error": f"Boot failed: {e}"}
-        report["gates"]["gate_5_layer_a_domain"] = {"passed": False, "error": f"Boot failed: {e}"}
-        report["gates"]["layer_b_acceptance"] = {"passed": False, "error": f"Boot failed: {e}"}
-        report["gates"]["gate_6_layer_b_contract"] = {"passed": False, "error": f"Boot failed: {e}"}
+        failure = f"Verification runner failed: {type(e).__name__}"
+        report["gates"]["app_boot"] = {"passed": False, "error": failure}
+        report["gates"]["layer_a_acceptance"] = {"passed": False, "error": failure}
+        report["gates"]["gate_5_layer_a_domain"] = {"passed": False, "error": failure}
+        report["gates"]["layer_b_acceptance"] = {"passed": False, "error": failure}
+        report["gates"]["gate_6_layer_b_contract"] = {"passed": False, "error": failure}
 
     # Gate 7: Static Frontend HTML/JS
     frontend_result = check_frontend(project_dir)

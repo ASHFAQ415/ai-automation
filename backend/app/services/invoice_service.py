@@ -14,7 +14,6 @@ from typing import Any
 
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
-from reportlab.lib.units import inch
 from reportlab.platypus import (
     SimpleDocTemplate,
     Paragraph,
@@ -28,10 +27,10 @@ logger = logging.getLogger("invoice_service")
 
 # Default agency commercial configuration
 DEFAULT_AGENCY_CONFIG = {
-    "business_name": "Mohd Ashfaq Enterprise — Hermes Platform",
+    "business_name": "Mohd Ashfaq Enterprise — FALTU Platform",
     "address": "Hyderabad, Telangana, India",
     "tax_id": "GSTIN-36AABCH1234F1Z5",
-    "email": "contact@ashfaq.dev",
+    "email": "contact@faltu.agency",
     "currency": "INR",
     "currency_symbol": "₹",
 }
@@ -75,13 +74,6 @@ def create_invoice_pdf(
     )
 
     styles = getSampleStyleSheet()
-    title_style = ParagraphStyle(
-        "DocTitle",
-        parent=styles["Heading1"],
-        fontSize=22,
-        leading=26,
-        textColor=colors.HexColor("#1e293b"),
-    )
     meta_style = ParagraphStyle(
         "MetaText",
         parent=styles["Normal"],
@@ -131,7 +123,8 @@ def create_invoice_pdf(
     for item in line_items:
         desc = item.get("description", "Software Engineering Deliverable")
         qty = item.get("quantity", 1)
-        price = float(item.get("unit_price", 0.0))
+        raw_price = item.get("unit_price") if item.get("unit_price") is not None else item.get("amount", 0.0)
+        price = float(raw_price)
         item_total = qty * price
         subtotal += item_total
         table_rows.append([desc, str(qty), f"{sym}{price:,.2f}", f"{sym}{item_total:,.2f}"])
@@ -165,7 +158,7 @@ def create_invoice_pdf(
     # 4. Terms and conditions footer
     terms = (
         "<b>Terms & Conditions:</b><br/>"
-        "1. Deliverables are governed by Hermes commercial terms of service.<br/>"
+        "1. Deliverables are governed by FALTU commercial terms of service.<br/>"
         "2. Payment terms: Advance required prior to autonomous build execution.<br/>"
         "3. Final handover is contingent upon acceptance testing verification."
     )

@@ -97,6 +97,7 @@ def health():
 
         port = info["port"]
         pid = info["pid"]
+        assert pid > 0
         assert info["status"] == "RUNNING"
         assert port >= 8081
 
