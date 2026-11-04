@@ -45,6 +45,7 @@ backend/ai_automation.db-shm
 htmlcov/
 .ruff_cache/
 projects/*/
+backend/projects/
 !projects/.gitkeep
 
 # Node
@@ -52,3 +53,26 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Database artifacts & SQLite files
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+hermes.db*
+backend/*.db*
+
+# Generated Reports & Test Profiles
+reports/
+backend/reports/
+backend/reports/*.html
+.browser_test_profile/
+*.log
+
+# Agent & IDE local tooling
+.agents/
+.playwright_browsers/
+.vscode/
+skills-lock.json
+

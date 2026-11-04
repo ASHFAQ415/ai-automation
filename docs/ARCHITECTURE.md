@@ -239,6 +239,8 @@ d:\New folder (3)\ai automation\
 │           ├── sbom_inspector.py  <-- Software Bill of Materials scanner & CycloneDX 1.5 JSON exporter
 │           ├── notifier.py        <-- Multi-Channel Dispatcher (Telegram, Discord, WebSocket)
 │           ├── project_builder.py <-- Autonomous Compiler & Enterprise Fallback Generator
+│           ├── context7_researcher.py <-- Version-specific doc cache (FastAPI/Pydantic v2) for Qwen
+│           ├── dev_team_pipeline.py <-- 7-Step Dev Team Engine (Leadership, Superpowers, Reviewer, Cleaner, QA)
 │           ├── telegram_bot.py    <-- Interactive Bot (@Preetikaa_bot) Poller & Qwen Work Chat
 │           ├── health_monitor.py  <-- SystemHealthMonitorAgent (Ollama GPU, disk, stuck build alerts)
 │           └── followup_agent.py  <-- ClientFollowUpAgent (WARM lead nurture email automations)

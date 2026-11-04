@@ -1,11 +1,11 @@
-# Trivy Security Scanner Configuration — Hermes Platform
+# Trivy Security Scanner Configuration — FALTU Platform
 scan:
-  security-checks:
+  scanners:
     - vuln
     - secret
     - config
   file-patterns:
-    - 'requirements.txt'
+    - 'pip:requirements.txt'
 
 severity:
   - CRITICAL

@@ -28,7 +28,7 @@ jobs:
 
       - name: Run Ruff Linter
         run: |
-          ruff check backend/app
+          ruff check --select E9,F backend
 
       - name: Run Bandit AST Security Scan
         run: |
@@ -45,15 +45,17 @@ jobs:
         uses: returntocorp/semgrep-action@v1
         with:
           config: .semgrep.yml
-        continue-on-error: true
+
+      - name: Run Secret Scanner
+        run: |
+          python backend/scripts/secret_scanner.py
 
       - name: Run Trivy Vulnerability Scanner (Filesystem & Dependencies)
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: 'fs'
-          config: 'trivy.yaml'
+          trivy-config: 'trivy.yaml'
           severity: 'CRITICAL,HIGH'
-        continue-on-error: true
 
   build-and-test:
     name: Compilation & Acceptance Suite (with pytest-httpx)
