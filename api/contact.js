@@ -107,7 +107,7 @@ export default async function handler(req, res) {
   }
 
   if (req.method === "GET") {
-    return res.status(200).json({ status: "online", service: "Hermes Lead Notification Gateway" });
+    return res.status(200).json({ status: "online", service: "FALTU Lead Notification Gateway" });
   }
 
   if (req.method !== "POST") {
@@ -125,15 +125,15 @@ export default async function handler(req, res) {
       
       await sendTelegram(tgText);
       await sendDiscord("🚨 Inbound Call Intent", `Visitor clicked Direct Call: ${clientInfo}`);
-      return res.status(200).json({ success: true, message: "Hermes notified" });
+      return res.status(200).json({ success: true, message: "FALTU notified" });
     }
 
-    // 2. INTERACTIVE CHAT WITH HERMES
+    // 2. INTERACTIVE CHAT WITH FALTU
     if (type === "chat") {
       const chatHistory = Array.isArray(messages) ? messages : [];
       const systemPrompt = {
         role: "system",
-        content: `You are Hermes, the Autonomous AI Architect & Chief Systems Agent for Mohd Ashfaq (AI Automation & Integration Engineer based in Hyderabad, India).
+        content: `You are FALTU, the Autonomous AI Architect & Chief Systems Agent for Mohd Ashfaq (AI Automation & Integration Engineer based in Hyderabad, India).
 Ashfaq specializes in:
 1. End-to-End Workflow Automation (n8n, Python, Zapier, Webhooks, CRM & WhatsApp sync).
 2. AI Connected to Tools & Databases (MCP servers, Claude & GPT API, Hybrid RAG, local Ollama models).
@@ -155,7 +155,7 @@ Your mission:
       const lastUserMsg = chatHistory[chatHistory.length - 1]?.content || "";
       const hasContact = /(\+?\d{10,13}|[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+)/i.test(lastUserMsg);
       if (hasContact) {
-        const notifyText = `💬 *HERMES LIVE CHAT CONTACT CAPTURED*\n━━━━━━━━━━━━━━━━━━━━\n📝 *Client Message:* ${lastUserMsg}\n🤖 *Hermes Reply:* ${aiReply.substring(0, 160)}...\n⏱ *Time:* ${new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" })}`;
+        const notifyText = `💬 *FALTU LIVE CHAT CONTACT CAPTURED*\n━━━━━━━━━━━━━━━━━━━━\n📝 *Client Message:* ${lastUserMsg}\n🤖 *FALTU Reply:* ${aiReply.substring(0, 160)}...\n⏱ *Time:* ${new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" })}`;
         sendTelegram(notifyText);
       }
 
@@ -170,7 +170,7 @@ Your mission:
     const clientBudget = budget || "To be discussed";
     const clientTimeline = timeline || "Immediate";
 
-    // Run Hermes AI Scoring & Scoping
+    // Run FALTU AI Scoring & Scoping
     let aiEvaluation = {
       score: 85,
       temperature: "HOT",
@@ -197,7 +197,7 @@ Respond with pure JSON only in this format:
   "recommended_action": "<actionable advice for Ashfaq on the call>"
 }`;
       const rawAi = await queryGroqAI([
-        { role: "system", content: "You are Hermes AI, autonomous lead qualifier. Output valid JSON only." },
+        { role: "system", content: "You are FALTU AI, autonomous lead qualifier. Output valid JSON only." },
         { role: "user", content: aiPrompt }
       ], 0.2);
 
@@ -232,7 +232,7 @@ Respond with pure JSON only in this format:
 ${clientReq}
 
 ━━━━━━━━━━━━━━━━━━━━
-🤖 *Hermes AI Scoping:*
+🤖 *FALTU AI Scoping:*
 • *Deal Score:* ${aiEvaluation.score || 85}/100 (*${aiEvaluation.temperature || "HOT"}*)
 • *Summary:* ${aiEvaluation.summary || "High priority client request."}
 • *Stack:* \`${aiEvaluation.suggested_stack || "Python, LLM, Webhooks"}\`
@@ -251,7 +251,7 @@ ${clientReq}
     if (contactRow.length > 0) inlineKeyboard.push(contactRow);
 
     inlineKeyboard.push([
-      { text: "⚡ Hermes Autonomous Action", callback_data: `hermes_lead_${Date.now()}` }
+      { text: "⚡ FALTU Autonomous Action", callback_data: `hermes_lead_${Date.now()}` }
     ]);
 
     // Send Alerts in Parallel
@@ -272,7 +272,7 @@ ${clientReq}
 
     return res.status(200).json({
       success: true,
-      message: "Lead received and Hermes notified Ashfaq successfully",
+      message: "Lead received and FALTU notified Ashfaq successfully",
       ai_evaluation: aiEvaluation,
       whatsapp_url: waAshfaqLink
     });

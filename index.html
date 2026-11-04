@@ -497,26 +497,26 @@
 
 <div id="sticky-cta"><button onclick="openHermesModal('intake')" class="sticky-btn" style="border:none;cursor:pointer">&#128172; Book Free Call</button></div>
 
-<!-- FLOATING HERMES LAUNCHER BADGE -->
-<div id="hermes-badge" onclick="openHermesModal('chat')" title="Chat with Hermes AI / Scope Project">
+<!-- FLOATING FALTU LAUNCHER BADGE -->
+<div id="hermes-badge" onclick="openHermesModal('chat')" title="Chat with FALTU AI / Scope Project">
   <div class="h-pulse-wrap">
     <div class="h-pulse-ring"></div>
     ⚡
   </div>
   <div class="h-badge-body">
-    <div class="h-badge-title">Hermes AI <span class="h-status-dot"></span></div>
+    <div class="h-badge-title">FALTU AI <span class="h-status-dot"></span></div>
     <div class="h-badge-sub">Ask AI / Scope Project</div>
   </div>
 </div>
 
-<!-- HERMES INTERACTIVE MODAL -->
+<!-- FALTU INTERACTIVE MODAL -->
 <div id="hermes-modal" onclick="handleModalBackdrop(event)">
   <div class="h-modal-card" id="hModalCard">
     <div class="h-modal-head">
       <div class="h-modal-agent">
         <div class="h-modal-avatar">⚡</div>
         <div>
-          <div class="h-modal-h1">Hermes AI Lead Agent <span class="h-chip">Autonomous</span></div>
+          <div class="h-modal-h1">FALTU AI Lead Agent <span class="h-chip">Autonomous</span></div>
           <div class="h-modal-sub">Architecture Scoping &amp; Direct Telegram Dispatch &middot; Mohd Ashfaq</div>
         </div>
       </div>
@@ -524,7 +524,7 @@
     </div>
     <div class="h-tabs">
       <button class="h-tab-nav active" id="h-tab-btn-intake" onclick="switchHermesTab('intake')">&#128203; Scope &amp; Book Call</button>
-      <button class="h-tab-nav" id="h-tab-btn-chat" onclick="switchHermesTab('chat')">&#129302; Chat with Hermes</button>
+      <button class="h-tab-nav" id="h-tab-btn-chat" onclick="switchHermesTab('chat')">&#129302; Chat with FALTU</button>
       <button class="h-tab-nav" id="h-tab-btn-call" onclick="switchHermesTab('call')">&#128222; Instant Call</button>
     </div>
     <div class="h-body">
@@ -579,29 +579,29 @@
           </div>
           <div class="h-form-group">
             <label class="h-label">Describe the manual process or problem you want automated *</label>
-            <textarea id="h-in-desc" class="h-textarea" placeholder="e.g. We get 50 leads a day on WhatsApp, copy them to Notion and send follow-ups manually. We need Hermes &amp; Ashfaq to automate this." required></textarea>
+            <textarea id="h-in-desc" class="h-textarea" placeholder="e.g. We get 50 leads a day on WhatsApp, copy them to Notion and send follow-ups manually. We need FALTU &amp; Ashfaq to automate this." required></textarea>
           </div>
           <button type="submit" id="h-intake-submit" class="h-submit-btn">
-            <span>⚡ Dispatch to Hermes &amp; Book Call</span>
+            <span>⚡ Dispatch to FALTU &amp; Book Call</span>
           </button>
         </form>
 
         <div id="h-intake-status" style="display:none;margin-top:16px;text-align:center;padding:18px;background:rgba(30,41,59,.6);border-radius:14px;border:1px solid rgba(56,189,248,.3);">
           <div style="font-size:24px;margin-bottom:8px;animation:spin 1s linear infinite;">⚙️</div>
-          <div id="h-intake-status-text" style="font-weight:700;color:#38bdf8;font-size:14px;">Analyzing requirements with Hermes AI...</div>
+          <div id="h-intake-status-text" style="font-weight:700;color:#38bdf8;font-size:14px;">Analyzing requirements with FALTU AI...</div>
           <div style="font-size:12px;color:#94a3b8;margin-top:4px;">Notifying Mohd Ashfaq on Telegram in real time</div>
         </div>
 
         <div id="h-intake-result" style="display:none;"></div>
       </div>
 
-      <!-- TAB 2: LIVE HERMES CHAT -->
+      <!-- TAB 2: LIVE FALTU CHAT -->
       <div class="h-tab-pane" id="h-pane-chat">
         <div class="h-chat-history" id="hChatHistory">
           <div class="h-msg hermes">
             <div class="h-msg-av">⚡</div>
             <div class="h-msg-bubble">
-              👋 <strong>Greetings! I am Hermes</strong>, Mohd Ashfaq's Autonomous AI Architect.<br><br>
+              👋 <strong>Greetings! I am FALTU</strong>, Mohd Ashfaq's Autonomous AI Architect.<br><br>
               Tell me about your business process, or what app/workflow you want to automate. I will scope the tech stack and directly alert Ashfaq so we can start your build!
             </div>
           </div>
@@ -624,7 +624,7 @@
           <div class="h-call-icon">&#128222;</div>
           <div class="h-call-h">Direct Technical Call with Mohd Ashfaq</div>
           <div class="h-call-p">
-            Have a fast question or want to discuss your automation scope immediately? Click below to call Ashfaq directly. Hermes will alert him of your inbound call.
+            Have a fast question or want to discuss your automation scope immediately? Click below to call Ashfaq directly. FALTU will alert him of your inbound call.
           </div>
           <a href="tel:+916303862018" onclick="triggerDirectCall()" class="h-call-primary">&#128222; Call +91 6303862018 Now</a>
           <div style="margin-top:20px;font-size:12px;color:#94a3b8;">
@@ -749,7 +749,7 @@ async function submitHermesIntake(e){
   status.style.display='block';
   submitBtn.disabled=true;
 
-  statusText.textContent='⚡ Ingesting project parameters into Hermes Engine...';
+  statusText.textContent='⚡ Ingesting project parameters into FALTU Engine...';
 
   const payload={
     type:'lead',
@@ -762,7 +762,7 @@ async function submitHermesIntake(e){
   };
 
   try{
-    setTimeout(()=>{ if(status.style.display!=='none') statusText.textContent='🤖 Hermes AI evaluating deal viability & architecture...'; },1200);
+    setTimeout(()=>{ if(status.style.display!=='none') statusText.textContent='🤖 FALTU AI evaluating deal viability & architecture...'; },1200);
     setTimeout(()=>{ if(status.style.display!=='none') statusText.textContent='🚀 Dispatched to Mohd Ashfaq via Telegram & WhatsApp!'; },2600);
 
     const res=await fetch('/api/contact',{
@@ -787,8 +787,8 @@ async function submitHermesIntake(e){
     result.innerHTML=`
       <div class="h-result-card">
         <div class="h-res-score">&#128293; Score: ${ai.score||88}/100 &middot; ${ai.temperature||'HOT'} DEAL</div>
-        <div class="h-res-h">&#9989; Hermes Dispatched Successfully!</div>
-        <div class="h-res-p">${ai.summary || 'Your project brief has been scored and transmitted directly to Mohd Ashfaq. Hermes has prepared your architecture overview.'}</div>
+        <div class="h-res-h">&#9989; FALTU Dispatched Successfully!</div>
+        <div class="h-res-p">${ai.summary || 'Your project brief has been scored and transmitted directly to Mohd Ashfaq. FALTU has prepared your architecture overview.'}</div>
         <div class="h-stack-pills">
           ${(ai.suggested_stack||'Python, LLM, Webhooks').split(',').map(s=>`<span class="h-stack-pill">${s.trim()}</span>`).join('')}
         </div>
@@ -812,7 +812,7 @@ async function submitHermesIntake(e){
       <div class="h-result-card">
         <div class="h-res-score">&#9889; Inquiry Ready</div>
         <div class="h-res-h">Connect with Ashfaq on WhatsApp</div>
-        <div class="h-res-p">Hermes has generated your inquiry reference. Tap below to chat directly on WhatsApp:</div>
+        <div class="h-res-p">FALTU has generated your inquiry reference. Tap below to chat directly on WhatsApp:</div>
         <div class="h-action-btns">
           <a href="${fallbackWa}" target="_blank" rel="noopener" class="h-btn-wa">&#128172; Connect on WhatsApp Now</a>
           <a href="tel:+916303862018" onclick="triggerDirectCall()" class="h-btn-call">&#128222; Call +91 6303862018</a>
@@ -837,7 +837,7 @@ async function handleChatSubmit(e){
   const typingEl=document.createElement('div');
   typingEl.className='h-msg hermes';
   typingEl.id=typingId;
-  typingEl.innerHTML=`<div class="h-msg-av">⚡</div><div class="h-msg-bubble">Hermes is thinking...</div>`;
+  typingEl.innerHTML=`<div class="h-msg-av">⚡</div><div class="h-msg-bubble">FALTU is thinking...</div>`;
   chatHistoryEl.appendChild(typingEl);
   chatHistoryEl.scrollTop=chatHistoryEl.scrollHeight;
 

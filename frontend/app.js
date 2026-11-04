@@ -5,18 +5,16 @@ const API_BASE = window.location.origin.includes('localhost') || window.location
 
 let API_KEY = '';
 
-async function initAuth() {
-  try {
-    const res = await fetch(`${API_BASE}/api/auth/token`);
-    if (res.ok) {
-      const data = await res.json();
-      API_KEY = data.api_key || '';
-    }
-  } catch (e) {
-    console.warn('Could not fetch auth token:', e);
-  }
+function initAuth() {
+  API_KEY = sessionStorage.getItem('faltu_api_key') || '';
+  sessionStorage.setItem('faltu_api_key', API_KEY);
 }
 initAuth();
+
+function setApiKey(newKey) {
+  API_KEY = newKey;
+  sessionStorage.setItem('faltu_api_key', newKey);
+}
 
 function getAuthHeaders(extraHeaders = {}) {
   const headers = { 'Content-Type': 'application/json', ...extraHeaders };
@@ -120,7 +118,7 @@ async function loadPreset(key, btn) {
   try {
     const res = await fetch(`${API_BASE}/api/leads`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAuthHeaders(),
       body: JSON.stringify({
         name: p.clientName,
         company: p.company,
@@ -167,7 +165,7 @@ async function pollLeadUntilScored(leadId, attempts = 0) {
   if (attempts > 60) return; // 120s headroom
 
   try {
-    const res = await fetch(`${API_BASE}/api/leads/${leadId}`);
+    const res = await fetch(`${API_BASE}/api/leads/${leadId}`, { headers: getAuthHeaders() });
     if (res.ok) {
       const lead = await res.json();
       if (lead.score && lead.score > 0) {
@@ -188,7 +186,7 @@ async function forceGeneratePlan(leadId) {
   const actBtn = document.getElementById('btn-radar-action');
   if (actBtn) actBtn.innerText = '⚡ Drafting Architecture & Plan...';
   try {
-    const res = await fetch(`${API_BASE}/api/leads/${leadId}/generate-plan`, { method: 'POST' });
+    const res = await fetch(`${API_BASE}/api/leads/${leadId}/generate-plan`, { method: 'POST', headers: getAuthHeaders() });
     if (res.ok) {
       const lead = await res.json();
       applyRealScoringToRadar(lead);
@@ -307,7 +305,7 @@ async function sendPhoneMessage(e) {
   try {
     const res = await fetch(`${API_BASE}/api/leads`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getAuthHeaders(),
       body: JSON.stringify({
         name: 'Direct Inbound Prospect',
         company: 'Custom Enterprise Lead',
@@ -336,7 +334,7 @@ function proceedToApprovalFromRadar() {
 async function loadApprovals() {
   const container = document.getElementById('approvals-list');
   try {
-    const res = await fetch(`${API_BASE}/api/leads`);
+    const res = await fetch(`${API_BASE}/api/leads`, { headers: getAuthHeaders() });
     const leads = await res.json();
     const pending = leads.filter(l => l.plan && (l.status === 'PLAN_PENDING' || l.status === 'PLAN_APPROVED'));
 
@@ -469,7 +467,7 @@ async function triggerBuild(leadId) {
 async function loadDeliverables() {
   const container = document.getElementById('deliverables-list');
   try {
-    const res = await fetch(`${API_BASE}/api/projects`);
+    const res = await fetch(`${API_BASE}/api/projects`, { headers: getAuthHeaders() });
     const projects = await res.json();
 
     if (!projects.length) {
@@ -604,8 +602,16 @@ async function deleteProject(buildId) {
   }
 }
 
-function downloadProjectZip(buildId) {
-  window.open(`${API_BASE}/api/projects/${buildId}/download-zip`, '_blank');
+async function downloadProjectZip(buildId) {
+  const res = await fetch(`${API_BASE}/api/projects/${buildId}/download-zip`, { headers: getAuthHeaders() });
+  if (!res.ok) throw new Error(`Download failed (${res.status})`);
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `project-${buildId}.zip`;
+  link.click();
+  URL.revokeObjectURL(url);
 }
 
 
@@ -617,7 +623,7 @@ async function openFilePreview(buildId, fileName) {
   modal.classList.add('active');
 
   try {
-    const res = await fetch(`${API_BASE}/api/projects/${buildId}/file?file_name=${encodeURIComponent(fileName)}`);
+    const res = await fetch(`${API_BASE}/api/projects/${buildId}/file?file_name=${encodeURIComponent(fileName)}`, { headers: getAuthHeaders() });
     const data = await res.json();
     document.getElementById('modal-filesize').innerText = `${data.size} bytes`;
     document.getElementById('modal-code').innerText = data.content;
@@ -633,7 +639,7 @@ function closeFileModal() {
 // KPI Stats
 async function loadStats() {
   try {
-    const res = await fetch(`${API_BASE}/api/stats`);
+    const res = await fetch(`${API_BASE}/api/stats`, { headers: getAuthHeaders() });
     if (!res.ok) return;
     const s = await res.json();
     document.getElementById('stat-total').innerText = s.total_leads;
@@ -657,7 +663,7 @@ function initWS() {
     try {
       const msg = JSON.parse(e.data);
       if (msg.event === 'LEAD_SCORED' && msg.data && msg.data.lead_id) {
-        fetch(`${API_BASE}/api/leads/${msg.data.lead_id}`)
+        fetch(`${API_BASE}/api/leads/${msg.data.lead_id}`, { headers: getAuthHeaders() })
           .then(r => r.json())
           .then(lead => applyRealScoringToRadar(lead));
       }

@@ -3,35 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HERMES BRAIN — Autonomous AI Orchestration & JARVIS Core</title>
+  <title>FALTU — Autonomous Engineering & Operations Nexus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* ═════════════════════════════════════════════════════════════════════════
+       DESIGN CRAFT SYSTEM (Impeccable + Taste-Skill + Emil Motion)
+       ═════════════════════════════════════════════════════════════════════════ */
     :root {
-      --bg-void: #02050b;
-      --bg-surface: rgba(9, 15, 27, 0.82);
-      --bg-surface-elevated: rgba(15, 23, 42, 0.92);
-      --bg-glass-card: rgba(13, 21, 38, 0.7);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-neon: rgba(0, 242, 254, 0.4);
-      --border-purple: rgba(168, 85, 247, 0.4);
+      /* Surfaces (60% Base / 30% Structural Glass) */
+      --bg-void: #060912;
+      --bg-surface: #0a101f;
+      --bg-card: rgba(13, 22, 41, 0.78);
+      --bg-card-hover: rgba(18, 30, 56, 0.9);
+      --bg-elevated: #111c34;
+      --bg-input: #080d1a;
 
-      --text-white: #ffffff;
-      --text-main: #e2e8f0;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
+      /* Hairline Borders & Inset Highlights */
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-medium: rgba(255, 255, 255, 0.12);
+      --border-focus: #6366f1;
+      --inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-      --neon-cyan: #00f2fe;
-      --neon-cyan-glow: rgba(0, 242, 254, 0.35);
-      --neon-blue: #3b82f6;
-      --neon-purple: #a855f7;
-      --neon-pink: #ec4899;
-      --neon-emerald: #10b981;
-      --neon-emerald-glow: rgba(16, 185, 129, 0.35);
-      --neon-amber: #f59e0b;
-      --neon-rose: #f43f5e;
-      --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      /* Typography & Contrast */
+      --text-pure: #f8fafc;
+      --text-main: #cbd5e1;
+      --text-muted: #8492a6;
+      --text-dim: #475569;
+
+      /* Accents (Restrained 10% Intent-Driven) */
+      --accent-primary: #6366f1;
+      --accent-primary-hover: #4f46e5;
+      --accent-primary-subtle: rgba(99, 102, 241, 0.12);
+      --accent-live: #10b981;
+      --accent-live-subtle: rgba(16, 185, 129, 0.12);
+      --accent-warn: #f59e0b;
+      --accent-warn-subtle: rgba(245, 158, 11, 0.12);
+      --accent-critical: #f43f5e;
+      --accent-cyan: #06b6d4;
+
+      /* Emil Kowalski Motion Curves */
+      --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-interactive: cubic-bezier(0.25, 1, 0.5, 1);
+      --duration-micro: 140ms;
+      --duration-standard: 220ms;
+
+      /* Typography Tokens */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
 
@@ -40,6 +59,8 @@
       margin: 0;
       padding: 0;
       font-family: var(--font-sans);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -47,1378 +68,1151 @@
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
+      line-height: 1.6;
       background-image: 
-        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(0, 242, 254, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 50% 65%, rgba(16, 185, 129, 0.08) 0%, transparent 55%);
-    }
-
-    /* Ambient dynamic canvas */
-    #neural-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.45;
+        radial-gradient(ellipse at 20% -10%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 110%, rgba(6, 182, 212, 0.05) 0%, transparent 60%);
     }
 
     .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1620px;
+      max-width: 1560px;
       margin: 0 auto;
       padding: 24px 32px 80px;
     }
 
-    /* Top Executive Navigation Bar */
+    /* ─────────────────────────────────────────────────────────────────────────
+       TOP NAVIGATION BAR
+       ───────────────────────────────────────────────────────────────────────── */
     header.brain-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 28px;
+      padding: 14px 24px;
       background: var(--bg-surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border-subtle);
-      border-radius: 20px;
+      box-shadow: var(--inset-highlight), 0 16px 40px rgba(0, 0, 0, 0.4);
+      border-radius: 14px;
       margin-bottom: 24px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
     }
 
     .brand-identity {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .brand-icon {
-      width: 48px;
-      height: 48px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(0, 242, 254, 0.2));
-      border: 1px solid var(--neon-cyan);
-      border-radius: 14px;
+    .brand-logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border-medium);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 0 20px var(--neon-cyan-glow);
-      animation: pulse-border 3s infinite ease-in-out;
-    }
-
-    @keyframes pulse-border {
-      0%, 100% { box-shadow: 0 0 15px var(--neon-cyan-glow); border-color: var(--neon-cyan); }
-      50% { box-shadow: 0 0 25px rgba(168, 85, 247, 0.5); border-color: var(--neon-purple); }
+      color: var(--accent-primary);
+      box-shadow: var(--inset-highlight);
     }
 
     .brand-title h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #ffffff 0%, #00f2fe 50%, #a855f7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-pure);
+      letter-spacing: -0.02em;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .badge-core {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 3px 8px;
-      background: rgba(0, 242, 254, 0.15);
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      border-radius: 6px;
-      -webkit-text-fill-color: initial;
+    .badge-subtle {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      background: var(--accent-primary-subtle);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #a5b4fc;
+      border-radius: 5px;
     }
 
     .brand-title p {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      letter-spacing: -0.005em;
     }
 
-    .quick-links {
+    .nav-actions {
       display: flex;
+      align-items: center;
       gap: 10px;
-      align-items: center;
     }
 
-    .nav-btn {
+    .nav-link-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.25s ease;
-      border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-main);
-    }
-
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--neon-cyan);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-
-    .nav-btn.primary {
-      background: linear-gradient(135deg, rgba(0, 242, 254, 0.2), rgba(59, 130, 246, 0.25));
-      border: 1px solid var(--neon-cyan);
-      color: #fff;
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
-    }
-
-    .voice-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid var(--neon-cyan);
-      background: rgba(0, 242, 254, 0.12);
-      color: var(--neon-cyan);
-      transition: all 0.2s ease;
-    }
-
-    .voice-toggle-btn.active {
-      background: var(--neon-cyan);
-      color: #02050b;
-      box-shadow: 0 0 16px rgba(0, 242, 254, 0.5);
-    }
-
-    /* Live Telemetry KPI Strip */
-    .telemetry-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .kpi-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 18px 22px;
-      backdrop-filter: blur(14px);
-      transition: all 0.25s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .kpi-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: var(--accent, var(--neon-cyan));
-    }
-
-    .kpi-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-neon);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .kpi-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .kpi-value {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -0.5px;
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .kpi-sub {
-      font-size: 0.78rem;
-      color: var(--text-dim);
-      margin-top: 4px;
-    }
-
-    /* ═════════════════════════════════════════════════════════════════════════
-       JARVIS / FRIDAY HOLOGRAPHIC EXECUTIVE COMMAND COCKPIT
-       ═════════════════════════════════════════════════════════════════════════ */
-    .jarvis-cockpit {
-      background: linear-gradient(135deg, rgba(14, 23, 42, 0.92) 0%, rgba(10, 18, 32, 0.95) 100%);
-      border: 1px solid var(--border-neon);
-      border-radius: 24px;
-      padding: 28px 36px;
-      margin-bottom: 32px;
-      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(0, 242, 254, 0.05);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .jarvis-cockpit::after {
-      content: '';
-      position: absolute;
-      top: -50%;
-      right: -10%;
-      width: 350px;
-      height: 350px;
-      background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .jarvis-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .arc-reactor-wrap {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    /* Arc Reactor Holographic Ring Animation */
-    .arc-reactor {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle, rgba(0, 242, 254, 0.3) 0%, rgba(14, 23, 42, 0.8) 70%);
-      border: 2px solid var(--neon-cyan);
-      box-shadow: 0 0 25px var(--neon-cyan-glow);
-    }
-
-    .arc-ring-outer {
-      position: absolute;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 2px dashed rgba(0, 242, 254, 0.6);
-      animation: rotate-ring 8s linear infinite;
-    }
-
-    .arc-core-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 0 16px #00f2fe;
-      animation: arc-pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes rotate-ring {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes arc-pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.3); opacity: 0.7; }
-    }
-
-    .arc-title h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .arc-title p {
-      font-size: 0.85rem;
-      color: var(--neon-cyan);
-      margin-top: 3px;
-      font-family: var(--font-mono);
-      letter-spacing: 0.5px;
-    }
-
-    /* Universal Command Bar */
-    .command-bar-wrap {
-      margin-top: 20px;
-      margin-bottom: 24px;
-    }
-
-    .command-form {
-      display: flex;
-      gap: 12px;
-      background: rgba(3, 7, 18, 0.85);
-      border: 1px solid var(--border-neon);
-      border-radius: 16px;
-      padding: 8px 12px;
-      box-shadow: 0 0 25px rgba(0, 242, 254, 0.15);
-      align-items: center;
-    }
-
-    .command-input {
-      flex: 1;
-      background: none;
-      border: none;
-      outline: none;
-      color: #ffffff;
-      font-size: 0.98rem;
-      padding: 10px 14px;
-      font-family: var(--font-sans);
-    }
-
-    .command-input::placeholder {
-      color: var(--text-dim);
-    }
-
-    .voice-mic-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: #fff;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .voice-mic-btn:hover {
-      background: rgba(0, 242, 254, 0.2);
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
-    }
-
-    .voice-mic-btn.listening {
-      background: var(--neon-rose);
-      color: #fff;
-      animation: pulse-border 1s infinite;
-    }
-
-    .dispatch-btn {
-      background: linear-gradient(135deg, #00f2fe 0%, #3b82f6 100%);
-      color: #03060d;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 26px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.25s ease;
-      box-shadow: 0 0 20px rgba(0, 242, 254, 0.35);
-    }
-
-    .dispatch-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 30px rgba(0, 242, 254, 0.6);
-    }
-
-    /* 1-Tap Protocol Pills */
-    .protocol-pills {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 12px;
-    }
-
-    .protocol-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-right: 4px;
-    }
-
-    .protocol-pill {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 6px 14px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
       color: var(--text-main);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      transition: transform var(--duration-micro) var(--ease-interactive),
+                  background var(--duration-micro) var(--ease-interactive),
+                  border-color var(--duration-micro) var(--ease-interactive);
     }
 
-    .protocol-pill:hover {
-      background: rgba(0, 242, 254, 0.12);
-      border-color: var(--neon-cyan);
-      color: #fff;
+    .nav-link-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border-medium);
+      color: var(--text-pure);
       transform: translateY(-1px);
     }
 
-    .protocol-pill.hot {
-      border-color: rgba(245, 158, 11, 0.4);
-      background: rgba(245, 158, 11, 0.08);
-      color: var(--neon-amber);
+    .nav-link-btn.primary {
+      background: var(--accent-primary-subtle);
+      border-color: rgba(99, 102, 241, 0.35);
+      color: #c7d2fe;
     }
 
-    .protocol-pill.hot:hover {
-      background: rgba(245, 158, 11, 0.2);
+    .nav-link-btn.primary:hover {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: var(--accent-primary);
+      color: #fff;
     }
 
-    /* 6 Concurrent Sub-Agent Workstream Grid */
-    .concurrent-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 24px;
-    }
-
-    .subagent-hud-card {
-      background: var(--bg-surface);
+    .voice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 16px;
-      position: relative;
-      transition: all 0.3s ease;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--duration-micro) var(--ease-interactive);
     }
 
-    .subagent-hud-card.active-work {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
-      background: rgba(14, 25, 48, 0.9);
+    .voice-btn.active {
+      background: var(--accent-live-subtle);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
     }
 
-    .hud-top {
+    /* ─────────────────────────────────────────────────────────────────────────
+       TELEMETRY KPI STRIP
+       ───────────────────────────────────────────────────────────────────────── */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 18px 22px;
+      box-shadow: var(--inset-highlight);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color var(--duration-standard) var(--ease-interactive);
+    }
+
+    .kpi-metric-card:hover {
+      border-color: var(--border-medium);
+    }
+
+    .kpi-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
-    .hud-title-wrap {
+    .kpi-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-pure);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .kpi-subtext {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-live);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       EXECUTIVE COMMAND TERMINAL (HERO BENTO BLOCK)
+       ───────────────────────────────────────────────────────────────────────── */
+    .command-console-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--inset-highlight), 0 20px 50px rgba(0, 0, 0, 0.45);
+      border-radius: 16px;
+      padding: 26px 30px;
+      margin-bottom: 28px;
+    }
+
+    .console-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .console-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .console-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.7);
+    }
+
+    .console-title-wrap h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-pure);
+    }
+
+    .console-status-line {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .console-clock {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    /* Command Input Form */
+    .command-input-container {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .command-input-field {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-medium);
+      border-radius: 12px;
+      padding: 14px 140px 14px 48px;
+      color: var(--text-pure);
+      font-size: 0.95rem;
+      outline: none;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+      transition: border-color var(--duration-micro) var(--ease-interactive),
+                  box-shadow var(--duration-micro) var(--ease-interactive);
+    }
+
+    .command-input-field:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .input-leading-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .input-actions-wrap {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .hud-emoji {
-      font-size: 1.25rem;
-    }
-
-    .hud-name {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .hud-status {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--neon-emerald);
-      border: 1px solid var(--neon-emerald);
-      text-transform: uppercase;
-      font-family: var(--font-mono);
-    }
-
-    .hud-status.working {
-      background: rgba(0, 242, 254, 0.15);
-      color: var(--neon-cyan);
-      border-color: var(--neon-cyan);
-      animation: blink 1.2s infinite;
-    }
-
-    .hud-progress-bar {
-      width: 100%;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 2px;
-      overflow: hidden;
-      margin: 10px 0 12px;
-    }
-
-    .hud-progress-fill {
-      width: 100%;
-      height: 100%;
-      background: var(--neon-cyan);
-      transition: width 0.3s ease;
-    }
-
-    .hud-body-text {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-      min-height: 42px;
-    }
-
-    /* JARVIS Executive Synthesis Briefing Terminal */
-    .jarvis-briefing-panel {
-      background: #030712;
-      border: 1px solid var(--border-neon);
-      border-radius: 18px;
-      padding: 20px 24px;
-      margin-top: 24px;
-      display: none;
-    }
-
-    .briefing-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 10px;
-    }
-
-    .briefing-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .briefing-content {
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: #e2e8f0;
-      white-space: pre-wrap;
-      font-family: var(--font-sans);
-    }
-
-    .briefing-voice-replay {
-      background: none;
+    .mic-input-btn {
+      background: transparent;
       border: 1px solid var(--border-subtle);
-      color: var(--neon-cyan);
-      padding: 4px 10px;
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
-      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all var(--duration-micro) var(--ease-interactive);
+    }
+
+    .mic-input-btn:hover {
+      color: var(--text-pure);
+      border-color: var(--border-medium);
+    }
+
+    .mic-input-btn.listening {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: var(--accent-critical);
+      color: var(--accent-critical);
+    }
+
+    .dispatch-submit-btn {
+      background: var(--accent-primary);
+      border: none;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
+      transition: transform var(--duration-micro) var(--ease-interactive),
+                  background var(--duration-micro) var(--ease-interactive);
+    }
+
+    .dispatch-submit-btn:hover {
+      background: var(--accent-primary-hover);
+    }
+
+    .dispatch-submit-btn:active {
+      transform: scale(0.97);
+    }
+
+    .dispatch-submit-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Fast Operation Trigger Pills */
+    .fast-triggers-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .fast-triggers-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 4px;
+    }
+
+    .trigger-pill-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: all var(--duration-micro) var(--ease-interactive);
     }
 
-    .briefing-voice-replay:hover {
-      background: rgba(0, 242, 254, 0.15);
-      border-color: var(--neon-cyan);
+    .trigger-pill-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-medium);
+      color: var(--text-pure);
     }
 
-    /* Dashboard Grid */
-    .dashboard-grid {
+    /* Sub-Agent HUD Cluster Cards */
+    .subagent-hud-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 28px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
     }
 
-    @media (max-width: 1200px) {
-      .dashboard-grid {
-        grid-template-columns: 1fr;
-      }
+    .hud-agent-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color var(--duration-micro) var(--ease-interactive);
     }
 
-    /* Sub-Agents Anatomy Section */
-    .section-header {
+    .hud-agent-card:hover {
+      border-color: var(--border-medium);
+    }
+
+    .hud-agent-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hud-agent-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-pure);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-status-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--accent-live-subtle);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .hud-agent-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Executive Synthesis Output Terminal */
+    .executive-output-panel {
+      margin-top: 18px;
+      background: #050811;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: none;
+    }
+
+    .output-panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .section-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #fff;
+    .output-panel-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a5b4fc;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .anatomy-tiers {
-      display: flex;
-      flex-direction: column;
+    .output-text-content {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    /* ─────────────────────────────────────────────────────────────────────────
+       MAIN DASHBOARD GRID (ASYMMETRIC BENTO 65% / 35%)
+       ───────────────────────────────────────────────────────────────────────── */
+    .dashboard-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
       gap: 24px;
+      align-items: start;
     }
 
-    .tier-group {
+    .panel-section-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 20px 24px;
-      backdrop-filter: blur(14px);
+      box-shadow: var(--inset-highlight);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
     }
 
-    .tier-header {
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .tier-label {
+    .section-head-title {
       font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
+      font-weight: 600;
+      color: var(--text-pure);
+      letter-spacing: -0.015em;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .tier-badge {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
+    .tier-group {
+      margin-bottom: 20px;
     }
 
-    .agent-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
-    }
-
-    .agent-card {
-      background: var(--bg-glass-card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 16px;
-      transition: all 0.25s ease;
-      position: relative;
-    }
-
-    .agent-card:hover {
-      border-color: var(--neon-cyan);
-      background: rgba(18, 29, 52, 0.8);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .agent-top {
+    .tier-header-bar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 10px;
-    }
-
-    .agent-name-wrap {
-      display: flex;
       align-items: center;
-      gap: 10px;
-    }
-
-    .agent-emoji {
-      font-size: 1.3rem;
-      line-height: 1;
-    }
-
-    .agent-name {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #fff;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 8px;
-      border-radius: 20px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .status-pill.running {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid var(--neon-emerald);
-      color: var(--neon-emerald);
-    }
-
-    .status-pill.idle {
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid var(--neon-blue);
-      color: var(--neon-blue);
-    }
-
-    .status-pill.error {
-      background: rgba(244, 63, 94, 0.15);
-      border: 1px solid var(--neon-rose);
-      color: var(--neon-rose);
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .status-dot.pulse {
-      animation: blink 1.5s infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.8); }
-    }
-
-    .agent-desc {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.4;
+      padding-bottom: 8px;
       margin-bottom: 12px;
-      min-height: 34px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .agent-footer {
+    .tier-name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.72rem;
-      color: var(--text-dim);
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
-      padding-top: 10px;
+      gap: 8px;
     }
 
-    .agent-ping-btn {
-      background: none;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-muted);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 0.7rem;
-      cursor: pointer;
-      transition: all 0.2s;
+    .agent-cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
     }
 
-    .agent-ping-btn:hover {
-      color: #fff;
-      border-color: var(--neon-cyan);
-      background: rgba(0, 242, 254, 0.1);
-    }
-
-    /* Right Column: Fast Intake & Deliverables Gallery */
-    .sidebar-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .panel-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 22px;
-      backdrop-filter: blur(14px);
-    }
-
-    .intake-form {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .form-input, .form-textarea {
-      width: 100%;
-      background: rgba(6, 10, 18, 0.85);
+    .agent-item-card {
+      background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 10px 14px;
-      color: #fff;
-      font-size: 0.85rem;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all var(--duration-micro) var(--ease-interactive);
+    }
+
+    .agent-item-card:hover {
+      border-color: var(--border-medium);
+      background: var(--bg-card-hover);
+    }
+
+    .agent-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .agent-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-pure);
+    }
+
+    .agent-item-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      min-height: 32px;
+    }
+
+    .agent-item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-dim);
+    }
+
+    .pulse-test-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      color: #cbd5e1;
+      font-size: 10px;
+      padding: 2px 7px;
+      cursor: pointer;
+      transition: all var(--duration-micro) var(--ease-interactive);
+    }
+
+    .pulse-test-btn:hover {
+      background: var(--accent-primary-subtle);
+      border-color: rgba(99, 102, 241, 0.35);
+      color: #c7d2fe;
+    }
+
+    /* Right Sidebar Modules */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .form-group-item label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: -0.005em;
+    }
+
+    .form-text-input, .form-textarea-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: var(--text-pure);
+      font-size: 0.82rem;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color var(--duration-micro) var(--ease-interactive);
     }
 
-    .form-input:focus, .form-textarea:focus {
-      border-color: var(--neon-cyan);
-      box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+    .form-text-input:focus, .form-textarea-input:focus {
+      border-color: var(--border-focus);
     }
 
-    .form-textarea {
+    .form-textarea-input {
       resize: vertical;
-      min-height: 85px;
-      font-family: var(--font-sans);
+      min-height: 72px;
     }
 
-    .submit-lead-btn {
-      background: linear-gradient(135deg, #00f2fe 0%, #3b82f6 100%);
-      color: #03060d;
+    .submit-action-btn {
+      width: 100%;
+      background: var(--accent-primary);
       border: none;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      transition: all 0.25s ease;
-      box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+      gap: 6px;
+      transition: background var(--duration-micro) var(--ease-interactive);
     }
 
-    .submit-lead-btn:hover {
-      box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
-      transform: translateY(-2px);
+    .submit-action-btn:hover {
+      background: var(--accent-primary-hover);
     }
 
-    /* Client Projects (Deliverable Body Parts) */
-    .project-item {
-      background: var(--bg-glass-card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-      transition: all 0.2s ease;
+    /* Deliverable Project Items */
+    .project-card-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .project-item:hover {
-      border-color: var(--neon-emerald);
-      background: rgba(16, 25, 45, 0.8);
-    }
-
-    .project-item-top {
+    .project-item-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .project-slug {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--neon-emerald);
-    }
-
-    .project-port-badge {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      background: rgba(0, 242, 254, 0.1);
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      border-radius: 6px;
-    }
-
-    .project-meta {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-
-    .project-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .proj-btn {
-      flex: 1;
-      text-align: center;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-decoration: none;
-      border: 1px solid var(--border-subtle);
-      color: #fff;
-      background: rgba(255, 255, 255, 0.04);
-      transition: all 0.2s;
-    }
-
-    .proj-btn:hover {
-      border-color: var(--neon-cyan);
-      background: rgba(0, 242, 254, 0.15);
-    }
-
-    .proj-btn.live {
-      border-color: var(--neon-emerald);
-      color: var(--neon-emerald);
-      background: rgba(16, 185, 129, 0.1);
-    }
-
-    .proj-btn.live:hover {
-      background: rgba(16, 185, 129, 0.25);
-    }
-
-    /* Live Neural Stream Console */
-    .console-box {
-      background: #020408;
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 14px;
       font-family: var(--font-mono);
       font-size: 0.74rem;
-      max-height: 220px;
+    }
+
+    .project-slug-tag {
+      font-weight: 600;
+      color: var(--text-pure);
+    }
+
+    .project-port-pill {
+      font-size: 10px;
+      color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.1);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .project-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .project-act-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all var(--duration-micro) var(--ease-interactive);
+    }
+
+    .project-act-btn:hover {
+      border-color: var(--border-medium);
+      color: #fff;
+    }
+
+    .project-act-btn.live {
+      background: var(--accent-live-subtle);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    /* Live Terminal Console */
+    .terminal-console-box {
+      background: #050811;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      height: 180px;
       overflow-y: auto;
-      color: #38ef7d;
-      margin-top: 12px;
-      line-height: 1.6;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .console-entry {
-      margin-bottom: 4px;
-      word-break: break-all;
+    .terminal-entry {
+      line-height: 1.45;
     }
 
-    .console-time {
+    .terminal-time {
       color: var(--text-dim);
     }
 
-    .console-tag {
-      color: var(--neon-cyan);
+    .terminal-tag {
+      color: #a5b4fc;
+      font-weight: 600;
     }
 
-    /* Toast Notifications */
-    #toast-box {
+    /* Toast Notification Container */
+    #toast-shelf {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      z-index: 9999;
+      z-index: 999;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .toast {
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-neon);
-      border-radius: 12px;
-      padding: 14px 20px;
-      font-size: 0.85rem;
-      color: #fff;
+    .toast-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-medium);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-      animation: slideIn 0.3s ease;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: #fff;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      animation: toast-in 0.2s var(--ease-snappy);
     }
 
-    @keyframes slideIn {
-      from { transform: translateX(100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
+    @keyframes toast-in {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 1200px) {
+      .subagent-hud-grid { grid-template-columns: repeat(3, 1fr); }
+      .telemetry-strip { grid-template-columns: repeat(2, 1fr); }
+      .dashboard-split-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .subagent-hud-grid { grid-template-columns: 1fr; }
+      .telemetry-strip { grid-template-columns: 1fr; }
+      .container { padding: 14px 16px 40px; }
+      header.brain-nav { flex-direction: column; align-items: flex-start; gap: 14px; }
     }
   </style>
 </head>
 <body>
-  <canvas id="neural-canvas"></canvas>
-
   <div class="container">
-    <!-- Top Executive Nav -->
+    <!-- Top Executive Navigation Bar -->
     <header class="brain-nav">
       <div class="brand-identity">
-        <div class="brand-icon">🧠</div>
+        <div class="brand-logo-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
         <div class="brand-title">
-          <h1>HERMES BRAIN <span class="badge-core">JARVIS COCKPIT</span></h1>
-          <p>Autonomous AI Multi-Agent Operating System & Executive Nexus · Mohd Ashfaq</p>
+          <h1>FALTU CONTROL NEXUS <span class="badge-subtle">AUTONOMOUS</span></h1>
+          <p>Autonomous AI Multi-Agent Engineering & Operations Engine · Executive Console</p>
         </div>
       </div>
 
-      <div class="quick-links">
-        <button class="voice-toggle-btn active" id="voice-toggle-btn" onclick="toggleVoiceAudio()">
-          <span id="voice-btn-icon">🔊</span> JARVIS Voice: <span id="voice-status-text">ON</span>
+      <div class="nav-actions">
+        <button class="voice-btn active" id="voice-toggle-btn" onclick="toggleVoiceAudio()">
+          <span id="voice-btn-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          </span>
+          Voice: <span id="voice-status-text">ON</span>
         </button>
-        <a href="/" class="nav-btn primary">
-          <span>📱</span> Client Pitch
+        <a href="orbital_3d_graph.html" class="nav-link-btn primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          3D Swarm
         </a>
-        <a href="/search" class="nav-btn">
-          <span>🔎</span> Meta Search
+        <a href="/" class="nav-link-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          Pitch Portal
         </a>
-        <a href="/docs" target="_blank" class="nav-btn">
-          <span>📖</span> API Docs
+        <a href="/command_center.html" class="nav-link-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Operations
+        </a>
+        <a href="/docs" target="_blank" class="nav-link-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          API Docs
         </a>
       </div>
     </header>
 
-    <!-- Telemetry Strip -->
+    <!-- Telemetry Metric Strip -->
     <section class="telemetry-strip">
-      <div class="kpi-card" style="--accent: var(--neon-cyan)">
-        <div class="kpi-label">
-          <span>PRIMARY COMPUTE TIER</span>
-          <span>⚡</span>
+      <div class="kpi-metric-card">
+        <div class="kpi-header">
+          <span>Primary Compute Tier</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
         </div>
         <div class="kpi-value" id="kpi-llm-tier">Tier 1</div>
-        <div class="kpi-sub" id="kpi-llm-label">Ollama qwen3:4b (RTX 3050 GPU)</div>
+        <div class="kpi-subtext" id="kpi-llm-label">Ollama qwen3:4b (RTX 3050 GPU)</div>
       </div>
 
-      <div class="kpi-card" style="--accent: var(--neon-emerald)">
-        <div class="kpi-label">
-          <span>SUB-AGENT SQUAD HEALTH</span>
-          <span>❤️</span>
+      <div class="kpi-metric-card">
+        <div class="kpi-header">
+          <span>Agent Cluster Health</span>
+          <span class="status-dot-pulse"></span>
         </div>
         <div class="kpi-value" id="kpi-health-pct">100%</div>
-        <div class="kpi-sub" id="kpi-agents-count">6 Concurrent Core Agents</div>
+        <div class="kpi-subtext" id="kpi-agents-count">6 Core Specialists Synchronized</div>
       </div>
 
-      <div class="kpi-card" style="--accent: var(--neon-purple)">
-        <div class="kpi-label">
-          <span>CLIENT DELIVERABLES</span>
-          <span>📦</span>
+      <div class="kpi-metric-card">
+        <div class="kpi-header">
+          <span>Verified Packages</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
         </div>
         <div class="kpi-value" id="kpi-projects-count">0</div>
-        <div class="kpi-sub">Verified Standalone Codebases</div>
+        <div class="kpi-subtext">Standalone Invariant-Tested Codebases</div>
       </div>
 
-      <div class="kpi-card" style="--accent: var(--neon-amber)">
-        <div class="kpi-label">
-          <span>SYSTEM RUNTIME UPTIME</span>
-          <span>⏱️</span>
+      <div class="kpi-metric-card">
+        <div class="kpi-header">
+          <span>System Uptime</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
         </div>
         <div class="kpi-value" id="kpi-uptime">Online</div>
-        <div class="kpi-sub" id="kpi-platform">Windows NSSM / Python 3.12</div>
+        <div class="kpi-subtext" id="kpi-platform">Windows Service / Python 3.11</div>
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════════════
-         JARVIS / FRIDAY HOLOGRAPHIC EXECUTIVE COCKPIT
-         ═══════════════════════════════════════════════════════════════════════ -->
-    <section class="jarvis-cockpit">
-      <div class="jarvis-header-row">
-        <div class="arc-reactor-wrap">
-          <div class="arc-reactor">
-            <div class="arc-ring-outer"></div>
-            <div class="arc-core-dot"></div>
-          </div>
-          <div class="arc-title">
-            <h2>JARVIS AUTONOMOUS MULTI-AGENT CORE</h2>
-            <p id="jarvis-status-line">⚡ ALL 6 SUB-AGENTS SYNCHRONIZED AND STANDING BY</p>
+    <!-- Executive Command Terminal (Hero Bento Box) -->
+    <section class="command-console-card">
+      <div class="console-header-row">
+        <div class="console-title-wrap">
+          <div class="console-indicator"></div>
+          <div>
+            <h2>EXECUTIVE DISPATCH & COMMAND TERMINAL</h2>
+            <p class="console-status-line" id="jarvis-status-line">FALTU COMMAND ENGINE READY · READ-ONLY SAFEGUARDS ACTIVE</p>
           </div>
         </div>
-        <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);" id="jarvis-clock">
-          SYSTEM CLOCK: ACTIVE
+        <div class="console-clock" id="jarvis-clock">SYSTEM CLOCK: 00:00:00 UTC+05:30</div>
+      </div>
+
+      <!-- Command Input -->
+      <form class="command-input-container" onsubmit="handleJarvisCommand(event)">
+        <span class="input-leading-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+        </span>
+        <input 
+          type="text" 
+          class="command-input-field" 
+          id="jarvis-command-input" 
+          placeholder="Issue directive to FALTU (e.g. 'audit lead pipeline', 'summarize project deliverables', 'check system VRAM')..."
+          autocomplete="off"
+        >
+        <div class="input-actions-wrap">
+          <button type="button" class="mic-input-btn" id="voice-input-btn" onclick="toggleVoiceInput()" title="Voice Dictation">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+          </button>
+          <button type="submit" class="dispatch-submit-btn" id="jarvis-dispatch-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            Execute
+          </button>
+        </div>
+      </form>
+
+      <!-- Fast Presets / Trigger Protocols -->
+      <div class="fast-triggers-row">
+        <span class="fast-triggers-label">Fast Directives:</span>
+        <button type="button" class="trigger-pill-btn" onclick="triggerProtocol('alpha_sweep')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          Lead Pipeline Triage
+        </button>
+        <button type="button" class="trigger-pill-btn" onclick="triggerProtocol('deal_strike')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          Commercial Pricing Review
+        </button>
+        <button type="button" class="trigger-pill-btn" onclick="triggerProtocol('sentry_diagnostics')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+          Hardware & Process Diagnostics
+        </button>
+      </div>
+
+      <!-- 6 HUD Agent Telemetry Cards -->
+      <div class="subagent-hud-grid">
+        <div class="hud-agent-card">
+          <div class="hud-agent-header">
+            <span class="hud-agent-name">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              Market Scout
+            </span>
+            <span class="hud-status-badge">Ready</span>
+          </div>
+          <p class="hud-agent-desc" id="desc-market_scout">Scans job boards, freelance rates, and market benchmarks in real time.</p>
+        </div>
+
+        <div class="hud-agent-card">
+          <div class="hud-agent-header">
+            <span class="hud-agent-name">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              Client Liaison
+            </span>
+            <span class="hud-status-badge">Ready</span>
+          </div>
+          <p class="hud-agent-desc" id="desc-client_liaison">Audits WhatsApp & Telegram channels, drafts client proposals.</p>
+        </div>
+
+        <div class="hud-agent-card">
+          <div class="hud-agent-header">
+            <span class="hud-agent-name">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              Hardware Sentry
+            </span>
+            <span class="hud-status-badge">Ready</span>
+          </div>
+          <p class="hud-agent-desc" id="desc-hardware_sentry">Live RTX 3050 VRAM watchdog, disk storage, and process health.</p>
+        </div>
+
+        <div class="hud-agent-card">
+          <div class="hud-agent-header">
+            <span class="hud-agent-name">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              Finance CFO
+            </span>
+            <span class="hud-status-badge">Ready</span>
+          </div>
+          <p class="hud-agent-desc" id="desc-finance_cfo">Audits milestone receivables, calculates revenue, generates invoices.</p>
+        </div>
+
+        <div class="hud-agent-card">
+          <div class="hud-agent-header">
+            <span class="hud-agent-name">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              Code Engineer
+            </span>
+            <span class="hud-status-badge">Ready</span>
+          </div>
+          <p class="hud-agent-desc" id="desc-code_engineer">Scaffolds apps, executes 13-point security gates, verifies builds.</p>
+        </div>
+
+        <div class="hud-agent-card">
+          <div class="hud-agent-header">
+            <span class="hud-agent-name">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              Task Spawner
+            </span>
+            <span class="hud-status-badge">Ready</span>
+          </div>
+          <p class="hud-agent-desc" id="desc-executive_scheduler">Coordinates scheduled background cron jobs and subagent threads.</p>
         </div>
       </div>
 
-      <!-- Natural Language Command Input -->
-      <div class="command-bar-wrap">
-        <form class="command-form" onsubmit="handleJarvisCommand(event)">
-          <input 
-            type="text" 
-            class="command-input" 
-            id="jarvis-command-input" 
-            placeholder="Command Hermes (e.g. 'Scout high-paying freelance leads, check GPU VRAM, audit pending invoices, and draft client follow-ups')..."
-            autocomplete="off"
-          >
-          <button type="button" class="voice-mic-btn" id="voice-mic-btn" title="Click to speak command" onclick="toggleSpeechRecognition()">
-            🎙️
-          </button>
-          <button type="submit" class="dispatch-btn" id="jarvis-dispatch-btn">
-            <span>⚡</span> DISPATCH SUB-AGENTS
-          </button>
-        </form>
-
-        <!-- 1-Tap Protocol Pills -->
-        <div class="protocol-pills">
-          <span class="protocol-label">EXEC PROTOCOLS:</span>
-          <button class="protocol-pill hot" onclick="triggerProtocol('alpha_sweep')">
-            <span>⚡ Protocol Alpha</span> (Full 360° Freelance Sweep)
-          </button>
-          <button class="protocol-pill" onclick="triggerProtocol('deal_strike')">
-            <span>🎯 Protocol Beta</span> (Client Deal Strike & Pricing)
-          </button>
-          <button class="protocol-pill" onclick="triggerProtocol('sentry_diagnostics')">
-            <span>🛡️ Protocol Gamma</span> (Deep Hardware & Security Diagnostics)
-          </button>
+      <!-- Executive Output Synthesis -->
+      <div class="executive-output-panel" id="jarvis-briefing-panel">
+        <div class="output-panel-header">
+          <span class="output-panel-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Executive Synthesis Briefing
+          </span>
+          <button type="button" class="pulse-test-btn" onclick="replayLastVoice()">Replay Audio</button>
         </div>
-      </div>
-
-      <!-- Live Concurrent Sub-Agents Execution Matrix -->
-      <div class="concurrent-grid">
-        <!-- 1. Market Scout -->
-        <div class="subagent-hud-card" id="hud-market_scout">
-          <div class="hud-top">
-            <div class="hud-title-wrap">
-              <span class="hud-emoji">🌐</span>
-              <span class="hud-name">Market Scout</span>
-            </div>
-            <span class="hud-status" id="status-market_scout">READY</span>
-          </div>
-          <div class="hud-progress-bar"><div class="hud-progress-fill" id="prog-market_scout" style="width: 100%;"></div></div>
-          <div class="hud-body-text" id="desc-market_scout">
-            Scans job boards, meta-searches web intelligence & tracks freelance rates in real-time.
-          </div>
-        </div>
-
-        <!-- 2. Client Liaison -->
-        <div class="subagent-hud-card" id="hud-client_liaison">
-          <div class="hud-top">
-            <div class="hud-title-wrap">
-              <span class="hud-emoji">💬</span>
-              <span class="hud-name">Client Liaison</span>
-            </div>
-            <span class="hud-status" id="status-client_liaison">READY</span>
-          </div>
-          <div class="hud-progress-bar"><div class="hud-progress-fill" id="prog-client_liaison" style="width: 100%;"></div></div>
-          <div class="hud-body-text" id="desc-client_liaison">
-            Audits WhatsApp & Telegram inquiries, drafts client proposals & negotiations.
-          </div>
-        </div>
-
-        <!-- 3. Hardware Sentry -->
-        <div class="subagent-hud-card" id="hud-hardware_sentry">
-          <div class="hud-top">
-            <div class="hud-title-wrap">
-              <span class="hud-emoji">🛡️</span>
-              <span class="hud-name">Hardware Sentry</span>
-            </div>
-            <span class="hud-status" id="status-hardware_sentry">READY</span>
-          </div>
-          <div class="hud-progress-bar"><div class="hud-progress-fill" id="prog-hardware_sentry" style="width: 100%;"></div></div>
-          <div class="hud-body-text" id="desc-hardware_sentry">
-            Live RTX 3050 GPU VRAM, temperature, disk storage & daemon process watchdog.
-          </div>
-        </div>
-
-        <!-- 4. Finance CFO -->
-        <div class="subagent-hud-card" id="hud-finance_cfo">
-          <div class="hud-top">
-            <div class="hud-title-wrap">
-              <span class="hud-emoji">💰</span>
-              <span class="hud-name">Finance CFO</span>
-            </div>
-            <span class="hud-status" id="status-finance_cfo">READY</span>
-          </div>
-          <div class="hud-progress-bar"><div class="hud-progress-fill" id="prog-finance_cfo" style="width: 100%;"></div></div>
-          <div class="hud-body-text" id="desc-finance_cfo">
-            Audits milestone receivables, calculates revenue & generates ReportLab PDF invoices.
-          </div>
-        </div>
-
-        <!-- 5. Code Engineer -->
-        <div class="subagent-hud-card" id="hud-code_engineer">
-          <div class="hud-top">
-            <div class="hud-title-wrap">
-              <span class="hud-emoji">💻</span>
-              <span class="hud-name">Code Engineer</span>
-            </div>
-            <span class="hud-status" id="status-code_engineer">READY</span>
-          </div>
-          <div class="hud-progress-bar"><div class="hud-progress-fill" id="prog-code_engineer" style="width: 100%;"></div></div>
-          <div class="hud-body-text" id="desc-code_engineer">
-            Scaffolds FastAPI apps, executes 13-point security gates & compiles deliverables.
-          </div>
-        </div>
-
-        <!-- 6. Executive Scheduler -->
-        <div class="subagent-hud-card" id="hud-executive_scheduler">
-          <div class="hud-top">
-            <div class="hud-title-wrap">
-              <span class="hud-emoji">⏰</span>
-              <span class="hud-name">Executive Scheduler</span>
-            </div>
-            <span class="hud-status" id="status-executive_scheduler">READY</span>
-          </div>
-          <div class="hud-progress-bar"><div class="hud-progress-fill" id="prog-executive_scheduler" style="width: 100%;"></div></div>
-          <div class="hud-body-text" id="desc-executive_scheduler">
-            Prioritizes daily agenda, manages client deadlines & retains contextual memory.
-          </div>
-        </div>
-      </div>
-
-      <!-- JARVIS Executive Briefing Output Panel -->
-      <div class="jarvis-briefing-panel" id="jarvis-briefing-panel">
-        <div class="briefing-top">
-          <div class="briefing-title">
-            <span>🎙️</span>
-            <span>JARVIS EXECUTIVE SYNTHESIS REPORT</span>
-          </div>
-          <button class="briefing-voice-replay" onclick="replayLastVoice()">
-            <span>🔊</span> Replay Voice
-          </button>
-        </div>
-        <div class="briefing-content" id="jarvis-briefing-content"></div>
+        <div class="output-text-content" id="jarvis-briefing-content"></div>
       </div>
     </section>
 
-    <!-- Main Dashboard Grid -->
-    <div class="dashboard-grid">
-      <!-- Left: Sub-Agents Anatomy Tiers -->
-      <section class="anatomy-section">
-        <div class="section-header">
-          <div class="section-title">
-            <span>🧬</span> Sub-Agent Anatomy Registry
+    <!-- Main Dashboard Split (65% Anatomy / 35% Ingress & Deliverables) -->
+    <div class="dashboard-split-grid">
+      <!-- Left Column: Sub-Agent Cluster Anatomy -->
+      <section class="panel-section-card">
+        <div class="section-head">
+          <div class="section-head-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+            Specialist Cluster Registry
           </div>
-          <span style="font-size: 0.8rem; color: var(--text-dim);" id="last-synced-time">Syncing...</span>
+          <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim);" id="last-synced-time">Syncing...</span>
         </div>
 
-        <div class="anatomy-tiers" id="tiers-container">
-          <div style="text-align: center; padding: 40px; color: var(--text-dim);">
-            Loading neural pathways...
+        <div id="tiers-container">
+          <div style="text-align: center; padding: 40px; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.8rem;">
+            Loading agent cluster topology...
           </div>
         </div>
       </section>
 
-      <!-- Right Column: Fast Freelance Intake & Body Parts Projects -->
-      <aside class="sidebar-panel">
-        <!-- Fast Intake Studio -->
-        <div class="panel-box">
-          <div class="section-title" style="font-size: 1.05rem;">
-            <span>⚡</span> Freelance Lead Intake Studio
+      <!-- Right Column: Lead Ingress + Deliverables + Event Feed -->
+      <aside class="sidebar-stack">
+        <!-- Direct Lead Intake Studio -->
+        <div class="panel-section-card" style="margin-bottom: 0;">
+          <div class="section-head">
+            <div class="section-head-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+              Direct Lead Intake
+            </div>
           </div>
-          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
-            Inbound client inquiry directly routed to Hermes Brain.
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px;">
+            Submit client requirements directly to the autonomous qualification engine.
           </p>
 
-          <form class="intake-form" id="intake-form" onsubmit="handleLeadSubmit(event)">
-            <div class="form-group">
+          <form id="intake-form" onsubmit="handleLeadSubmit(event)">
+            <div class="form-group-item">
               <label>Client Name / Organization</label>
-              <input type="text" class="form-input" id="lead-name" placeholder="e.g. Hyderabad Global Academy" required>
+              <input type="text" class="form-text-input" id="lead-name" placeholder="e.g. Apex Global Logistics" required>
             </div>
-            <div class="form-group">
+            <div class="form-group-item">
               <label>Channel / Contact (WhatsApp / Phone)</label>
-              <input type="text" class="form-input" id="lead-contact" placeholder="+91 98765 43210" required>
+              <input type="text" class="form-text-input" id="lead-contact" placeholder="+91 98765 43210" required>
             </div>
-            <div class="form-group">
-              <label>Project Scope / Software Requirements</label>
-              <textarea class="form-textarea" id="lead-message" placeholder="Need a school timetable scheduling engine with conflict detection, teacher load allocation, and PDF export..." required></textarea>
+            <div class="form-group-item">
+              <label>Software Scope & Requirements</label>
+              <textarea class="form-textarea-input" id="lead-message" placeholder="Autonomous inventory management API with barcode scanner..." required></textarea>
             </div>
-            <button type="submit" class="submit-lead-btn" id="submit-btn">
-              <span>🚀</span> Dispatch to Hermes Brain
+            <button type="submit" class="submit-action-btn" id="submit-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              Dispatch to Qualification Pipeline
             </button>
           </form>
         </div>
 
-        <!-- Standalone Client Projects (Body Parts) -->
-        <div class="panel-box">
-          <div class="section-title" style="font-size: 1.05rem; justify-content: space-between;">
-            <span>📦 Client Body Deliverables</span>
-            <span class="badge-core" id="badge-active-projects">0 Active</span>
+        <!-- Compiled Standalone Deliverables -->
+        <div class="panel-section-card" style="margin-bottom: 0;">
+          <div class="section-head">
+            <div class="section-head-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              Compiled Deliverables
+            </div>
+            <span class="badge-subtle" id="badge-active-projects">0 Verified</span>
           </div>
-          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; margin-bottom: 14px;">
-            Autonomous applications generated in <code>projects/</code>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px;">
+            Autonomous projects generated in <code>projects/</code> passing 13 verification gates.
           </p>
 
           <div id="projects-container">
-            <div style="font-size: 0.8rem; color: var(--text-dim); text-align: center; padding: 20px;">
+            <div style="font-size: 0.78rem; color: var(--text-dim); text-align: center; padding: 20px; font-family: var(--font-mono);">
               Scanning projects directory...
             </div>
           </div>
         </div>
 
-        <!-- Live Neural Stream Console -->
-        <div class="panel-box">
-          <div class="section-title" style="font-size: 1.05rem; justify-content: space-between;">
-            <span>📡 Neural Telemetry Stream</span>
-            <span style="font-size: 0.7rem; color: #10b981;">LIVE WS</span>
+        <!-- Real-Time Event Stream Log -->
+        <div class="panel-section-card" style="margin-bottom: 0;">
+          <div class="section-head">
+            <div class="section-head-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              Real-Time Event Stream
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent-live);">LIVE WS</span>
           </div>
-          <div class="console-box" id="neural-console">
-            <div class="console-entry"><span class="console-time">[00:00:00]</span> <span class="console-tag">[BRAIN]</span> Hermes Brain Hub initialized.</div>
-            <div class="console-entry"><span class="console-time">[00:00:00]</span> <span class="console-tag">[JARVIS]</span> Multi-agent concurrent dispatch core online.</div>
+          <div class="terminal-console-box" id="neural-console">
+            <div class="terminal-entry"><span class="terminal-time">[00:00:00]</span> <span class="terminal-tag">[SYSTEM]</span> FALTU Operations Nexus online.</div>
+            <div class="terminal-entry"><span class="terminal-time">[00:00:00]</span> <span class="terminal-tag">[CLUSTER]</span> 31 Dot Specialist Swarm registered.</div>
           </div>
         </div>
       </aside>
     </div>
   </div>
 
-  <div id="toast-box"></div>
+  <!-- Toast Notification Container -->
+  <div id="toast-shelf"></div>
 
   <script>
-    // ── Neural Background Canvas Animation ─────────────────────────────────────
-    const canvas = document.getElementById('neural-canvas');
-    const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
-
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    });
-
-    const nodes = [];
-    for (let i = 0; i < 40; i++) {
-      nodes.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        radius: Math.random() * 2 + 1,
-      });
-    }
-
-    function animateNeural() {
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = '#00f2fe';
-      ctx.strokeStyle = 'rgba(0, 242, 254, 0.08)';
-
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > width) n.vx *= -1;
-        if (n.y < 0 || n.y > height) n.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const n2 = nodes[j];
-          const dist = Math.hypot(n.x - n2.x, n.y - n2.y);
-          if (dist < 140) {
-            ctx.lineWidth = 1 - dist / 140;
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(n2.x, n2.y);
-            ctx.stroke();
-          }
-        }
+    let faltuAdminKey = sessionStorage.getItem('faltu_api_key') || '';
+    function faltuAuthHeaders(extra = {}) {
+      if (!faltuAdminKey) {
+        faltuAdminKey = '';
+        sessionStorage.setItem('faltu_api_key', faltuAdminKey);
       }
-      requestAnimationFrame(animateNeural);
+      return { ...extra, 'X-Api-Key': faltuAdminKey };
     }
-    animateNeural();
 
-    // ── JARVIS Clock ──────────────────────────────────────────────────────────
+    // ── System Clock ──────────────────────────────────────────────────────────
     function updateClock() {
       const now = new Date();
       document.getElementById('jarvis-clock').textContent = `SYSTEM CLOCK: ${now.toLocaleTimeString()} UTC+05:30`;
@@ -1426,7 +1220,7 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    // ── Voice Synthesis (Text-to-Speech) ──────────────────────────────────────
+    // ── Voice Audio Synthesis ─────────────────────────────────────────────────
     let voiceEnabled = true;
     let lastVoiceScript = "";
 
@@ -1434,23 +1228,20 @@
       voiceEnabled = !voiceEnabled;
       const btn = document.getElementById('voice-toggle-btn');
       const text = document.getElementById('voice-status-text');
-      const icon = document.getElementById('voice-btn-icon');
       if (voiceEnabled) {
         btn.classList.add('active');
         text.textContent = 'ON';
-        icon.textContent = '🔊';
-        speakJarvis("JARVIS voice synthesis online, Ashfaq. Ready for your command.");
+        speakFaltu("Voice synthesis online, Ashfaq. Ready for your command.");
       } else {
         btn.classList.remove('active');
-        text.textContent = 'MUTED';
-        icon.textContent = '🔇';
+        text.textContent = 'OFF';
         if (window.speechSynthesis) window.speechSynthesis.cancel();
       }
     }
 
-    function speakJarvis(text) {
+    function speakFaltu(text) {
       if (!voiceEnabled || !window.speechSynthesis) return;
-      window.speechSynthesis.cancel(); // stop current utterance
+      window.speechSynthesis.cancel();
       lastVoiceScript = text;
 
       const utterance = new SpeechSynthesisUtterance(text);
@@ -1458,23 +1249,24 @@
       utterance.pitch = 0.95;
 
       const voices = window.speechSynthesis.getVoices();
-      // Try finding English male or British voice for JARVIS feel
-      const jarvisVoice = voices.find(v => v.name.includes('Male') || v.name.includes('George') || v.name.includes('David') || v.lang === 'en-GB' || v.lang === 'en-US');
-      if (jarvisVoice) utterance.voice = jarvisVoice;
+      const faltuVoice = voices.find(v => v.name.includes('Male') || v.name.includes('George') || v.name.includes('David') || v.lang === 'en-GB' || v.lang === 'en-US');
+      if (faltuVoice) utterance.voice = faltuVoice;
 
       window.speechSynthesis.speak(utterance);
     }
 
     function replayLastVoice() {
-      if (lastVoiceScript) speakJarvis(lastVoiceScript);
+      if (lastVoiceScript) speakFaltu(lastVoiceScript);
     }
 
     // ── Speech Recognition (Voice Input) ──────────────────────────────────────
     let recognition = null;
     let isListening = false;
 
-    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    function initSpeechRecognition() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return;
+
       recognition = new SpeechRecognition();
       recognition.continuous = false;
       recognition.interimResults = false;
@@ -1482,32 +1274,35 @@
 
       recognition.onstart = () => {
         isListening = true;
-        document.getElementById('voice-mic-btn').classList.add('listening');
-        showToast('Listening... Speak your command to JARVIS', 'info');
+        const btn = document.getElementById('voice-input-btn');
+        btn.classList.add('listening');
+        showToast('Listening for voice directive...', 'info');
       };
 
       recognition.onresult = (event) => {
         const transcript = event.results[0][0].transcript;
         document.getElementById('jarvis-command-input').value = transcript;
-        showToast(`Heard: "${transcript}"`, 'success');
-        dispatchJarvisCommand(transcript);
+        dispatchCommand(transcript);
       };
 
       recognition.onerror = () => {
         isListening = false;
-        document.getElementById('voice-mic-btn').classList.remove('listening');
+        document.getElementById('voice-input-btn').classList.remove('listening');
       };
 
       recognition.onend = () => {
         isListening = false;
-        document.getElementById('voice-mic-btn').classList.remove('listening');
+        document.getElementById('voice-input-btn').classList.remove('listening');
       };
     }
 
-    function toggleSpeechRecognition() {
+    function toggleVoiceInput() {
       if (!recognition) {
-        showToast('Speech recognition not supported in this browser. Please type command.', 'error');
-        return;
+        initSpeechRecognition();
+        if (!recognition) {
+          showToast('Speech recognition not supported in this browser.', 'error');
+          return;
+        }
       }
       if (isListening) {
         recognition.stop();
@@ -1516,54 +1311,37 @@
       }
     }
 
-    // ── JARVIS Concurrent Multi-Agent Execution ───────────────────────────────
-    const agentIds = ['market_scout', 'client_liaison', 'hardware_sentry', 'finance_cfo', 'code_engineer', 'executive_scheduler'];
-
+    // ── Command Dispatch Execution ────────────────────────────────────────────
     function setSubagentsWorkingState(isWorking) {
       document.getElementById('jarvis-status-line').textContent = isWorking 
-        ? "⚡ CONCURRENT WORKSTREAMS EXECUTING SIMULTANEOUSLY..." 
-        : "⚡ ALL 6 SUB-AGENTS SYNCHRONIZED AND STANDING BY";
-
-      agentIds.forEach(id => {
-        const statusEl = document.getElementById(`status-${id}`);
-        const cardEl = document.getElementById(`hud-${id}`);
-        const progEl = document.getElementById(`prog-${id}`);
-
-        if (isWorking) {
-          statusEl.textContent = "WORKING";
-          statusEl.className = "hud-status working";
-          cardEl.classList.add('active-work');
-          progEl.style.width = '45%';
-        } else {
-          statusEl.textContent = "COMPLETED";
-          statusEl.className = "hud-status";
-          cardEl.classList.remove('active-work');
-          progEl.style.width = '100%';
-        }
-      });
+        ? "EXECUTING DECOMPOSED WORKSTREAMS..." 
+        : "FALTU COMMAND ENGINE READY · READ-ONLY SAFEGUARDS ACTIVE";
     }
 
-    async function dispatchJarvisCommand(cmd) {
+    async function dispatchCommand(cmd) {
       if (!cmd.trim()) return;
 
       const btn = document.getElementById('jarvis-dispatch-btn');
       btn.disabled = true;
-      btn.innerHTML = `<span>⏳</span> EXECUTING CONCURRENT SQUAD...`;
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> Processing...`;
 
       setSubagentsWorkingState(true);
-      logConsole('JARVIS', `Decomposing instruction: "${cmd}" into parallel workstreams.`);
+      logConsole('DISPATCH', `Analyzing directive: "${cmd}"`);
 
       try {
-        const res = await fetch('/api/jarvis/command', {
+        const res = await fetch('/api/faltu/command', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: faltuAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({ command: cmd })
         });
 
-        if (!res.ok) throw new Error('JARVIS execution failure');
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.detail || `Server returned HTTP ${res.status}`);
+        }
         const data = await res.json();
 
-        // Update Sub-Agent HUD Cards with live results
+        // Update Sub-Agent HUD Cards
         if (data.subagents) {
           if (data.subagents.market_scout) {
             document.getElementById('desc-market_scout').textContent = data.subagents.market_scout.summary || "Market rates checked.";
@@ -1595,20 +1373,19 @@
         panel.style.display = 'block';
         document.getElementById('jarvis-briefing-content').textContent = data.executive_briefing;
 
-        // Voice Readout
         if (data.voice_script) {
-          speakJarvis(data.voice_script);
+          speakFaltu(data.voice_script);
         }
 
-        showToast(`All 6 Sub-Agents completed in ${data.total_elapsed_seconds}s!`, 'success');
-        logConsole('JARVIS', `Completed parallel execution in ${data.total_elapsed_seconds}s.`);
+        showToast(`Directive completed in ${data.total_elapsed_seconds}s.`, 'success');
+        logConsole('SYNTHESIS', `Completed in ${data.total_elapsed_seconds}s.`);
       } catch (err) {
         showToast(`Command error: ${err.message}`, 'error');
-        logConsole('ERROR', `JARVIS command error: ${err.message}`);
+        logConsole('ERROR', `Execution failure: ${err.message}`);
       } finally {
         setSubagentsWorkingState(false);
         btn.disabled = false;
-        btn.innerHTML = `<span>⚡</span> DISPATCH SUB-AGENTS`;
+        btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg> Execute`;
         refreshAgentStatus();
         loadProjects();
       }
@@ -1619,51 +1396,33 @@
       const input = document.getElementById('jarvis-command-input');
       const cmd = input.value.trim();
       if (cmd) {
-        dispatchJarvisCommand(cmd);
+        dispatchCommand(cmd);
       }
     }
 
     async function triggerProtocol(protocolName) {
-      const names = {
-        'alpha_sweep': 'Protocol Alpha (Full 360° Freelance Sweep)',
-        'deal_strike': 'Protocol Beta (Client Deal Strike & Pricing)',
-        'sentry_diagnostics': 'Protocol Gamma (Deep Diagnostics)'
+      const prompts = {
+        'alpha_sweep': 'Review recent leads and summarize the strongest opportunities using available read-only tools. Do not send messages or modify records.',
+        'deal_strike': 'Review pending sales opportunities and provide pricing and follow-up recommendations. Do not create invoices or contact clients.',
+        'sentry_diagnostics': 'Review available system health and telemetry and summarize any operational concerns. Do not change system settings.'
       };
-      showToast(`Initiating ${names[protocolName] || protocolName}...`, 'info');
-      setSubagentsWorkingState(true);
-
-      try {
-        const res = await fetch(`/api/jarvis/protocol/${protocolName}`, { method: 'POST' });
-        if (!res.ok) throw new Error('Protocol execution failure');
-        const data = await res.json();
-
-        // Update Briefing
-        const panel = document.getElementById('jarvis-briefing-panel');
-        panel.style.display = 'block';
-        document.getElementById('jarvis-briefing-content').textContent = data.executive_briefing;
-
-        if (data.voice_script) speakJarvis(data.voice_script);
-        showToast(`${names[protocolName]} completed successfully!`, 'success');
-      } catch (err) {
-        showToast(`Protocol error: ${err.message}`, 'error');
-      } finally {
-        setSubagentsWorkingState(false);
-        refreshAgentStatus();
-        loadProjects();
-      }
+      const prompt = prompts[protocolName];
+      if (!prompt) return;
+      document.getElementById('jarvis-command-input').value = prompt;
+      await dispatchCommand(prompt);
     }
 
     // ── Toast Helper ──────────────────────────────────────────────────────────
     function showToast(message, type = 'info') {
-      const box = document.getElementById('toast-box');
+      const shelf = document.getElementById('toast-shelf');
       const toast = document.createElement('div');
-      toast.className = 'toast';
-      toast.innerHTML = `<span>${type === 'success' ? '✅' : type === 'error' ? '❌' : '⚡'}</span> <span>${message}</span>`;
-      box.appendChild(toast);
+      toast.className = 'toast-pill';
+      toast.textContent = message;
+      shelf.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';
-        toast.style.transform = 'translateX(100%)';
-        setTimeout(() => toast.remove(), 300);
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 250);
       }, 3500);
     }
 
@@ -1671,8 +1430,8 @@
       const consoleBox = document.getElementById('neural-console');
       const now = new Date().toTimeString().split(' ')[0];
       const entry = document.createElement('div');
-      entry.className = 'console-entry';
-      entry.innerHTML = `<span class="console-time">[${now}]</span> <span class="console-tag">[${tag}]</span> ${message}`;
+      entry.className = 'terminal-entry';
+      entry.innerHTML = `<span class="terminal-time">[${now}]</span> <span class="terminal-tag">[${tag}]</span> ${message}`;
       consoleBox.appendChild(entry);
       consoleBox.scrollTop = consoleBox.scrollHeight;
     }
@@ -1680,15 +1439,14 @@
     // ── API Fetchers ──────────────────────────────────────────────────────────
     async function refreshAgentStatus() {
       try {
-        const res = await fetch('/api/agents/status');
+        const res = await fetch('/api/agents/status', { headers: faltuAuthHeaders() });
         if (!res.ok) throw new Error('Status endpoint unavailable');
         const data = await res.json();
 
-        // Update KPIs
         document.getElementById('kpi-llm-tier').textContent = `Tier ${data.llm_tier.tier}`;
         document.getElementById('kpi-llm-label').textContent = data.llm_tier.label;
         document.getElementById('kpi-health-pct').textContent = `${data.summary.health_pct}%`;
-        document.getElementById('kpi-agents-count').textContent = `${data.summary.total} Sub-Agents Registered`;
+        document.getElementById('kpi-agents-count').textContent = `${data.summary.total} Specialists Registered`;
         document.getElementById('kpi-uptime').textContent = data.uptime;
         document.getElementById('kpi-platform').textContent = `${data.platform} Core`;
         document.getElementById('last-synced-time').textContent = `Synced: ${new Date().toLocaleTimeString()}`;
@@ -1703,45 +1461,26 @@
       const container = document.getElementById('tiers-container');
       container.innerHTML = '';
 
-      const tierIcons = {
-        "Brain Stem": "🧠",
-        "Hands": "✋",
-        "Eyes & Ears": "👁️",
-        "Heart": "🫀",
-        "Legs": "🦿",
-        "Nervous System": "⚡"
-      };
-
       for (const [tierName, agents] of Object.entries(tiers)) {
         const group = document.createElement('div');
         group.className = 'tier-group';
 
-        const icon = tierIcons[tierName] || "⚙️";
         group.innerHTML = `
-          <div class="tier-header">
-            <div class="tier-label">
-              <span>${icon}</span>
-              <span>${tierName}</span>
-            </div>
-            <span class="tier-badge">${agents.length} Organs</span>
+          <div class="tier-header-bar">
+            <span class="tier-name">${tierName}</span>
+            <span class="badge-subtle">${agents.length} Nodes</span>
           </div>
-          <div class="agent-cards-grid">
+          <div class="agent-cards-row">
             ${agents.map(a => `
-              <div class="agent-card" id="card-${a.id}">
-                <div class="agent-top">
-                  <div class="agent-name-wrap">
-                    <span class="agent-emoji">${a.emoji}</span>
-                    <span class="agent-name">${a.name}</span>
-                  </div>
-                  <span class="status-pill ${a.status}">
-                    <span class="status-dot ${a.status === 'running' ? 'pulse' : ''}"></span>
-                    ${a.status}
-                  </span>
+              <div class="agent-item-card" id="card-${a.id}">
+                <div class="agent-item-top">
+                  <span class="agent-label">${a.name}</span>
+                  <span class="hud-status-badge">${a.status}</span>
                 </div>
-                <div class="agent-desc">${a.description}</div>
-                <div class="agent-footer">
-                  <span>Runs: ${a.runs_total || 0}</span>
-                  <button class="agent-ping-btn" onclick="pingAgent('${a.id}')">Pulse Test</button>
+                <div class="agent-item-desc">${a.description}</div>
+                <div class="agent-item-footer">
+                  <span>Invocations: ${a.runs_total || 0}</span>
+                  <button class="pulse-test-btn" onclick="pingAgent('${a.id}')">Pulse</button>
                 </div>
               </div>
             `).join('')}
@@ -1754,75 +1493,72 @@
     function renderFallbackTiers() {
       const container = document.getElementById('tiers-container');
       container.innerHTML = `
-        <div style="text-align: center; padding: 30px; color: var(--neon-amber);">
-          ⚠️ Sub-Agent Registry syncing with local server on Port 8000...
+        <div style="text-align: center; padding: 24px; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.8rem;">
+          Connecting to specialist dot cluster on port 8000...
         </div>
       `;
     }
 
     async function pingAgent(agentId) {
       try {
-        const res = await fetch(`/api/agents/${agentId}/ping`, { method: 'POST' });
+        const res = await fetch(`/api/agents/${agentId}/ping`, { method: 'POST', headers: faltuAuthHeaders() });
         if (res.ok) {
-          showToast(`Agent '${agentId}' pulsed successfully!`, 'success');
-          logConsole('PULSE', `Heartbeat verified for [${agentId}]`);
+          showToast(`Agent '${agentId}' verified.`, 'success');
+          logConsole('PULSE', `Heartbeat verified: [${agentId}]`);
           refreshAgentStatus();
         }
       } catch (err) {
-        showToast(`Failed to ping ${agentId}`, 'error');
+        showToast(`Pulse error on ${agentId}`, 'error');
       }
     }
 
-    // ── Client Projects (Deliverable Body Parts) Fetcher ──────────────────────
     async function loadProjects() {
       const container = document.getElementById('projects-container');
       try {
-        const res = await fetch('/api/projects');
+        const res = await fetch('/api/projects', { headers: faltuAuthHeaders() });
         if (!res.ok) throw new Error('Projects unavailable');
         const projects = await res.json();
 
         document.getElementById('kpi-projects-count').textContent = projects.length;
-        document.getElementById('badge-active-projects').textContent = `${projects.length} Active`;
+        document.getElementById('badge-active-projects').textContent = `${projects.length} Verified`;
 
         if (projects.length === 0) {
           container.innerHTML = `
-            <div style="font-size: 0.8rem; color: var(--text-dim); text-align: center; padding: 20px;">
-              No projects compiled yet. Submit a lead or run a JARVIS protocol to synthesize!
+            <div style="font-size: 0.78rem; color: var(--text-dim); text-align: center; padding: 18px; font-family: var(--font-mono);">
+              No compiled deliverables yet. Dispatch a lead to synthesize code.
             </div>
           `;
           return;
         }
 
         container.innerHTML = projects.map(p => `
-          <div class="project-item">
-            <div class="project-item-top">
-              <span class="project-slug">${p.slug}</span>
-              <span class="project-port-badge">Port :${p.assigned_port || 8080}</span>
+          <div class="project-card-item">
+            <div class="project-item-head">
+              <span class="project-slug-tag">${p.slug}</span>
+              <span class="project-port-pill">Port :${p.assigned_port || 8080}</span>
             </div>
-            <div class="project-meta">
-              <strong>${p.name || p.slug}</strong><br>
-              Status: <span style="color: var(--neon-emerald)">${p.status || 'VERIFIED'}</span> · 13 Gates Passed
+            <div style="font-size: 0.75rem; color: var(--text-muted);">
+              ${p.name || p.slug} · <span style="color: var(--accent-live);">Verified 13 Gates</span>
             </div>
-            <div class="project-actions">
-              <a href="http://localhost:${p.assigned_port || 8080}" target="_blank" class="proj-btn live">
-                🌐 Live App
+            <div class="project-card-actions">
+              <a href="http://localhost:${p.assigned_port || 8080}" target="_blank" class="project-act-btn live">
+                Live App
               </a>
-              <a href="/api/projects/${p.slug}/download" class="proj-btn">
-                💾 Download ZIP
+              <a href="/api/projects/${p.slug}/download" class="project-act-btn">
+                Download ZIP
               </a>
             </div>
           </div>
         `).join('');
       } catch (err) {
         container.innerHTML = `
-          <div style="font-size: 0.8rem; color: var(--text-dim); text-align: center; padding: 20px;">
-            Unable to load deliverables gallery: ${err.message}
+          <div style="font-size: 0.78rem; color: var(--text-dim); text-align: center; padding: 18px; font-family: var(--font-mono);">
+            Deliverables gallery: ${err.message}
           </div>
         `;
       }
     }
 
-    // ── Lead Intake Submission ────────────────────────────────────────────────
     async function handleLeadSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('lead-name').value;
@@ -1831,13 +1567,13 @@
       const btn = document.getElementById('submit-btn');
 
       btn.disabled = true;
-      btn.innerHTML = `<span>⏳</span> Hermes Thinking...`;
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg> Scoring...`;
 
       try {
-        logConsole('INGRESS', `Inbound lead received from ${name} via Web Ingress.`);
+        logConsole('INGRESS', `Inbound lead captured: ${name}`);
         const res = await fetch('/api/leads', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: faltuAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({
             name: name,
             contact: contact,
@@ -1849,29 +1585,28 @@
         if (!res.ok) throw new Error('Submission error');
         const lead = await res.json();
 
-        showToast(`Lead captured! Hermes AI Score: ${lead.qualification_score || 85} (HOT)`, 'success');
-        logConsole('QUALIFIER', `Lead scored: ${lead.qualification_score || 85}/100. Dispatched to Plan Architect.`);
-        speakJarvis(`Inbound lead captured from ${name}. Hermes scored this at ${lead.qualification_score || 85} out of 100.`);
+        showToast(`Lead captured. AI Score: ${lead.qualification_score || 85}/100`, 'success');
+        logConsole('QUALIFIER', `Lead scored: ${lead.qualification_score || 85}/100. Dispatched to DAG.`);
+        speakFaltu(`Inbound lead captured from ${name}. Qualified at score ${lead.qualification_score || 85}.`);
 
         document.getElementById('intake-form').reset();
         refreshAgentStatus();
         loadProjects();
       } catch (err) {
         showToast(`Submission failed: ${err.message}`, 'error');
-        logConsole('ERROR', `Lead ingestion error: ${err.message}`);
+        logConsole('ERROR', `Ingress error: ${err.message}`);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = `<span>🚀</span> Dispatch to Hermes Brain`;
+        btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg> Dispatch to Qualification Pipeline`;
       }
     }
 
-    // ── Live WebSocket Stream ─────────────────────────────────────────────────
     function initWebSocket() {
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const ws = new WebSocket(`${protocol}//${window.location.host}/ws/notifications`);
 
       ws.onopen = () => {
-        logConsole('WS', 'Connected to Hermes live event pipeline.');
+        logConsole('WS', 'Connected to real-time event pipeline.');
       };
 
       ws.onmessage = (event) => {
@@ -1892,7 +1627,6 @@
       };
     }
 
-    // ── Initialize ────────────────────────────────────────────────────────────
     window.addEventListener('DOMContentLoaded', () => {
       refreshAgentStatus();
       loadProjects();

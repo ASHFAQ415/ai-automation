@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F.A.L.T.U 3D Cybernetic Orbital Swarm Cockpit</title>
+  <style>
+    :root {
+      --bg: #02050e;
+      --gold: #ffaa00;
+      --amber: #f59e0b;
+      --cyan: #00f2fe;
+      --purple: #a855f7;
+      --emerald: #00df89;
+      --text: #f3f4f6;
+      --text-dim: #9ca3af;
+      --panel-bg: rgba(6, 12, 28, 0.86);
+      --border-cyan: rgba(0, 242, 254, 0.35);
+      --border-gold: rgba(255, 170, 0, 0.45);
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      user-select: none;
+    }
+
+    #webgl-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       F.A.L.T.U CYBERNETIC HUD OVERLAYS
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .hud-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+    }
+
+    .hud-interactive {
+      pointer-events: auto;
+    }
+
+    /* Top Header Bar */
+    .hud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(14px);
+      border-radius: 14px;
+      padding: 12px 24px;
+      box-shadow: 0 0 35px rgba(255, 170, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .solar-core-icon {
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      position: relative;
+      box-shadow: 0 0 20px var(--gold);
+      animation: core-spin 8s linear infinite;
+    }
+
+    .solar-core-icon::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 14px var(--gold);
+    }
+
+    @keyframes core-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #fff;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title .badge {
+      font-size: 0.65rem;
+      background: rgba(255, 170, 0, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 24px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      color: var(--text-dim);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-val {
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    /* Left Controls */
+    .hud-controls-left {
+      position: absolute;
+      top: 96px;
+      left: 22px;
+      width: 250px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-cyan);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .control-card h3 {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hud-btn {
+      background: rgba(0, 242, 254, 0.06);
+      border: 1px solid rgba(0, 242, 254, 0.22);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .hud-btn:hover {
+      background: rgba(0, 242, 254, 0.2);
+      border-color: var(--cyan);
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.35);
+      transform: translateX(2px);
+    }
+
+    .hud-btn.active {
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.3), rgba(255, 170, 0, 0.3));
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(255, 170, 0, 0.4);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* Right Inspector HUD Panel */
+    .hud-right-panel {
+      position: absolute;
+      top: 96px;
+      right: 22px;
+      width: 320px;
+    }
+
+    .node-hud-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(14px);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 170, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .node-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.65rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(255, 170, 0, 0.15);
+      border: 1px solid var(--gold);
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    .node-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+
+    .node-desc {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      line-height: 1.45;
+    }
+
+    .node-meta {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      border: none;
+      color: #030611;
+      font-weight: 800;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 20px rgba(255, 170, 0, 0.4);
+    }
+
+    .action-btn:hover {
+      box-shadow: 0 0 30px rgba(255, 170, 0, 0.7);
+      transform: translateY(-1px);
+    }
+
+    /* Bottom Control Strip */
+    .hud-bottom {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-cyan);
+      backdrop-filter: blur(14px);
+      border-radius: 12px;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .speed-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    input[type=range] {
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+  </style>
+
+  <!-- Three.js + Post-Processing Shaders -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+</head>
+<body>
+  <canvas id="webgl-canvas"></canvas>
+
+  <div class="hud-layer">
+    <!-- Top Nav Header -->
+    <header class="hud-header hud-interactive">
+      <div class="brand-wrap">
+        <div class="solar-core-icon"></div>
+        <div class="brand-title">
+          <h1>F.A.L.T.U 3D ORBITAL SWARM <span class="badge">COGNITIVE NEXUS</span></h1>
+        </div>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-item">
+          <span class="stat-label">System State</span>
+          <span class="stat-val" style="color: var(--emerald);">● NOMINAL 100%</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Active Swarm</span>
+          <span class="stat-val" id="hud-total-dots" style="color: var(--gold);">31 SPECIALISTS</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Spacecraft</span>
+          <span class="stat-val" id="hud-spacecraft">ISS (415 KM)</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Telemetry Clock</span>
+          <span class="stat-val" id="hud-clock">00:00:00 UTC</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Left Navigation Controls -->
+    <div class="hud-controls-left hud-interactive">
+      <div class="control-card">
+        <h3>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          Tactical Views
+        </h3>
+        <div class="mode-btn-group">
+          <button class="hud-btn active" id="btn-mode-swarm" onclick="switchMode('swarm')">
+            <span>Cybernetic Swarm</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg>
+          </button>
+          <button class="hud-btn" id="btn-mode-dag" onclick="switchMode('dag')">
+            <span>Lead-to-Cash DAG</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+          </button>
+          <button class="hud-btn" id="btn-mode-satellite" onclick="switchMode('satellite')">
+            <span>God's Eye Satellites</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="control-card">
+        <h3>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+          Navigation
+        </h3>
+        <div class="mode-btn-group">
+          <button class="hud-btn" onclick="focusCore()">
+            <span>Focus Nexus Core</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+          <button class="hud-btn" onclick="resetCamera()">
+            <span>Reset Orbital View</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+          </button>
+          <button class="hud-btn" onclick="toggleRotation()">
+            <span id="rotation-toggle-text">Pause Rotation</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+          </button>
+          <a href="brain_hub.html" class="hud-btn" style="text-decoration: none;">
+            <span>F.A.L.T.U Brain Hub</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </a>
+          <a href="index.html" class="hud-btn" style="text-decoration: none;">
+            <span>Client Pitch Portal</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Node Inspector Card -->
+    <div class="hud-right-panel hud-interactive">
+      <div class="node-hud-card" id="inspector-card">
+        <span class="node-badge" id="insp-badge">FUSION CORE NEXUS</span>
+        <h2 class="node-title" id="insp-title">F.A.L.T.U COGNITIVE CORE</h2>
+        <p class="node-desc" id="insp-desc">Supreme master intelligence nexus presiding over all 31 specialist dots, lead verification gates, and autonomous delivery pipelines.</p>
+        
+        <div class="node-meta">
+          <div>
+            <span style="color: var(--text-dim); display: block; font-size: 0.62rem;">MODEL CASCADE</span>
+            <span id="insp-model" style="color: var(--gold);">Ollama + Cloud Cascade</span>
+          </div>
+          <div>
+            <span style="color: var(--text-dim); display: block; font-size: 0.62rem;">POD ARCHETYPE</span>
+            <span id="insp-pod" style="color: #fff;">Fusion Plasma Core</span>
+          </div>
+          <div>
+            <span style="color: var(--text-dim); display: block; font-size: 0.62rem;">COMMAND</span>
+            <span id="insp-cmd" style="color: var(--amber);">/intelligence</span>
+          </div>
+          <div>
+            <span style="color: var(--text-dim); display: block; font-size: 0.62rem;">LATENCY</span>
+            <span id="insp-latency" style="color: var(--emerald);">12ms</span>
+          </div>
+        </div>
+
+        <button class="action-btn" id="insp-action-btn" onclick="triggerNodeAction()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          DISPATCH PROTOCOL
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Telemetry Bar -->
+    <footer class="hud-bottom hud-interactive">
+      <div>
+        <span style="color: var(--text-dim);">COCKPIT CONTROLS:</span>
+        <span style="color: #fff;">Left-Drag: Rotate | Right-Drag: Pan | Scroll: Zoom | Click any 3D Agent Pod</span>
+      </div>
+
+      <div class="speed-slider-wrap">
+        <span style="color: var(--text-dim);">ORBIT VELOCITY:</span>
+        <input type="range" id="orbit-speed-slider" min="0" max="300" value="100" oninput="updateSpeed(this.value)">
+        <span id="speed-label" style="color: var(--gold);">1.0x</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ═════════════════════════════════════════════════════════════════════════
+    // THREE.JS CYBERNETIC 3D SWARM ENGINE (MATCHING HIGH-RES REFERENCE ART)
+    // ═════════════════════════════════════════════════════════════════════════
+    let scene, camera, renderer, controls, composer;
+    let coreGroup, innerRings = [], orbitalGroup, linkGroup, particlesGroup;
+    let nodeObjects = [];
+    let photonPackets = [];
+    let topologyData = null;
+    let isRotating = true;
+    let speedMultiplier = 1.0;
+    let currentMode = 'swarm';
+    let selectedNode = null;
+    let raycaster, mouse;
+    let cameraTargetPos = null;
+
+    // Live Clock
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById('hud-clock').textContent = now.toISOString().slice(11, 19) + ' UTC';
+    }, 1000);
+
+    // ── Procedural Textures & Glow Generators ─────────────────────────────────
+    function createSunCoronaTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(256, 256, 12, 256, 256, 250);
+      g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      g.addColorStop(0.15, 'rgba(255, 235, 120, 0.95)');
+      g.addColorStop(0.35, 'rgba(255, 160, 20, 0.7)');
+      g.addColorStop(0.65, 'rgba(255, 90, 0, 0.28)');
+      g.addColorStop(0.88, 'rgba(255, 40, 0, 0.08)');
+      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 512, 512);
+      const tex = new THREE.CanvasTexture(c);
+      tex.minFilter = THREE.LinearFilter;
+      return tex;
+    }
+
+    function createRadarFloorTexture() {
+      const c = document.createElement('canvas');
+      c.width = 2048;
+      c.height = 2048;
+      const ctx = c.getContext('2d');
+      const cx = 1024, cy = 1024;
+
+      ctx.clearRect(0, 0, 2048, 2048);
+
+      // Radial dark atmosphere plate
+      const bgGrad = ctx.createRadialGradient(cx, cy, 50, cx, cy, 980);
+      bgGrad.addColorStop(0, 'rgba(2, 10, 28, 0.94)');
+      bgGrad.addColorStop(0.55, 'rgba(1, 6, 18, 0.88)');
+      bgGrad.addColorStop(0.92, 'rgba(0, 3, 10, 0.95)');
+      bgGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = bgGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 1000, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Concentric cybernetic rings
+      const ringRadii = [130, 240, 380, 520, 680, 840, 960];
+      ringRadii.forEach((r, idx) => {
+        ctx.strokeStyle = idx === 3 ? 'rgba(255, 170, 0, 0.65)' : 'rgba(0, 242, 254, 0.42)';
+        ctx.lineWidth = (idx === 3 || idx === 5) ? 3.5 : 1.8;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Secondary dashed tracks
+        ctx.strokeStyle = 'rgba(0, 242, 254, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([8, 12]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r + 18, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      // 16 Radial spoke lines
+      for (let i = 0; i < 16; i++) {
+        const angle = (i * Math.PI * 2) / 16;
+        ctx.strokeStyle = (i % 4 === 0) ? 'rgba(255, 170, 0, 0.5)' : 'rgba(0, 242, 254, 0.28)';
+        ctx.lineWidth = (i % 4 === 0) ? 2.5 : 1.2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(angle) * 130, cy + Math.sin(angle) * 130);
+        ctx.lineTo(cx + Math.cos(angle) * 980, cy + Math.sin(angle) * 980);
+        ctx.stroke();
+
+        // Node junction points
+        const tx = cx + Math.cos(angle) * 840;
+        const ty = cy + Math.sin(angle) * 840;
+        ctx.fillStyle = '#00f2fe';
+        ctx.beginPath();
+        ctx.arc(tx, ty, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Perimeter tick marks
+      for (let deg = 0; deg < 360; deg += 3) {
+        const rad = (deg * Math.PI) / 180;
+        const isMajor = deg % 15 === 0;
+        const rIn = isMajor ? 935 : 952;
+        const rOut = 965;
+        ctx.strokeStyle = isMajor ? 'rgba(0, 242, 254, 0.8)' : 'rgba(0, 242, 254, 0.35)';
+        ctx.lineWidth = isMajor ? 2.5 : 1;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(rad) * rIn, cy + Math.sin(rad) * rIn);
+        ctx.lineTo(cx + Math.cos(rad) * rOut, cy + Math.sin(rad) * rOut);
+        ctx.stroke();
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.minFilter = THREE.LinearFilter;
+      return tex;
+    }
+
+    function createHologramScreenTexture(agentName, podType) {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 320;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = 'rgba(2, 16, 36, 0.95)';
+      ctx.fillRect(0, 0, 512, 320);
+
+      // Neon Cyan Border
+      ctx.strokeStyle = '#00f2fe';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(6, 6, 500, 308);
+
+      // Header Banner
+      ctx.fillStyle = 'rgba(0, 242, 254, 0.28)';
+      ctx.fillRect(10, 10, 492, 42);
+      ctx.fillStyle = '#00f2fe';
+      ctx.font = 'bold 22px monospace';
+      ctx.fillText(`SYS.NODE: ${(agentName || 'AGENT').toUpperCase()}`, 24, 38);
+
+      ctx.fillStyle = '#00df89';
+      ctx.beginPath();
+      ctx.arc(480, 31, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Scanlines
+      ctx.strokeStyle = 'rgba(0, 242, 254, 0.1)';
+      ctx.lineWidth = 1;
+      for (let y = 60; y < 310; y += 8) {
+        ctx.beginPath();
+        ctx.moveTo(10, y);
+        ctx.lineTo(502, y);
+        ctx.stroke();
+      }
+
+      // Telemetry Waveform
+      ctx.strokeStyle = '#00f2fe';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let x = 30; x < 280; x += 10) {
+        const y = 140 + Math.sin(x * 0.08) * 35 + Math.cos(x * 0.03) * 15;
+        if (x === 30) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Data Bars
+      const bars = [0.8, 0.6, 0.95, 0.45, 0.75, 0.88, 0.65];
+      bars.forEach((b, i) => {
+        ctx.fillStyle = i === 2 ? '#ffaa00' : 'rgba(0, 242, 254, 0.85)';
+        ctx.fillRect(320 + i * 22, 220 - b * 110, 15, b * 110);
+      });
+
+      // Status Readout
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.font = '14px monospace';
+      ctx.fillText(`TYPE: ${podType.toUpperCase()}`, 30, 240);
+      ctx.fillText(`GATE: 13-POINT VERIFIED`, 30, 265);
+      ctx.fillText(`STATUS: AUTONOMOUS_ACTIVE`, 30, 290);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.minFilter = THREE.LinearFilter;
+      return tex;
+    }
+
+    // Floating 3D "AGENT" Hologram Badge
+    function createAgentBadgeSprite(label, colorHex) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 64;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = 'rgba(4, 10, 26, 0.92)';
+      ctx.strokeStyle = colorHex || '#00f2fe';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(8, 8, 240, 48, 10);
+      } else {
+        ctx.rect(8, 8, 240, 48);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.shadowColor = colorHex || '#00f2fe';
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 20px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const cleanLabel = (label.length > 13 ? label.slice(0, 11) + '..' : label).toUpperCase();
+      ctx.fillText(cleanLabel, 128, 32);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.minFilter = THREE.LinearFilter;
+      const mat = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false });
+      const sprite = new THREE.Sprite(mat);
+      sprite.scale.set(22, 5.5, 1);
+      sprite.position.y = 20;
+      return sprite;
+    }
+
+    // Glowing Pedestal Mesh for every pod
+    function createPedestalMesh(colorHex, radius = 18) {
+      const group = new THREE.Group();
+
+      const baseGeo = new THREE.CylinderGeometry(radius, radius * 1.15, 2.5, 32);
+      const baseMat = new THREE.MeshStandardMaterial({
+        color: 0x0a1628,
+        metalness: 0.9,
+        roughness: 0.2,
+      });
+      const base = new THREE.Mesh(baseGeo, baseMat);
+      base.position.y = 1;
+      group.add(base);
+
+      const ringGeo = new THREE.TorusGeometry(radius, 0.65, 8, 32);
+      const ringMat = new THREE.MeshBasicMaterial({ color: colorHex || 0x00f2fe });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 2.4;
+      group.add(ring);
+
+      const coneGeo = new THREE.CylinderGeometry(radius * 0.85, radius * 0.4, 9, 16, 1, true);
+      const coneMat = new THREE.MeshBasicMaterial({
+        color: colorHex || 0x00f2fe,
+        transparent: true,
+        opacity: 0.22,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending
+      });
+      const cone = new THREE.Mesh(coneGeo, coneMat);
+      cone.position.y = 6.5;
+      group.add(cone);
+
+      return group;
+    }
+
+    // ── Pod Geometries (Matching 5 Archetypes from Reference Art) ─────────────
+    function createPodMesh(podType, colorHex, agentName) {
+      const group = new THREE.Group();
+      const color = new THREE.Color(colorHex || '#00f2fe');
+
+      // 1. Add Cybernetic Floor Pedestal
+      const pedestal = createPedestalMesh(color, 16);
+      group.add(pedestal);
+
+      if (podType === 'data_cylinder') {
+        // High-Tech Cylindrical Data Core
+        for (let i = 0; i < 3; i++) {
+          const diskGeo = new THREE.CylinderGeometry(7.5, 7.5, 3.5, 24);
+          const diskMat = new THREE.MeshStandardMaterial({
+            color: 0x112233,
+            metalness: 0.95,
+            roughness: 0.1,
+          });
+          const disk = new THREE.Mesh(diskGeo, diskMat);
+          disk.position.y = 4.5 + i * 5;
+          group.add(disk);
+
+          const glowRingGeo = new THREE.TorusGeometry(8, 0.5, 8, 24);
+          const glowRingMat = new THREE.MeshBasicMaterial({ color: color });
+          const glowRing = new THREE.Mesh(glowRingGeo, glowRingMat);
+          glowRing.rotation.x = Math.PI / 2;
+          glowRing.position.y = 4.5 + i * 5;
+          group.add(glowRing);
+        }
+
+        // Inner glowing core cylinder
+        const innerGeo = new THREE.CylinderGeometry(5.5, 5.5, 14, 16);
+        const innerMat = new THREE.MeshBasicMaterial({
+          color: color,
+          transparent: true,
+          opacity: 0.8,
+          blending: THREE.AdditiveBlending
+        });
+        const innerCore = new THREE.Mesh(innerGeo, innerMat);
+        innerCore.position.y = 9.5;
+        group.add(innerCore);
+
+      } else if (podType === 'hologram_screen') {
+        // Holographic Terminal Workstation with Animated Screen Texture
+        const standGeo = new THREE.CylinderGeometry(1.2, 2.4, 11, 12);
+        const standMat = new THREE.MeshStandardMaterial({ color: 0x223344, metalness: 0.9, roughness: 0.2 });
+        const stand = new THREE.Mesh(standGeo, standMat);
+        stand.position.y = 6;
+        group.add(stand);
+
+        // Keyboard console
+        const kbGeo = new THREE.BoxGeometry(10, 1.2, 6);
+        const kbMat = new THREE.MeshStandardMaterial({ color: 0x091424, metalness: 0.8 });
+        const kb = new THREE.Mesh(kbGeo, kbMat);
+        kb.position.set(0, 10, 4);
+        kb.rotation.x = 0.25;
+        group.add(kb);
+
+        // Screen Frame + Display
+        const screenGeo = new THREE.PlaneGeometry(16, 10.5);
+        const screenMat = new THREE.MeshBasicMaterial({
+          map: createHologramScreenTexture(agentName, podType),
+          side: THREE.DoubleSide,
+        });
+        const screen = new THREE.Mesh(screenGeo, screenMat);
+        screen.position.set(0, 15, 0);
+        screen.rotation.x = -0.15;
+        group.add(screen);
+
+        const frameGeo = new THREE.RingGeometry(8, 8.8, 4);
+        const frameMat = new THREE.MeshBasicMaterial({ color: color, side: THREE.DoubleSide });
+        const frame = new THREE.Mesh(frameGeo, frameMat);
+        frame.position.set(0, 15, -0.05);
+        frame.rotation.x = -0.15;
+        group.add(frame);
+
+      } else if (podType === 'server_cluster') {
+        // High-Density Quad Server Rack Cluster
+        const offsets = [[-3.5, -3.5], [3.5, -3.5], [-3.5, 3.5], [3.5, 3.5]];
+        offsets.forEach(([ox, oz]) => {
+          const rackGeo = new THREE.BoxGeometry(3.6, 13, 3.6);
+          const rackMat = new THREE.MeshStandardMaterial({
+            color: 0x081326,
+            metalness: 0.95,
+            roughness: 0.15
+          });
+          const rack = new THREE.Mesh(rackGeo, rackMat);
+          rack.position.set(ox, 7.5, oz);
+          group.add(rack);
+
+          // LED Strip on rack front
+          const ledGeo = new THREE.PlaneGeometry(0.8, 10);
+          const ledMat = new THREE.MeshBasicMaterial({ color: color, side: THREE.DoubleSide });
+          const led = new THREE.Mesh(ledGeo, ledMat);
+          led.position.set(ox, 7.5, oz + 1.85);
+          group.add(led);
+        });
+
+      } else if (podType === 'satellite_station') {
+        // Orbital Satellite & Communications Station
+        const bodyGeo = new THREE.SphereGeometry(5.5, 16, 16);
+        const bodyMat = new THREE.MeshStandardMaterial({
+          color: 0xddeeff,
+          metalness: 0.98,
+          roughness: 0.05
+        });
+        const body = new THREE.Mesh(bodyGeo, bodyMat);
+        body.position.y = 11;
+        group.add(body);
+
+        // Rotating Solar Arrays
+        const panelGeo = new THREE.BoxGeometry(16, 0.4, 4.5);
+        const panelMat = new THREE.MeshStandardMaterial({
+          color: 0x113366,
+          metalness: 0.8,
+          roughness: 0.3
+        });
+        const panel = new THREE.Mesh(panelGeo, panelMat);
+        panel.position.y = 11;
+        group.add(panel);
+
+        const satRingGeo = new THREE.TorusGeometry(8, 0.3, 8, 24);
+        const satRingMat = new THREE.MeshBasicMaterial({ color: color });
+        const satRing = new THREE.Mesh(satRingGeo, satRingMat);
+        satRing.rotation.x = Math.PI / 3;
+        satRing.position.y = 11;
+        group.add(satRing);
+
+      } else {
+        // Strategy Nexus / Executive Crystal
+        const octGeo = new THREE.OctahedronGeometry(6.5);
+        const octMat = new THREE.MeshStandardMaterial({
+          color: color,
+          metalness: 0.3,
+          roughness: 0.1,
+          emissive: color,
+          emissiveIntensity: 0.6
+        });
+        const oct = new THREE.Mesh(octGeo, octMat);
+        oct.position.y = 11;
+        group.add(oct);
+
+        const ringGeo = new THREE.TorusGeometry(10, 0.4, 8, 32);
+        const ringMat = new THREE.MeshBasicMaterial({ color: 0xffaa00 });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = 11;
+        group.add(ring);
+      }
+
+      // Add Floating 3D Badge Sprite
+      const badgeSprite = createAgentBadgeSprite(agentName || 'AGENT', colorHex);
+      group.add(badgeSprite);
+
+      return group;
+    }
+
+    // ── Scene Initialization ──────────────────────────────────────────────────
+    async function init() {
+      const canvas = document.getElementById('webgl-canvas');
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+
+      // 1. Scene & Environment
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x02050e, 0.0009);
+
+      camera = new THREE.PerspectiveCamera(46, width / height, 1, 4000);
+      camera.position.set(0, 380, 720);
+
+      // 2. WebGL Renderer
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.35;
+
+      // 3. OrbitControls
+      if (typeof THREE.OrbitControls !== 'undefined') {
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxDistance = 1800;
+        controls.minDistance = 60;
+        controls.target.set(0, 0, 0);
+      }
+
+      // 4. UnrealBloomPass Post-Processing Composer (if available)
+      if (typeof THREE.EffectComposer !== 'undefined' && typeof THREE.UnrealBloomPass !== 'undefined') {
+        try {
+          const renderPass = new THREE.RenderPass(scene, camera);
+          const bloomPass = new THREE.UnrealBloomPass(
+            new THREE.Vector2(width, height),
+            1.4,   // Bloom strength
+            0.6,   // Radius
+            0.22   // Threshold
+          );
+          composer = new THREE.EffectComposer(renderer);
+          composer.addPass(renderPass);
+          composer.addPass(bloomPass);
+        } catch (e) {
+          console.warn("Composer init fallback:", e);
+          composer = null;
+        }
+      }
+
+      // 5. Lighting Rig
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+      scene.add(ambientLight);
+
+      // Radiant Warm Core Point Light
+      const coreSunLight = new THREE.PointLight(0xffaa00, 5.5, 1200);
+      scene.add(coreSunLight);
+
+      const cyanRim = new THREE.DirectionalLight(0x00f2fe, 1.4);
+      cyanRim.position.set(-400, 250, 400);
+      scene.add(cyanRim);
+
+      const purpleRim = new THREE.DirectionalLight(0xa855f7, 1.1);
+      purpleRim.position.set(400, -150, -400);
+      scene.add(purpleRim);
+
+      // 6. Holographic Radar Floor Plate
+      buildRadarGrid();
+
+      // 7. Radiant Amber Fusion Core (from reference photo)
+      buildAmberFusionCore();
+
+      // 8. Groups
+      orbitalGroup = new THREE.Group();
+      scene.add(orbitalGroup);
+
+      linkGroup = new THREE.Group();
+      scene.add(linkGroup);
+
+      particlesGroup = new THREE.Group();
+      scene.add(particlesGroup);
+
+      // 9. Raycasting
+      raycaster = new THREE.Raycaster();
+      mouse = new THREE.Vector2();
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('click', onCanvasClick);
+      window.addEventListener('resize', onWindowResize);
+
+      // 10. Load Topology
+      await fetchTopology();
+
+      // 11. Run Loop
+      animate();
+    }
+
+    // ── Build Holographic Floor Radar Grid ────────────────────────────────────
+    function buildRadarGrid() {
+      // High-res textured radar floor disc
+      const radarGeo = new THREE.PlaneGeometry(1000, 1000);
+      const radarMat = new THREE.MeshBasicMaterial({
+        map: createRadarFloorTexture(),
+        transparent: true,
+        opacity: 0.85,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      const radarMesh = new THREE.Mesh(radarGeo, radarMat);
+      radarMesh.rotation.x = -Math.PI / 2;
+      radarMesh.position.y = -2;
+      scene.add(radarMesh);
+
+      // Starfield Dust
+      const starsGeo = new THREE.BufferGeometry();
+      const count = 1800;
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count * 3; i += 3) {
+        pos[i] = (Math.random() - 0.5) * 2800;
+        pos[i + 1] = (Math.random() - 0.5) * 2800;
+        pos[i + 2] = (Math.random() - 0.5) * 2800;
+      }
+      starsGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const starsMat = new THREE.PointsMaterial({
+        color: 0x55ccff,
+        size: 1.8,
+        transparent: true,
+        opacity: 0.55
+      });
+      scene.add(new THREE.Points(starsGeo, starsMat));
+    }
+
+    // ── Build Radiant Amber Fusion Core ───────────────────────────────────────
+    function buildAmberFusionCore() {
+      coreGroup = new THREE.Group();
+
+      // 1. Brilliant Incandescent Sphere
+      const sunGeo = new THREE.SphereGeometry(24, 32, 32);
+      const sunMat = new THREE.MeshBasicMaterial({
+        color: 0xfff0bb,
+      });
+      const sunMesh = new THREE.Mesh(sunGeo, sunMat);
+      coreGroup.add(sunMesh);
+
+      // 2. Additive Solar Corona Flare Sprite
+      const coronaMat = new THREE.SpriteMaterial({
+        map: createSunCoronaTexture(),
+        color: 0xffaa00,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const coronaSprite = new THREE.Sprite(coronaMat);
+      coronaSprite.scale.set(130, 130, 1);
+      coreGroup.add(coronaSprite);
+
+      // 3. Translucent Shield Dome
+      const domeGeo = new THREE.SphereGeometry(32, 32, 32);
+      const domeMat = new THREE.MeshStandardMaterial({
+        color: 0xff8800,
+        metalness: 0.1,
+        roughness: 0.1,
+        transparent: true,
+        opacity: 0.35,
+        wireframe: false,
+      });
+      const domeMesh = new THREE.Mesh(domeGeo, domeMat);
+      coreGroup.add(domeMesh);
+
+      // 4. Multi-tiered mechanical rings with embedded glowing LED beads
+      const ringConfigs = [
+        { radius: 46, color: 0xffaa00, speed: 0.012 },
+        { radius: 62, color: 0xffd700, speed: -0.008 },
+        { radius: 80, color: 0x00f2fe, speed: 0.005 }
+      ];
+
+      ringConfigs.forEach((cfg, idx) => {
+        const ringGeo = new THREE.TorusGeometry(cfg.radius, 1.2, 12, 64);
+        const ringMat = new THREE.MeshStandardMaterial({
+          color: cfg.color,
+          metalness: 0.85,
+          roughness: 0.2,
+          emissive: cfg.color,
+          emissiveIntensity: 0.35
+        });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.rotation.x = Math.PI / 2;
+        coreGroup.add(ring);
+
+        // Spaced LED nodes along the perimeter
+        const ledCount = 12;
+        for (let i = 0; i < ledCount; i++) {
+          const angle = (i * Math.PI * 2) / ledCount;
+          const ledGeo = new THREE.SphereGeometry(1.6, 8, 8);
+          const ledMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+          const ledMesh = new THREE.Mesh(ledGeo, ledMat);
+          ledMesh.position.set(Math.cos(angle) * cfg.radius, 0, Math.sin(angle) * cfg.radius);
+          ring.add(ledMesh);
+        }
+
+        innerRings.push({ mesh: ring, speed: cfg.speed });
+      });
+
+      scene.add(coreGroup);
+    }
+
+    // ── Topology Ingestion ────────────────────────────────────────────────────
+    async function fetchTopology() {
+      try {
+        const res = await fetch('/api/graph/3d-topology');
+        if (!res.ok) throw new Error('API offline');
+        topologyData = await res.json();
+      } catch (e) {
+        console.warn('Using local fallback topology:', e);
+        topologyData = generateFallbackTopology();
+      }
+
+      renderTopology(topologyData);
+    }
+
+    function generateFallbackTopology() {
+      return {
+        shells: [
+          { id: "orbit_core", name: "Core Strategy", radius: 140, inclination: 0, speed: 0.0055, color: "#00f2fe" },
+          { id: "orbit_eng", name: "Engineering", radius: 240, inclination: 0, speed: 0.0038, color: "#a855f7" },
+          { id: "orbit_outer", name: "Verification & Growth", radius: 340, inclination: 0, speed: 0.0024, color: "#00df89" }
+        ],
+        nodes: [
+          { id: "intelligence", name: "IntelligenceDot", role: "F.A.L.T.U Cognitive Swarm Nexus", pod_type: "strategy_nexus", orbit_radius: 140, speed: 0.0055, phase: 0, color: "#ffaa00", provider: "openrouter" },
+          { id: "lead", name: "LeadDot", role: "Inbound Prospect Triage & CRM", pod_type: "data_cylinder", orbit_radius: 140, speed: 0.0055, phase: 1.25, color: "#00f2fe", provider: "ollama" },
+          { id: "sales", name: "SalesDot", role: "Quotes, Commercials & Invoicing", pod_type: "data_cylinder", orbit_radius: 140, speed: 0.0055, phase: 2.5, color: "#00f2fe", provider: "groq" },
+          { id: "architect", name: "ArchitectDot", role: "Deep-Module & AST Sentinel", pod_type: "server_cluster", orbit_radius: 240, speed: 0.0038, phase: 0, color: "#a855f7", provider: "ollama" },
+          { id: "opencode", name: "OpenCodeDot", role: "Full-Stack Code Synthesis", pod_type: "server_cluster", orbit_radius: 240, speed: 0.0038, phase: 1.5, color: "#a855f7", provider: "openrouter" },
+          { id: "build", name: "BuildDot", role: "Autonomous Deliverable Assembler", pod_type: "server_cluster", orbit_radius: 340, speed: 0.0024, phase: 0, color: "#00df89", provider: "ollama" },
+          { id: "qa", name: "QALeadDot", role: "Playwright Headless Browser QA", pod_type: "hologram_screen", orbit_radius: 340, speed: 0.0024, phase: 1.2, color: "#00df89", provider: "ollama" },
+          { id: "growth", name: "GrowthDot", role: "SEO, Sitemap, GA4 & AEO Engine", pod_type: "hologram_screen", orbit_radius: 340, speed: 0.0024, phase: 2.4, color: "#00df89", provider: "openrouter" },
+          { id: "spatial", name: "SpatialDot", role: "God's Eye View & Orbital TLE", pod_type: "satellite_station", orbit_radius: 340, speed: 0.0024, phase: 3.6, color: "#00df89", provider: "ollama" }
+        ],
+        links: []
+      };
+    }
+
+    function renderTopology(data) {
+      // Clear previous
+      while (orbitalGroup.children.length) orbitalGroup.remove(orbitalGroup.children[0]);
+      while (linkGroup.children.length) linkGroup.remove(linkGroup.children[0]);
+      nodeObjects = [];
+      photonPackets = [];
+
+      // 1. Render Circular Orbital Tracks
+      (data.shells || []).forEach(shell => {
+        const trackGeo = new THREE.RingGeometry(shell.radius - 1, shell.radius + 1, 96);
+        const trackMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(shell.color || '#00f2fe'),
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.38
+        });
+        const track = new THREE.Mesh(trackGeo, trackMat);
+        track.rotation.x = Math.PI / 2;
+        orbitalGroup.add(track);
+      });
+
+      // 2. Render Specialized 3D Agent Pods
+      (data.nodes || []).forEach(node => {
+        if (node.id === 'faltu_core') return;
+
+        const podMeshGroup = createPodMesh(node.pod_type || 'server_cluster', node.color || '#00f2fe', node.name);
+
+        podMeshGroup.userData = {
+          ...node,
+          currentAngle: node.phase || Math.random() * Math.PI * 2,
+          orbitRadius: node.orbit_radius || 200,
+          orbitSpeed: node.speed || 0.004,
+        };
+
+        orbitalGroup.add(podMeshGroup);
+        nodeObjects.push(podMeshGroup);
+
+        // Create Radial Laser Conduit from Core to Pod
+        createRadialLaserConduit(podMeshGroup);
+      });
+
+      document.getElementById('hud-total-dots').textContent = `${nodeObjects.length} SPECIALISTS`;
+      if (data.spatial_live) {
+        document.getElementById('hud-spacecraft').textContent = `ISS (${Math.round(data.spatial_live.altitude_km || 415)} KM)`;
+      }
+    }
+
+    // ── Radial Laser Conduit & Photon Energy Pulses ───────────────────────────
+    function createRadialLaserConduit(targetPod) {
+      // Glowing laser beam
+      const points = [new THREE.Vector3(0, 0, 0), new THREE.Vector3(100, 0, 100)];
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+      const lineMat = new THREE.LineBasicMaterial({
+        color: 0x00f2fe,
+        transparent: true,
+        opacity: 0.32,
+        blending: THREE.AdditiveBlending
+      });
+      const line = new THREE.Line(lineGeo, lineMat);
+      linkGroup.add(line);
+
+      // Photon packet bead
+      const packetGeo = new THREE.SphereGeometry(2.4, 8, 8);
+      const packetMat = new THREE.MeshBasicMaterial({
+        color: 0xffffff,
+        blending: THREE.AdditiveBlending
+      });
+      const packetMesh = new THREE.Mesh(packetGeo, packetMat);
+      particlesGroup.add(packetMesh);
+
+      photonPackets.push({
+        line: line,
+        packet: packetMesh,
+        target: targetPod,
+        progress: Math.random(),
+        speed: 0.008 + Math.random() * 0.006
+      });
+    }
+
+    // ── Animation Loop ────────────────────────────────────────────────────────
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // Core rotation
+      if (coreGroup) {
+        coreGroup.rotation.y += 0.003 * speedMultiplier;
+      }
+      innerRings.forEach(r => {
+        r.mesh.rotation.z += r.speed * speedMultiplier;
+      });
+
+      // Orbiting Agent Pods
+      nodeObjects.forEach(pod => {
+        if (isRotating) {
+          pod.userData.currentAngle += pod.userData.orbitSpeed * speedMultiplier;
+        }
+
+        const angle = pod.userData.currentAngle;
+        const radius = pod.userData.orbitRadius;
+
+        pod.position.x = Math.cos(angle) * radius;
+        pod.position.z = Math.sin(angle) * radius;
+        pod.position.y = 0; // Flat tactical radar plane
+
+        // Slowly orient pod toward center
+        pod.lookAt(0, pod.position.y, 0);
+      });
+
+      // Update Photon Laser Lines & Pulses
+      photonPackets.forEach(p => {
+        const podPos = p.target.position;
+
+        // Update line vertices
+        const posAttr = p.line.geometry.attributes.position;
+        posAttr.setXYZ(0, 0, 0, 0);
+        posAttr.setXYZ(1, podPos.x, podPos.y + 2, podPos.z);
+        posAttr.needsUpdate = true;
+
+        // Update photon packet movement
+        p.progress += p.speed * speedMultiplier;
+        if (p.progress > 1) p.progress = 0;
+
+        p.packet.position.lerpVectors(new THREE.Vector3(0, 0, 0), podPos, p.progress);
+        p.packet.position.y += 2;
+      });
+
+      // Smooth Camera Interpolation when a node is selected
+      if (cameraTargetPos) {
+        camera.position.lerp(cameraTargetPos, 0.05);
+        if (controls) controls.target.lerp(selectedNode ? selectedNode.position : new THREE.Vector3(0, 0, 0), 0.05);
+      }
+
+      if (controls) controls.update();
+
+      // Render via Bloom Composer if available, otherwise direct renderer
+      if (composer) {
+        composer.render();
+      } else {
+        renderer.render(scene, camera);
+      }
+    }
+
+    // ── Interaction & Raycasting ──────────────────────────────────────────────
+    function onMouseMove(event) {
+      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+    }
+
+    function onCanvasClick(event) {
+      if (!camera || !scene) return;
+      raycaster.setFromCamera(mouse, camera);
+
+      const intersects = raycaster.intersectObjects(nodeObjects, true);
+
+      if (intersects.length > 0) {
+        let rootGroup = intersects[0].object;
+        while (rootGroup.parent && rootGroup.parent !== orbitalGroup) {
+          rootGroup = rootGroup.parent;
+        }
+        selectNode(rootGroup);
+      }
+    }
+
+    function selectNode(podGroup) {
+      selectedNode = podGroup;
+      const data = podGroup.userData;
+
+      document.getElementById('insp-badge').textContent = (data.category || 'SPECIALIST POD').toUpperCase();
+      document.getElementById('insp-title').textContent = (data.name || 'AGENT').toUpperCase();
+      document.getElementById('insp-desc').textContent = data.role || 'Autonomous F.A.L.T.U specialist agent executing deterministic workflows.';
+      document.getElementById('insp-model').textContent = `${(data.provider || 'Ollama').toUpperCase()} (RTX 3050)`;
+      document.getElementById('insp-pod').textContent = (data.pod_type || 'Server Cluster').replace('_', ' ').toUpperCase();
+      document.getElementById('insp-cmd').textContent = data.slash_cmd || `/${data.name.toLowerCase()}`;
+      document.getElementById('insp-latency').textContent = `${Math.floor(10 + Math.random() * 8)}ms`;
+
+      // Smooth camera glide toward selected pod
+      const podPos = podGroup.position;
+      cameraTargetPos = new THREE.Vector3(podPos.x * 1.35, podPos.y + 60, podPos.z * 1.35 + 80);
+    }
+
+    function focusCore() {
+      selectedNode = null;
+      document.getElementById('insp-badge').textContent = "FUSION CORE NEXUS";
+      document.getElementById('insp-title').textContent = "F.A.L.T.U COGNITIVE CORE";
+      document.getElementById('insp-desc').textContent = "Supreme master intelligence nexus presiding over all 31 specialist dots, lead verification gates, and autonomous delivery pipelines.";
+      document.getElementById('insp-model').textContent = "Ollama + Cloud Cascade";
+      document.getElementById('insp-pod').textContent = "Fusion Plasma Core";
+      document.getElementById('insp-cmd').textContent = "/intelligence";
+      document.getElementById('insp-latency').textContent = "12ms";
+
+      cameraTargetPos = new THREE.Vector3(0, 160, 360);
+    }
+
+    function resetCamera() {
+      selectedNode = null;
+      cameraTargetPos = new THREE.Vector3(0, 380, 720);
+      if (controls) controls.target.set(0, 0, 0);
+    }
+
+    function toggleRotation() {
+      isRotating = !isRotating;
+      document.getElementById('rotation-toggle-text').textContent = isRotating ? 'Pause Rotation' : 'Resume Rotation';
+    }
+
+    function updateSpeed(val) {
+      speedMultiplier = parseFloat(val) / 100;
+      document.getElementById('speed-label').textContent = `${speedMultiplier.toFixed(1)}x`;
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.control-card .hud-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`btn-mode-${mode}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (mode === 'dag') {
+        // Arrange along horizontal DAG flow
+        nodeObjects.forEach((pod, idx) => {
+          pod.userData.orbitRadius = 160 + (idx % 6) * 45;
+        });
+      } else if (mode === 'satellite') {
+        // High orbital elevation
+        cameraTargetPos = new THREE.Vector3(0, 750, 420);
+      } else {
+        // Standard Cybernetic Swarm
+        resetCamera();
+      }
+    }
+
+    function triggerNodeAction() {
+      const name = selectedNode ? selectedNode.userData.name : 'F.A.L.T.U Core';
+      alert(`[F.A.L.T.U Protocol Dispatched]\nSpecialist: ${name}\nMode: Autonomous Execution\nContract Invariants: Cryptographically Locked.`);
+    }
+
+    function onWindowResize() {
+      if (!camera || !renderer) return;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+      if (composer) composer.setSize(width, height);
+    }
+
+    // Launch Engine
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

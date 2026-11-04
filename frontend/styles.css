@@ -1,35 +1,78 @@
 :root {
-  --bg-primary: #05070c;
-  --bg-surface: rgba(14, 20, 32, 0.75);
-  --bg-surface-solid: #0d121f;
+  --bg-primary: #060912;
+  --bg-surface: #0a101f;
+  --bg-surface-solid: #0d1527;
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-glow: rgba(0, 242, 254, 0.3);
+  --border-medium: rgba(255, 255, 255, 0.14);
+  --border-glow: rgba(99, 102, 241, 0.3);
 
-  --text-pure: #ffffff;
-  --text-main: #e2e8f0;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --text-pure: #f8fafc;
+  --text-main: #cbd5e1;
+  --text-muted: #8492a6;
+  --text-dim: #475569;
 
-  --neon-cyan: #00f2fe;
-  --neon-cyan-glow: rgba(0, 242, 254, 0.25);
-  --neon-blue: #4facfe;
-  --neon-emerald: #38ef7d;
-  --neon-emerald-glow: rgba(56, 239, 125, 0.25);
-  --neon-coral: #ff4757;
-  --neon-coral-glow: rgba(255, 71, 87, 0.3);
-  --neon-amber: #ffa502;
+  --accent-primary: #6366f1;
+  --neon-cyan: #06b6d4;
+  --neon-cyan-glow: rgba(6, 182, 212, 0.2);
+  --neon-blue: #3b82f6;
+  --neon-emerald: #10b981;
+  --neon-emerald-glow: rgba(16, 185, 129, 0.2);
+  --neon-coral: #f43f5e;
+  --neon-coral-glow: rgba(244, 63, 94, 0.2);
+  --neon-amber: #f59e0b;
 
-  --wa-green: #00a884;
-  --wa-bg: #0b141a;
-  --wa-bubble-in: #202c33;
-  --wa-bubble-out: #005c4b;
+  --wa-green: #059669;
+  --wa-bg: #09101b;
+  --wa-bubble-in: #111e31;
+  --wa-bubble-out: #1e3a5f;
+
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-interactive: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.025em;
+}
+
+.nav-act-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.15s var(--ease-interactive);
+}
+
+.nav-act-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-medium);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.nav-act-link.primary {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #c7d2fe;
+}
+
+.nav-act-link.primary:hover {
+  background: rgba(99, 102, 241, 0.22);
+  border-color: var(--accent-primary);
+  color: #fff;
 }
 
 body {
