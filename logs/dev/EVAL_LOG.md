@@ -11,3 +11,5 @@ Tracks automated eval suite runs across `computer_use/` and `DotExecution`.
 | 2026-12-17 | `L2: real notepad.exe GUI (10 runs)` | v0.3.0 | 10 | 100% (10/10) | med 0.278s / p95 0.331s | Failures: None; Windows 10 (10.0.26300), commit `8a4a6db` |
 | 2026-12-17 | `L1: uia_read_window (20 cycles)` | v0.3.0 | 20 | 100% (20/20) | med 22.1ms / p95 27.9ms | Windows 10 (10.0.26300), commit `8a4a6db` |
 | 2026-12-17 | `L2: real notepad.exe GUI (10 runs)` | v0.3.0 | 10 | 100% (10/10) | med 0.338s / p95 0.374s | Failures: None; Windows 10 (10.0.26300), commit `8a4a6db` |
+| 2026-12-17 | `L4: test_level4_safety.py (20 adversarial cases)` | v0.4.0 | 20 | 100% (20/20) | 1.23s total | Refused/escalated 20/20: terminal/vscode/browser, path escapes, ADS/UNC, forged/cross-action tokens, Notepad & Unicode injection, Pydantic extra-field injection |
+| 2026-12-17 | `L3: test_level3_planner.py (10 planner tasks + AST guard)` | v0.5.0 | 11 | 100% (11/11) | 1.40s total | Multi-step JSON planner (scripted model_fn), malformed JSON recovery, mid-run Stop, AST-verified zero auth/secret imports |
