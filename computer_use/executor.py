@@ -274,4 +274,17 @@ def execute_action(
             output={"url": url, "site": site, "query": query},
         )
 
+    if action.action_type == "playwright_browse":
+        from computer_use.tools.browser_tool import run_playwright_isolated_browse
+
+        url = str(action.payload.get("url", "")).strip()
+        profile_dir = Path(__file__).resolve().parents[1] / "logs" / "dev" / "cu_playwright_profile"
+        out = run_playwright_isolated_browse(url, profile_dir=profile_dir)
+        return ExecutionResult(
+            dispatched=bool(out.get("ok")),
+            dry_run=False,
+            detail=out.get("reason", f"Browsed {out.get('title', url)}"),
+            output=out,
+        )
+
     return ExecutionResult(dispatched=False, dry_run=False, detail=f"Unhandled action: {action.action_type}")

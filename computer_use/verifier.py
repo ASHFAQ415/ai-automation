@@ -69,4 +69,16 @@ def verify_outcome(action: ProposedAction, exec_res: ExecutionResult) -> Verific
             evidence=exec_res.output,
         )
 
+    if action.action_type == "playwright_browse":
+        from computer_use.tools.browser_tool import is_allowed_browser_url
+
+        url = str(exec_res.output.get("url", ""))
+        ok_url, _ = is_allowed_browser_url(url)
+        ok = bool(exec_res.output.get("ok")) and ok_url
+        return VerificationResult(
+            verified=ok,
+            reason=f"Isolated Playwright read '{exec_res.output.get('title', url)}'." if ok else "Playwright verification failed.",
+            evidence=exec_res.output,
+        )
+
     return VerificationResult(verified=False, reason="No verifier for action type.")

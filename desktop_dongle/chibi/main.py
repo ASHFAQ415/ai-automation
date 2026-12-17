@@ -493,31 +493,14 @@ class Bridge(QObject):
 
     @staticmethod
     def _parse_cu_intent(text: str):
-        """Parse explicit browser_search intent without minting any approval token."""
-        import re as _re
-        clean = (text or "").strip()
-        if clean.lower().startswith("/cu "):
-            clean = clean[4:].strip()
-        m = _re.match(
-            r"^(?:open\s+(youtube|google)\s+(?:and\s+)?search\s+(?:for\s+)?|search\s+(youtube|google)\s+(?:for\s+)?)(.+)$",
-            clean,
-            _re.IGNORECASE,
-        )
-        if not m:
+        """Route explicit Computer Use intent via Phase 7 rules-first router without minting tokens."""
+        from computer_use.router import route_user_intent
+
+        routed = route_user_intent(text, workspace_root=ROOT)
+        if not routed:
             return None
-        site = (m.group(1) or m.group(2) or "youtube").lower()
-        query = m.group(3).strip().strip('"').strip("'")
-        if not query:
-            return None
-        from computer_use.models import ProposedAction, RiskTier
-        act = ProposedAction(
-            action_type="browser_search",
-            target_app="browser",
-            payload={"site": site, "query": query},
-            mutating=True,
-            risk_tier=RiskTier.REVERSIBLE,
-        )
-        return act, f"Open {site.title()} and search for \"{query}\""
+        steps, summary = routed
+        return steps[0], summary
 
     @pyqtSlot(str, str, str)
     def chat(self, rid: str, dot: str, text: str):

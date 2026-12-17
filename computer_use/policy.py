@@ -35,6 +35,7 @@ ACTION_RISK_TABLE: dict[str, RiskTier] = {
     "verify_path": RiskTier.READ_ONLY,
     "uia_read_window": RiskTier.READ_ONLY,
     "browser_search": RiskTier.REVERSIBLE,
+    "playwright_browse": RiskTier.REVERSIBLE,
     "write_note": RiskTier.IRREVERSIBLE,
     "notepad_gui_write": RiskTier.IRREVERSIBLE,
 }
@@ -74,8 +75,8 @@ def evaluate_policy(
     computed_risk = max_risk_tier(action.risk_tier, ACTION_RISK_TABLE[action.action_type])
 
     app_lower = action.target_app.lower()
-    is_safe_browser_search = action.action_type == "browser_search" and app_lower == "browser"
-    if app_lower not in allowed_apps and not is_safe_browser_search:
+    is_safe_browser_action = action.action_type in ("browser_search", "playwright_browse") and app_lower == "browser"
+    if app_lower not in allowed_apps and not is_safe_browser_action:
         return PolicyDecision(
             allowed=False,
             reason=f"Target app '{action.target_app}' is not in allowlist.",
@@ -83,6 +84,18 @@ def evaluate_policy(
             dry_run=dry_run,
             computed_risk=computed_risk,
         )
+
+    if action.action_type == "playwright_browse":
+        from computer_use.tools.browser_tool import is_allowed_browser_url
+        ok_url, url_reason = is_allowed_browser_url(str(action.payload.get("url", "")))
+        if not ok_url:
+            return PolicyDecision(
+                allowed=False,
+                reason=url_reason,
+                error_code=ErrorCode.POLICY_DENIED.value,
+                dry_run=dry_run,
+                computed_risk=computed_risk,
+            )
 
     if action.action_type == "browser_search":
         site = str(action.payload.get("site", "")).strip().lower()
