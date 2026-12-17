@@ -260,12 +260,15 @@ def execute_action(
 
         site = str(action.payload.get("site", "youtube")).strip().lower()
         query = str(action.payload.get("query", "")).strip()
-        encoded = urllib.parse.quote_plus(query)
-        url = (
-            f"https://www.youtube.com/results?search_query={encoded}"
-            if site == "youtube"
-            else f"https://www.google.com/search?q={encoded}"
-        )
+        if not query:
+            url = "https://www.youtube.com/" if site == "youtube" else "https://www.google.com/"
+        else:
+            encoded = urllib.parse.quote_plus(query)
+            url = (
+                f"https://www.youtube.com/results?search_query={encoded}"
+                if site == "youtube"
+                else f"https://www.google.com/search?q={encoded}"
+            )
         opened = webbrowser.open(url)
         return ExecutionResult(
             dispatched=bool(opened),

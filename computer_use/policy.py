@@ -100,10 +100,10 @@ def evaluate_policy(
     if action.action_type == "browser_search":
         site = str(action.payload.get("site", "")).strip().lower()
         query = str(action.payload.get("query", "")).strip()
-        if site not in ALLOWED_SEARCH_SITES or not query or len(query) > 200 or "://" in query or "javascript:" in query.lower():
+        if site not in ALLOWED_SEARCH_SITES or len(query) > 200 or "://" in query or "javascript:" in query.lower():
             return PolicyDecision(
                 allowed=False,
-                reason="browser_search requires site in {'youtube','google'} and a safe non-empty query.",
+                reason="browser_search requires site in {'youtube','google'} and a safe query.",
                 error_code=ErrorCode.POLICY_DENIED.value,
                 dry_run=dry_run,
                 computed_risk=computed_risk,

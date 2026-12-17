@@ -59,6 +59,9 @@ def test_playwright_browse_domain_allowlist_and_policy_refusals(tmp_path: Path) 
 
 
 def test_intent_router_rules_first_and_dry_run_validation(tmp_path: Path) -> None:
+    r0 = route_user_intent("open youtube", tmp_path)
+    assert r0 is not None and r0[0][0].action_type == "browser_search"
+
     r1 = route_user_intent("open youtube and search for dilwale movie", tmp_path)
     assert r1 is not None and r1[0][0].action_type == "browser_search"
 
@@ -68,6 +71,6 @@ def test_intent_router_rules_first_and_dry_run_validation(tmp_path: Path) -> Non
     r3 = route_user_intent("write note coa.md: pipeline hazards", tmp_path)
     assert r3 is not None and r3[0][0].action_type == "write_note"
 
-    for steps, _ in (r1, r2, r3):
+    for steps, _ in (r0, r1, r2, r3):
         ok, msg, _ = validate_plan_dry_run(steps, allowed_roots=[tmp_path])
         assert ok is True, msg

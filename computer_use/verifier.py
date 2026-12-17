@@ -60,8 +60,13 @@ def verify_outcome(action: ProposedAction, exec_res: ExecutionResult) -> Verific
 
     if action.action_type == "browser_search":
         url = str(exec_res.output.get("url", ""))
-        ok = url.startswith("https://www.youtube.com/results?search_query=") or url.startswith(
-            "https://www.google.com/search?q="
+        ok = url.startswith(
+            (
+                "https://www.youtube.com/results?search_query=",
+                "https://www.google.com/search?q=",
+                "https://www.youtube.com/",
+                "https://www.google.com/",
+            )
         )
         return VerificationResult(
             verified=ok,
