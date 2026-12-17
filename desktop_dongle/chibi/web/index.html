@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FALTU</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<section id="panel" aria-label="FALTU assistant" hidden>
+  <header class="bar">
+    <div class="title">
+      <span class="dot" id="statusDot"></span>
+      <strong>FALTU</strong>
+      <span class="sub" id="statusText">connecting</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-tab="chat">Chat</button>
+      <button class="tab" data-tab="today">Today</button>
+      <button class="tab" data-tab="gate">GATE</button>
+      <button class="tab" data-tab="dots">Dots</button>
+    </nav>
+    <div class="actions">
+      <button id="btnEyes" class="icon" title="Screen Eyes (OFF by default)" aria-pressed="false">&#128065;</button>
+      <button id="btnVoice" class="icon" title="Read replies aloud" aria-pressed="false">&#128264;</button>
+      <button id="btnClose" class="icon" title="Close panel">&#10005;</button>
+      <button id="btnQuit" class="icon quit" title="Send her away until next login">&#9211;</button>
+    </div>
+  </header>
+
+  <div class="view on" id="view-chat">
+    <div id="log" aria-live="polite"></div>
+    <div id="chips"></div>
+    <div class="composer">
+      <div class="to" id="toLine">Talking to <b id="toDot">intelligence</b></div>
+      <div class="row">
+        <textarea id="input" rows="1" placeholder="Ask anything, or type /unslop, /qa, /build ..."></textarea>
+        <button id="send" title="Send">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="view-today">
+    <div class="today">
+      <div class="clock"><div id="clockTime">--:--</div><div id="clockDate"></div></div>
+      <div class="wx" id="wx">Weather loading</div>
+      <div class="status" id="statusCard"></div>
+
+      <!-- GATE 2027 Schedule Block -->
+      <div class="section-title gate-head" id="gateSection">
+        <div class="head-left">
+          <h3>🎯 GATE 2027 Schedule</h3>
+          <span class="feed-src" id="gateSubLabel">Loading…</span>
+        </div>
+        <span class="gate-day-badge" id="gateDayBadge">Day —</span>
+      </div>
+      <div id="gatePanel" class="gate-panel"></div>
+
+      <div class="section-title">
+        <h3>Top Headlines</h3>
+      </div>
+      <ul id="news"></ul>
+
+      <div class="section-title jobs-head">
+        <div class="head-left">
+          <h3>💼 Daily Job Feed</h3>
+          <span class="feed-src">Wellfound • RemoteOK • Arbeitnow</span>
+        </div>
+        <button class="pill-btn" id="findJobsBtn">Find More</button>
+      </div>
+      <div id="jobsList" class="jobs-list"></div>
+
+      <button class="ghost" id="refresh">Refresh Feed</button>
+    </div>
+  </div>
+
+  <div class="view" id="view-gate">
+    <div class="today">
+      <div class="section-title gate-head" style="border-top:none;padding-top:0;margin-top:0">
+        <div class="head-left">
+          <h3>🎯 GATE 2027 War Room</h3>
+          <span class="feed-src" id="gateWarSubLabel">Loading GATE_2027…</span>
+        </div>
+        <span class="gate-day-badge" id="gateWarDayBadge">Day —</span>
+      </div>
+      <div id="gateWarRoom" class="gate-panel">
+        <div class="gate-empty">Loading GATE 2027 intelligence…</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="view-dots">
+    <p class="hint">Pick who you talk to. The choice sticks until you change it.</p>
+    <div id="dotGrid"></div>
+  </div>
+</section>
+
+<div id="stage">
+  <div id="bubble" hidden></div>
+  <canvas id="gl"></canvas>
+</div>
+
+<script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="chibi_data.js"></script>
+<script src="chibi.js"></script>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

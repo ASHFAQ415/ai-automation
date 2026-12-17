@@ -387,11 +387,104 @@ class Bridge(QObject):
         self.window = window
         self.boot = boot
         self._pending_cu: dict[str, tuple[object, str]] = {}
+        self._eyes_enabled: bool = False
+        self._eyes_stop = threading.Event()
+        self._eyes_thread: threading.Thread | None = None
+        self._popup_hotkey_thread_id: int | None = None
+        self._popup_hotkey_thread: threading.Thread | None = None
         # QueuedConnection guarantees signals from background threads run on main GUI loop
         self._dispatch_signal.connect(self.event.emit, Qt.ConnectionType.QueuedConnection)
+        self._start_popup_hotkey()
 
     def _emit(self, **kw):
         self._dispatch_signal.emit(json.dumps(kw, ensure_ascii=False))
+
+    def _start_popup_hotkey(self) -> None:
+        """Register configurable popup hotkey (default ctrl+alt+space) on dedicated message loop."""
+        if sys.platform != "win32":
+            return
+        combo = os.getenv("CHIBI_POPUP_HOTKEY", "ctrl+alt+space").strip().lower()
+        vk_map = {"space": 0x20, "f8": 0x77, "f9": 0x78, "f10": 0x79, "k": 0x4B, "c": 0x43}
+        parts = [p.strip() for p in combo.split("+") if p.strip()]
+        mods = 0x4000  # MOD_NOREPEAT
+        if "ctrl" in parts:
+            mods |= 0x0002
+        if "alt" in parts:
+            mods |= 0x0001
+        if "shift" in parts:
+            mods |= 0x0004
+        vk = vk_map.get(parts[-1] if parts else "space", 0x20)
+
+        def _loop():
+            import ctypes
+            from ctypes import wintypes
+
+            user32 = ctypes.windll.user32
+            kernel32 = ctypes.windll.kernel32
+            user32.RegisterHotKey.argtypes = [wintypes.HWND, ctypes.c_int, wintypes.UINT, wintypes.UINT]
+            user32.RegisterHotKey.restype = wintypes.BOOL
+            user32.UnregisterHotKey.argtypes = [wintypes.HWND, ctypes.c_int]
+            user32.UnregisterHotKey.restype = wintypes.BOOL
+            user32.GetMessageW.argtypes = [ctypes.POINTER(wintypes.MSG), wintypes.HWND, wintypes.UINT, wintypes.UINT]
+            user32.GetMessageW.restype = wintypes.BOOL
+            kernel32.GetCurrentThreadId.restype = wintypes.DWORD
+
+            self._popup_hotkey_thread_id = kernel32.GetCurrentThreadId()
+            ok = bool(user32.RegisterHotKey(None, 2, mods, vk))
+            if not ok:
+                self._emit(
+                    type="hotkey_error",
+                    text=f"Popup hotkey '{combo}' failed to register (already claimed). Set CHIBI_POPUP_HOTKEY to another key.",
+                )
+                return
+            msg = wintypes.MSG()
+            while user32.GetMessageW(ctypes.byref(msg), None, 0, 0) > 0:
+                if msg.message == 0x0312 and msg.wParam == 2:
+                    self._emit(type="open_panel_hotkey")
+            user32.UnregisterHotKey(None, 2)
+
+        self._popup_hotkey_thread = threading.Thread(target=_loop, daemon=True)
+        self._popup_hotkey_thread.start()
+
+    @pyqtSlot(bool)
+    def setScreenEyes(self, enabled: bool):
+        """Toggle opt-in Screen Eyes watcher in a background worker thread."""
+        self._eyes_enabled = bool(enabled)
+        if not self._eyes_enabled:
+            self._eyes_stop.set()
+            return
+        self._eyes_stop.clear()
+        if self._eyes_thread and self._eyes_thread.is_alive():
+            return
+
+        def _watch():
+            import time as _time
+            from computer_use.perception import (
+                get_foreground_window_title,
+                is_fullscreen_foreground_app,
+                is_privacy_sensitive_window,
+                sanitize_observation_text,
+            )
+
+            last_title = ""
+            last_hey_ts = 0.0
+            while not self._eyes_stop.wait(5.0):
+                if not self._eyes_enabled:
+                    break
+                if is_fullscreen_foreground_app():
+                    continue
+                title = (get_foreground_window_title() or "").strip()
+                if not title or "FALTU" in title or is_privacy_sensitive_window(title):
+                    continue
+                now = _time.monotonic()
+                if title != last_title and (now - last_hey_ts) >= 60.0:
+                    last_title = title
+                    last_hey_ts = now
+                    clean = sanitize_observation_text(title, max_len=55)
+                    self._emit(type="screen_hey", text=f"Hey! Seeing \"{clean}\" — ask me if you need help.")
+
+        self._eyes_thread = threading.Thread(target=_watch, daemon=True)
+        self._eyes_thread.start()
 
     @pyqtSlot()
     def ready(self):
@@ -442,7 +535,18 @@ class Bridge(QObject):
             return
 
         def work():
-            ok, reply = chat_with_dot(dot or DEFAULT_DOT, text)
+            extra_ctx = ""
+            if self._eyes_enabled:
+                try:
+                    from computer_use.context import build_context_bundle
+                    bundle = build_context_bundle(text, ROOT / "logs" / "dev" / "screen_cache")
+                    if bundle.badges:
+                        self._emit(type="context_badges", id=rid, badges=bundle.badges)
+                    if not bundle.withheld:
+                        extra_ctx = f"\n\n{bundle.to_untrusted_block()}"
+                except Exception:
+                    pass
+            ok, reply = chat_with_dot(dot or DEFAULT_DOT, text + extra_ctx)
             self._emit(type="chat_reply", id=rid, ok=ok, text=reply, dot=dot)
         threading.Thread(target=work, daemon=True).start()
 
@@ -504,6 +608,14 @@ class Bridge(QObject):
     @pyqtSlot()
     def quit(self):
         """Cleanly exit Chibi + workspace backend so nothing pops back up while gaming."""
+        self._eyes_enabled = False
+        self._eyes_stop.set()
+        if sys.platform == "win32" and self._popup_hotkey_thread_id:
+            try:
+                import ctypes
+                ctypes.windll.user32.PostThreadMessageW(self._popup_hotkey_thread_id, 0x0012, 0, 0)
+            except Exception:
+                pass
         try:
             self.window.hide()
         except Exception:

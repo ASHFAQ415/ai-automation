@@ -135,6 +135,17 @@
     const u = new SpeechSynthesisUtterance(text.replace(/```[\s\S]*?```/g, " code block ").slice(0, 600));
     speechSynthesis.speak(u);
   }
+  let eyesOn = false;
+  if ($("btnEyes")) {
+    $("btnEyes").style.opacity = "0.6";
+    $("btnEyes").onclick = () => {
+      eyesOn = !eyesOn;
+      $("btnEyes").setAttribute("aria-pressed", String(eyesOn));
+      $("btnEyes").style.opacity = eyesOn ? "1" : "0.6";
+      if (bridge && bridge.setScreenEyes) bridge.setScreenEyes(eyesOn);
+      say(eyesOn ? "Screen Eyes ON (private windows protected)." : "Screen Eyes OFF.", 3000);
+    };
+  }
   $("btnVoice").onclick = () => {
     voiceOn = !voiceOn; $("btnVoice").setAttribute("aria-pressed", voiceOn);
     if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
@@ -414,6 +425,16 @@
       };
       if (window.chibi && window.chibi.isVisible()) { window.chibi.hop(); return; }
       setTimeout(go, e.delay || 0);
+    } else if (e.type === "screen_hey") {
+      if (!panelOpen) say(e.text, 5000);
+    } else if (e.type === "open_panel_hotkey") {
+      if (!panelOpen && window.chibi && window.chibi.openPanel) window.chibi.openPanel();
+    } else if (e.type === "hotkey_error") {
+      botMsg(e.text, "hotkey", true);
+    } else if (e.type === "context_badges") {
+      if (e.badges && e.badges.length) {
+        addMsg("bot", '<span class="via">' + esc(e.badges.join(" · ")) + "</span>");
+      }
     } else if (e.type === "cu_approval_request") {
       const w = waiting[e.id];
       if (w) { w.typing.remove(); delete waiting[e.id]; }
