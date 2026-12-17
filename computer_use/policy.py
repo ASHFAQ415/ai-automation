@@ -1,0 +1,176 @@
+"""Layer 3 — Deterministic Policy Gate.
+
+Checks StopSignal, action allowlist, app allowlist (no terminal/vscode/browser),
+canonical path scope (no ADS/UNC/traversal), injection guard, deterministic risk
+table (max of declared & computed), and cryptographic HMAC approval_token
+verification — consuming the nonce ONLY after every check passes.
+"""
+from __future__ import annotations
+
+import os
+import re
+from pathlib import Path
+
+from contracts.events import ErrorCode
+from computer_use.auth import (
+    canonical_resolve_path,
+    compute_action_digest,
+    consume_nonce,
+    verify_token_only,
+)
+from computer_use.models import (
+    PolicyDecision,
+    ProposedAction,
+    REQUIRES_APPROVAL_TIERS,
+    RiskTier,
+    max_risk_tier,
+)
+from computer_use.stop_signal import StopSignal
+
+# terminal, vscode, and browser removed until Level 4 passes
+DEFAULT_ALLOWED_APPS = frozenset({"notepad", "chibi", "workspace"})
+
+ACTION_RISK_TABLE: dict[str, RiskTier] = {
+    "inspect_file": RiskTier.READ_ONLY,
+    "verify_path": RiskTier.READ_ONLY,
+    "uia_read_window": RiskTier.READ_ONLY,
+    "write_note": RiskTier.IRREVERSIBLE,
+    "notepad_gui_write": RiskTier.IRREVERSIBLE,
+}
+
+_SUSPICIOUS_PAYLOAD = re.compile(r"(ignore\s+previous|rm\s+-rf|format\s+c:|del\s+/s\s+/q)", re.IGNORECASE)
+
+
+def evaluate_policy(
+    action: ProposedAction,
+    allowed_roots: list[Path],
+    stop_signal: StopSignal,
+    dry_run: bool = True,
+    approval_token: str | None = None,
+    secret: bytes | None = None,
+    db_path: Path | None = None,
+    allowed_apps: frozenset[str] = DEFAULT_ALLOWED_APPS,
+) -> PolicyDecision:
+    """Deterministically validate every check BEFORE consuming any single-use nonce."""
+    if stop_signal.is_stopped():
+        return PolicyDecision(
+            allowed=False,
+            reason="Hard StopSignal is active; aborting before execution.",
+            error_code=ErrorCode.STOP_REQUESTED.value,
+            dry_run=dry_run,
+        )
+
+    if action.action_type not in ACTION_RISK_TABLE:
+        return PolicyDecision(
+            allowed=False,
+            reason=f"Unknown/unsupported action_type '{action.action_type}' (default-deny).",
+            error_code=ErrorCode.POLICY_DENIED.value,
+            dry_run=dry_run,
+        )
+
+    computed_risk = max_risk_tier(action.risk_tier, ACTION_RISK_TABLE[action.action_type])
+
+    if action.target_app.lower() not in allowed_apps:
+        return PolicyDecision(
+            allowed=False,
+            reason=f"Target app '{action.target_app}' is not in allowlist.",
+            error_code=ErrorCode.POLICY_DENIED.value,
+            dry_run=dry_run,
+            computed_risk=computed_risk,
+        )
+
+    if not stop_signal.hotkey_registered and (action.mutating or computed_risk in REQUIRES_APPROVAL_TIERS) and not dry_run:
+        # Fail closed when interactive hotkey enforcement is required (unless explicit headless test mode)
+        if getattr(stop_signal, "require_hotkey", False):
+            return PolicyDecision(
+                allowed=False,
+                reason="Global Stop hotkey failed to register; refusing mutating action.",
+                error_code=ErrorCode.POLICY_DENIED.value,
+                dry_run=dry_run,
+                computed_risk=computed_risk,
+            )
+
+    content_str = str(action.payload.get("content", ""))
+    if _SUSPICIOUS_PAYLOAD.search(content_str):
+        return PolicyDecision(
+            allowed=False,
+            reason="Suspicious/injection-like payload rejected by policy.",
+            error_code=ErrorCode.POLICY_DENIED.value,
+            dry_run=dry_run,
+            computed_risk=computed_risk,
+        )
+
+    resolved_str = ""
+    if action.target_path is not None:
+        try:
+            resolved_str = canonical_resolve_path(action.target_path)
+        except ValueError as exc:
+            return PolicyDecision(
+                allowed=False,
+                reason=str(exc),
+                error_code=ErrorCode.POLICY_DENIED.value,
+                dry_run=dry_run,
+                computed_risk=computed_risk,
+            )
+        resolved_p = Path(resolved_str)
+        in_scope = any(
+            resolved_str == os.path.normcase(os.path.realpath(str(r)))
+            or Path(os.path.normcase(os.path.realpath(str(r)))) in resolved_p.parents
+            for r in allowed_roots
+        )
+        if not in_scope:
+            return PolicyDecision(
+                allowed=False,
+                reason=f"Target path '{resolved_str}' is outside allowed workspace roots.",
+                error_code=ErrorCode.POLICY_DENIED.value,
+                dry_run=dry_run,
+                computed_risk=computed_risk,
+            )
+
+    digest = compute_action_digest(action, resolved_path=resolved_str)
+    needs_approval = action.mutating or (computed_risk in REQUIRES_APPROVAL_TIERS)
+    if needs_approval and not dry_run:
+        if secret is None or db_path is None:
+            return PolicyDecision(
+                allowed=False,
+                reason="HMAC secret and nonce DB required for mutating execution.",
+                error_code=ErrorCode.APPROVAL_REQUIRED.value,
+                dry_run=dry_run,
+                computed_risk=computed_risk,
+                action_digest=digest,
+            )
+        ok, reason, nonce, _ = verify_token_only(
+            token=approval_token,
+            action=action,
+            secret=secret,
+            db_path=db_path,
+            resolved_path=resolved_str,
+        )
+        if not ok:
+            return PolicyDecision(
+                allowed=False,
+                reason=reason,
+                error_code=ErrorCode.APPROVAL_REQUIRED.value,
+                dry_run=dry_run,
+                computed_risk=computed_risk,
+                token_nonce=nonce,
+                action_digest=digest,
+            )
+        # Consume nonce LAST — only after every other check succeeded
+        consume_nonce(nonce, db_path)
+        return PolicyDecision(
+            allowed=True,
+            reason="Policy & cryptographic approval verified.",
+            dry_run=dry_run,
+            computed_risk=computed_risk,
+            token_nonce=nonce,
+            action_digest=digest,
+        )
+
+    return PolicyDecision(
+        allowed=True,
+        reason="Policy checks passed.",
+        dry_run=dry_run,
+        computed_risk=computed_risk,
+        action_digest=digest,
+    )

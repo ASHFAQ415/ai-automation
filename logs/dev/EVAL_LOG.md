@@ -1,0 +1,13 @@
+# Evaluation Log (`logs/dev/`)
+
+Tracks automated eval suite runs across `computer_use/` and `DotExecution`.
+
+| Date | Suite | Version | Tasks | Pass Rate | Median Latency | Notes |
+|---|---|---|---|---|---|---|
+| 2026-12-17 | `computer_use/evals/test_computer_use.py` | v0.2.0 | 6 | 100% (6/6) | 0.25s total | L1-L5: Stop path, Risk tiers, Win32 UIA read, Injection guard, L5 circuit breaker |
+| 2026-12-17 | `L1: uia_read_window (20 cycles)` | v0.3.0 | 20 | 100% (20/20) | med 34.5ms / p95 39.8ms | Windows 10 (10.0.26300), commit `8a4a6db` |
+| 2026-12-17 | `L2: real notepad.exe GUI (10 runs)` | v0.3.0 | 10 | 100% (10/10) | med 0.443s / p95 0.452s | Failures: None; Windows 10 (10.0.26300), commit `8a4a6db` |
+| 2026-12-17 | `L1: uia_read_window (20 cycles)` | v0.3.0 | 20 | 100% (20/20) | med 15.4ms / p95 17.3ms | Windows 10 (10.0.26300), commit `8a4a6db` |
+| 2026-12-17 | `L2: real notepad.exe GUI (10 runs)` | v0.3.0 | 10 | 100% (10/10) | med 0.278s / p95 0.331s | Failures: None; Windows 10 (10.0.26300), commit `8a4a6db` |
+| 2026-12-17 | `L1: uia_read_window (20 cycles)` | v0.3.0 | 20 | 100% (20/20) | med 22.1ms / p95 27.9ms | Windows 10 (10.0.26300), commit `8a4a6db` |
+| 2026-12-17 | `L2: real notepad.exe GUI (10 runs)` | v0.3.0 | 10 | 100% (10/10) | med 0.338s / p95 0.374s | Failures: None; Windows 10 (10.0.26300), commit `8a4a6db` |

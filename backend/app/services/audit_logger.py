@@ -18,10 +18,11 @@ from sqlalchemy import select, desc
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import AuditEntry
+from contracts.audit_chain import BACKEND_GENESIS_HASH, compute_chained_sha256
 
 logger = logging.getLogger("audit_logger")
 
-GENESIS_HASH = "0" * 64
+GENESIS_HASH = BACKEND_GENESIS_HASH
 
 # C-3 Fix: serialize all audit writes to prevent hash-chain race condition
 # Two concurrent events reading the same previous_hash would fork the chain permanently.
@@ -59,11 +60,17 @@ def compute_entry_hash(
     previous_hash: str,
 ) -> str:
     """Calculate SHA-256 digest linking this entry cryptographically to the prior entry."""
-    payload = (
-        f"{timestamp_str}|{actor_type}|{actor_id}|{action}|"
-        f"{target_type}|{target_id}|{before_state_str}|{after_state_str}|{previous_hash}"
-    )
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    return compute_chained_sha256([
+        timestamp_str,
+        actor_type,
+        actor_id,
+        action,
+        target_type,
+        target_id,
+        before_state_str,
+        after_state_str,
+        previous_hash,
+    ])
 
 
 async def log_audit_event(
