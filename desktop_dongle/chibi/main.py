@@ -539,13 +539,26 @@ class Bridge(QObject):
             if self._eyes_enabled:
                 try:
                     from computer_use.context import build_context_bundle
+                    from computer_use.vision import VisionUnavailableError, analyze_screen_context
+
                     bundle = build_context_bundle(text, ROOT / "logs" / "dev" / "screen_cache")
                     if bundle.badges:
                         self._emit(type="context_badges", id=rid, badges=bundle.badges)
                     if not bundle.withheld:
                         extra_ctx = f"\n\n{bundle.to_untrusted_block()}"
-                except Exception:
-                    pass
+                        if bundle.image_path:
+                            vision_obs = analyze_screen_context(
+                                Path(bundle.image_path),
+                                user_prompt=text,
+                                window_title=bundle.window_title,
+                            )
+                            extra_ctx += f"\n{vision_obs}"
+                except VisionUnavailableError as exc:
+                    self._emit(type="chat_reply", id=rid, ok=False, text=f"Vision unavailable: {exc}", dot="vision")
+                    return
+                except Exception as exc:
+                    self._emit(type="chat_reply", id=rid, ok=False, text=f"Context error: {exc}", dot="vision")
+                    return
             ok, reply = chat_with_dot(dot or DEFAULT_DOT, text + extra_ctx)
             self._emit(type="chat_reply", id=rid, ok=ok, text=reply, dot=dot)
         threading.Thread(target=work, daemon=True).start()
