@@ -58,4 +58,15 @@ def verify_outcome(action: ProposedAction, exec_res: ExecutionResult) -> Verific
             evidence={"disk_ok": disk_ok, "gui_ok": gui_ok, "spawned_pid": exec_res.output.get("spawned_pid")},
         )
 
+    if action.action_type == "browser_search":
+        url = str(exec_res.output.get("url", ""))
+        ok = url.startswith("https://www.youtube.com/results?search_query=") or url.startswith(
+            "https://www.google.com/search?q="
+        )
+        return VerificationResult(
+            verified=ok,
+            reason=f"Browser opened safe search URL: {url}" if ok else "Unsafe or missing search URL.",
+            evidence=exec_res.output,
+        )
+
     return VerificationResult(verified=False, reason="No verifier for action type.")

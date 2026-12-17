@@ -218,6 +218,38 @@ def test_hotkey_registration_failure_fails_closed(tmp_path: Path) -> None:
     assert not (tmp_path / "blocked.txt").exists()
 
 
+def test_browser_search_policy_and_url_safety(tmp_path: Path) -> None:
+    """browser_search allows safe youtube/google queries with token, but rejects raw URLs or missing token."""
+    ctrl = ComputerUseController(
+        db_path=tmp_path / "state.sqlite",
+        allowed_roots=[tmp_path],
+        hmac_secret=TEST_SECRET,
+        dry_run=False,
+    )
+    bad_url = ProposedAction(
+        action_type="browser_search",
+        target_app="browser",
+        payload={"site": "youtube", "query": "https://evil.example.com"},
+        mutating=True,
+    )
+    tok_bad = issue_approval_token(bad_url, secret=TEST_SECRET)
+    assert ctrl.run_step(GoalState(goal_id="g-bad-url", goal_text="Reject URL"), bad_url, approval_token=tok_bad).verified is False
+
+    good_act = ProposedAction(
+        action_type="browser_search",
+        target_app="browser",
+        payload={"site": "youtube", "query": "dilwale movie"},
+        mutating=True,
+        risk_tier=RiskTier.REVERSIBLE,
+    )
+    # Without token -> refused
+    assert ctrl.run_step(GoalState(goal_id="g-no-tok", goal_text="Require token"), good_act).verified is False
+
+    # With dry_run=True -> simulated & verified without opening browser
+    ctrl_dry = ComputerUseController(db_path=tmp_path / "dry.sqlite", allowed_roots=[tmp_path], hmac_secret=TEST_SECRET, dry_run=True)
+    assert ctrl_dry.run_step(GoalState(goal_id="g-dry-yt", goal_text="Dry YouTube search"), good_act).verified is True
+
+
 @pytest.mark.gui
 def test_live_notepad_mid_step_stop_halts_under_1s(tmp_path: Path) -> None:
     """Trigger StopSignal mid-step during a real notepad_gui_write and assert halt < 1.0s."""

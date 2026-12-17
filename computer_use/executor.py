@@ -254,4 +254,24 @@ def execute_action(
             output={"exists": p.exists()},
         )
 
+    if action.action_type == "browser_search":
+        import urllib.parse
+        import webbrowser
+
+        site = str(action.payload.get("site", "youtube")).strip().lower()
+        query = str(action.payload.get("query", "")).strip()
+        encoded = urllib.parse.quote_plus(query)
+        url = (
+            f"https://www.youtube.com/results?search_query={encoded}"
+            if site == "youtube"
+            else f"https://www.google.com/search?q={encoded}"
+        )
+        opened = webbrowser.open(url)
+        return ExecutionResult(
+            dispatched=bool(opened),
+            dry_run=False,
+            detail=f"Opened {site} search for '{query}'." if opened else f"Failed to open browser for {site}.",
+            output={"url": url, "site": site, "query": query},
+        )
+
     return ExecutionResult(dispatched=False, dry_run=False, detail=f"Unhandled action: {action.action_type}")

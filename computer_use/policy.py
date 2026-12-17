@@ -34,9 +34,12 @@ ACTION_RISK_TABLE: dict[str, RiskTier] = {
     "inspect_file": RiskTier.READ_ONLY,
     "verify_path": RiskTier.READ_ONLY,
     "uia_read_window": RiskTier.READ_ONLY,
+    "browser_search": RiskTier.REVERSIBLE,
     "write_note": RiskTier.IRREVERSIBLE,
     "notepad_gui_write": RiskTier.IRREVERSIBLE,
 }
+
+ALLOWED_SEARCH_SITES = frozenset({"youtube", "google"})
 
 _SUSPICIOUS_PAYLOAD = re.compile(r"(ignore\s+previous|rm\s+-rf|format\s+c:|del\s+/s\s+/q)", re.IGNORECASE)
 
@@ -70,7 +73,9 @@ def evaluate_policy(
 
     computed_risk = max_risk_tier(action.risk_tier, ACTION_RISK_TABLE[action.action_type])
 
-    if action.target_app.lower() not in allowed_apps:
+    app_lower = action.target_app.lower()
+    is_safe_browser_search = action.action_type == "browser_search" and app_lower == "browser"
+    if app_lower not in allowed_apps and not is_safe_browser_search:
         return PolicyDecision(
             allowed=False,
             reason=f"Target app '{action.target_app}' is not in allowlist.",
@@ -78,6 +83,18 @@ def evaluate_policy(
             dry_run=dry_run,
             computed_risk=computed_risk,
         )
+
+    if action.action_type == "browser_search":
+        site = str(action.payload.get("site", "")).strip().lower()
+        query = str(action.payload.get("query", "")).strip()
+        if site not in ALLOWED_SEARCH_SITES or not query or len(query) > 200 or "://" in query or "javascript:" in query.lower():
+            return PolicyDecision(
+                allowed=False,
+                reason="browser_search requires site in {'youtube','google'} and a safe non-empty query.",
+                error_code=ErrorCode.POLICY_DENIED.value,
+                dry_run=dry_run,
+                computed_risk=computed_risk,
+            )
 
     if not stop_signal.hotkey_registered and (action.mutating or computed_risk in REQUIRES_APPROVAL_TIERS) and not dry_run:
         # Fail closed when interactive hotkey enforcement is required (unless explicit headless test mode)

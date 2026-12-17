@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
 import sqlite3
 from datetime import datetime, timezone
@@ -18,11 +19,19 @@ def compute_chained_sha256(parts: list[str]) -> str:
 
 
 class HashChainedAudit:
-    """Append-only, BEGIN IMMEDIATE serialized, SHA-256 hash-chained audit table."""
+    """Append-only, BEGIN IMMEDIATE serialized, HMAC/SHA-256 hash-chained audit table."""
 
-    def __init__(self, db_path: Path, table_name: str = "cu_audit") -> None:
+    def __init__(
+        self,
+        db_path: Path,
+        table_name: str = "cu_audit",
+        hmac_key: bytes | None = None,
+        anchor_path: Path | None = None,
+    ) -> None:
         self.db_path = db_path
         self.table_name = table_name
+        self._hmac_key = hmac_key
+        self._anchor_path = anchor_path
         self._init_table()
 
     def _init_table(self) -> None:
@@ -35,14 +44,15 @@ class HashChainedAudit:
                 "prev_hash TEXT, entry_hash TEXT)"
             )
 
-    @staticmethod
-    def _compute_hash(prev_hash: str, ts: str, goal_id: str, event: str, model_used: str, detail_json: str) -> str:
+    def _compute_hash(self, prev_hash: str, ts: str, goal_id: str, event: str, model_used: str, detail_json: str) -> str:
         payload = json.dumps(
             [prev_hash, ts, goal_id, event, model_used, detail_json],
             separators=(",", ":"),
             ensure_ascii=True,
-        )
-        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+        ).encode("utf-8")
+        if self._hmac_key:
+            return hmac.new(self._hmac_key, payload, hashlib.sha256).hexdigest()
+        return hashlib.sha256(payload).hexdigest()
 
     def append(self, goal_id: str, event: str, model_used: str, detail: dict) -> str:
         """Atomically read head hash and append next chained entry under BEGIN IMMEDIATE."""
@@ -61,10 +71,13 @@ class HashChainedAudit:
                 (ts, goal_id, event, model_used, detail_json, prev_hash, entry_hash),
             )
             conn.commit()
+            if self._anchor_path is not None:
+                self._anchor_path.parent.mkdir(parents=True, exist_ok=True)
+                self._anchor_path.write_text(entry_hash, encoding="utf-8")
             return entry_hash
 
     def verify_chain(self) -> tuple[bool, str]:
-        """Recompute and verify every link in the hash chain; detects edits or deletions."""
+        """Recompute and verify every link in the hash chain; detects edits, deletions, or rewrites."""
         with sqlite3.connect(str(self.db_path)) as conn:
             rows = conn.execute(
                 f"SELECT id, ts, goal_id, event, model_used, detail_json, prev_hash, entry_hash "
@@ -75,7 +88,13 @@ class HashChainedAudit:
             if prev_hash != expected_prev:
                 return False, f"Broken prev_hash link at row {row_id}"
             expected_entry = self._compute_hash(prev_hash, ts, goal_id, event, model_used, detail_json)
-            if entry_hash != expected_entry:
+            if not hmac.compare_digest(entry_hash, expected_entry):
                 return False, f"Tampered entry_hash at row {row_id}"
             expected_prev = entry_hash
+        if rows and self._anchor_path is not None:
+            if not self._anchor_path.exists():
+                return False, "Missing external head-hash anchor."
+            anchored = self._anchor_path.read_text(encoding="utf-8").strip()
+            if not hmac.compare_digest(expected_prev, anchored):
+                return False, "Head-hash mismatch against external anchor (possible full-chain rewrite)."
         return True, f"Verified {len(rows)} audit row(s)."

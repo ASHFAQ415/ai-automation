@@ -1,0 +1,474 @@
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const NAME = "Ashfaq";
+  const DOTS = ["intelligence", "lead", "build", "sales", "ops", "github_dev", "investigator", "tester", "devops",
+    "self_improving", "opencode", "planner", "researcher", "reviewer", "cleaner", "leadership", "office_hours",
+    "design_critic", "deslop", "cso", "qa", "doc_engineer", "instagram", "web_design", "spatial",
+    "reverse_engineer", "search", "growth", "grill", "find_skills", "architect", "unslop", "clip", "frontend", "career"];
+
+  let bridge = null, panelOpen = false, activeDot = localStorage.getItem("dot") || "intelligence";
+  let pending = 0, voiceOn = false, backend = { online: false, leads: null };
+  let lastCompanion = null, lastBubbleKey = "";
+  const waiting = {};
+
+  // ---------------------------------------------------------------- bubble
+  let bubbleTimer = 0;
+  function say(text, ms) {
+    const b = $("bubble"); b.textContent = text; b.hidden = false;
+    clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => (b.hidden = true), ms || 6500);
+  }
+  $("bubble").onclick = (e) => { e.stopPropagation(); openPanel(); };
+
+  // ---------------------------------------------------------------- panel
+  function openPanel() {
+    if (panelOpen) return; panelOpen = true;
+    $("bubble").hidden = true;
+    bridge && bridge.setPanel(true);
+    const p = $("panel"); p.hidden = false; p.classList.remove("out"); p.classList.add("in");
+    window.chibi.wave(1200);
+    refreshToday(); buildChips(); setTimeout(() => $("input").focus(), 350);
+    if (!$("log").children.length) {
+      const intro = (lastCompanion && lastCompanion.chat_intro)
+        ? lastCompanion.chat_intro
+        : (greeting() + " What are we working on?");
+      botMsg(intro, "faltu");
+    }
+  }
+  function closePanel() {
+    if (!panelOpen) return; panelOpen = false;
+    const p = $("panel"); p.classList.remove("in"); p.classList.add("out");
+    setTimeout(() => { p.hidden = true; bridge && bridge.setPanel(false); }, 230);
+  }
+  function greeting() {
+    const h = new Date().getHours();
+    return (h < 5 ? "Still up, " : h < 12 ? "Good morning, " : h < 17 ? "Good afternoon, " : "Good evening, ") + NAME + ".";
+  }
+  const stage = $("stage");
+  let isDragging = false, startScreenX = 0, startScreenY = 0, totalMoved = 0;
+
+  stage.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
+    isDragging = true;
+    startScreenX = e.screenX;
+    startScreenY = e.screenY;
+    totalMoved = 0;
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    const dx = e.screenX - startScreenX;
+    const dy = e.screenY - startScreenY;
+    totalMoved += Math.abs(dx) + Math.abs(dy);
+    startScreenX = e.screenX;
+    startScreenY = e.screenY;
+    if (bridge && bridge.dragWindow) {
+      bridge.dragWindow(dx, dy);
+    }
+  });
+
+  window.addEventListener("mouseup", (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    if (totalMoved < 6) {
+      panelOpen ? closePanel() : openPanel();
+      window.chibi && window.chibi.hop();
+    }
+  });
+  $("btnClose").onclick = closePanel;
+  $("btnQuit").onclick = () => {
+    closePanel(); say("See you at the next login!", 1800);
+    window.chibi.onGone = () => bridge && bridge.quit();
+    setTimeout(() => window.chibi.hopOut(), 700);
+  };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
+
+  document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => {
+    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === t));
+    document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "view-" + t.dataset.tab));
+    if (t.dataset.tab === "today" || t.dataset.tab === "gate") refreshToday();
+  }));
+
+  // ---------------------------------------------------------------- chat
+  function esc(s) { return s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
+  function md(s) {
+    const parts = s.split(/```/);
+    return parts.map((p, i) => {
+      if (i % 2) return "<pre><code>" + esc(p.replace(/^\w*\n/, "")) + "</code></pre>";
+      return esc(p).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+    }).join("");
+  }
+  function addMsg(cls, html) {
+    const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html;
+    $("log").appendChild(d); $("log").scrollTop = $("log").scrollHeight; return d;
+  }
+  function botMsg(text, via, err) { return addMsg("bot" + (err ? " err" : ""), (via ? '<span class="via">' + esc(via) + "</span>" : "") + md(text)); }
+
+  function send(text, dot) {
+    text = (text || "").trim(); if (!text) return;
+    let target = dot || activeDot;
+    const m = text.match(/^\/(\w+)\s*(.*)$/s);       // "/qa run the tests" talks to the qa dot
+    if (m && DOTS.indexOf(m[1]) >= 0) { target = m[1]; text = m[2] || "Start."; }
+    else if (target === "intelligence" && /^(get\s+me\s+news|latest\s+news|news\s+on|search\s+for|search\s+the\s+web|look\s+up|find\s+news|current\s+updates?)\b/i.test(text)) {
+      target = "search";
+    }
+    else if (target === "intelligence" && /^(find\s+(?:me\s+)?jobs?|jobs?\s+(?:on|at|in|for)|search\s+jobs?|tech\s+jobs?|remote\s+jobs?|wellfound|remoteok|job\s*openings?|career)\b/i.test(text)) {
+      target = "career";
+    }
+    addMsg("me", md(text));
+    const typing = addMsg("bot", '<span class="typing"><i></i><i></i><i></i></span>');
+    const id = "r" + ++pending; waiting[id] = { typing, dot: target };
+    $("send").disabled = true; window.chibi.think(true);
+    if (bridge) bridge.chat(id, target, text);
+    else onEvent({ type: "chat_reply", id, ok: false, text: "Not connected to the desktop host.", dot: target });
+  }
+  $("send").onclick = () => { const v = $("input").value; $("input").value = ""; autosize(); send(v); };
+  $("input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("send").click(); }
+  });
+  function autosize() { const t = $("input"); t.style.height = "auto"; t.style.height = Math.min(120, t.scrollHeight) + "px"; }
+  $("input").addEventListener("input", autosize);
+
+  function speak(text) {
+    if (!voiceOn || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/```[\s\S]*?```/g, " code block ").slice(0, 600));
+    speechSynthesis.speak(u);
+  }
+  $("btnVoice").onclick = () => {
+    voiceOn = !voiceOn; $("btnVoice").setAttribute("aria-pressed", voiceOn);
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  };
+
+  function buildChips() {
+    const h = new Date().getHours(), c = [];
+    c.push(["📅 What to do now?", "planner"]);
+    if (!backend.online) c.push(["How do I start the backend?", "intelligence"]);
+    if (h < 12) c.push(["Plan my day", "planner"], ["Any new leads?", "lead"]);
+    else if (h < 18) c.push(["What's in the build queue?", "build"], ["Run the tests", "tester"]);
+    else c.push(["Summarize today's work", "ops"], ["What's still pending?", "intelligence"]);
+    c.push(["/unslop", "unslop"], ["/cso", "cso"], ["🔍 Search", "search"], ["💼 Jobs", "career"], ["🎬 Video", "clip"]);
+    $("chips").innerHTML = "";
+    c.forEach(([label, dot]) => {
+      const b = document.createElement("button"); b.className = "chip"; b.textContent = label;
+      b.onclick = () => (label[0] === "/" ? setDot(dot) : send(label, dot)); $("chips").appendChild(b);
+    });
+  }
+
+  // ---------------------------------------------------------------- dots
+  function setDot(d) {
+    activeDot = d; localStorage.setItem("dot", d); $("toDot").textContent = d;
+    document.querySelectorAll(".dotbtn").forEach((b) => b.classList.toggle("on", b.dataset.d === d));
+    document.querySelector('.tab[data-tab="chat"]').click(); $("input").focus();
+  }
+  DOTS.forEach((d) => {
+    const b = document.createElement("button"); b.className = "dotbtn"; b.dataset.d = d; b.textContent = d.replace(/_/g, " ");
+    b.onclick = () => setDot(d); $("dotGrid").appendChild(b);
+  });
+  $("toDot").textContent = activeDot;
+  document.querySelector('.dotbtn[data-d="' + activeDot + '"]').classList.add("on");
+
+  // ---------------------------------------------------------------- today
+  function tickClock() {
+    const n = new Date();
+    $("clockTime").textContent = n.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    $("clockDate").textContent = n.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
+  }
+  setInterval(tickClock, 15000); tickClock();
+  function refreshToday() { if (bridge) bridge.today(); }
+  setInterval(refreshToday, 60000);
+  $("refresh").onclick = refreshToday;
+
+  // ---------------------------------------------------------------- GATE schedule renderer
+  function renderGateSchedule(gate) {
+    const panel = $("gatePanel");
+    const subLabel = $("gateSubLabel");
+    const dayBadge = $("gateDayBadge");
+    if (!panel || !gate) return;
+
+    // Update header
+    if (dayBadge) dayBadge.textContent = `Day ${gate.day_num}/72`;
+    if (subLabel) subLabel.textContent = gate.subject || gate.day_type || "";
+
+    const phaseColor = {
+      phase1: "#00e5a0", phase2: "#ffb347", phase3: "#ff5e78",
+      "pre-start": "#aaa", "post-exam": "#aaa"
+    }[gate.phase] || "#00e5a0";
+
+    const progressBar = `
+      <div class="gate-progress-row">
+        <div class="gate-progress-bar">
+          <div class="gate-progress-fill" style="width:${gate.progress_pct}%;background:${phaseColor}"></div>
+        </div>
+        <span class="gate-progress-label">${gate.progress_pct}% · ${gate.days_left}d left</span>
+      </div>`;
+
+    const moodBanner = `<div class="gate-mood">${esc(gate.mood)}</div>`;
+
+    const topicsHtml = gate.topics
+      ? `<div class="gate-topics"><span class="gate-label">📚 Topics:</span> ${esc(gate.topics)}</div>`
+      : "";
+
+    // Time blocks
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const blocksHtml = (gate.blocks || []).map((b) => {
+      let cls = "gate-block";
+      if (b.status === "active") cls += " active";
+      else if (b.status === "past") cls += " past";
+      return `
+        <div class="${cls}">
+          <div class="gate-block-time">${esc(b.start)} – ${esc(b.end)}</div>
+          <div class="gate-block-body">
+            <div class="gate-block-label">${esc(b.label)}</div>
+            <div class="gate-block-detail">${esc(b.detail)}</div>
+          </div>
+          ${b.status === "active" ? '<span class="gate-now-badge">NOW</span>' : ""}
+        </div>`;
+    }).join("");
+
+    panel.innerHTML = `
+      ${progressBar}
+      ${moodBanner}
+      ${topicsHtml}
+      <div class="gate-blocks-title">📋 Today's Schedule <span class="gate-day-type">${esc(gate.day_type)}</span></div>
+      <div class="gate-blocks">${blocksHtml || '<div class="gate-empty">Schedule not available</div>'}</div>
+      <button class="gate-ask-btn" id="gateAskBtn">Ask GATE question →</button>
+    `;
+
+    const askBtn = $("gateAskBtn");
+    if (askBtn) {
+      askBtn.onclick = () => {
+        document.querySelector('.tab[data-tab="chat"]').click();
+        $("input").value = `/planner What should I study now for GATE 2027? Today is Day ${gate.day_num}, subject: ${gate.subject}`;
+        $("input").focus();
+      };
+    }
+  }
+
+  function renderGateWarRoom(wr) {
+    const panel = $("gateWarRoom");
+    const badge = $("gateWarDayBadge");
+    const sub = $("gateWarSubLabel");
+    if (!panel || !wr) return;
+    const sched = wr.schedule || {};
+    const ov = wr.overall || {};
+    if (badge) badge.textContent = `Day ${sched.day_num || "—"}/72`;
+    if (sub) sub.textContent = `${wr.primary_paper || "CS"} • ${wr.kb_chunks || 0} KB chunks • ${sched.days_left ?? "—"}d left`;
+
+    const acc = ov.accuracy_pct != null ? `${ov.accuracy_pct}%` : "N/A";
+    const statsHtml = `
+      <div class="gate-stats-grid">
+        <div class="gate-stat"><span class="k">Mastered</span><span class="v">${ov.mastered_subjects ?? 0}/${ov.total_subjects ?? 11}</span></div>
+        <div class="gate-stat"><span class="k">PYQs Solved</span><span class="v">${ov.pyqs_solved ?? 0}</span></div>
+        <div class="gate-stat"><span class="k">Accuracy</span><span class="v">${acc}</span></div>
+        <div class="gate-stat"><span class="k">Errors Logged</span><span class="v">${wr.errors_count ?? 0}</span></div>
+        <div class="gate-stat"><span class="k">Revisions Due</span><span class="v">${wr.revisions_due ?? 0}</span></div>
+        <div class="gate-stat"><span class="k">Mocks Taken</span><span class="v">${ov.mocks_taken ?? 0}</span></div>
+      </div>`;
+
+    const milestoneHtml = `<div class="gate-mood">🏁 <b>Next Milestone:</b> ${esc(wr.next_milestone || "GATE 2027 Exam")}</div>`;
+
+    const digestItems = (wr.digest_lines || []).slice(0, 4).map((l) => `<li>${esc(l)}</li>`).join("");
+    const digestHtml = `
+      <div class="gate-topics">
+        <span class="gate-label">📡 Official Digest (gate2027.iitm.ac.in):</span>
+        <ul class="gate-digest-list">${digestItems || "<li>No official changes logged yet.</li>"}</ul>
+      </div>`;
+
+    const subjectsHtml = (wr.subjects || []).map((s) => {
+      const st = s.status || "NOT STARTED";
+      const cls = st === "MASTERED" ? "ok" : st === "WEAK" ? "warn" : st === "LEARNING" ? "learn" : "";
+      return `
+        <div class="gate-subj-row">
+          <span class="gate-subj-name">${esc(s.name)}</span>
+          <span class="gate-subj-pill ${cls}">${esc(st)}</span>
+        </div>`;
+    }).join("");
+
+    panel.innerHTML = `
+      ${statsHtml}
+      ${milestoneHtml}
+      ${digestHtml}
+      <div class="gate-blocks-title">📚 Subject Mastery</div>
+      <div class="gate-subj-list">${subjectsHtml || '<div class="gate-empty">No subjects loaded.</div>'}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+        <button class="gate-ask-btn" id="gateDiagBtn">Start Diagnostic Round 1 →</button>
+        <button class="gate-ask-btn" id="gateRefreshBtn">Refresh GATE ↻</button>
+      </div>
+    `;
+
+    const diagBtn = $("gateDiagBtn");
+    if (diagBtn) {
+      diagBtn.onclick = () => {
+        document.querySelector('.tab[data-tab="chat"]').click();
+        send("Start GATE 2027 Diagnostic Round 1");
+      };
+    }
+    const refBtn = $("gateRefreshBtn");
+    if (refBtn) refBtn.onclick = () => refreshToday();
+  }
+
+  function renderToday(d) {
+    backend = d.backend || backend;
+    $("statusDot").className = "dot " + (backend.online ? "on" : "off");
+    $("statusText").textContent = backend.online ? "backend online" : "backend offline";
+    $("wx").textContent = d.weather ? d.weather.temp + "\u00b0C, " + d.weather.text + " in " + d.weather.city : "Weather unavailable";
+    $("statusCard").innerHTML = backend.online
+      ? "<div>Backend is running.</div>" + (backend.leads != null ? "<div>" + backend.leads + " leads on record.</div>" : "")
+      : "<div>The backend isn't running. Start it with <code>run_system.bat</code>.</div>";
+    $("news").innerHTML = (d.news || []).map((n) => "<li>" + esc(n) + "</li>").join("") || "<li>No headlines right now.</li>";
+
+    // Render GATE schedule & War Room tab
+    if (d.gate) renderGateSchedule(d.gate);
+    if (d.gate_war_room) renderGateWarRoom(d.gate_war_room);
+
+    // Friendly timestamped companion bubble
+    if (d.companion) {
+      lastCompanion = d.companion;
+      if (!panelOpen && d.companion.active_key !== lastBubbleKey) {
+        lastBubbleKey = d.companion.active_key;
+        say(d.companion.bubble, 9000);
+        if (window.chibi) {
+          window.chibi.hop();
+          window.chibi.wave(1400);
+          window.chibi.talk(2600);
+        }
+      }
+    }
+
+    // Render Daily Job Feed
+    const jobsEl = $("jobsList");
+    if (jobsEl) {
+      const jobs = d.jobs || [];
+      if (!jobs.length) {
+        jobsEl.innerHTML = '<div class="job-empty">No job openings loaded yet. Click Refresh Feed.</div>';
+      } else {
+        jobsEl.innerHTML = jobs.map((j) => {
+          const tags = (j.tags || []).slice(0, 3).map((t) => '<span class="job-tag">' + esc(t) + '</span>').join("");
+          const remoteBadge = j.remote ? '<span class="badge remote">Remote</span>' : '';
+          const salary = j.salary ? '<span class="job-salary">' + esc(j.salary) + '</span>' : '';
+          const url = j.url || 'https://wellfound.com/jobs';
+          return `
+            <div class="job-card" data-url="${esc(url)}">
+              <div class="job-top">
+                <div class="job-title-row">
+                  <span class="job-title">${esc(j.title)}</span>
+                  ${remoteBadge}
+                </div>
+                <div class="job-company">${esc(j.company)} <span class="job-src">• ${esc(j.source)}</span></div>
+              </div>
+              <div class="job-meta">
+                ${salary}
+                <span class="job-loc">${esc(j.location || 'Remote')}</span>
+              </div>
+              <div class="job-tags-row">
+                <div class="job-tags">${tags}</div>
+                <button class="job-apply" data-url="${esc(url)}">View Job ↗</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        // Click handler to open job in default browser via python bridge
+        jobsEl.querySelectorAll(".job-card, .job-apply").forEach((el) => {
+          el.onclick = (e) => {
+            e.stopPropagation();
+            const targetUrl = el.dataset.url || el.closest(".job-card")?.dataset.url;
+            if (targetUrl) {
+              if (bridge && bridge.openUrl) {
+                bridge.openUrl(targetUrl);
+              } else {
+                window.open(targetUrl, "_blank");
+              }
+            }
+          };
+        });
+      }
+    }
+
+    const findBtn = $("findJobsBtn");
+    if (findBtn) {
+      findBtn.onclick = () => {
+        document.querySelector('.tab[data-tab="chat"]').click();
+        setDot("career");
+        send("Find top remote AI, Python, and Fullstack jobs on Wellfound and RemoteOK", "career");
+      };
+    }
+
+    buildChips();
+  }
+
+  // ---------------------------------------------------------------- bridge events
+  function onEvent(e) {
+    if (e.type === "boot") {
+      const go = () => {
+        if (window.chibi && !window.chibi.isLoaded()) return setTimeout(go, 150);
+        if (window.chibi) {
+          window.chibi.onLanded = () => {
+            say(greeting() + " Checking your GATE schedule… ✨", 4000);
+            bridge && bridge.today();
+          };
+          window.chibi.hopIn();
+        }
+      };
+      if (window.chibi && window.chibi.isVisible()) { window.chibi.hop(); return; }
+      setTimeout(go, e.delay || 0);
+    } else if (e.type === "cu_approval_request") {
+      const w = waiting[e.id];
+      if (w) { w.typing.remove(); delete waiting[e.id]; }
+      if (!Object.keys(waiting).length) { $("send").disabled = false; window.chibi.think(false); }
+      const card = addMsg(
+        "bot",
+        '<span class="via">computer_use · approval required</span>'
+        + md("**" + (e.summary || "Run action") + "** (`" + (e.action_type || "") + "` → `" + (e.target_app || "") + "`)")
+        + '<div class="cu-actions" style="display:flex;gap:8px;margin-top:8px;">'
+        + '<button class="cu-approve" style="padding:4px 10px;border-radius:6px;border:none;background:#22c55e;color:#08120c;font-weight:600;cursor:pointer;">Approve & Run</button>'
+        + '<button class="cu-cancel" style="padding:4px 10px;border-radius:6px;border:1px solid #475569;background:transparent;color:#cbd5e1;cursor:pointer;">Cancel</button>'
+        + "</div>"
+      );
+      const approveBtn = card.querySelector(".cu-approve");
+      const cancelBtn = card.querySelector(".cu-cancel");
+      const handleDecision = (ok) => {
+        approveBtn.disabled = true; cancelBtn.disabled = true;
+        const typing = addMsg("bot", '<span class="typing"><i></i><i></i><i></i></span>');
+        waiting[e.id] = { typing, dot: "computer_use" };
+        $("send").disabled = true; window.chibi.think(true);
+        if (bridge && bridge.approveCuAction) bridge.approveCuAction(e.id, ok);
+      };
+      approveBtn.onclick = () => handleDecision(true);
+      cancelBtn.onclick = () => handleDecision(false);
+    } else if (e.type === "chat_reply") {
+      const w = waiting[e.id]; if (!w) return; delete waiting[e.id];
+      w.typing.remove();
+      botMsg(e.text, e.dot, !e.ok);
+      if (!Object.keys(waiting).length) { $("send").disabled = false; window.chibi.think(false); }
+      window.chibi.talk(Math.min(6000, 700 + e.text.length * 25));
+      if (e.ok) speak(e.text);
+      if (bridge && /Diagnostic Round 1 — Graded|GATE 2027 Status/i.test(e.text)) bridge.today();
+      if (!panelOpen) say(e.text.slice(0, 90), 4000);
+    } else if (e.type === "today") {
+      renderToday(e);
+    }
+  }
+
+  if (window.chibi) {
+    window.chibi.onLanded = () => {
+      say(greeting() + " Checking your GATE schedule… ✨", 4000);
+      if (bridge) bridge.today();
+    };
+  }
+
+  function connectWebChannel() {
+    if (typeof QWebChannel !== "undefined" && typeof qt !== "undefined" && qt.webChannelTransport) {
+      new QWebChannel(qt.webChannelTransport, (ch) => {
+        bridge = ch.objects.bridge;
+        bridge.event.connect((s) => onEvent(JSON.parse(s)));
+        bridge.ready();
+      });
+    } else {
+      setTimeout(connectWebChannel, 150);
+    }
+  }
+  connectWebChannel();
+})();

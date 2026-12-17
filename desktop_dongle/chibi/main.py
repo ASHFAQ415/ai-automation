@@ -1,0 +1,692 @@
+"""FALTU Chibi Companion - 3D anime girl desktop agent.
+
+Run:      python desktop_dongle/chibi/main.py
+Autostart python desktop_dongle/chibi/main.py --enable   (--disable to remove)
+"""
+import ctypes
+import json
+import os
+import sys
+import threading
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]  # project root (contains backend/)
+WEB = HERE / "web"
+
+API_URL = os.environ.get("FALTU_API_URL", "http://127.0.0.1:8000").rstrip("/")
+SESSION_ID = "chibi-desktop-session"
+DEFAULT_DOT = "intelligence"
+REG_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
+REG_NAME = "FALTUChibi"
+
+
+def get_startup_vbs() -> Path:
+    appdata = os.getenv("APPDATA")
+    if appdata:
+        return Path(appdata) / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Startup" / "FaltuChibi.vbs"
+    return Path.home() / "AppData" / "Roaming" / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Startup" / "FaltuChibi.vbs"
+
+
+# --------------------------------------------------------------------------- #
+# Autostart (HKCU Run + User Startup Folder Fallback)
+# --------------------------------------------------------------------------- #
+def set_autostart(enable: bool) -> int:
+    exe = Path(sys.executable)
+    pyw = exe.with_name("pythonw.exe")
+    runner = pyw if pyw.exists() else exe
+    cmd = f'"{runner}" "{Path(__file__).resolve()}" --boot'
+    reg_ok = False
+
+    # Method 1: Clean up any legacy/duplicate HKCU Run entries so Startup VBS is the single launcher
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, REG_PATH, 0, winreg.KEY_SET_VALUE) as key:
+            for legacy_name in (REG_NAME, "FaltuDesktopDongle"):
+                try:
+                    winreg.DeleteValue(key, legacy_name)
+                except FileNotFoundError:
+                    pass
+            reg_ok = True
+    except Exception:
+        pass
+
+    # Method 2: User Startup Folder (100% reliable without admin/registry restrictions)
+    vbs = get_startup_vbs()
+    backend_script = ROOT / "backend" / "run_server.py"
+    try:
+        if enable:
+            vbs.parent.mkdir(parents=True, exist_ok=True)
+            vbs_content = (
+                'Set WshShell = CreateObject("WScript.Shell")\r\n'
+                f'WshShell.CurrentDirectory = "{ROOT / "backend"}"\r\n'
+                f'WshShell.Run chr(34) & "{runner}" & chr(34) & " " & chr(34) & "{backend_script}" & chr(34), 0\r\n'
+                'WScript.Sleep 1500\r\n'
+                f'WshShell.CurrentDirectory = "{ROOT}"\r\n'
+                f'WshShell.Run chr(34) & "{runner}" & chr(34) & " " & chr(34) & "{Path(__file__).resolve()}" & chr(34) & " --boot", 0\r\n'
+                'Set WshShell = Nothing\r\n'
+            )
+            vbs.write_text(vbs_content, encoding="utf-8")
+            print("Autostart enabled in Startup folder (Backend + Companion):", vbs)
+            return 0
+        else:
+            if vbs.exists():
+                vbs.unlink()
+                print("Autostart disabled in Startup folder")
+                return 0
+    except Exception:
+        pass
+
+    # Method 3: Local workspace fallback (e.g. sandbox/CI environment)
+    local_marker = ROOT / ".chibi_startup_enabled"
+    try:
+        if enable:
+            local_marker.write_text(cmd, encoding="utf-8")
+            print("Autostart recorded in local workspace marker:", local_marker)
+            return 0
+        else:
+            if local_marker.exists():
+                local_marker.unlink()
+                print("Autostart disabled in local workspace marker")
+                return 0
+    except Exception as e:
+        print("Autostart error:", e, file=sys.stderr)
+        return 1
+
+    return 0
+
+
+if "--enable" in sys.argv:
+    sys.exit(set_autostart(True))
+if "--disable" in sys.argv:
+    sys.exit(set_autostart(False))
+
+from PyQt6.QtCore import QLockFile, QObject, QStandardPaths, Qt, QTimer, QUrl, pyqtSignal, pyqtSlot  # noqa: E402
+from PyQt6.QtGui import QAction, QColor, QIcon, QPainter, QPixmap  # noqa: E402
+from PyQt6.QtWebChannel import QWebChannel  # noqa: E402
+from PyQt6.QtWebEngineCore import QWebEnginePage, QWebEngineSettings  # noqa: E402
+from PyQt6.QtWebEngineWidgets import QWebEngineView  # noqa: E402
+from PyQt6.QtWidgets import QApplication, QMenu, QSystemTrayIcon  # noqa: E402
+
+
+# --------------------------------------------------------------------------- #
+# Backend helpers
+# --------------------------------------------------------------------------- #
+def load_api_key() -> str:
+    # 1. Environment variables (prefer API_SECRET_KEY)
+    for env_var in ("API_SECRET_KEY", "FALTU_AGENT_API_KEY"):
+        val = os.environ.get(env_var, "").strip()
+        if val:
+            return val
+    # 2. Prefer API_SECRET_KEY from backend/.env or hermes/.env
+    for env_rel in ("backend/.env", "hermes/.env"):
+        env_file = ROOT / env_rel
+        if env_file.exists():
+            content = env_file.read_text(encoding="utf-8", errors="ignore")
+            # First pass: look specifically for API_SECRET_KEY
+            for line in content.splitlines():
+                line = line.strip()
+                if line.startswith("API_SECRET_KEY="):
+                    val = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    if val:
+                        return val
+            # Second pass: fallback to FALTU_AGENT_API_KEY
+            for line in content.splitlines():
+                line = line.strip()
+                if line.startswith("FALTU_AGENT_API_KEY="):
+                    val = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    if val:
+                        return val
+    return ""
+
+
+API_KEY = load_api_key()
+
+# Global mutable so http_json can use a refreshed key after a 401
+_current_api_key: list[str] = [API_KEY]
+
+
+def _refresh_api_key() -> str:
+    """Reload API key from .env on disk (called after 401 to recover from stale key)."""
+    fresh = load_api_key()
+    _current_api_key[0] = fresh
+    return fresh
+
+
+def http_json(method: str, path: str, body: dict | None = None, timeout: float = 130.0):
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+
+    def _make_req(key: str):
+        r = urllib.request.Request(API_URL + path, data=data, method=method)
+        r.add_header("Content-Type", "application/json")
+        if key:
+            r.add_header("X-Api-Key", key)
+            r.add_header("Authorization", f"Bearer {key}")
+        return r
+
+    try:
+        with urllib.request.urlopen(_make_req(_current_api_key[0]), timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8") or "{}")
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            # Key may have changed since chibi launched — reload from .env and retry once
+            fresh = _refresh_api_key()
+            if fresh and fresh != _current_api_key[0]:
+                try:
+                    with urllib.request.urlopen(_make_req(fresh), timeout=timeout) as resp2:
+                        return json.loads(resp2.read().decode("utf-8") or "{}")
+                except Exception:
+                    pass
+        raise
+
+
+def extract_text(payload) -> str:
+    """Dot replies may come back under different keys; find the text."""
+    if isinstance(payload, str):
+        return payload
+    if isinstance(payload, dict):
+        for k in ("reply", "response", "output", "result", "message", "text", "content"):
+            if k in payload and payload[k]:
+                return extract_text(payload[k])
+        return json.dumps(payload, indent=2, ensure_ascii=False)
+    return str(payload)
+
+
+def ensure_backend_running() -> bool:
+    """Ensure FALTU FastAPI backend and Ollama are running; spawn silently if offline."""
+    import socket
+    import subprocess
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        s.settimeout(0.5)
+        res = s.connect_ex(("127.0.0.1", 8000))
+        s.close()
+        if res == 0:
+            return True
+    except Exception:
+        pass
+
+    pyw = ROOT / "backend" / ".venv" / "Scripts" / "pythonw.exe"
+    if not pyw.exists():
+        pyw = ROOT / "backend" / ".venv" / "Scripts" / "python.exe"
+    server_script = ROOT / "backend" / "run_server.py"
+
+    if pyw.exists() and server_script.exists():
+        try:
+            flags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
+            subprocess.Popen(
+                [str(pyw), str(server_script)],
+                cwd=str(ROOT / "backend"),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=flags,
+                close_fds=True,
+            )
+            return True
+        except Exception as e:
+            print("Auto-start backend error:", e, file=sys.stderr)
+    return False
+
+
+def chat_with_dot(dot: str, text: str) -> tuple[bool, str]:
+    lower = text.strip().lower()
+    # Route GATE 2027 diagnostic, grading, and /gate status deterministically
+    try:
+        try:
+            from desktop_dongle.gate_schedule import handle_gate_chat
+        except ImportError:
+            sys.path.insert(0, str(ROOT))
+            from desktop_dongle.gate_schedule import handle_gate_chat
+        handled, gate_reply = handle_gate_chat(text)
+        if handled:
+            return True, gate_reply
+    except Exception:
+        pass
+
+    if lower.startswith("/schedule") or any(
+        phrase in lower
+        for phrase in (
+            "what should i do",
+            "what to do now",
+            "my schedule",
+            "today's schedule",
+            "todays schedule",
+            "current schedule",
+            "gate schedule",
+        )
+    ):
+        try:
+            try:
+                from desktop_dongle.gate_schedule import get_friendly_companion_message
+            except ImportError:
+                sys.path.insert(0, str(ROOT))
+                from desktop_dongle.gate_schedule import get_friendly_companion_message
+            return True, get_friendly_companion_message()["chat_intro"]
+        except Exception:
+            pass
+
+    # >>> If your /api/dots/{name}/chat body differs, change this one dict. <<<
+    body = {"message": text, "session_id": SESSION_ID}
+    try:
+        return True, extract_text(http_json("POST", f"/api/dots/{dot}/chat", body))
+    except urllib.error.HTTPError as e:
+        detail = ""
+        try:
+            detail = e.read().decode("utf-8")[:300]
+        except Exception:
+            pass
+        hints = {
+            401: "The API key was rejected. Set FALTU_AGENT_API_KEY in backend/.env.",
+            503: "Dot execution is switched off. Set DOTS_EXECUTION_ENABLED=true in backend/.env and restart the backend.",
+            404: f"No dot named '{dot}'. Open the Dots tab and pick one.",
+            422: f"The backend rejected the message format. Details: {detail}",
+            429: "Too many requests. Wait a minute and try again.",
+        }
+        return False, hints.get(e.code, f"Backend error {e.code}. {detail}")
+    except (urllib.error.URLError, ConnectionError, TimeoutError):
+        ensure_backend_running()
+        return False, "FALTU backend was offline and is now starting up in the background... Please ask again in 3 seconds!"
+    except Exception as e:  # noqa: BLE001
+        return False, f"Something went wrong: {e}"
+
+
+WMO = {0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Cloudy", 45: "Fog", 48: "Fog",
+       51: "Drizzle", 53: "Drizzle", 55: "Drizzle", 61: "Rain", 63: "Rain", 65: "Heavy rain",
+       80: "Showers", 81: "Showers", 82: "Heavy showers", 95: "Thunderstorm", 96: "Thunderstorm", 99: "Thunderstorm"}
+
+
+def fetch_today() -> dict:
+    out = {"weather": None, "news": [], "jobs": [], "gate": None, "gate_war_room": None, "companion": None, "backend": {"online": False, "leads": None}}
+    try:
+        url = "https://api.open-meteo.com/v1/forecast?latitude=17.385&longitude=78.4867&current_weather=true"
+        with urllib.request.urlopen(url, timeout=6) as r:
+            cw = json.loads(r.read())["current_weather"]
+        out["weather"] = {"temp": round(cw["temperature"]), "text": WMO.get(cw["weathercode"], "—"), "city": "Hyderabad"}
+    except Exception:
+        pass
+    try:
+        url = "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en"
+        with urllib.request.urlopen(url, timeout=6) as r:
+            root = ET.fromstring(r.read())
+        out["news"] = [i.findtext("title", "") for i in root.iter("item")][:5]
+    except Exception:
+        pass
+    try:
+        # Fetch fresh daily job openings across Wellfound, RemoteOK, and Arbeitnow
+        from desktop_dongle.job_service import fetch_daily_jobs
+        out["jobs"] = fetch_daily_jobs(max_items=4)
+    except Exception:
+        try:
+            sys.path.insert(0, str(ROOT))
+            from desktop_dongle.job_service import fetch_daily_jobs
+            out["jobs"] = fetch_daily_jobs(max_items=4)
+        except Exception:
+            pass
+    try:
+        # GATE 2027 daily schedule & friendly companion message
+        try:
+            from desktop_dongle.gate_schedule import (
+                get_today_schedule,
+                get_friendly_companion_message,
+                get_gate_war_room_snapshot,
+            )
+        except ImportError:
+            sys.path.insert(0, str(ROOT))
+            from desktop_dongle.gate_schedule import (
+                get_today_schedule,
+                get_friendly_companion_message,
+                get_gate_war_room_snapshot,
+            )
+        out["gate"] = get_today_schedule()
+        out["gate_war_room"] = get_gate_war_room_snapshot()
+        out["companion"] = get_friendly_companion_message()
+    except Exception:
+        pass
+    try:
+        http_json("GET", "/api/health/live", timeout=2.0)
+        out["backend"]["online"] = True
+    except Exception:
+        # Backend appears offline; auto-spawn it silently and wait briefly
+        ensure_backend_running()
+        for _ in range(4):
+            import time
+            time.sleep(0.6)
+            try:
+                http_json("GET", "/api/health/live", timeout=1.0)
+                out["backend"]["online"] = True
+                break
+            except Exception:
+                pass
+
+    if out["backend"]["online"]:
+        try:
+            leads = http_json("GET", "/api/leads", timeout=2)
+            if isinstance(leads, list):
+                out["backend"]["leads"] = len(leads)
+            elif isinstance(leads, dict):
+                items = leads.get("items") or leads.get("leads")
+                if isinstance(items, list):
+                    out["backend"]["leads"] = len(items)
+        except Exception:
+            pass
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Qt <-> JS bridge
+# --------------------------------------------------------------------------- #
+class Bridge(QObject):
+    event = pyqtSignal(str)
+    _dispatch_signal = pyqtSignal(str)
+
+    def __init__(self, window, boot: bool):
+        super().__init__()
+        self.window = window
+        self.boot = boot
+        self._pending_cu: dict[str, tuple[object, str]] = {}
+        # QueuedConnection guarantees signals from background threads run on main GUI loop
+        self._dispatch_signal.connect(self.event.emit, Qt.ConnectionType.QueuedConnection)
+
+    def _emit(self, **kw):
+        self._dispatch_signal.emit(json.dumps(kw, ensure_ascii=False))
+
+    @pyqtSlot()
+    def ready(self):
+        # Notify the web view to hop the character in
+        self._emit(type="boot", delay=2000 if self.boot else 300)
+
+    @staticmethod
+    def _parse_cu_intent(text: str):
+        """Parse explicit browser_search intent without minting any approval token."""
+        import re as _re
+        clean = (text or "").strip()
+        if clean.lower().startswith("/cu "):
+            clean = clean[4:].strip()
+        m = _re.match(
+            r"^(?:open\s+(youtube|google)\s+(?:and\s+)?search\s+(?:for\s+)?|search\s+(youtube|google)\s+(?:for\s+)?)(.+)$",
+            clean,
+            _re.IGNORECASE,
+        )
+        if not m:
+            return None
+        site = (m.group(1) or m.group(2) or "youtube").lower()
+        query = m.group(3).strip().strip('"').strip("'")
+        if not query:
+            return None
+        from computer_use.models import ProposedAction, RiskTier
+        act = ProposedAction(
+            action_type="browser_search",
+            target_app="browser",
+            payload={"site": site, "query": query},
+            mutating=True,
+            risk_tier=RiskTier.REVERSIBLE,
+        )
+        return act, f"Open {site.title()} and search for \"{query}\""
+
+    @pyqtSlot(str, str, str)
+    def chat(self, rid: str, dot: str, text: str):
+        cu = self._parse_cu_intent(text)
+        if cu is not None and (dot in ("", "intelligence", "cu")):
+            act, summary = cu
+            self._pending_cu[rid] = (act, summary)
+            self._emit(
+                type="cu_approval_request",
+                id=rid,
+                summary=summary,
+                action_type=act.action_type,
+                target_app=act.target_app,
+            )
+            return
+
+        def work():
+            ok, reply = chat_with_dot(dot or DEFAULT_DOT, text)
+            self._emit(type="chat_reply", id=rid, ok=ok, text=reply, dot=dot)
+        threading.Thread(target=work, daemon=True).start()
+
+    @pyqtSlot(str, bool)
+    def approveCuAction(self, rid: str, approved: bool):
+        pending = self._pending_cu.pop(rid, None)
+        if pending is None:
+            self._emit(type="chat_reply", id=rid, ok=False, text="Approval request expired.", dot="computer_use")
+            return
+        act, summary = pending
+        if not approved:
+            self._emit(type="chat_reply", id=rid, ok=False, text=f"Cancelled: {summary}", dot="computer_use")
+            return
+
+        def work():
+            try:
+                from computer_use.auth import get_or_create_secret, issue_approval_token
+                from computer_use.controller import ComputerUseController
+                from computer_use.models import GoalState
+
+                secret = get_or_create_secret()
+                ctrl = ComputerUseController(
+                    db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
+                    allowed_roots=[ROOT],
+                    hmac_secret=secret,
+                    dry_run=False,
+                )
+                tok = issue_approval_token(act, secret=secret, ttl_seconds=60)
+                res = ctrl.run_step(GoalState(goal_id=f"chibi-{rid}", goal_text=summary), act, approval_token=tok)
+                msg = f"Done: {res.reason}" if res.verified else f"Blocked: {res.reason}"
+                self._emit(type="chat_reply", id=rid, ok=res.verified, text=msg, dot="computer_use")
+            except Exception as exc:
+                self._emit(type="chat_reply", id=rid, ok=False, text=f"Computer Use error: {exc}", dot="computer_use")
+
+        threading.Thread(target=work, daemon=True).start()
+
+    @pyqtSlot()
+    def today(self):
+        threading.Thread(target=lambda: self._emit(type="today", **fetch_today()), daemon=True).start()
+
+    @pyqtSlot(bool)
+    def setPanel(self, is_open: bool):
+        self.window.set_panel(is_open)
+
+    @pyqtSlot(int, int)
+    def dragWindow(self, dx: int, dy: int):
+        self.window.move_by(dx, dy)
+
+    @pyqtSlot(str)
+    def openUrl(self, url: str):
+        """Open job links or external websites in user's default browser."""
+        import webbrowser
+        if url and url.startswith(("http://", "https://")):
+            try:
+                webbrowser.open(url)
+            except Exception as exc:
+                print("Failed to open browser URL:", exc)
+
+    @pyqtSlot()
+    def quit(self):
+        """Cleanly exit Chibi + workspace backend so nothing pops back up while gaming."""
+        try:
+            self.window.hide()
+        except Exception:
+            pass
+        _shutdown_workspace_processes(exclude_pid=os.getpid())
+        QApplication.quit()
+
+
+# --------------------------------------------------------------------------- #
+# Window
+# --------------------------------------------------------------------------- #
+CLOSED = (260, 340)
+OPENED = (740, 700)
+POS_FILE = HERE.parent / ".chibi_pos.json"
+
+
+class Companion(QWebEngineView):
+    def __init__(self, boot: bool):
+        super().__init__()
+        self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowStaysOnTopHint | Qt.WindowType.Tool)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.setStyleSheet("background: transparent;")
+        
+        self.page().setBackgroundColor(QColor(0, 0, 0, 0))
+        s = self.settings()
+        s.setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, True)
+        s.setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, True)
+        s.setAttribute(QWebEngineSettings.WebAttribute.ShowScrollBars, False)
+        s.setAttribute(QWebEngineSettings.WebAttribute.JavascriptCanAccessClipboard, True)
+
+        self.channel = QWebChannel(self.page())
+        self.bridge = Bridge(self, boot)
+        self.channel.registerObject("bridge", self.bridge)
+        self.page().setWebChannel(self.channel)
+
+        self._panel_open = False
+        self.set_panel(False)
+        self.load(QUrl.fromLocalFile(str(WEB / "index.html")))
+
+        # Automatically wake up and ensure FALTU backend is online on boot
+        threading.Thread(target=ensure_backend_running, daemon=True).start()
+
+    def _load_pos(self) -> tuple[int, int]:
+        geo = QApplication.primaryScreen().availableGeometry()
+        default_x = geo.right() - CLOSED[0] - 16
+        default_y = geo.bottom() - CLOSED[1] - 12
+        if POS_FILE.exists():
+            try:
+                data = json.loads(POS_FILE.read_text(encoding="utf-8"))
+                x = int(data.get("x", default_x))
+                y = int(data.get("y", default_y))
+                x = max(10, min(geo.right() - CLOSED[0] - 10, x))
+                y = max(10, min(geo.bottom() - CLOSED[1] - 10, y))
+                return x, y
+            except Exception:
+                pass
+        return default_x, default_y
+
+    def _save_pos(self, x: int, y: int):
+        try:
+            POS_FILE.write_text(json.dumps({"x": x, "y": y}), encoding="utf-8")
+        except Exception:
+            pass
+
+    def move_by(self, dx: int, dy: int):
+        p = self.pos()
+        nx = p.x() + dx
+        ny = p.y() + dy
+        geo = QApplication.primaryScreen().availableGeometry()
+        nx = max(-100, min(geo.right() - 80, nx))
+        ny = max(0, min(geo.bottom() - 80, ny))
+        self.move(nx, ny)
+        if not self._panel_open:
+            self._save_pos(nx, ny)
+
+    def set_panel(self, is_open: bool):
+        was_open = getattr(self, "_panel_open", False)
+        self._panel_open = is_open
+        w, h = OPENED if is_open else CLOSED
+        geo = QApplication.primaryScreen().availableGeometry()
+
+        if is_open and not was_open:
+            curr_pos = self.pos()
+            nx = max(10, curr_pos.x() - (OPENED[0] - CLOSED[0]))
+            ny = max(10, curr_pos.y() - (OPENED[1] - CLOSED[1]))
+            self.setGeometry(nx, ny, w, h)
+        elif not is_open and was_open:
+            curr_pos = self.pos()
+            nx = min(geo.right() - CLOSED[0] - 10, curr_pos.x() + (OPENED[0] - CLOSED[0]))
+            ny = min(geo.bottom() - CLOSED[1] - 10, curr_pos.y() + (OPENED[1] - CLOSED[1]))
+            self.setGeometry(nx, ny, w, h)
+        else:
+            x, y = self._load_pos()
+            self.setGeometry(x, y, w, h)
+
+
+def tray_icon() -> QIcon:
+    pm = QPixmap(64, 64)
+    pm.fill(Qt.GlobalColor.transparent)
+    p = QPainter(pm)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    p.setBrush(QColor("#8a4bff"))
+    p.setPen(Qt.PenStyle.NoPen)
+    p.drawEllipse(4, 4, 56, 56)
+    p.setBrush(QColor("#ffe3d4"))
+    p.drawEllipse(16, 18, 32, 30)
+    p.end()
+    return QIcon(pm)
+
+
+def _shutdown_workspace_processes(exclude_pid: int | None = None) -> None:
+    """Terminate background workspace backend/dongle python processes cleanly on user quit."""
+    if sys.platform != "win32":
+        return
+    import subprocess
+    try:
+        root_str = str(ROOT).replace("'", "''")
+        ps = (
+            f"Get-CimInstance Win32_Process -Filter \"Name='python.exe' OR Name='pythonw.exe'\" "
+            f"| Where-Object {{ $_.ProcessId -ne {exclude_pid or 0} -and $_.CommandLine -like '*{root_str}*' "
+            f"-and ($_.CommandLine -like '*run_server.py*' -or $_.CommandLine -like '*desktop_anime_girl.py*' -or $_.CommandLine -like '*chibi*main.py*') }} "
+            f"| ForEach-Object {{ Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }}"
+        )
+        subprocess.Popen(
+            ["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=subprocess.CREATE_NO_WINDOW,
+        )
+    except Exception:
+        pass
+
+
+def main():
+    boot = "--boot" in sys.argv
+    os.environ.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", "--ignore-gpu-blocklist --enable-gpu-rasterization")
+
+    app = QApplication(sys.argv)
+    app.setQuitOnLastWindowClosed(False)
+
+    lock_dir = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.TempLocation)
+    lock_file = os.path.join(lock_dir, "faltu_chibi.pid")
+    if os.path.exists(lock_file):
+        try:
+            old_pid = int(Path(lock_file).read_text(encoding="utf-8").strip())
+            if old_pid != os.getpid():
+                try:
+                    h = ctypes.windll.kernel32.OpenProcess(0x0001, False, old_pid)
+                    if h:
+                        ctypes.windll.kernel32.TerminateProcess(h, 0)
+                        ctypes.windll.kernel32.CloseHandle(h)
+                except Exception:
+                    pass
+        except Exception:
+            pass
+    try:
+        Path(lock_file).write_text(str(os.getpid()), encoding="utf-8")
+    except Exception:
+        pass
+
+    win = Companion(boot)
+    win.show()
+
+    tray = QSystemTrayIcon(tray_icon(), app)
+    tray.setToolTip("FALTU companion")
+    menu = QMenu()
+    act_show = QAction("Call her out", menu)
+    act_show.triggered.connect(lambda: win.bridge._emit(type="boot", delay=0))
+    act_quit = QAction("Quit until next login", menu)
+    act_quit.triggered.connect(lambda: (tray.hide(), win.bridge.quit()))
+    menu.addAction(act_show)
+    menu.addAction(act_quit)
+    tray.setContextMenu(menu)
+    tray.show()
+
+    code = app.exec()
+    try:
+        if os.path.exists(lock_file):
+            os.remove(lock_file)
+    except Exception:
+        pass
+    sys.exit(code)
+
+
+if __name__ == "__main__":
+    main()
