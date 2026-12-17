@@ -57,7 +57,7 @@ def parse_planner_turn(raw_text: str) -> PlannerTurn:
     return PlannerTurn.model_validate_json(cleaned)
 
 
-def auto_model_call(prompt: str, timeout: float = 20.0) -> str:
+def auto_model_call(prompt: str, timeout: float = 45.0) -> str:
     """Cascade across local Ollama (qwen3:4b) -> Groq -> OpenRouter."""
     import httpx
 
@@ -69,8 +69,9 @@ def auto_model_call(prompt: str, timeout: float = 20.0) -> str:
             json={
                 "model": ollama_model,
                 "stream": False,
-                "format": "json",
-                "options": {"temperature": 0.0},
+                "think": False,
+                "format": PlannerTurn.model_json_schema(),
+                "options": {"temperature": 0.0, "num_predict": 256, "num_ctx": 2048},
                 "messages": [{"role": "user", "content": prompt}],
             },
             timeout=timeout,
