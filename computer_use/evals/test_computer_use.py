@@ -20,10 +20,21 @@ TEST_SECRET = b"unit-test-hmac-secret-key-32-bytes-minimum"
 
 
 def test_issue_approval_token_not_imported_by_runtime_modules() -> None:
+    import ast
     cu_dir = Path(__file__).resolve().parent.parent
-    for fname in ("controller.py", "policy.py", "executor.py"):
-        src = (cu_dir / fname).read_text(encoding="utf-8")
-        assert "issue_approval_token" not in src, f"{fname} must never import issue_approval_token!"
+    for fname in ("controller.py", "policy.py", "executor.py", "planner.py", "job_runner.py"):
+        tree = ast.parse((cu_dir / fname).read_text(encoding="utf-8"))
+        imported: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                imported.update(a.name for a in node.names)
+            elif isinstance(node, ast.ImportFrom):
+                if node.module:
+                    imported.add(node.module)
+                imported.update(a.name for a in node.names)
+        assert "issue_approval_token" not in imported, f"{fname} must never import issue_approval_token!"
+        assert "approval_gate" not in imported and "computer_use.approval_gate" not in imported, f"{fname} must never import approval_gate!"
+        assert "mint_plan_tokens" not in imported, f"{fname} must never import mint_plan_tokens!"
 
 
 def test_hard_stop_signal_and_stale_file_behavior(tmp_path: Path) -> None:

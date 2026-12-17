@@ -576,25 +576,42 @@ class Bridge(QObject):
 
         def work():
             try:
-                from computer_use.auth import get_or_create_secret, issue_approval_token
-                from computer_use.controller import ComputerUseController
-                from computer_use.models import GoalState
+                from computer_use.approval_gate import mint_plan_tokens, validate_plan_dry_run
+                from computer_use.auth import get_or_create_secret
+                from computer_use.job_runner import run_approved_job
 
+                ok_dry, dry_msg, _ = validate_plan_dry_run([act], allowed_roots=[ROOT])
+                if not ok_dry:
+                    self._emit(type="chat_reply", id=rid, ok=False, text=f"Plan rejected: {dry_msg}", dot="computer_use")
+                    return
                 secret = get_or_create_secret()
-                ctrl = ComputerUseController(
+                plan_digest, tokens = mint_plan_tokens([act], secret=secret, ttl_seconds=600, caller_tag="chibi_ui_slot")
+                state, results = run_approved_job(
+                    job_id=f"chibi-{rid}",
+                    goal_text=summary,
+                    plan_digest=plan_digest,
+                    steps=[act],
+                    tokens=tokens,
                     db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
                     allowed_roots=[ROOT],
                     hmac_secret=secret,
+                    stop_flag_file=ROOT / "logs" / "dev" / "STOP.flag",
                     dry_run=False,
                 )
-                tok = issue_approval_token(act, secret=secret, ttl_seconds=60)
-                res = ctrl.run_step(GoalState(goal_id=f"chibi-{rid}", goal_text=summary), act, approval_token=tok)
-                msg = f"Done: {res.reason}" if res.verified else f"Blocked: {res.reason}"
-                self._emit(type="chat_reply", id=rid, ok=res.verified, text=msg, dot="computer_use")
+                res = results[0] if results else None
+                msg = f"Done ({state.value}): {res.reason}" if (res and res.verified) else f"Blocked ({state.value}): {res.reason if res else 'stopped'}"
+                self._emit(type="chat_reply", id=rid, ok=bool(res and res.verified), text=msg, dot="computer_use")
             except Exception as exc:
                 self._emit(type="chat_reply", id=rid, ok=False, text=f"Computer Use error: {exc}", dot="computer_use")
 
         threading.Thread(target=work, daemon=True).start()
+
+    @pyqtSlot()
+    def stopCuJob(self):
+        """Emergency Stop button in Chibi UI."""
+        from computer_use.stop_signal import StopSignal
+        StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag").request_stop()
+        self._emit(type="screen_hey", text="Emergency Stop activated.")
 
     @pyqtSlot()
     def today(self):
