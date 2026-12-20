@@ -197,7 +197,12 @@ async def _demo(pair: bool) -> None:
     print(f"Waiting for the Chrome extension on ws://{HOST}:{PORT} ...")
     while bridge.ws is None:
         await asyncio.sleep(0.5)
-    scan = await bridge.scan()
+    print(f"Paired & connected! Pair file: {PAIR_FILE}")
+    try:
+        scan = await bridge.scan()
+    except BridgeError as exc:
+        print(f"Pairing complete (skipped live scan: {exc}). You can now run start_chibi.bat.")
+        return
     print(f"Active tab: {scan['tab']['url']}")
     for f in scan["page"]["fields"]:
         print(f"  [{f['fid']}] {f['type']:<9} req={f['required']!s:<5} label={f['label']!r}")

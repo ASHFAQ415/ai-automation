@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import threading
+import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -15,6 +16,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]  # project root (contains backend/)
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 WEB = HERE / "web"
 
 API_URL = os.environ.get("FALTU_API_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -412,7 +415,9 @@ class Bridge(QObject):
             )
             self._bridge_runtime.start()
         except Exception as exc:
-            print("BrowserBridge failed to start:", exc)
+            log_path = ROOT / "logs" / "dev" / "bridge_boot.log"
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            log_path.write_text(f"BrowserBridge failed to start: {exc!r}\n", encoding="utf-8")
 
     def _emit(self, **kw):
         self._dispatch_signal.emit(json.dumps(kw, ensure_ascii=False))

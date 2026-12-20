@@ -30,7 +30,11 @@ function connect() {
     const reply = await handle(msg);
     if (msg.id !== undefined) send({ id: msg.id, ...reply });
   };
-  ws.onclose = () => { clearInterval(pingTimer); ws = null; };
+  ws.onclose = () => {
+    clearInterval(pingTimer);
+    ws = null;
+    setTimeout(connect, 3000);
+  };
   ws.onerror = () => {};
 }
 
