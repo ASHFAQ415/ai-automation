@@ -468,10 +468,92 @@
       if (e.ok) speak(e.text);
       if (bridge && /Diagnostic Round 1 — Graded|GATE 2027 Status/i.test(e.text)) bridge.today();
       if (!panelOpen) say(e.text.slice(0, 90), 4000);
+    } else if (e.type === "form_status") {
+      const fStatus = $("floatCmdStatus"), fDot = $("floatStatusDot");
+      if (fStatus) fStatus.textContent = e.text || "";
+      if (fDot) fDot.classList.toggle("busy", !!e.busy);
+      if (!panelOpen && e.text) say(e.text, 3500);
+    } else if (e.type === "form_error") {
+      const box = $("errorFloat"), body = $("floatErrBody");
+      if (box && body) {
+        body.innerHTML = md("**" + (e.label || "Error") + "**\n" + (e.explanation || "") + "\n_Fix:_ " + (e.suggested_fix || ""));
+        box.hidden = false;
+      }
+    } else if (e.type === "form_review") {
+      renderReviewModal(e.summary || {});
     } else if (e.type === "today") {
       renderToday(e);
     }
   }
+
+  function renderReviewModal(sum) {
+    const modal = $("reviewModal"), body = $("reviewBody");
+    if (!modal || !body) return;
+    body.innerHTML = "";
+    (sum.entries || []).forEach((ent) => {
+      const row = document.createElement("div");
+      row.className = "review-row";
+      row.innerHTML =
+        '<span class="lbl"><span class="rdot ' + esc(ent.status || "grey") + '"></span>' + esc(ent.label || "") + "</span>"
+        + '<span class="val" title="' + esc(ent.value || ent.note || "") + '">' + esc(ent.value || ent.note || "—") + "</span>";
+      body.appendChild(row);
+    });
+    modal.hidden = false;
+  }
+
+  // Hover-triggered Floating AI Command Assistant on existing Chibi #stage
+  (function initFloatingAssistant() {
+    const stage = $("stage"), fc = $("floatingCmd"), fInput = $("floatCmdInput");
+    if (!stage || !fc) return;
+    let hideTimer = null;
+    const showCmd = () => {
+      clearTimeout(hideTimer);
+      if (panelOpen) return;
+      fc.hidden = false;
+    };
+    const scheduleHide = () => {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        if (document.activeElement !== fInput) fc.hidden = true;
+      }, 280);
+    };
+    stage.addEventListener("mouseenter", showCmd);
+    stage.addEventListener("mouseleave", scheduleHide);
+    fc.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+    fc.addEventListener("mouseleave", scheduleHide);
+    if ($("floatCmdClose")) $("floatCmdClose").onclick = () => { fc.hidden = true; };
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        fc.hidden = true;
+        if ($("reviewModal")) $("reviewModal").hidden = true;
+        if ($("errorFloat")) $("errorFloat").hidden = true;
+      }
+    });
+    document.addEventListener("click", (ev) => {
+      if (!fc.hidden && !fc.contains(ev.target) && !stage.contains(ev.target)) {
+        fc.hidden = true;
+      }
+    });
+    const runFloatCmd = (raw) => {
+      const cmd = (raw || (fInput ? fInput.value : "")).trim();
+      if (!cmd) return;
+      if (fInput) fInput.value = "";
+      if (bridge && bridge.formCommand) bridge.formCommand(cmd);
+      else send(cmd, "intelligence");
+    };
+    if ($("floatCmdRun")) $("floatCmdRun").onclick = () => runFloatCmd();
+    if (fInput) fInput.addEventListener("keydown", (ev) => { if (ev.key === "Enter") runFloatCmd(); });
+    fc.querySelectorAll(".fc-pill").forEach((b) => {
+      b.onclick = () => runFloatCmd(b.getAttribute("data-fc"));
+    });
+    if ($("errDismiss")) $("errDismiss").onclick = () => { $("errorFloat").hidden = true; };
+    if ($("errExplain")) $("errExplain").onclick = () => { $("errorFloat").hidden = true; openPanel(); send("explain why this form cannot be submitted", "intelligence"); };
+    if ($("errResolve")) $("errResolve").onclick = () => { $("errorFloat").hidden = true; runFloatCmd("fix validation errors"); };
+    if ($("reviewClose")) $("reviewClose").onclick = () => { $("reviewModal").hidden = true; };
+    if ($("reviewCloseX")) $("reviewCloseX").onclick = () => { $("reviewModal").hidden = true; };
+    if ($("reviewRecheck")) $("reviewRecheck").onclick = () => runFloatCmd("check my form information");
+    if ($("reviewEdit")) $("reviewEdit").onclick = () => { $("reviewModal").hidden = true; openPanel(); };
+  })();
 
   if (window.chibi) {
     window.chibi.onLanded = () => {

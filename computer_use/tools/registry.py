@@ -101,6 +101,41 @@ TOOL_REGISTRY: dict[str, ToolSpec] = {
         description="Read an allowlisted HTTPS page in an isolated agent-owned Playwright Chromium profile.",
         schema_cls=PlaywrightBrowseArgs,
     ),
+    "inspect_form": ToolSpec(
+        name="inspect_form",
+        tier=ToolTier.T0_READ_ONLY,
+        risk_tier=RiskTier.READ_ONLY,
+        description="Inspect fields, labels, required markers, and alerts in the authorized browser tab.",
+        schema_cls=EmptyArgs,
+    ),
+    "validate_form": ToolSpec(
+        name="validate_form",
+        tier=ToolTier.T0_READ_ONLY,
+        risk_tier=RiskTier.READ_ONLY,
+        description="Validate populated form fields and surface inline/form-level errors.",
+        schema_cls=EmptyArgs,
+    ),
+    "monitor_submission": ToolSpec(
+        name="monitor_submission",
+        tier=ToolTier.T0_READ_ONLY,
+        risk_tier=RiskTier.READ_ONLY,
+        description="Monitor page outcome after manual user submission (never clicks Submit).",
+        schema_cls=EmptyArgs,
+    ),
+    "fill_form": ToolSpec(
+        name="fill_form",
+        tier=ToolTier.T2_EXTERNAL_MUTATING,
+        risk_tier=RiskTier.IRREVERSIBLE,
+        description="Fill mapped profile fields on the authorized tab (never clicks Submit or consent boxes).",
+        schema_cls=EmptyArgs,
+    ),
+    "upload_resume": ToolSpec(
+        name="upload_resume",
+        tier=ToolTier.T2_EXTERNAL_MUTATING,
+        risk_tier=RiskTier.IRREVERSIBLE,
+        description="Upload an explicitly approved resume file to the resume field.",
+        schema_cls=EmptyArgs,
+    ),
 }
 
 

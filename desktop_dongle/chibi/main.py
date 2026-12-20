@@ -596,6 +596,39 @@ class Bridge(QObject):
         StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag").request_stop()
         self._emit(type="screen_hey", text="Emergency Stop activated.")
 
+    @pyqtSlot(str)
+    def formCommand(self, raw_cmd: str):
+        """Handle natural-language commands from the Floating AI Command Assistant."""
+        def work():
+            from computer_use.flags import FeatureFlags
+            from computer_use.form_automation import parse_command_intent
+            from computer_use.stop_signal import StopSignal
+
+            intent = parse_command_intent(raw_cmd)
+            if intent.intent == "stop_automation":
+                StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag").request_stop()
+                self._emit(type="form_status", busy=False, text="Automation stopped.")
+                return
+            if intent.intent == "help":
+                self._emit(
+                    type="form_status",
+                    busy=False,
+                    text="Try: Scan Page, Fill Form, Upload resume, Fix errors, or Stop.",
+                )
+                return
+            if not FeatureFlags.browser_form_automation_enabled():
+                self._emit(
+                    type="form_error",
+                    label="Feature flag OFF",
+                    explanation="Browser form automation is disabled by default for safety (CHIBI_BROWSER_FORM_AUTOMATION_ENABLED=0).",
+                    suggested_fix="Enable CHIBI_BROWSER_FORM_AUTOMATION_ENABLED=1 after authorizing a browser tab.",
+                )
+                self._emit(type="form_status", busy=False, text="Browser automation flag is OFF.")
+                return
+            self._emit(type="form_status", busy=False, text=f"Planned: {intent.intent} ({', '.join(intent.actions[:3])}). Manual submission only.")
+
+        threading.Thread(target=work, daemon=True).start()
+
     @pyqtSlot()
     def today(self):
         threading.Thread(target=lambda: self._emit(type="today", **fetch_today()), daemon=True).start()

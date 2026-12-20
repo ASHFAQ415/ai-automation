@@ -95,6 +95,53 @@
   </div>
 </section>
 
+<div id="floatingCmd" class="float-cmd" role="dialog" aria-label="AI Command Assistant" hidden>
+  <div class="float-cmd-head">
+    <span class="float-status-dot" id="floatStatusDot"></span>
+    <span class="float-cmd-title">AI COMMAND ASSISTANT</span>
+    <button id="floatCmdClose" class="float-x" title="Close (Esc)">&#10005;</button>
+  </div>
+  <div class="float-cmd-status" id="floatCmdStatus">What should I automate?</div>
+  <div class="float-cmd-input-row">
+    <input id="floatCmdInput" type="text" placeholder="Fill this job application..." autocomplete="off">
+    <button id="floatCmdRun" title="Run">Go</button>
+  </div>
+  <div class="float-cmd-actions">
+    <button class="fc-pill" data-fc="Scan this page">Scan Page</button>
+    <button class="fc-pill" data-fc="Fill this job application using my saved profile">Fill Form</button>
+    <button class="fc-pill" data-fc="help">Help</button>
+  </div>
+</div>
+
+<div id="errorFloat" class="float-err" role="alert" hidden>
+  <div class="float-err-head">&#9888; ATTENTION REQUIRED</div>
+  <div class="float-err-body" id="floatErrBody"></div>
+  <div class="float-err-actions">
+    <button id="errResolve" class="fc-pill primary">Resolve</button>
+    <button id="errExplain" class="fc-pill">Explain</button>
+    <button id="errDismiss" class="fc-pill">Dismiss</button>
+  </div>
+</div>
+
+<div id="reviewModal" class="review-overlay" role="dialog" aria-label="Application Ready for Review" hidden>
+  <div class="review-card">
+    <div class="review-head">
+      <div>
+        <div class="review-title">APPLICATION READY FOR REVIEW</div>
+        <div class="review-sub">I have completed the application. Please verify the information before submitting.</div>
+      </div>
+      <button id="reviewCloseX" class="float-x" title="Close">&#10005;</button>
+    </div>
+    <div class="review-body" id="reviewBody"></div>
+    <div class="review-note">Your application has been filled and checked. The final submission is yours to complete.</div>
+    <div class="review-actions">
+      <button id="reviewEdit" class="fc-pill">Edit information</button>
+      <button id="reviewRecheck" class="fc-pill primary">Recheck application</button>
+      <button id="reviewClose" class="fc-pill">Close review</button>
+    </div>
+  </div>
+</div>
+
 <div id="stage">
   <div id="bubble" hidden></div>
   <canvas id="gl"></canvas>

@@ -33,5 +33,9 @@ class FeatureFlags:
         return _env_flag("CHIBI_BROWSER_PROFILE_ENABLED", False)
 
     @staticmethod
+    def browser_form_automation_enabled() -> bool:
+        return _env_flag("CHIBI_BROWSER_FORM_AUTOMATION_ENABLED", False)
+
+    @staticmethod
     def image_to_3d_enabled() -> bool:
         return _env_flag("CHIBI_IMAGE_TO_3D_ENABLED", False)

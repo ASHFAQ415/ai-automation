@@ -34,8 +34,13 @@ ACTION_RISK_TABLE: dict[str, RiskTier] = {
     "inspect_file": RiskTier.READ_ONLY,
     "verify_path": RiskTier.READ_ONLY,
     "uia_read_window": RiskTier.READ_ONLY,
+    "inspect_form": RiskTier.READ_ONLY,
+    "validate_form": RiskTier.READ_ONLY,
+    "monitor_submission": RiskTier.READ_ONLY,
     "browser_search": RiskTier.REVERSIBLE,
     "playwright_browse": RiskTier.REVERSIBLE,
+    "fill_form": RiskTier.IRREVERSIBLE,
+    "upload_resume": RiskTier.IRREVERSIBLE,
     "write_note": RiskTier.IRREVERSIBLE,
     "notepad_gui_write": RiskTier.IRREVERSIBLE,
 }
@@ -64,6 +69,14 @@ def evaluate_policy(
             dry_run=dry_run,
         )
 
+    if "submit" in action.action_type.lower():
+        return PolicyDecision(
+            allowed=False,
+            reason="Final form submission is permanently forbidden (manual human click only).",
+            error_code=ErrorCode.POLICY_DENIED.value,
+            dry_run=dry_run,
+        )
+
     if action.action_type not in ACTION_RISK_TABLE:
         return PolicyDecision(
             allowed=False,
@@ -75,7 +88,11 @@ def evaluate_policy(
     computed_risk = max_risk_tier(action.risk_tier, ACTION_RISK_TABLE[action.action_type])
 
     app_lower = action.target_app.lower()
-    is_safe_browser_action = action.action_type in ("browser_search", "playwright_browse") and app_lower == "browser"
+    is_safe_browser_action = (
+        action.action_type
+        in ("browser_search", "playwright_browse", "inspect_form", "validate_form", "fill_form", "upload_resume", "monitor_submission")
+        and app_lower == "browser"
+    )
     if app_lower not in allowed_apps and not is_safe_browser_action:
         return PolicyDecision(
             allowed=False,
