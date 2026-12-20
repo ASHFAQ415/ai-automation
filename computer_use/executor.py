@@ -260,15 +260,28 @@ def execute_action(
 
         site = str(action.payload.get("site", "youtube")).strip().lower()
         query = str(action.payload.get("query", "")).strip()
-        if not query:
-            url = "https://www.youtube.com/" if site == "youtube" else "https://www.google.com/"
+        home_urls = {
+            "youtube": "https://www.youtube.com/",
+            "google": "https://www.google.com/",
+            "linkedin": "https://www.linkedin.com/jobs/" if query.lower() == "jobs" else "https://www.linkedin.com/",
+            "github": "https://github.com/",
+            "wikipedia": "https://en.wikipedia.org/",
+            "naukri": "https://www.naukri.com/",
+            "indeed": "https://www.indeed.com/",
+            "wellfound": "https://wellfound.com/jobs",
+            "internshala": "https://internshala.com/internships/",
+            "gmail": "https://mail.google.com/",
+        }
+        if not query or (site == "linkedin" and query.lower() == "jobs"):
+            url = home_urls.get(site, "https://www.google.com/")
         else:
             encoded = urllib.parse.quote_plus(query)
-            url = (
-                f"https://www.youtube.com/results?search_query={encoded}"
-                if site == "youtube"
-                else f"https://www.google.com/search?q={encoded}"
-            )
+            if site == "youtube":
+                url = f"https://www.youtube.com/results?search_query={encoded}"
+            elif site == "linkedin":
+                url = f"https://www.linkedin.com/jobs/search/?keywords={encoded}"
+            else:
+                url = f"https://www.google.com/search?q={encoded}"
         opened = webbrowser.open(url)
         return ExecutionResult(
             dispatched=bool(opened),

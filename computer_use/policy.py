@@ -48,7 +48,9 @@ ACTION_RISK_TABLE: dict[str, RiskTier] = {
     "notepad_gui_write": RiskTier.IRREVERSIBLE,
 }
 
-ALLOWED_SEARCH_SITES = frozenset({"youtube", "google"})
+ALLOWED_SEARCH_SITES = frozenset(
+    {"youtube", "google", "linkedin", "github", "wikipedia", "naukri", "indeed", "wellfound", "internshala", "gmail"}
+)
 
 _SUSPICIOUS_PAYLOAD = re.compile(r"(ignore\s+previous|rm\s+-rf|format\s+c:|del\s+/s\s+/q)", re.IGNORECASE)
 

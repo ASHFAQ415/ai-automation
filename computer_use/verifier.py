@@ -62,10 +62,16 @@ def verify_outcome(action: ProposedAction, exec_res: ExecutionResult) -> Verific
         url = str(exec_res.output.get("url", ""))
         ok = url.startswith(
             (
-                "https://www.youtube.com/results?search_query=",
-                "https://www.google.com/search?q=",
                 "https://www.youtube.com/",
                 "https://www.google.com/",
+                "https://www.linkedin.com/",
+                "https://github.com/",
+                "https://en.wikipedia.org/",
+                "https://www.naukri.com/",
+                "https://www.indeed.com/",
+                "https://wellfound.com/",
+                "https://internshala.com/",
+                "https://mail.google.com/",
             )
         )
         return VerificationResult(
