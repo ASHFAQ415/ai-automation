@@ -169,7 +169,7 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--lilac);outli
 .gate-subj-pill.warn{color:#f87171;border-color:rgba(248,113,113,0.35);background:rgba(248,113,113,0.08)}
 
 /* ─── Floating AI Command Assistant (Glassmorphic Cyan Accent) ────────────── */
-.float-cmd{position:fixed;right:236px;bottom:84px;width:292px;padding:12px 13px;border-radius:16px;
+.float-cmd{position:fixed;right:252px;bottom:82px;width:300px;padding:12px 13px;border-radius:16px;
   background:rgba(10,16,30,0.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   border:1px solid rgba(56,189,248,0.35);box-shadow:0 14px 38px rgba(0,8,24,0.68),0 0 18px rgba(56,189,248,0.14);
   z-index:40;display:flex;flex-direction:column;gap:8px;animation:fcIn .2s ease-out}
@@ -195,7 +195,7 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--lilac);outli
 .fc-pill.primary{background:rgba(14,165,233,0.22);border-color:rgba(56,189,248,0.5);color:#bae6fd}
 
 /* ─── Floating Error Notification ─────────────────────────────────────────── */
-.float-err{position:fixed;right:236px;bottom:232px;width:292px;padding:11px 13px;border-radius:14px;
+.float-err{position:fixed;right:252px;bottom:238px;width:300px;padding:11px 13px;border-radius:14px;
   background:rgba(28,12,20,0.92);backdrop-filter:blur(16px);border:1px solid rgba(248,113,113,0.45);
   box-shadow:0 12px 30px rgba(0,0,0,0.6);z-index:45;display:flex;flex-direction:column;gap:7px}
 .float-err-head{font-size:10.5px;font-weight:700;letter-spacing:.7px;color:#fca5a5}

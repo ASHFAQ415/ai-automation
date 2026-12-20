@@ -637,6 +637,10 @@ class Bridge(QObject):
     def setPanel(self, is_open: bool):
         self.window.set_panel(is_open)
 
+    @pyqtSlot(bool)
+    def setFloatOpen(self, is_open: bool):
+        self.window.set_float_open(is_open)
+
     @pyqtSlot(int, int)
     def dragWindow(self, dx: int, dy: int):
         self.window.move_by(dx, dy)
@@ -674,6 +678,7 @@ class Bridge(QObject):
 # Window
 # --------------------------------------------------------------------------- #
 CLOSED = (260, 340)
+FLOAT_OPENED = (576, 380)
 OPENED = (740, 700)
 POS_FILE = HERE.parent / ".chibi_pos.json"
 
@@ -737,25 +742,47 @@ class Companion(QWebEngineView):
         if not self._panel_open:
             self._save_pos(nx, ny)
 
+    def set_float_open(self, is_open: bool):
+        if getattr(self, "_panel_open", False):
+            return
+        was_float = getattr(self, "_float_open", False)
+        if bool(is_open) == was_float:
+            return
+        self._float_open = bool(is_open)
+        target_w, target_h = FLOAT_OPENED if self._float_open else CLOSED
+        cur = self.geometry()
+        right_edge = cur.x() + cur.width()
+        bottom_edge = cur.y() + cur.height()
+        geo = QApplication.primaryScreen().availableGeometry()
+        nx = max(10, min(geo.right() - target_w - 10, right_edge - target_w))
+        ny = max(10, min(geo.bottom() - target_h - 10, bottom_edge - target_h))
+        self.setGeometry(nx, ny, target_w, target_h)
+
     def set_panel(self, is_open: bool):
         was_open = getattr(self, "_panel_open", False)
         self._panel_open = is_open
-        w, h = OPENED if is_open else CLOSED
+        if is_open:
+            self._float_open = False
+        target_w, target_h = OPENED if is_open else CLOSED
         geo = QApplication.primaryScreen().availableGeometry()
 
         if is_open and not was_open:
-            curr_pos = self.pos()
-            nx = max(10, curr_pos.x() - (OPENED[0] - CLOSED[0]))
-            ny = max(10, curr_pos.y() - (OPENED[1] - CLOSED[1]))
-            self.setGeometry(nx, ny, w, h)
+            cur = self.geometry()
+            right_edge = cur.x() + cur.width()
+            bottom_edge = cur.y() + cur.height()
+            nx = max(10, min(geo.right() - target_w - 10, right_edge - target_w))
+            ny = max(10, min(geo.bottom() - target_h - 10, bottom_edge - target_h))
+            self.setGeometry(nx, ny, target_w, target_h)
         elif not is_open and was_open:
-            curr_pos = self.pos()
-            nx = min(geo.right() - CLOSED[0] - 10, curr_pos.x() + (OPENED[0] - CLOSED[0]))
-            ny = min(geo.bottom() - CLOSED[1] - 10, curr_pos.y() + (OPENED[1] - CLOSED[1]))
-            self.setGeometry(nx, ny, w, h)
+            cur = self.geometry()
+            right_edge = cur.x() + cur.width()
+            bottom_edge = cur.y() + cur.height()
+            nx = max(10, min(geo.right() - target_w - 10, right_edge - target_w))
+            ny = max(10, min(geo.bottom() - target_h - 10, bottom_edge - target_h))
+            self.setGeometry(nx, ny, target_w, target_h)
         else:
             x, y = self._load_pos()
-            self.setGeometry(x, y, w, h)
+            self.setGeometry(x, y, target_w, target_h)
 
 
 def tray_icon() -> QIcon:

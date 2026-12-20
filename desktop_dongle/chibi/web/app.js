@@ -509,29 +509,36 @@
     const showCmd = () => {
       clearTimeout(hideTimer);
       if (panelOpen) return;
+      if (bridge && bridge.setFloatOpen) bridge.setFloatOpen(true);
       fc.hidden = false;
+    };
+    const hideCmd = () => {
+      fc.hidden = true;
+      if (!panelOpen && $("errorFloat").hidden && $("reviewModal").hidden && bridge && bridge.setFloatOpen) {
+        bridge.setFloatOpen(false);
+      }
     };
     const scheduleHide = () => {
       clearTimeout(hideTimer);
       hideTimer = setTimeout(() => {
-        if (document.activeElement !== fInput) fc.hidden = true;
+        if (document.activeElement !== fInput) hideCmd();
       }, 280);
     };
     stage.addEventListener("mouseenter", showCmd);
     stage.addEventListener("mouseleave", scheduleHide);
     fc.addEventListener("mouseenter", () => clearTimeout(hideTimer));
     fc.addEventListener("mouseleave", scheduleHide);
-    if ($("floatCmdClose")) $("floatCmdClose").onclick = () => { fc.hidden = true; };
+    if ($("floatCmdClose")) $("floatCmdClose").onclick = hideCmd;
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape") {
-        fc.hidden = true;
+        hideCmd();
         if ($("reviewModal")) $("reviewModal").hidden = true;
         if ($("errorFloat")) $("errorFloat").hidden = true;
       }
     });
     document.addEventListener("click", (ev) => {
       if (!fc.hidden && !fc.contains(ev.target) && !stage.contains(ev.target)) {
-        fc.hidden = true;
+        hideCmd();
       }
     });
     const runFloatCmd = (raw) => {
