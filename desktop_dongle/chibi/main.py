@@ -631,7 +631,7 @@ class Bridge(QObject):
             from computer_use.flags import FeatureFlags
             from computer_use.form_automation import UserProfileManager, parse_command_intent
             from computer_use.models import ProposedAction, RiskTier
-            from computer_use.router import route_user_intent
+            from computer_use.router import parse_multi_step_command
             from computer_use.stop_signal import StopSignal
             from faltu_browser_bridge.bridge.adapter import build_review_from_readback, map_scan_to_bridge_actions
             from faltu_browser_bridge.bridge.browser_bridge import BridgeError, BridgeNotConnected, PolicyError
@@ -654,18 +654,30 @@ class Bridge(QObject):
                 )
                 return
 
-            # 1) General Computer Use commands (work even with Chrome extension disconnected)
-            routed = route_user_intent(raw_cmd, workspace_root=ROOT)
-            if routed is not None:
-                steps, summary = routed
+            # 1) Multi-step validated command parser (never silently drops unsupported clauses)
+            plan = parse_multi_step_command(raw_cmd, workspace_root=ROOT)
+            if plan.has_unsupported:
+                unsup_list = ", ".join(f'"{u}"' for u in plan.unsupported_clauses)
+                self._emit(
+                    type="form_error",
+                    label="Action not supported yet",
+                    explanation=f"Skipped unsupported step(s): {unsup_list}. {plan.explanation}",
+                    suggested_fix="I can open sites/search URLs and fill forms. Click videos/Submit manually.",
+                )
+                self._emit(type="form_status", busy=False, text=f"Unsupported: {unsup_list}")
+                return
+
+            if plan.supported_steps:
+                step = plan.supported_steps[0]
+                summary = plan.summary or f"{step.action_type} on {step.target_app}"
                 rid = f"fc_{int(time.time() * 1000)}"
-                self._pending_cu[rid] = (steps[0], summary)
+                self._pending_cu[rid] = (step, summary)
                 self._emit(
                     type="cu_approval_request",
                     id=rid,
                     summary=summary,
-                    action_type=steps[0].action_type,
-                    target_app=steps[0].target_app,
+                    action_type=step.action_type,
+                    target_app=step.target_app,
                 )
                 self._emit(type="form_status", busy=False, text=f"Ready in Chat: {summary}.")
                 return

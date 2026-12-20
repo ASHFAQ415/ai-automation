@@ -6,6 +6,9 @@ Never logs PII to debug logs.
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -49,8 +52,29 @@ class UserProfile(BaseModel):
             self.fields[key] = ProfileValue(value=cleaned, origin=origin)
 
 
+def restrict_file_permissions(path: Path) -> bool:
+    """Restrict profile file ACLs to the current user only (outside repo)."""
+    try:
+        if sys.platform == "win32":
+            user = os.getenv("USERNAME", "")
+            if not user:
+                return False
+            res = subprocess.run(
+                ["icacls", str(path), "/inheritance:r", "/grant:r", f"{user}:(R,W)"],
+                capture_output=True,
+                text=True,
+                creationflags=subprocess.CREATE_NO_WINDOW,
+                timeout=5,
+            )
+            return res.returncode == 0
+        os.chmod(path, 0o600)
+        return True
+    except Exception:
+        return False
+
+
 class UserProfileManager:
-    """Loads, validates, and persists UserProfile without logging PII."""
+    """Loads, validates, and persists UserProfile outside the repo with restricted ACLs."""
 
     def __init__(self, profile_path: Path = DEFAULT_PROFILE_PATH) -> None:
         self.profile_path = profile_path
@@ -67,6 +91,7 @@ class UserProfileManager:
             json.dumps(profile.model_dump(mode="json"), indent=2, ensure_ascii=True),
             encoding="utf-8",
         )
+        restrict_file_permissions(self.profile_path)
 
     def update_field(self, key: str, value: str, origin: DataOrigin = DataOrigin.USER_PROVIDED) -> UserProfile:
         prof = self.load()

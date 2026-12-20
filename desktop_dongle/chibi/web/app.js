@@ -138,12 +138,18 @@
   let eyesOn = false;
   if ($("btnEyes")) {
     $("btnEyes").style.opacity = "0.6";
+    $("btnEyes").title = "Screen Eyes OFF — when ON, attaches: window title, clipboard (read-only), screenshot only if you ask";
     $("btnEyes").onclick = () => {
       eyesOn = !eyesOn;
       $("btnEyes").setAttribute("aria-pressed", String(eyesOn));
       $("btnEyes").style.opacity = eyesOn ? "1" : "0.6";
       if (bridge && bridge.setScreenEyes) bridge.setScreenEyes(eyesOn);
-      say(eyesOn ? "Screen Eyes ON (private windows protected)." : "Screen Eyes OFF.", 3000);
+      if (eyesOn) {
+        say("Eyes ON · Attaches: window title, read-only clipboard, screenshot only on screen questions (private windows blocked).", 5000);
+        addMsg("bot", '<span class="via">eyes · what gets attached</span>• Active window title<br>• Read-only clipboard (text/image/files)<br>• Screenshot <em>only</em> when you mention screen/image/error<br>• <strong>Blocked:</strong> passwords, banking, incognito, .env');
+      } else {
+        say("Screen Eyes OFF (nothing attached).", 3000);
+      }
     };
   }
   $("btnVoice").onclick = () => {

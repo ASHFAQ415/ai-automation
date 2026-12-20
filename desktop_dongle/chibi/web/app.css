@@ -23,18 +23,18 @@ html,body{width:100%;height:100%;background:transparent;overflow:hidden;
 @keyframes panelIn{from{transform:scale(.6) translateX(40px);opacity:0}to{transform:none;opacity:1}}
 @keyframes panelOut{to{transform:scale(.6) translateX(40px);opacity:0}}
 
-.bar{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
-.title{display:flex;align-items:center;gap:7px;min-width:0}
-.title strong{font-size:15px;letter-spacing:.2px}
-.sub{color:var(--mute);font-size:12px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.title{display:flex;align-items:center;gap:6px;min-width:0;flex-shrink:0}
+.title strong{font-size:14px;letter-spacing:.2px;white-space:nowrap}
+.sub{display:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute);flex-shrink:0}
 .dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .dot.off{background:var(--bad)}
-.tabs{display:flex;gap:2px;margin-left:auto;background:var(--ink);padding:3px;border-radius:10px}
-.tab{background:none;border:0;color:var(--mute);padding:5px 11px;border-radius:8px;font:inherit;cursor:pointer}
+.tabs{display:flex;gap:2px;margin-left:auto;background:var(--ink);padding:2px;border-radius:10px;flex-shrink:0}
+.tab{background:none;border:0;color:var(--mute);padding:5px 9px;border-radius:8px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .tab.on{background:var(--raise);color:var(--text)}
-.actions{display:flex;gap:4px}
-.icon{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--raise);color:var(--text);cursor:pointer;font-size:14px}
+.actions{display:flex;gap:4px;flex-shrink:0}
+.icon{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--raise);color:var(--text);cursor:pointer;font-size:13px}
 .icon:hover{border-color:var(--lilac)}
 .icon[aria-pressed=true]{background:var(--lilac);color:var(--ink)}
 .icon.quit:hover{border-color:var(--bad);color:var(--bad)}

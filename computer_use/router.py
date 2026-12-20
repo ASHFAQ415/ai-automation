@@ -1,61 +1,80 @@
-"""Phase 7 Intent Router — deterministic rules first, bounded planner second."""
+"""Validated Multi-Step Intent Parser & Rules-First Router.
+
+Replaces greedy single-phrase regexes that could silently drop trailing clauses
+(e.g. "open youtube and play endgame movie").
+
+Every clause in a compound command is parsed into a strict Pydantic model:
+  - Supported clauses produce a validated `ProposedAction`.
+  - Unsupported clauses (e.g. play/click/submit/buy/login) are explicitly recorded
+    in `unsupported_clauses` so the UI tells the user plainly instead of dropping them.
+"""
 from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from computer_use.models import ProposedAction, RiskTier
 
-_SEARCH_RE = re.compile(
-    r"^(?:open\s+(youtube|google|linkedin)\s+(?:and\s+)?search\s+(?:for\s+)?|search\s+(youtube|google|linkedin)\s+(?:for\s+)?)(.+)$",
+KNOWN_SITES = frozenset(
+    {"youtube", "google", "linkedin", "github", "wikipedia", "naukri", "indeed", "wellfound", "internshala", "gmail"}
+)
+
+_CLAUSE_SPLIT_RE = re.compile(r"\s*(?:,\s*then\s+|\bthen\b|\band\b|;)\s*", re.IGNORECASE)
+_UNSUPPORTED_VERB_RE = re.compile(
+    r"^(play|watch|click|press|tap|submit|send\s+application|buy|purchase|pay|login|log\s+in|sign\s+in|download|install|delete|remove|move\s+mouse)\b",
     re.IGNORECASE,
 )
-_OPEN_HOME_RE = re.compile(
-    r"^(?:open|launch|go\s+to)\s+(youtube|google|linkedin|github|wikipedia|naukri|indeed|wellfound|internshala|gmail)(?:\s+(?:and\s+)?(.+))?$",
-    re.IGNORECASE,
-)
-_BROWSE_RE = re.compile(r"^(?:browse|open\s+page|read\s+url)\s+(https://\S+)$", re.IGNORECASE)
-_WRITE_NOTE_RE = re.compile(r"^write\s+note\s+([^\s:]+)\s*:\s*(.+)$", re.IGNORECASE | re.DOTALL)
 
 
-def route_user_intent(text: str, workspace_root: Path) -> tuple[list[ProposedAction], str] | None:
-    """Rules-first deterministic intent router returning (steps, summary) or None."""
-    clean = (text or "").strip()
-    if clean.lower().startswith("/cu "):
-        clean = clean[4:].strip()
-    if not clean:
-        return None
+class ParsedClause(BaseModel):
+    """One parsed clause of a potentially multi-step natural-language command."""
 
-    m_search = _SEARCH_RE.match(clean)
-    if m_search:
-        site = (m_search.group(1) or m_search.group(2) or "youtube").lower()
-        query = m_search.group(3).strip().strip('"').strip("'")
-        if query:
-            act = ProposedAction(
-                action_type="browser_search",
-                target_app="browser",
-                payload={"site": site, "query": query},
-                mutating=True,
-                risk_tier=RiskTier.REVERSIBLE,
-            )
-            return [act], f"Open {site.title()} and search for \"{query}\""
+    model_config = ConfigDict(extra="forbid")
 
-    m_home = _OPEN_HOME_RE.match(clean)
-    if m_home:
-        site = m_home.group(1).lower()
-        tail = (m_home.group(2) or "").strip()
-        query = "jobs" if (site == "linkedin" and "job" in tail.lower()) else ""
-        act = ProposedAction(
-            action_type="browser_search",
-            target_app="browser",
-            payload={"site": site, "query": query},
-            mutating=True,
-            risk_tier=RiskTier.REVERSIBLE,
+    raw_clause: str
+    kind: Literal["open_site", "search_site", "browse_url", "write_note", "unsupported", "unknown"]
+    supported: bool
+    action: ProposedAction | None = None
+    reason: str = ""
+
+
+class ParsedCommandPlan(BaseModel):
+    """Strict Pydantic result of parsing a single or compound user command."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    raw_command: str
+    clauses: list[ParsedClause] = Field(default_factory=list)
+    supported_steps: list[ProposedAction] = Field(default_factory=list)
+    unsupported_clauses: list[str] = Field(default_factory=list)
+    summary: str = ""
+    has_unsupported: bool = False
+    explanation: str = ""
+
+
+def _parse_single_clause(clause: str, workspace_root: Path, site_context: str | None) -> tuple[ParsedClause, str | None]:
+    c = clause.strip()
+    low = c.lower()
+
+    # Explicitly catch unsupported browser/desktop actions (no silent drop!)
+    m_unsup = _UNSUPPORTED_VERB_RE.match(c)
+    if m_unsup:
+        verb = m_unsup.group(1).lower()
+        return (
+            ParsedClause(
+                raw_clause=c,
+                kind="unsupported",
+                supported=False,
+                reason=f"'{verb}' isn't supported yet (Browser Bridge only supports opening safe URLs and filling forms — no clicking, playing, mouse control, or submitting).",
+            ),
+            site_context,
         )
-        label = f"Open {site.title()} Jobs" if query == "jobs" else f"Open {site.title()}"
-        return [act], label
 
-    m_browse = _BROWSE_RE.match(clean)
+    # browse https://...
+    m_browse = re.match(r"^(?:browse|open\s+page|read\s+url)\s+(https://\S+)$", c, re.IGNORECASE)
     if m_browse:
         url = m_browse.group(1).strip()
         act = ProposedAction(
@@ -65,13 +84,14 @@ def route_user_intent(text: str, workspace_root: Path) -> tuple[list[ProposedAct
             mutating=True,
             risk_tier=RiskTier.REVERSIBLE,
         )
-        return [act], f"Browse allowlisted URL in isolated profile: {url}"
+        return ParsedClause(raw_clause=c, kind="browse_url", supported=True, action=act, reason=f"Browse {url}"), site_context
 
-    m_note = _WRITE_NOTE_RE.match(clean)
+    # write note <file>: <content>
+    m_note = re.match(r"^write\s+note\s+([^\s:]+)\s*:\s*(.+)$", c, re.IGNORECASE | re.DOTALL)
     if m_note:
-        rel = m_note.group(1).strip()
+        rel = Path(m_note.group(1).strip()).name
         content = m_note.group(2).strip()
-        target = str((workspace_root / "logs" / "dev" / "notes" / Path(rel).name))
+        target = str(workspace_root / "logs" / "dev" / "notes" / rel)
         act = ProposedAction(
             action_type="write_note",
             target_app="workspace",
@@ -80,6 +100,119 @@ def route_user_intent(text: str, workspace_root: Path) -> tuple[list[ProposedAct
             mutating=True,
             risk_tier=RiskTier.IRREVERSIBLE,
         )
-        return [act], f"Write note '{Path(target).name}'"
+        return ParsedClause(raw_clause=c, kind="write_note", supported=True, action=act, reason=f"Write note '{rel}'"), site_context
 
-    return None
+    # search <site> for <query>  OR  search for <query> (reusing site_context)
+    m_search_site = re.match(r"^search\s+([a-z]+)\s+(?:for\s+)?(.+)$", c, re.IGNORECASE)
+    if m_search_site and m_search_site.group(1).lower() in KNOWN_SITES:
+        site = m_search_site.group(1).lower()
+        query = m_search_site.group(2).strip().strip('"').strip("'")
+        act = ProposedAction(
+            action_type="browser_search",
+            target_app="browser",
+            payload={"site": site, "query": query},
+            mutating=True,
+            risk_tier=RiskTier.REVERSIBLE,
+        )
+        return ParsedClause(raw_clause=c, kind="search_site", supported=True, action=act, reason=f"Search {site.title()} for '{query}'"), site
+
+    m_search_ctx = re.match(r"^search\s+(?:for\s+)?(.+)$", c, re.IGNORECASE)
+    if m_search_ctx:
+        site = site_context if site_context in KNOWN_SITES else "google"
+        query = m_search_ctx.group(1).strip().strip('"').strip("'")
+        act = ProposedAction(
+            action_type="browser_search",
+            target_app="browser",
+            payload={"site": site, "query": query},
+            mutating=True,
+            risk_tier=RiskTier.REVERSIBLE,
+        )
+        return ParsedClause(raw_clause=c, kind="search_site", supported=True, action=act, reason=f"Search {site.title()} for '{query}'"), site
+
+    # open/launch/go to <known site>
+    m_open = re.match(r"^(?:open|launch|go\s+to)\s+([a-z]+)$", c, re.IGNORECASE)
+    if m_open and m_open.group(1).lower() in KNOWN_SITES:
+        site = m_open.group(1).lower()
+        act = ProposedAction(
+            action_type="browser_search",
+            target_app="browser",
+            payload={"site": site, "query": ""},
+            mutating=True,
+            risk_tier=RiskTier.REVERSIBLE,
+        )
+        return ParsedClause(raw_clause=c, kind="open_site", supported=True, action=act, reason=f"Open {site.title()}"), site
+
+    # apply for jobs (when paired with e.g. "open linkedin")
+    if re.match(r"^apply\s+(?:for\s+)?jobs?$", low):
+        if site_context == "linkedin":
+            act = ProposedAction(
+                action_type="browser_search",
+                target_app="browser",
+                payload={"site": "linkedin", "query": "jobs"},
+                mutating=True,
+                risk_tier=RiskTier.REVERSIBLE,
+            )
+            return ParsedClause(raw_clause=c, kind="open_site", supported=True, action=act, reason="Open LinkedIn Jobs"), site_context
+        return (
+            ParsedClause(
+                raw_clause=c,
+                kind="unsupported",
+                supported=False,
+                reason="Auto-applying/submitting isn't supported (open a job form tab and use Fill Form instead).",
+            ),
+            site_context,
+        )
+
+    return ParsedClause(raw_clause=c, kind="unknown", supported=False, reason="Not a recognized direct action."), site_context
+
+
+def parse_multi_step_command(text: str, workspace_root: Path) -> ParsedCommandPlan:
+    """Parse a single or compound natural-language command into validated JSON."""
+    clean = (text or "").strip()
+    if clean.lower().startswith("/cu "):
+        clean = clean[4:].strip()
+    if not clean:
+        return ParsedCommandPlan(raw_command=text or "")
+
+    raw_clauses = [p.strip() for p in _CLAUSE_SPLIT_RE.split(clean) if p.strip()]
+    clauses: list[ParsedClause] = []
+    supported: list[ProposedAction] = []
+    unsupported: list[str] = []
+    reasons: list[str] = []
+    site_ctx: str | None = None
+
+    for raw_c in raw_clauses:
+        parsed, site_ctx = _parse_single_clause(raw_c, workspace_root, site_ctx)
+        clauses.append(parsed)
+        if parsed.supported and parsed.action is not None:
+            supported.append(parsed.action)
+        elif parsed.kind == "unsupported":
+            unsupported.append(parsed.raw_clause)
+            reasons.append(parsed.reason)
+
+    # Deduplicate e.g. ["open linkedin", "apply for jobs"] -> keep the more specific LinkedIn Jobs action
+    if len(supported) >= 2 and supported[0].action_type == "browser_search" and supported[0].payload.get("query") == "":
+        if supported[1].action_type == "browser_search" and supported[1].payload.get("site") == supported[0].payload.get("site"):
+            supported = supported[1:]
+
+    summary = "; ".join(c.reason for c in clauses if c.supported and c.reason)
+    has_unsup = bool(unsupported)
+    explanation = " ".join(reasons) if has_unsup else ""
+
+    return ParsedCommandPlan(
+        raw_command=text,
+        clauses=clauses,
+        supported_steps=supported,
+        unsupported_clauses=unsupported,
+        summary=summary,
+        has_unsupported=has_unsup,
+        explanation=explanation,
+    )
+
+
+def route_user_intent(text: str, workspace_root: Path) -> tuple[list[ProposedAction], str] | None:
+    """Backwards-compatible router: returns (steps, summary) ONLY when no clause is unsupported."""
+    plan = parse_multi_step_command(text, workspace_root)
+    if plan.has_unsupported or not plan.supported_steps:
+        return None
+    return plan.supported_steps, plan.summary

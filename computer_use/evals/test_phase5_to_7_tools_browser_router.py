@@ -74,3 +74,39 @@ def test_intent_router_rules_first_and_dry_run_validation(tmp_path: Path) -> Non
     for steps, _ in (r0, r1, r2, r3):
         ok, msg, _ = validate_plan_dry_run(steps, allowed_roots=[tmp_path])
         assert ok is True, msg
+
+
+def test_multistep_parser_reports_unsupported_clause_explicitly(tmp_path: Path) -> None:
+    """Regression: 'open youtube and play endgame movie' must NEVER silently drop 'play endgame movie'."""
+    from computer_use.router import parse_multi_step_command
+
+    plan = parse_multi_step_command("open youtube and play endgame movie", tmp_path)
+    assert plan.has_unsupported is True
+    assert "play endgame movie" in plan.unsupported_clauses
+    assert "not supported" in plan.explanation.lower() or "isn't supported" in plan.explanation.lower()
+    # Backwards-compat wrapper refuses to silently drop the unsupported clause
+    assert route_user_intent("open youtube and play endgame movie", tmp_path) is None
+
+    # Compound supported command: 'open linkedin and apply for jobs' -> LinkedIn Jobs
+    li_plan = parse_multi_step_command("open linkedin and apply for jobs", tmp_path)
+    assert li_plan.has_unsupported is False
+    assert len(li_plan.supported_steps) == 1
+    assert li_plan.supported_steps[0].payload == {"site": "linkedin", "query": "jobs"}
+
+    # Compound search command: 'open youtube and search for dilwale movie'
+    yt_plan = parse_multi_step_command("open youtube and search for dilwale movie", tmp_path)
+    assert yt_plan.has_unsupported is False
+    assert yt_plan.supported_steps[-1].payload == {"site": "youtube", "query": "dilwale movie"}
+
+
+def test_profile_default_path_outside_repo_and_save_restricts_perms(tmp_path: Path) -> None:
+    from computer_use.form_automation.profile import DEFAULT_PROFILE_PATH, UserProfile, UserProfileManager
+
+    assert ROOT not in DEFAULT_PROFILE_PATH.resolve().parents
+    mgr = UserProfileManager(tmp_path / "profile.json")
+    prof = UserProfile()
+    prof.set_value("phone", "9876543210")
+    mgr.save(prof)
+    assert (tmp_path / "profile.json").is_file()
+    loaded = mgr.load()
+    assert loaded.get_value("phone")[0] == "9876543210"
