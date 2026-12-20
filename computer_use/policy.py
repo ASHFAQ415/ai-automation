@@ -38,6 +38,13 @@ ACTION_RISK_TABLE: dict[str, RiskTier] = {
     "validate_form": RiskTier.READ_ONLY,
     "monitor_submission": RiskTier.READ_ONLY,
     "browser.scan": RiskTier.READ_ONLY,
+    "browser.navigate": RiskTier.REVERSIBLE,
+    "browser.click": RiskTier.REVERSIBLE,
+    "browser.media": RiskTier.REVERSIBLE,
+    "browser.scroll": RiskTier.READ_ONLY,
+    "browser.go_back": RiskTier.REVERSIBLE,
+    "browser.new_tab": RiskTier.REVERSIBLE,
+    "browser.switch_tab": RiskTier.REVERSIBLE,
     "browser_search": RiskTier.REVERSIBLE,
     "playwright_browse": RiskTier.REVERSIBLE,
     "browser.fill": RiskTier.IRREVERSIBLE,
@@ -106,6 +113,13 @@ def evaluate_policy(
             "browser.scan",
             "browser.fill",
             "browser.upload",
+            "browser.navigate",
+            "browser.click",
+            "browser.media",
+            "browser.scroll",
+            "browser.go_back",
+            "browser.new_tab",
+            "browser.switch_tab",
         )
         and app_lower == "browser"
     )

@@ -321,3 +321,131 @@ class BridgeRuntime:
                 asyncio.run_coroutine_threadsafe(self.bridge.stop(), self._loop).result(timeout=3.0)
             except Exception:
                 pass
+
+    def execute_operator_plan(
+        self,
+        plan,
+        allowed_roots: list[Path],
+        on_step_update: Optional[Callable[[str, bool], None]] = None,
+        trust_manager=None,
+    ) -> tuple[bool, str]:
+        """Goal B Observe -> Plan -> Act -> Verify loop with policy, StopSignal, budget & site trust."""
+        import time as _time
+        from computer_use.operator import (
+            BudgetTracker,
+            ClickTier,
+            SiteTrustManager,
+            classify_click_element,
+            is_safe_http_url,
+            select_best_media_result,
+        )
+
+        emit = on_step_update or (lambda _txt, _busy: None)
+        trust = trust_manager or SiteTrustManager()
+        budget = BudgetTracker(max_steps=plan.max_steps, max_duration_s=plan.max_duration_s)
+        last_title = ""
+
+        def _render_progress() -> str:
+            icons = {"pending": "·", "running": "…", "done": "✓", "confirm": "?", "blocked": "✕", "failed": "!"}
+            return "  ".join(f"{i+1} {s.description} {icons.get(s.status, '·')}" for i, s in enumerate(plan.steps[:5]))
+
+        for step in plan.steps:
+            if self.stop_signal.is_stopped():
+                step.status = "blocked"
+                emit("Stopped by user.", False)
+                return False, "Stopped by user."
+            ok_b, b_msg = budget.check()
+            if not ok_b:
+                step.status = "blocked"
+                emit(b_msg, False)
+                return False, b_msg
+
+            if step.action == "unsupported":
+                step.status = "blocked"
+                emit(_render_progress(), False)
+                return False, step.description
+
+            step.status = "running"
+            emit(_render_progress(), True)
+            budget.record_step()
+
+            if step.action in ("navigate", "search_site"):
+                url = str(step.args.get("url", ""))
+                ok_url, url_reason = is_safe_http_url(url)
+                if not ok_url:
+                    step.status = "blocked"
+                    emit(url_reason, False)
+                    return False, url_reason
+                if not trust.is_trusted(url):
+                    step.status = "confirm"
+                    emit(f"Untrusted site: {url}", False)
+                    return False, f"Trust this site for automation? ({url})"
+                self._call(self.bridge.navigate(url), timeout=20.0)
+                _time.sleep(2.2)  # allow search results page to load
+                step.status = "done"
+
+            elif step.action == "pick_and_click":
+                scan = self.scan_active_tab(allowed_roots)
+                interactives = scan.get("page", {}).get("interactives", [])
+                pick = select_best_media_result(interactives, str(step.args.get("query", "")))
+                if not pick.found or not pick.fid:
+                    step.status = "failed"
+                    alts = f" Top results: {', '.join(pick.alternatives)}" if pick.alternatives else ""
+                    msg = f"No good match found.{alts}"
+                    emit(msg, False)
+                    return False, msg
+                if pick.paid_rental_warning:
+                    step.status = "confirm"
+                    msg = f"Paid rental/purchase detected: '{pick.title}'. Confirm manually."
+                    emit(msg, False)
+                    return False, msg
+                el = next((e for e in interactives if e.get("fid") == pick.fid), {})
+                cls = classify_click_element(el, on_job_form=False)
+                if cls.tier == ClickTier.TIER_3_BLOCKED:
+                    step.status = "blocked"
+                    emit(cls.reason, False)
+                    return False, cls.reason
+                if cls.tier == ClickTier.TIER_2_CONFIRM:
+                    step.status = "confirm"
+                    msg = f"Confirm action: click '{pick.title}' ({cls.reason})"
+                    emit(msg, False)
+                    return False, msg
+                last_title = pick.title
+                self._call(self.bridge.click_element(scan, pick.fid), timeout=20.0)
+                _time.sleep(2.2)  # allow video player to load
+                step.status = "done"
+
+            elif step.action == "media":
+                op = str(step.args.get("op", "play"))
+                res = self._call(self.bridge.media(op), timeout=15.0)
+                if op == "play":
+                    _time.sleep(0.8)
+                    verify = self.scan_active_tab(allowed_roots)
+                    vid = verify.get("page", {}).get("media", {})
+                    if vid.get("found") and not vid.get("paused"):
+                        step.status = "done"
+                        title = last_title or vid.get("title") or "video"
+                        emit(f"Playing: {title}", False)
+                        return True, f"Playing: {title}"
+                    if res.get("ok"):
+                        step.status = "done"
+                        emit(f"Playing: {last_title or 'video'}", False)
+                        return True, f"Playing: {last_title or 'video'}"
+                    step.status = "failed"
+                    emit("Opened video, please press Play if autoplay was blocked.", False)
+                    return False, "Opened video, but playback was paused/blocked by browser autoplay."
+                step.status = "done" if res.get("ok") else "failed"
+
+            elif step.action == "scroll":
+                self._call(self.bridge.scroll(str(step.args.get("direction", "down"))), timeout=10.0)
+                step.status = "done"
+
+            elif step.action == "go_back":
+                self._call(self.bridge.go_back(), timeout=10.0)
+                step.status = "done"
+
+            emit(_render_progress(), True)
+
+        final_msg = _render_progress()
+        emit(final_msg, False)
+        return True, final_msg

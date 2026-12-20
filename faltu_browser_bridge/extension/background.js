@@ -71,6 +71,73 @@ async function handle(msg) {
       return { ok: true, data: { tab: tabInfo(t), page: r.result } };
     }
 
+    if (msg.cmd === "navigate") {
+      cancelled = false;
+      const url = String(msg.url || "");
+      if (!/^https?:\/\//i.test(url)) {
+        throw new Error("Blocked non-http(s) URL navigation.");
+      }
+      const t = await activeTab();
+      await chrome.tabs.update(t.id, { url });
+      return { ok: true, data: { url, tab_id: t.id } };
+    }
+
+    if (msg.cmd === "go_back") {
+      const t = await activeTab();
+      await chrome.scripting.executeScript({ target: { tabId: t.id }, func: () => history.back() });
+      return { ok: true, data: { tab_id: t.id } };
+    }
+
+    if (msg.cmd === "new_tab") {
+      const url = msg.url ? String(msg.url) : "about:blank";
+      if (url !== "about:blank" && !/^https?:\/\//i.test(url)) {
+        throw new Error("Blocked non-http(s) URL for new tab.");
+      }
+      const t = await chrome.tabs.create({ url, active: true });
+      return { ok: true, data: { tab_id: t.id, url: t.url || url } };
+    }
+
+    if (msg.cmd === "switch_tab") {
+      const tabs = await chrome.tabs.query({ lastFocusedWindow: true });
+      const idx = Number(msg.index);
+      if (!Number.isInteger(idx) || idx < 0 || idx >= tabs.length) {
+        throw new Error("Tab index out of range.");
+      }
+      await chrome.tabs.update(tabs[idx].id, { active: true });
+      return { ok: true, data: { tab_id: tabs[idx].id, url: tabs[idx].url || "" } };
+    }
+
+    if (msg.cmd === "media") {
+      const t = await activeTab();
+      const [r] = await chrome.scripting.executeScript({
+        target: { tabId: t.id }, func: applyMedia, args: [String(msg.op || "")],
+      });
+      return { ok: true, data: r.result || { ok: false, error: "no media element" } };
+    }
+
+    if (msg.cmd === "scroll") {
+      const t = await activeTab();
+      const dir = String(msg.direction || "down");
+      const [r] = await chrome.scripting.executeScript({
+        target: { tabId: t.id }, func: applyScroll, args: [dir],
+      });
+      return { ok: true, data: r.result || { ok: true } };
+    }
+
+    if (msg.cmd === "click_element") {
+      const t = await activeTab();
+      if (msg.tab_id != null && t.id !== msg.tab_id) {
+        throw new Error("The active tab changed since the scan. Please scan again.");
+      }
+      if (msg.origin && (!t.url || new URL(t.url).origin !== msg.origin)) {
+        throw new Error("The origin changed since the scan. Please scan again.");
+      }
+      const [r] = await chrome.scripting.executeScript({
+        target: { tabId: t.id }, func: applyClick, args: [String(msg.fid || "")],
+      });
+      return { ok: true, data: r.result || { ok: false, error: "click failed" } };
+    }
+
     if (msg.cmd === "apply") {
       cancelled = false;
       const t = await chrome.tabs.get(msg.tab_id);
@@ -164,8 +231,63 @@ function scanPage() {
   const captcha = !!document.querySelector(
     'iframe[src*="recaptcha"], iframe[src*="hcaptcha"], iframe[src*="turnstile"], .g-recaptcha, .h-captcha, .cf-turnstile');
 
-  return { url: location.href, title: clip(document.title, 120), fields, custom_widgets: customWidgets,
+  const interactives = [];
+  document.querySelectorAll('a[href], button, [role="button"], [role="link"], ytd-video-renderer a#video-title').forEach((el) => {
+    if (!visible(el) || interactives.length >= 120) return;
+    if (!el.dataset.faltuId) el.dataset.faltuId = nextId();
+    const txt = clip(el.getAttribute("title") || el.innerText || el.getAttribute("aria-label") || "", 140);
+    if (!txt) return;
+    interactives.push({
+      fid: el.dataset.faltuId,
+      tag: el.tagName.toLowerCase(),
+      role: clip(el.getAttribute("role") || el.tagName.toLowerCase(), 30),
+      type: clip(el.getAttribute("type") || "", 30),
+      text: txt,
+      aria_label: clip(el.getAttribute("aria-label") || "", 140),
+      href: el.tagName === "A" ? clip(el.getAttribute("href") || "", 200) : "",
+    });
+  });
+
+  const vid = document.querySelector("video");
+  const media = vid
+    ? { found: true, paused: !!vid.paused, current_time: Math.round(vid.currentTime || 0), duration: Math.round(vid.duration || 0), title: clip(document.title, 120) }
+    : { found: false, paused: true, current_time: 0, duration: 0, title: clip(document.title, 120) };
+
+  return { url: location.href, title: clip(document.title, 120), fields, interactives, media, custom_widgets: customWidgets,
            submit_buttons: submitButtons, errors, captcha };
+}
+
+function applyClick(fid) {
+  const el = document.querySelector(`[data-faltu-id="${CSS.escape(String(fid))}"]`);
+  if (!el) return { ok: false, error: "element not found" };
+  const prev = el.style.outline;
+  el.style.outline = "2px solid #22d3ee";
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(() => { el.style.outline = prev; }, 700);
+  el.click();
+  return { ok: true, clicked: (el.innerText || el.getAttribute("aria-label") || "").slice(0, 80) };
+}
+
+function applyMedia(op) {
+  const vid = document.querySelector("video");
+  if (op === "next") {
+    const nxt = document.querySelector(".ytp-next-button, [aria-label*='Next' i]");
+    if (nxt) { nxt.click(); return { ok: true, op: "next" }; }
+    return { ok: false, error: "No next button found." };
+  }
+  if (!vid) return { ok: false, error: "No video element found on this page." };
+  if (op === "play") { vid.play().catch(() => {}); return { ok: !vid.paused, paused: !!vid.paused, op: "play" }; }
+  if (op === "pause") { vid.pause(); return { ok: !!vid.paused, paused: !!vid.paused, op: "pause" }; }
+  if (op === "fullscreen") { if (vid.requestFullscreen) vid.requestFullscreen().catch(() => {}); return { ok: true, op: "fullscreen" }; }
+  return { ok: false, error: "Unknown media op: " + op };
+}
+
+function applyScroll(direction) {
+  if (direction === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+  else if (direction === "bottom") window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  else if (direction === "up") window.scrollBy({ top: -Math.round(window.innerHeight * 0.75), behavior: "smooth" });
+  else window.scrollBy({ top: Math.round(window.innerHeight * 0.75), behavior: "smooth" });
+  return { ok: true, scrollY: Math.round(window.scrollY) };
 }
 
 function applyAction(a) {

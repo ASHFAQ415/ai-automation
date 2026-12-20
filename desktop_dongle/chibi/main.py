@@ -654,7 +654,39 @@ class Bridge(QObject):
                 )
                 return
 
-            # 1) Multi-step validated command parser (never silently drops unsupported clauses)
+            # 1) Goal B Browser Operator (handles compound commands like "open youtube and play endgame movie")
+            from computer_use.operator import parse_operator_plan
+
+            if intent.intent in ("unknown", "help") or raw_cmd.lower().startswith(
+                ("open youtube", "play ", "watch ", "search amazon", "scroll ", "go back", "pause", "next episode", "open my github")
+            ):
+                op_plan = parse_operator_plan(raw_cmd)
+                if op_plan.steps and not op_plan.unsupported_steps and intent.intent not in ("help",):
+                    if self._bridge_runtime is None or not self._bridge_runtime.is_connected():
+                        self._emit(
+                            type="form_error",
+                            label="Chrome isn't linked yet",
+                            explanation="Open Chrome and make sure the FALTU Bridge extension is enabled.",
+                            suggested_fix="Enable the extension in Chrome and reload it.",
+                        )
+                        self._emit(type="form_status", busy=False, text="Not linked to Chrome.")
+                        return
+                    # Reset stop flag for a fresh explicit user command? Never bypass active stale flag!
+                    ok_op, op_msg = self._bridge_runtime.execute_operator_plan(
+                        op_plan,
+                        allowed_roots=[ROOT],
+                        on_step_update=lambda txt, busy: self._emit(type="form_status", busy=busy, text=txt),
+                    )
+                    if not ok_op:
+                        self._emit(
+                            type="form_error",
+                            label="Operator paused",
+                            explanation=op_msg,
+                            suggested_fix="Check the active Chrome tab and retry.",
+                        )
+                    return
+
+            # 2) Multi-step validated command parser (never silently drops unsupported clauses)
             plan = parse_multi_step_command(raw_cmd, workspace_root=ROOT)
             if plan.has_unsupported:
                 unsup_list = ", ".join(f'"{u}"' for u in plan.unsupported_clauses)

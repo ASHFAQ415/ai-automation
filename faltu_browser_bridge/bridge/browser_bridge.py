@@ -190,6 +190,43 @@ class BrowserBridge:
         if self.ws is not None:
             await self.request("stop", timeout=5)
 
+    async def navigate(self, url: str) -> dict:
+        if not url.lower().startswith(("http://", "https://")):
+            raise PolicyError(f"Blocked non-http(s) URL: {url}")
+        self.on_event({"event": "navigate", "url": url[:120]})
+        return await self.request("navigate", url=url)
+
+    async def click_element(self, scan: dict, fid: str) -> dict:
+        self.on_event({"event": "click_element", "origin": scan["tab"]["origin"], "fid": fid})
+        return await self.request(
+            "click_element",
+            tab_id=scan["tab"]["id"],
+            origin=scan["tab"]["origin"],
+            fid=fid,
+        )
+
+    async def media(self, op: str) -> dict:
+        if op not in ("play", "pause", "next", "fullscreen"):
+            raise PolicyError(f"Unsupported media op: {op}")
+        self.on_event({"event": "media", "op": op})
+        return await self.request("media", op=op)
+
+    async def scroll(self, direction: str = "down") -> dict:
+        if direction not in ("up", "down", "top", "bottom"):
+            raise PolicyError(f"Invalid scroll direction: {direction}")
+        return await self.request("scroll", direction=direction)
+
+    async def go_back(self) -> dict:
+        return await self.request("go_back")
+
+    async def new_tab(self, url: str = "") -> dict:
+        if url and not url.lower().startswith(("http://", "https://")):
+            raise PolicyError(f"Blocked non-http(s) URL for new tab: {url}")
+        return await self.request("new_tab", url=url)
+
+    async def switch_tab(self, index: int) -> dict:
+        return await self.request("switch_tab", index=index)
+
 
 async def _demo(pair: bool) -> None:
     bridge = BrowserBridge(pair_mode=pair, on_event=lambda e: print("event:", e))
