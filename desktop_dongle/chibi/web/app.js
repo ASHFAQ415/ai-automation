@@ -436,6 +436,7 @@
         addMsg("bot", '<span class="via">' + esc(e.badges.join(" · ")) + "</span>");
       }
     } else if (e.type === "cu_approval_request") {
+      if (!panelOpen) openPanel();
       const w = waiting[e.id];
       if (w) { w.typing.remove(); delete waiting[e.id]; }
       if (!Object.keys(waiting).length) { $("send").disabled = false; window.chibi.think(false); }
@@ -493,6 +494,7 @@
   function renderReviewModal(sum) {
     const modal = $("reviewModal"), body = $("reviewBody");
     if (!modal || !body) return;
+    if (!panelOpen) openPanel();
     body.innerHTML = "";
     (sum.entries || []).forEach((ent) => {
       const row = document.createElement("div");

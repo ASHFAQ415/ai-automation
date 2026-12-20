@@ -601,31 +601,89 @@ class Bridge(QObject):
         """Handle natural-language commands from the Floating AI Command Assistant."""
         def work():
             from computer_use.flags import FeatureFlags
-            from computer_use.form_automation import parse_command_intent
+            from computer_use.form_automation import UserProfileManager, parse_command_intent
+            from computer_use.form_automation.browser_form_engine import run_on_authorized_cdp_tab
+            from computer_use.router import route_user_intent
             from computer_use.stop_signal import StopSignal
 
+            stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag")
             intent = parse_command_intent(raw_cmd)
+
             if intent.intent == "stop_automation":
-                StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag").request_stop()
+                stop.request_stop()
                 self._emit(type="form_status", busy=False, text="Automation stopped.")
                 return
+
             if intent.intent == "help":
                 self._emit(
                     type="form_status",
                     busy=False,
-                    text="Try: Scan Page, Fill Form, Upload resume, Fix errors, or Stop.",
+                    text="Try: Scan Page, Fill Form, Open YouTube, or ask any question.",
                 )
                 return
+
+            # 1) General Computer Use commands (e.g. "open youtube", "browse ...", "write note ...")
+            routed = route_user_intent(raw_cmd, workspace_root=ROOT)
+            if routed is not None:
+                steps, summary = routed
+                rid = f"fc_{int(time.time() * 1000)}"
+                self._pending_cu[rid] = (steps[0], summary)
+                self._emit(
+                    type="cu_approval_request",
+                    id=rid,
+                    summary=summary,
+                    action_type=steps[0].action_type,
+                    target_app=steps[0].target_app,
+                )
+                self._emit(type="form_status", busy=False, text=f"Ready in Chat: {summary} (click Approve & Run).")
+                return
+
+            # 2) General chat/AI commands that aren't form automation
+            if intent.intent == "unknown":
+                self._emit(type="form_status", busy=True, text="Thinking...")
+                ok, reply = chat_with_dot(DEFAULT_DOT, raw_cmd)
+                self._emit(type="form_status", busy=False, text=reply[:140] + ("..." if len(reply) > 140 else ""))
+                self._emit(type="screen_hey", text=reply[:95])
+                return
+
+            # 3) Form automation commands (feature-flagged)
             if not FeatureFlags.browser_form_automation_enabled():
                 self._emit(
                     type="form_error",
                     label="Feature flag OFF",
                     explanation="Browser form automation is disabled by default for safety (CHIBI_BROWSER_FORM_AUTOMATION_ENABLED=0).",
-                    suggested_fix="Enable CHIBI_BROWSER_FORM_AUTOMATION_ENABLED=1 after authorizing a browser tab.",
+                    suggested_fix="Launch via start_chibi.bat or set CHIBI_BROWSER_FORM_AUTOMATION_ENABLED=1.",
                 )
                 self._emit(type="form_status", busy=False, text="Browser automation flag is OFF.")
                 return
-            self._emit(type="form_status", busy=False, text=f"Planned: {intent.intent} ({', '.join(intent.actions[:3])}). Manual submission only.")
+
+            self._emit(type="form_status", busy=True, text="Inspecting authorized browser tab...")
+            cdp_url = os.getenv("CHIBI_CHROME_CDP_URL", "http://127.0.0.1:9222").strip()
+            try:
+                profile = UserProfileManager().load()
+                scan_only = intent.intent in ("scan_page", "check_info", "explain_blockers")
+                only_missing = intent.intent == "fill_missing"
+                state, summary = run_on_authorized_cdp_tab(
+                    profile=profile,
+                    cdp_url=cdp_url,
+                    only_missing=only_missing,
+                    scan_only=scan_only,
+                    stop_signal=stop,
+                )
+                self._emit(
+                    type="form_status",
+                    busy=False,
+                    text=f"{state.value}: {len(summary.entries)} field(s) checked. Review before submitting.",
+                )
+                self._emit(type="form_review", summary=summary.model_dump(mode="json"))
+            except Exception as exc:
+                self._emit(
+                    type="form_error",
+                    label="Browser tab not authorized",
+                    explanation=f"Could not connect to an authorized browser tab on {cdp_url} ({exc}).",
+                    suggested_fix="Start Chrome with --remote-debugging-port=9222 and open the application form tab, then click Fill Form.",
+                )
+                self._emit(type="form_status", busy=False, text="No authorized browser tab on port 9222.")
 
         threading.Thread(target=work, daemon=True).start()
 

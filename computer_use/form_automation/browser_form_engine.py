@@ -216,3 +216,73 @@ class FormFillEngine:
         else:
             self.state = FormTaskState.PENDING
         return self.state, detail
+
+    def run_on_playwright_page(
+        self,
+        page,
+        profile: UserProfile,
+        only_missing: bool = False,
+        scan_only: bool = False,
+    ) -> tuple[FormTaskState, FormReviewSummary, list[FieldMapping]]:
+        """Inspect and optionally fill/upload on a live Playwright Page (never clicks Submit)."""
+        html = page.content()
+        url = page.url or ""
+        title = page.title() or ""
+        state, summary, mappings = self.run_on_html(
+            html,
+            profile,
+            page_url=url,
+            page_title=title,
+            only_missing=only_missing,
+        )
+        if scan_only or state == FormTaskState.CANCELLED:
+            return state, summary, mappings
+
+        for m in mappings:
+            if self._check_stop():
+                summary.state = self.state
+                return self.state, summary, mappings
+            if m.action in ("blocked_submit", "blocked_consent", "skip", "ask_user"):
+                continue
+            try:
+                loc = page.locator(m.selector).first
+                if m.action == "fill" and m.proposed_value is not None:
+                    loc.fill(m.proposed_value, timeout=3000)
+                elif m.action == "select" and m.proposed_value is not None:
+                    loc.select_option(label=m.proposed_value, timeout=3000)
+                elif m.action == "upload" and m.proposed_value:
+                    loc.set_input_files(m.proposed_value, timeout=5000)
+            except Exception as exc:
+                summary.errors.append(
+                    ErrorDetector.classify(str(exc), field_id=m.field_id, field_label=m.label)
+                )
+        return state, summary, mappings
+
+
+def run_on_authorized_cdp_tab(
+    profile: UserProfile,
+    cdp_url: str = "http://127.0.0.1:9222",
+    only_missing: bool = False,
+    scan_only: bool = False,
+    stop_signal: StopSignal | None = None,
+) -> tuple[FormTaskState, FormReviewSummary]:
+    """Connect to an explicitly authorized Chrome/Chromium CDP tab and run form automation."""
+    from playwright.sync_api import sync_playwright
+
+    engine = FormFillEngine(stop_signal=stop_signal)
+    with sync_playwright() as p:
+        browser = p.chromium.connect_over_cdp(cdp_url, timeout=3000)
+        try:
+            pages = [pg for ctx in browser.contexts for pg in ctx.pages if pg.url and not pg.url.startswith("devtools://")]
+            if not pages:
+                raise RuntimeError("No open web tab found in the authorized browser.")
+            target_page = pages[-1]
+            state, summary, _ = engine.run_on_playwright_page(
+                target_page,
+                profile,
+                only_missing=only_missing,
+                scan_only=scan_only,
+            )
+            return state, summary
+        finally:
+            browser.close()
