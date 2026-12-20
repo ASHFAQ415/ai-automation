@@ -469,6 +469,13 @@
       if (e.ok) speak(e.text);
       if (bridge && /Diagnostic Round 1 — Graded|GATE 2027 Status/i.test(e.text)) bridge.today();
       if (!panelOpen) say(e.text.slice(0, 90), 4000);
+    } else if (e.type === "bridge_status") {
+      const bb = $("bridgeBadge");
+      if (bb) {
+        bb.textContent = e.connected ? "Chrome ✓" : "not linked";
+        bb.classList.toggle("on", !!e.connected);
+        bb.classList.toggle("off", !e.connected);
+      }
     } else if (e.type === "form_status") {
       const fStatus = $("floatCmdStatus"), fDot = $("floatStatusDot");
       if (fStatus) fStatus.textContent = e.text || "";

@@ -37,8 +37,11 @@ ACTION_RISK_TABLE: dict[str, RiskTier] = {
     "inspect_form": RiskTier.READ_ONLY,
     "validate_form": RiskTier.READ_ONLY,
     "monitor_submission": RiskTier.READ_ONLY,
+    "browser.scan": RiskTier.READ_ONLY,
     "browser_search": RiskTier.REVERSIBLE,
     "playwright_browse": RiskTier.REVERSIBLE,
+    "browser.fill": RiskTier.IRREVERSIBLE,
+    "browser.upload": RiskTier.IRREVERSIBLE,
     "fill_form": RiskTier.IRREVERSIBLE,
     "upload_resume": RiskTier.IRREVERSIBLE,
     "write_note": RiskTier.IRREVERSIBLE,
@@ -90,7 +93,18 @@ def evaluate_policy(
     app_lower = action.target_app.lower()
     is_safe_browser_action = (
         action.action_type
-        in ("browser_search", "playwright_browse", "inspect_form", "validate_form", "fill_form", "upload_resume", "monitor_submission")
+        in (
+            "browser_search",
+            "playwright_browse",
+            "inspect_form",
+            "validate_form",
+            "fill_form",
+            "upload_resume",
+            "monitor_submission",
+            "browser.scan",
+            "browser.fill",
+            "browser.upload",
+        )
         and app_lower == "browser"
     )
     if app_lower not in allowed_apps and not is_safe_browser_action:

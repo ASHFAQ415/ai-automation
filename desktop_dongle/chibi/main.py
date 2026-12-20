@@ -392,9 +392,27 @@ class Bridge(QObject):
         self._eyes_thread: threading.Thread | None = None
         self._popup_hotkey_thread_id: int | None = None
         self._popup_hotkey_thread: threading.Thread | None = None
+        self._bridge_runtime = None
         # QueuedConnection guarantees signals from background threads run on main GUI loop
         self._dispatch_signal.connect(self.event.emit, Qt.ConnectionType.QueuedConnection)
         self._start_popup_hotkey()
+        self._start_browser_bridge()
+
+    def _start_browser_bridge(self) -> None:
+        """Start FALTU Browser Bridge (MV3 extension over localhost WebSocket, no port 9222)."""
+        try:
+            from computer_use.stop_signal import StopSignal
+            from faltu_browser_bridge.bridge.adapter import BridgeRuntime
+
+            stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag")
+            self._bridge_runtime = BridgeRuntime(
+                db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
+                stop_signal=stop,
+                on_connection_change=lambda ok: self._emit(type="bridge_status", connected=bool(ok)),
+            )
+            self._bridge_runtime.start()
+        except Exception as exc:
+            print("BrowserBridge failed to start:", exc)
 
     def _emit(self, **kw):
         self._dispatch_signal.emit(json.dumps(kw, ensure_ascii=False))
@@ -490,6 +508,8 @@ class Bridge(QObject):
     def ready(self):
         # Notify the web view to hop the character in
         self._emit(type="boot", delay=2000 if self.boot else 300)
+        if self._bridge_runtime is not None:
+            self._emit(type="bridge_status", connected=self._bridge_runtime.is_connected())
 
     @staticmethod
     def _parse_cu_intent(text: str):
@@ -594,23 +614,30 @@ class Bridge(QObject):
         """Emergency Stop button in Chibi UI."""
         from computer_use.stop_signal import StopSignal
         StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag").request_stop()
-        self._emit(type="screen_hey", text="Emergency Stop activated.")
+        if self._bridge_runtime is not None:
+            self._bridge_runtime.stop()
+        self._emit(type="form_status", busy=False, text="Stopped.")
 
     @pyqtSlot(str)
     def formCommand(self, raw_cmd: str):
         """Handle natural-language commands from the Floating AI Command Assistant."""
         def work():
+            from computer_use.auth import get_or_create_secret, issue_approval_token
             from computer_use.flags import FeatureFlags
             from computer_use.form_automation import UserProfileManager, parse_command_intent
-            from computer_use.form_automation.browser_form_engine import run_on_authorized_cdp_tab
+            from computer_use.models import ProposedAction, RiskTier
             from computer_use.router import route_user_intent
             from computer_use.stop_signal import StopSignal
+            from faltu_browser_bridge.bridge.adapter import build_review_from_readback, map_scan_to_bridge_actions
+            from faltu_browser_bridge.bridge.browser_bridge import BridgeError, BridgeNotConnected, PolicyError
 
             stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag")
             intent = parse_command_intent(raw_cmd)
 
             if intent.intent == "stop_automation":
                 stop.request_stop()
+                if self._bridge_runtime is not None:
+                    self._bridge_runtime.stop()
                 self._emit(type="form_status", busy=False, text="Automation stopped.")
                 return
 
@@ -622,7 +649,7 @@ class Bridge(QObject):
                 )
                 return
 
-            # 1) General Computer Use commands (e.g. "open youtube", "browse ...", "write note ...")
+            # 1) General Computer Use commands (work even with Chrome extension disconnected)
             routed = route_user_intent(raw_cmd, workspace_root=ROOT)
             if routed is not None:
                 steps, summary = routed
@@ -635,55 +662,105 @@ class Bridge(QObject):
                     action_type=steps[0].action_type,
                     target_app=steps[0].target_app,
                 )
-                self._emit(type="form_status", busy=False, text=f"Ready in Chat: {summary} (click Approve & Run).")
+                self._emit(type="form_status", busy=False, text=f"Ready in Chat: {summary}.")
                 return
 
-            # 2) General chat/AI commands that aren't form automation
+            # 2) General chat/AI questions (work even with Chrome extension disconnected)
             if intent.intent == "unknown":
                 self._emit(type="form_status", busy=True, text="Thinking...")
-                ok, reply = chat_with_dot(DEFAULT_DOT, raw_cmd)
+                _ok, reply = chat_with_dot(DEFAULT_DOT, raw_cmd)
                 self._emit(type="form_status", busy=False, text=reply[:140] + ("..." if len(reply) > 140 else ""))
                 self._emit(type="screen_hey", text=reply[:95])
                 return
 
-            # 3) Form automation commands (feature-flagged)
+            # 3) Form automation via FALTU Browser Bridge (MV3 extension, no port 9222)
             if not FeatureFlags.browser_form_automation_enabled():
                 self._emit(
                     type="form_error",
                     label="Feature flag OFF",
-                    explanation="Browser form automation is disabled by default for safety (CHIBI_BROWSER_FORM_AUTOMATION_ENABLED=0).",
-                    suggested_fix="Launch via start_chibi.bat or set CHIBI_BROWSER_FORM_AUTOMATION_ENABLED=1.",
+                    explanation="Browser form automation is disabled by default for safety.",
+                    suggested_fix="Launch via start_chibi.bat to turn it on.",
                 )
-                self._emit(type="form_status", busy=False, text="Browser automation flag is OFF.")
+                self._emit(type="form_status", busy=False, text="Browser automation is OFF.")
                 return
 
-            self._emit(type="form_status", busy=True, text="Inspecting authorized browser tab...")
-            cdp_url = os.getenv("CHIBI_CHROME_CDP_URL", "http://127.0.0.1:9222").strip()
-            try:
-                profile = UserProfileManager().load()
-                scan_only = intent.intent in ("scan_page", "check_info", "explain_blockers")
-                only_missing = intent.intent == "fill_missing"
-                state, summary = run_on_authorized_cdp_tab(
-                    profile=profile,
-                    cdp_url=cdp_url,
-                    only_missing=only_missing,
-                    scan_only=scan_only,
-                    stop_signal=stop,
+            if self._bridge_runtime is None or not self._bridge_runtime.is_connected():
+                self._emit(
+                    type="form_error",
+                    label="Chrome isn't linked yet",
+                    explanation="Open Chrome and make sure the FALTU Bridge extension is enabled.",
+                    suggested_fix="Load faltu_browser_bridge/extension in Chrome (Developer mode) and pair it once.",
                 )
+                self._emit(type="form_status", busy=False, text="Not linked to Chrome.")
+                return
+
+            try:
+                self._emit(type="form_status", busy=True, text="Scanning active Chrome tab...")
+                scan = self._bridge_runtime.scan_active_tab(allowed_roots=[ROOT])
+                tab_url = str(scan.get("tab", {}).get("url", ""))
+                if not tab_url.startswith(("http://", "https://")):
+                    self._emit(
+                        type="form_error",
+                        label="Open a web form tab",
+                        explanation="The active tab isn't a normal web page.",
+                        suggested_fix="Switch to the application form tab and try again.",
+                    )
+                    self._emit(type="form_status", busy=False, text="Switch to a form tab.")
+                    return
+
+                profile = UserProfileManager().load()
+                if intent.intent in ("scan_page", "check_info", "explain_blockers"):
+                    summary = build_review_from_readback(scan, {}, [])
+                    self._emit(type="form_status", busy=False, text=f"Scanned {len(summary.entries)} field(s).")
+                    self._emit(type="form_review", summary=summary.model_dump(mode="json"))
+                    return
+
+                self._emit(type="form_status", busy=True, text="Mapping profile fields...")
+                actions, missing, _notes, intended = map_scan_to_bridge_actions(
+                    scan,
+                    profile,
+                    fill_only_missing=(intent.intent == "fill_missing"),
+                )
+                if actions:
+                    self._emit(type="form_status", busy=True, text=f"Filling {len(actions)} field(s)...")
+                    secret = get_or_create_secret()
+                    has_upload = any(a.get("type") == "upload_file" for a in actions)
+                    p_act = ProposedAction(
+                        action_type="browser.upload" if has_upload else "browser.fill",
+                        target_app="browser",
+                        mutating=True,
+                        risk_tier=RiskTier.IRREVERSIBLE,
+                    )
+                    tok = issue_approval_token(p_act, secret=secret, ttl_seconds=120)
+                    self._bridge_runtime.apply_actions(
+                        scan, actions, allowed_roots=[ROOT], hmac_secret=secret, approval_token=tok
+                    )
+
+                self._emit(type="form_status", busy=True, text="Verifying filled values...")
+                verify_scan = self._bridge_runtime.scan_active_tab(allowed_roots=[ROOT])
+                summary = build_review_from_readback(verify_scan, intended, missing)
                 self._emit(
                     type="form_status",
                     busy=False,
-                    text=f"{state.value}: {len(summary.entries)} field(s) checked. Review before submitting.",
+                    text=f"Ready for review ({len(summary.entries)} fields). Submit manually.",
                 )
                 self._emit(type="form_review", summary=summary.model_dump(mode="json"))
-            except Exception as exc:
+            except BridgeNotConnected:
                 self._emit(
                     type="form_error",
-                    label="Browser tab not authorized",
-                    explanation=f"Could not connect to an authorized browser tab on {cdp_url} ({exc}).",
-                    suggested_fix="Start Chrome with --remote-debugging-port=9222 and open the application form tab, then click Fill Form.",
+                    label="Chrome isn't linked yet",
+                    explanation="Open Chrome and make sure the FALTU Bridge extension is enabled.",
+                    suggested_fix="Enable the extension in Chrome and retry.",
                 )
-                self._emit(type="form_status", busy=False, text="No authorized browser tab on port 9222.")
+                self._emit(type="form_status", busy=False, text="Not linked to Chrome.")
+            except (PolicyError, BridgeError) as exc:
+                self._emit(
+                    type="form_error",
+                    label="Action blocked or failed",
+                    explanation=str(exc),
+                    suggested_fix="Check the active tab and your profile, then retry.",
+                )
+                self._emit(type="form_status", busy=False, text="Action stopped.")
 
         threading.Thread(target=work, daemon=True).start()
 

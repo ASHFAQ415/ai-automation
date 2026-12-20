@@ -1,0 +1,323 @@
+"""FALTU Browser Bridge Adapter — connects BrowserBridge to computer_use policy, StopSignal & audit.
+
+- Runs BrowserBridge.serve_forever() on 127.0.0.1 in a single background daemon thread.
+- Routes every browser.scan / browser.fill / browser.upload through evaluate_policy() and StopSignal.
+- Audits metadata only (ZERO field values, ZERO file bytes) into contracts/audit_chain.py.
+- NEVER retries mutating apply/upload actions automatically.
+- Uses existing computer_use/form_automation field mapping, fresher safety & review builder.
+"""
+from __future__ import annotations
+
+import asyncio
+import threading
+from pathlib import Path
+from typing import Any, Callable, Optional
+
+from contracts.audit_chain import HashChainedAudit
+from computer_use.form_automation.form_detector import infer_canonical_key
+from computer_use.form_automation.models import (
+    DataOrigin,
+    FormField,
+    FormReviewSummary,
+    FormTaskState,
+    ReviewEntry,
+    ReviewStatus,
+)
+from computer_use.form_automation.profile import ResumeManager, UserProfile
+from computer_use.models import ProposedAction, RiskTier
+from computer_use.policy import evaluate_policy
+from computer_use.stop_signal import StopSignal
+from faltu_browser_bridge.bridge.browser_bridge import (
+    ALLOWED_ACTIONS,
+    CONSENT_RE,
+    BrowserBridge,
+    BridgeError,
+    BridgeNotConnected,
+    PolicyError,
+    make_upload_action,
+    validate_actions,
+)
+
+# Re-export friendly check constant for tests
+STRICT_ALLOWED_BRIDGE_ACTIONS = frozenset(ALLOWED_ACTIONS)
+
+
+def map_scan_to_bridge_actions(
+    scan: dict[str, Any],
+    profile: UserProfile,
+    approved_resume_dir: Optional[Path] = None,
+    fill_only_missing: bool = True,
+) -> tuple[list[dict[str, Any]], list[str], list[str], dict[str, str]]:
+    """Deterministically map a bridge `scan` dict to allowlisted bridge actions.
+
+    Returns (actions, missing_labels, skipped_notes, intended_by_fid).
+    Never invents experience/salary/dates; never checks consent checkboxes without approval.
+    """
+    actions: list[dict[str, Any]] = []
+    missing: list[str] = []
+    notes: list[str] = []
+    intended: dict[str, str] = {}
+
+    for raw_f in scan.get("page", {}).get("fields", []):
+        fid = str(raw_f.get("fid", ""))
+        ftype = str(raw_f.get("type", "text")).lower()
+        label = str(raw_f.get("label", "") or raw_f.get("name", "") or fid)
+        name = str(raw_f.get("name", "") or "")
+        required = bool(raw_f.get("required"))
+        disabled = bool(raw_f.get("disabled"))
+        hidden = bool(raw_f.get("hidden"))
+        cur_val = str(raw_f.get("value", "") or "")
+        options = [str(o) for o in (raw_f.get("options") or [])]
+
+        if hidden or disabled:
+            continue
+
+        # Never touch passwords, OTPs, or payment-style fields
+        low_meta = f"{label} {name} {ftype}".lower()
+        if ftype == "password" or any(k in low_meta for k in ("card number", "cvv", "cvc", "otp", "one-time", "pin")):
+            notes.append(f"Skipped sensitive field: {label}")
+            continue
+
+        # Never check consent / declaration checkboxes without explicit user approval
+        if ftype == "checkbox" and CONSENT_RE.search(f"{label} {name}"):
+            notes.append(f"Consent checkbox needs your click: {label}")
+            continue
+
+        # Don't overwrite existing values when fill_only_missing=True
+        if fill_only_missing and cur_val.strip() and ftype != "file":
+            notes.append(f"Kept existing value for: {label}")
+            continue
+
+        ff = FormField(
+            field_id=fid,
+            selector=fid,
+            tag="select" if ftype == "select" else ("textarea" if ftype == "textarea" else "input"),
+            input_type=ftype,
+            name=name,
+            label=label,
+            placeholder=str(raw_f.get("placeholder", "") or ""),
+            aria_label=str(raw_f.get("aria_label", "") or ""),
+            required=required,
+            hidden=hidden,
+            disabled=disabled,
+            accept=str(raw_f.get("accept", "") or ""),
+            options=options,
+            current_value=cur_val,
+        )
+        key = infer_canonical_key(ff)
+
+        if ftype == "file" or key == "resume":
+            if ftype != "file":
+                continue
+            res_path, res_reason = ResumeManager.select_approved_resume(profile, accept_attr=ff.accept)
+            if res_path is None:
+                missing.append(f"{label} ({res_reason})")
+                continue
+            base_dir = approved_resume_dir if approved_resume_dir is not None else res_path.parent
+            try:
+                actions.append(make_upload_action(fid, str(res_path), str(base_dir)))
+                intended[fid] = res_path.name
+            except PolicyError as exc:
+                missing.append(f"{label} ({exc})")
+            continue
+
+        if key is None:
+            if required:
+                missing.append(label)
+            continue
+
+        val, _origin = profile.get_value(key)
+        if val is None and key == "portfolio" and "github" in label.lower():
+            val, _origin = profile.get_value("github")
+
+        # Fresher safety: never auto-fill 1 year of experience
+        if val is None and key in ("total_experience", "relevant_experience"):
+            if required:
+                missing.append(label)
+            continue
+
+        if val is None:
+            if required:
+                missing.append(label)
+            continue
+
+        if ftype == "select":
+            match = next((o for o in options if o.strip().lower() == val.strip().lower()), None)
+            if match is None:
+                match = next((o for o in options if val.strip().lower() in o.strip().lower()), None)
+            if match is None:
+                missing.append(f"{label} (no matching option for '{val}')")
+                continue
+            actions.append({"type": "select_option", "fid": fid, "value": match})
+            intended[fid] = match
+        elif ftype in ("text", "email", "tel", "url", "number", "date", "textarea", "search"):
+            actions.append({"type": "set_text", "fid": fid, "value": val})
+            intended[fid] = val
+
+    return actions, missing, notes, intended
+
+
+def build_review_from_readback(
+    verify_scan: dict[str, Any],
+    intended_by_fid: dict[str, str],
+    missing: list[str],
+) -> FormReviewSummary:
+    """Build Pre-Submission Review strictly from READ-BACK values (not intended values)."""
+    entries: list[ReviewEntry] = []
+    for raw_f in verify_scan.get("page", {}).get("fields", []):
+        fid = str(raw_f.get("fid", ""))
+        ftype = str(raw_f.get("type", "text")).lower()
+        label = str(raw_f.get("label", "") or raw_f.get("name", "") or fid)
+        required = bool(raw_f.get("required"))
+        readback = str(raw_f.get("value", "") or "")
+
+        if raw_f.get("hidden") or raw_f.get("disabled"):
+            continue
+        if fid in intended_by_fid:
+            exp = intended_by_fid[fid]
+            if ftype == "file":
+                ok = bool(readback) or bool(raw_f.get("filename"))
+                status = ReviewStatus.VERIFIED if ok else ReviewStatus.NEEDS_ATTENTION
+                val_display = str(raw_f.get("filename") or readback or exp)
+            else:
+                ok = readback.strip() == exp.strip()
+                status = ReviewStatus.VERIFIED if ok else ReviewStatus.NEEDS_ATTENTION
+                val_display = readback or "(empty)"
+            note = "Verified read-back" if ok else f"Read-back differs from intended '{exp}'"
+        elif required and not readback.strip():
+            status = ReviewStatus.ERROR_OR_MISSING
+            val_display = ""
+            note = "Required field is empty"
+        else:
+            status = ReviewStatus.NOT_APPLICABLE if not readback.strip() else ReviewStatus.VERIFIED
+            val_display = readback
+            note = ""
+
+        entries.append(
+            ReviewEntry(
+                section="DOCUMENTS" if ftype == "file" else "JOB",
+                field_id=fid,
+                label=label,
+                value=val_display,
+                origin=DataOrigin.VERIFIED if status == ReviewStatus.VERIFIED else DataOrigin.MISSING,
+                status=status,
+                note=note,
+            )
+        )
+
+    state = FormTaskState.WAITING_FOR_MISSING_INFORMATION if missing else FormTaskState.WAITING_FOR_USER_REVIEW
+    tab = verify_scan.get("tab", {})
+    return FormReviewSummary(
+        page_url=str(tab.get("url", "")),
+        page_title=str(tab.get("title", "")),
+        state=state,
+        entries=entries,
+        missing_fields=missing,
+        submission_blocked=True,
+    )
+
+
+class BridgeRuntime:
+    """Owns the background asyncio loop hosting BrowserBridge on 127.0.0.1."""
+
+    def __init__(
+        self,
+        db_path: Path,
+        stop_signal: StopSignal,
+        on_connection_change: Optional[Callable[[bool], None]] = None,
+        pair_mode: bool = False,
+    ) -> None:
+        self.db_path = db_path
+        self.stop_signal = stop_signal
+        self.audit = HashChainedAudit(db_path=db_path, table_name="cu_audit")
+        self._on_conn = on_connection_change or (lambda _ok: None)
+        self.bridge = BrowserBridge(pair_mode=pair_mode, on_event=self._handle_bridge_event)
+        self._loop: Optional[asyncio.AbstractEventLoop] = None
+        self._thread: Optional[threading.Thread] = None
+        self._started = threading.Event()
+
+    def _handle_bridge_event(self, ev: dict[str, Any]) -> None:
+        # Strip any accidental field values/file bytes before auditing
+        safe_ev = {k: v for k, v in ev.items() if k not in ("value", "b64", "fields_raw", "content")}
+        try:
+            self.audit.append("browser-bridge", str(safe_ev.get("event", "bridge_event")), "extension", safe_ev)
+        except Exception:
+            pass
+        if ev.get("event") == "extension_connected":
+            self._on_conn(True)
+        elif ev.get("event") == "extension_disconnected":
+            self._on_conn(False)
+
+    def start(self) -> None:
+        if self._thread and self._thread.is_alive():
+            return
+
+        def _run() -> None:
+            loop = asyncio.new_event_loop()
+            asyncio.set_event_loop(loop)
+            self._loop = loop
+            self._started.set()
+            try:
+                loop.run_until_complete(self.bridge.serve_forever())
+            except Exception as exc:
+                self._handle_bridge_event({"event": "bridge_server_error", "error": str(exc)[:120]})
+            finally:
+                loop.close()
+
+        self._thread = threading.Thread(target=_run, daemon=True)
+        self._thread.start()
+        self._started.wait(timeout=2.0)
+
+    def is_connected(self) -> bool:
+        return self.bridge.ws is not None
+
+    def _call(self, coro, timeout: float = 45.0):
+        if self._loop is None or not self._loop.is_running():
+            raise BridgeNotConnected("Chrome bridge server is not running.")
+        return asyncio.run_coroutine_threadsafe(coro, self._loop).result(timeout=timeout)
+
+    def scan_active_tab(self, allowed_roots: list[Path]) -> dict[str, Any]:
+        dec = evaluate_policy(
+            ProposedAction(action_type="browser.scan", target_app="browser", risk_tier=RiskTier.READ_ONLY),
+            allowed_roots=allowed_roots,
+            stop_signal=self.stop_signal,
+            dry_run=False,
+        )
+        if not dec.allowed:
+            raise PolicyError(dec.reason)
+        return self._call(self.bridge.scan(), timeout=20.0)
+
+    def apply_actions(
+        self,
+        scan: dict[str, Any],
+        actions: list[dict[str, Any]],
+        allowed_roots: list[Path],
+        hmac_secret: Optional[bytes] = None,
+        approval_token: Optional[str] = None,
+    ) -> dict[str, Any]:
+        """Validate actions against policy + StopSignal + validate_actions() before calling bridge.apply()."""
+        if self.stop_signal.is_stopped():
+            raise PolicyError("Emergency Stop is active.")
+        validate_actions(actions, scan)
+        has_upload = any(a.get("type") == "upload_file" for a in actions)
+        action_name = "browser.upload" if has_upload else "browser.fill"
+        dec = evaluate_policy(
+            ProposedAction(action_type=action_name, target_app="browser", mutating=True, risk_tier=RiskTier.IRREVERSIBLE),
+            allowed_roots=allowed_roots,
+            stop_signal=self.stop_signal,
+            dry_run=False,
+            approval_token=approval_token,
+            secret=hmac_secret,
+            db_path=self.db_path,
+        )
+        if not dec.allowed:
+            raise PolicyError(dec.reason)
+        return self._call(self.bridge.apply(scan, actions), timeout=90.0)
+
+    def stop(self) -> None:
+        self.stop_signal.request_stop()
+        if self._loop and self._loop.is_running() and self.bridge.ws is not None:
+            try:
+                asyncio.run_coroutine_threadsafe(self.bridge.stop(), self._loop).result(timeout=3.0)
+            except Exception:
+                pass

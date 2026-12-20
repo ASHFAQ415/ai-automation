@@ -259,30 +259,12 @@ class FormFillEngine:
         return state, summary, mappings
 
 
-def run_on_authorized_cdp_tab(
-    profile: UserProfile,
-    cdp_url: str = "http://127.0.0.1:9222",
-    only_missing: bool = False,
-    scan_only: bool = False,
-    stop_signal: StopSignal | None = None,
-) -> tuple[FormTaskState, FormReviewSummary]:
-    """Connect to an explicitly authorized Chrome/Chromium CDP tab and run form automation."""
-    from playwright.sync_api import sync_playwright
+def run_on_authorized_cdp_tab(*args, **kwargs):
+    """Disabled per v2 architecture: Chrome 136+ blocks CDP on default profiles.
 
-    engine = FormFillEngine(stop_signal=stop_signal)
-    with sync_playwright() as p:
-        browser = p.chromium.connect_over_cdp(cdp_url, timeout=3000)
-        try:
-            pages = [pg for ctx in browser.contexts for pg in ctx.pages if pg.url and not pg.url.startswith("devtools://")]
-            if not pages:
-                raise RuntimeError("No open web tab found in the authorized browser.")
-            target_page = pages[-1]
-            state, summary, _ = engine.run_on_playwright_page(
-                target_page,
-                profile,
-                only_missing=only_missing,
-                scan_only=scan_only,
-            )
-            return state, summary
-        finally:
-            browser.close()
+    Use `faltu_browser_bridge.bridge.adapter.BridgeRuntime` (MV3 extension over
+    localhost WebSocket) for normal Chrome tabs instead.
+    """
+    raise RuntimeError(
+        "Chrome CDP (port 9222) is disabled for the user flow. Use the FALTU Browser Bridge extension instead."
+    )

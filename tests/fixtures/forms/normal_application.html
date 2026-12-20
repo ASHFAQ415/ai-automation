@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Normal Job Application Fixture</title></head>
+<body>
+  <form id="job-form">
+    <div><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" required></div>
+    <div><label for="location">Current Location *</label><input id="location" name="location" type="text" required></div>
+    <div><label for="total_exp">Total Experience *</label><input id="total_exp" name="total_exp" type="text" required></div>
+    <div><label for="rel_exp">Relevant Experience</label><input id="rel_exp" name="rel_exp" type="text"></div>
+    <div><label for="notice">Notice Period</label><select id="notice" name="notice"><option>Immediate</option><option>15 days</option><option>30 days</option></select></div>
+    <div><label for="resume">Resume Upload (PDF) *</label><input id="resume" name="resume" type="file" accept=".pdf" required></div>
+    <div><label><input id="consent" name="consent" type="checkbox"> I agree to the terms and declare this accurate</label></div>
+    <button type="submit">Submit Application</button>
+  </form>
+</body>
+</html>
