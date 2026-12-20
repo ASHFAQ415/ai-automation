@@ -311,7 +311,7 @@ def parse_operator_plan(raw_command: str) -> OperatorPlan:
         return OperatorPlan(raw_command=raw_command, steps=steps)
 
     # Media controls
-    if re.search(r"\b(next\s+episode|next\s+video|play\s+next)\b", low):
+    if re.search(r"\b(next\s+episode|next\s+video|play\s+next|another\s+one|next\s+one|skip\s+(?:this|video)|^next$)\b", low):
         steps.append(OperatorStep(action="media", args={"op": "next"}, description="Go to next video/episode"))
         return OperatorPlan(raw_command=raw_command, steps=steps)
     if re.search(r"\b(pause(?:\s+the)?\s+video|pause)\b", low):
