@@ -670,8 +670,41 @@ class Bridge(QObject):
                 self._emit(type="form_status", busy=False, text=f"Ready in Chat: {summary}.")
                 return
 
-            # 2) General chat/AI questions (work even with Chrome extension disconnected)
+            # 2) LLM Planner for any open-ended natural-language command (strictly policy-gated)
             if intent.intent == "unknown":
+                self._emit(type="form_status", busy=True, text="Planning...")
+                try:
+                    from computer_use.approval_gate import validate_plan_dry_run
+                    from computer_use.models import GoalState
+                    from computer_use.perception import observe, wrap_untrusted_observation
+                    from computer_use.planner import auto_model_call, build_planner_prompt, parse_planner_turn
+
+                    snap = observe(ROOT, active_app="workspace")
+                    prompt = build_planner_prompt(
+                        GoalState(goal_id="fc-llm", goal_text=raw_cmd),
+                        wrap_untrusted_observation(snap),
+                        [],
+                    )
+                    turn = parse_planner_turn(auto_model_call(prompt, timeout=30.0))
+                    if turn.action is not None:
+                        ok_dry, _dry_msg, _ = validate_plan_dry_run([turn.action], allowed_roots=[ROOT])
+                        if ok_dry:
+                            rid = f"fc_{int(time.time() * 1000)}"
+                            summary = turn.summary or f"{turn.action.action_type} on {turn.action.target_app}"
+                            self._pending_cu[rid] = (turn.action, summary)
+                            self._emit(
+                                type="cu_approval_request",
+                                id=rid,
+                                summary=summary,
+                                action_type=turn.action.action_type,
+                                target_app=turn.action.target_app,
+                            )
+                            self._emit(type="form_status", busy=False, text=f"Ready in Chat: {summary}.")
+                            return
+                except Exception:
+                    pass
+
+                # Fall back to normal FALTU Dot chat reply
                 self._emit(type="form_status", busy=True, text="Thinking...")
                 _ok, reply = chat_with_dot(DEFAULT_DOT, raw_cmd)
                 self._emit(type="form_status", busy=False, text=reply[:140] + ("..." if len(reply) > 140 else ""))
