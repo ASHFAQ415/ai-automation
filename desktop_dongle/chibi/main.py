@@ -672,11 +672,15 @@ class Bridge(QObject):
                         self._emit(type="form_status", busy=False, text="Not linked to Chrome.")
                         return
                     # Reset stop flag for a fresh explicit user command? Never bypass active stale flag!
-                    ok_op, op_msg = self._bridge_runtime.execute_operator_plan(
-                        op_plan,
-                        allowed_roots=[ROOT],
-                        on_step_update=lambda txt, busy: self._emit(type="form_status", busy=busy, text=txt),
-                    )
+                    try:
+                        ok_op, op_msg = self._bridge_runtime.execute_operator_plan(
+                            op_plan,
+                            allowed_roots=[ROOT],
+                            on_step_update=lambda txt, busy: self._emit(type="form_status", busy=busy, text=txt),
+                        )
+                    except Exception as exc:
+                        ok_op, op_msg = False, str(exc)
+                        self._emit(type="form_status", busy=False, text=f"Stopped: {op_msg[:80]}")
                     if not ok_op:
                         self._emit(
                             type="form_error",

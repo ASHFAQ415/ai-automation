@@ -77,7 +77,12 @@ async function handle(msg) {
       if (!/^https?:\/\//i.test(url)) {
         throw new Error("Blocked non-http(s) URL navigation.");
       }
-      const t = await activeTab();
+      const tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+      const t = tabs[0];
+      if (!t || !t.url || !/^https?:\/\//.test(t.url)) {
+        const nt = await chrome.tabs.create({ url, active: true });
+        return { ok: true, data: { url, tab_id: nt.id } };
+      }
       await chrome.tabs.update(t.id, { url });
       return { ok: true, data: { url, tab_id: t.id } };
     }
