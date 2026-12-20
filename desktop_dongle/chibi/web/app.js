@@ -476,7 +476,11 @@
     } else if (e.type === "form_error") {
       const box = $("errorFloat"), body = $("floatErrBody");
       if (box && body) {
-        body.innerHTML = md("**" + (e.label || "Error") + "**\n" + (e.explanation || "") + "\n_Fix:_ " + (e.suggested_fix || ""));
+        if (bridge && bridge.setFloatOpen) bridge.setFloatOpen(true);
+        body.innerHTML =
+          "<strong>" + esc(e.label || "Error") + "</strong><br>"
+          + esc(e.explanation || "") + "<br>"
+          + '<em style="color:#93c5fd">Fix:</em> ' + esc(e.suggested_fix || "");
         box.hidden = false;
       }
     } else if (e.type === "form_review") {

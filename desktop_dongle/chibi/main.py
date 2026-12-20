@@ -678,7 +678,7 @@ class Bridge(QObject):
 # Window
 # --------------------------------------------------------------------------- #
 CLOSED = (260, 340)
-FLOAT_OPENED = (576, 380)
+FLOAT_OPENED = (576, 460)
 OPENED = (740, 700)
 POS_FILE = HERE.parent / ".chibi_pos.json"
 
