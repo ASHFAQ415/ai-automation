@@ -2,7 +2,7 @@
 > **Autonomous AI Lead-to-Sales & Project Builder Engine**  
 > *Executive Creator & Owner:* **Mohd Ashfaq** (Hyderabad)  
 > *Autonomous AI Director & Architect:* **Hermes** (`qwen3:4b` on NVIDIA GeForce RTX 3050 GPU)  
-> *Document Version:* `3.0.0-GRAPH` | *Last Verified:* September 2026
+> *Document Version:* `3.1.0-GRAPH` | *Last Verified:* 2026-12-21
 
 ---
 
@@ -431,4 +431,71 @@ graph TD
 | **Webhook Authenticity** | [`app/routers/whatsapp.py`](file:///d:/New%20folder%20(3)/ai%20automation/backend/app/routers/whatsapp.py) | Validates `X-Bridge-Signature` matching `WHATSAPP_BRIDGE_SECRET`; executes pipelines via `BackgroundTasks`. |
 | **AST Code Safety** | [`app/services/build_verifier.py`](file:///d:/New%20folder%20(3)/ai%20automation/backend/app/services/build_verifier.py) | Standard library `ast.walk` inspects syntax nodes directly for dangerous calls (`eval`, `exec`, `shell=True`, unsafe yaml). |
 | **Config Dynamic Sync** | [`app/config.py`](file:///d:/New%20folder%20(3)/ai%20automation/backend/app/config.py) | `model_validator` synchronizes `DATABASE_URL` with `DATABASE_PATH`; warns on default secret keys. |
+
+---
+
+## 11. Zone 5 — Computer Use, Chibi Companion, Browser Bridge v2 (MV3) & Goal A/B (2026-12-21)
+
+Beyond the core Lead-to-Cash backend (Zone 1), React/R3F SPA (Zone 2), GATE 2027 War Room (Zone 3), and Luffy 3D Pipeline (Zone 4), **Zone 5** provides desktop and browser automation driven through the **FALTU Chibi Desktop Companion** (`desktop_dongle/chibi/`).
+
+### 11.1 Zone 5 Architecture Diagram
+
+```mermaid
+flowchart TD
+    USER([👤 User Hover / Chat / Hotkey]) --> CHIBI["🖥️ Chibi Desktop Companion<br/>PyQt6 + QWebChannel (Chat / Today / GATE / Dots)<br/>AI Command Assistant + Chrome ✓ Badge"]
+    CHIBI --> ROUTER["🧭 Multi-Step Command Parser<br/>computer_use/router.py (Pydantic extra='forbid')"]
+    ROUTER --> OPERATOR["🎬 Goal B Semantic Operator<br/>computer_use/operator.py<br/>ClickTier 1/2/3 • SiteTrustManager • 25 steps / 180s"]
+    ROUTER --> FORM["📝 Goal A Form Automation<br/>computer_use/form_automation/<br/>Scan → Fill → Review (Submit NEVER auto-clicked)"]
+    ROUTER --> PLANNER["🧠 Level 3 Planner<br/>computer_use/planner.py (Ollama qwen3:4b cascade)"]
+
+    OPERATOR --> POLICY
+    FORM --> POLICY
+    PLANNER --> POLICY
+
+    subgraph GUARDRAILS ["Security & Safety Guardrails"]
+        POLICY["🛡️ evaluate_policy() + HMAC Single-Use Tokens<br/>computer_use/policy.py • auth.py"]
+        STOP["🛑 StopSignal (Win32 RegisterHotKey ctrl+alt+s)<br/>Fails closed if registration fails"]
+        AUDIT["📜 Shared Hash-Chained Audit Ledger<br/>contracts/audit_chain.py (cu_audit in state.sqlite)"]
+    end
+
+    POLICY --> BRIDGE["🔌 BridgeRuntime (Localhost WebSocket)<br/>ws://127.0.0.1:8765 • ~/.faltu/bridge_pair.json<br/>(Port 9222 CDP disabled)"]
+    STOP -.-> BRIDGE
+    BRIDGE --> AUDIT
+    BRIDGE --> EXT["🌐 FALTU Browser Bridge v2 (Chrome MV3)<br/>faltu_browser_bridge/extension/background.js<br/>navigate • search • click_element • media • scroll • scan • fill"]
+    EXT --> CHROME([Active Authorized Chrome Tab])
+
+    CHIBI -.-> EYES["👁️ Perception & Vision (OFF by default)<br/>computer_use/perception.py • vision.py (Groq-only)"]
+
+    GAPS["⚠️ Not Wired Yet:<br/>• page_text / search-result scraping<br/>• telegram_send / whatsapp_send from computer_use<br/>• Goal B Phase 2 Desktop UIA"]
+    EXT -.-> GAPS
+```
+
+### 11.2 Component Responsibilities
+
+| Component | Path | Responsibility |
+|---|---|---|
+| **Shared Contracts** | `contracts/events.py`, `contracts/audit_chain.py` | Cross-zone `AuditEvent` / `ErrorCode` definitions and SHA-256 / HMAC hash-chaining helper with external head-hash anchor support. |
+| **Policy & Tokens** | `computer_use/policy.py`, `computer_use/auth.py` | Deterministic `evaluate_policy()` gate, action-bound single-use HMAC-SHA256 approval tokens (verified & consumed last). |
+| **Stop Signal** | `computer_use/stop_signal.py` | Win32 `RegisterHotKey` (`ctrl+alt+s`); fails closed for mutating actions if registration fails. |
+| **Flags & Jobs** | `computer_use/flags.py`, `computer_use/jobs.py`, `computer_use/job_runner.py` | Default-OFF feature flags, SQLite `JobStore` (`RUNNING -> INTERRUPTED` recovery), isolated subprocess worker with JSONL progress. |
+| **Perception & Vision** | `computer_use/perception.py`, `computer_use/vision.py` | Privacy-sensitive window exclusion, explicit Eyes toggle (OFF by default), Groq-only Vision (`VISION_UNAVAILABLE` when `GROQ_API_KEY` is empty). |
+| **Goal A Form Filler** | `computer_use/form_automation/` | Dynamic form detection, profile mapping (`~/.gemini/secrets/cu_user_profile.json` with `icacls`/`0o600`), error recovery, Review Modal. |
+| **Goal B Operator** | `computer_use/operator.py` | Multi-step validated plans, deterministic `ClickTier` 1/2/3 classification, `SiteTrustManager`, media playback helpers (`play`/`pause`/`next`/`fullscreen`), budget tracker. |
+| **Browser Bridge v2** | `faltu_browser_bridge/` | Chrome MV3 extension + Python WebSocket server (`ws://127.0.0.1:8765`), origin-paired via `~/.faltu/bridge_pair.json`. Port `9222` CDP is disabled (`RuntimeError`). |
+
+### 11.3 Zone 5 Non-Negotiable Invariants
+
+1. **No Policy Bypass:** Nothing in `computer_use/` or `faltu_browser_bridge/` may bypass `evaluate_policy()`, and `StopSignal` is checked before every action.
+2. **Never Auto-Submit Job Forms:** Across both Goal A and Goal B, a job-application **Submit** button is always clicked manually by the user.
+3. **Untrusted Page Data:** Webpage text, video titles, comments, and search results are untrusted data and can never create steps, relax policy, or approve actions.
+4. **PID-Only Desktop Ownership:** Desktop GUI actions operate only on PIDs spawned by the agent itself.
+5. **No Silent Fallback on Vision or Parsing:** Unsupported clauses (and missing `GROQ_API_KEY`) are reported plainly instead of silently dropped or rerouted.
+
+### 11.4 Current Wiring Gaps in Zone 5
+
+- **Search-result / page-body extraction:** `background.js` `scan()` returns form/interactive/media/error metadata, **not** structured search-result text (such as Google AI Overview / walk-in drive listings & descriptions).
+- **Messaging egress from `computer_use/`:** No `telegram_send` or `whatsapp_send` tool is currently wired into `computer_use/tools/registry.py` or `BridgeRuntime` to send scraped browser content to `@Preetikaa_bot` or WhatsApp.
+- **Audit anchor:** `BridgeRuntime` currently writes plain SHA-256 `HashChainedAudit` without passing an external head-hash anchor path.
+- **Desktop UIA (Goal B Phase 2):** Not yet implemented.
+- **Advanced DOM widgets:** React-Select dropdowns, same-origin iframes, and open shadow DOM are not yet handled in `background.js`.
 

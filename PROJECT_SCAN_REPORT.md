@@ -1,9 +1,9 @@
 # Project Scan Report — FALTU / AI Automation Platform
 
-Date: 2026-11-03  
+Date: 2026-12-21 (Updated)  
 Owner: Mohd Ashfaq  
 Repo: `ai automation`  
-Scope: End-to-end repository review, workflow analysis, architecture review, and operational assessment  
+Scope: End-to-end repository review, workflow analysis, architecture review, and operational assessment across all 5 zones (35-Dot Backend Swarm, React/R3F SPA, Chibi Desktop Companion + Computer Use L1–L4 + Browser Bridge v2 MV3 + Goal A/B, GATE 2027 War Room, and Luffy 3D Pipeline)  
 
 ---
 
@@ -17,8 +17,10 @@ This repository is a full-stack autonomous AI lead-generation and project-buildi
 - Telegram, WhatsApp, Instagram, and web lead ingestion
 - DAG-based lead workflow engine and human approval gates
 - Autonomous project generation and verification logic
-- Public frontend dashboards and 3D visualization
-- Specialist-dot agent swarm (31 dots) for research, design, QA, ops, growth, and development workflows
+- Public frontend dashboards and 3D Cybernetic Orbital Swarm visualization (`orbital_3d_graph.html`)
+- Specialist-dot agent swarm (34 dots across 3 concentric orbital shells) for research, design, QA, ops, growth, video clipping, self-learning, and development workflows
+- Continuous Self-Learning & Improving Engine (`SelfImprovingDot`) that ingests user feedback and retains design lessons to eliminate slop and repetitive templates
+- Professional Frontend Build Protocol & Scoring Engine (`FrontendDot`) enforcing 6 mandatory design dimensions and authentic domain physics
 
 The platform reflects a high-ambition autonomous orchestration platform with real operational workflow design, state management, risk gates, and automation software patterns.
 
@@ -54,12 +56,26 @@ Following the 8-phase execution plan in [docs/EXECUTION_PLAN.md](docs/EXECUTION_
 - `skills-lock.json` — Locked agent-skills metadata
 - `trivy.yaml` — Container and filesystem vulnerability scanner configuration
 - `vercel.json` — Deployment target configuration
+- `pytest.ini` — Pytest configuration and `gui` / `not gui` test markers
+- `PROJECT_SOUL.md` — Portable nervous-system specification (no local paths)
+- `start_chibi.bat` — Launches Chibi companion with `CHIBI_BROWSER_FORM_AUTOMATION_ENABLED=1`
 - `lead_evaluation.json` — Lead qualification test data
 - `.gitignore` — Ignore rules including `.env*`, `*.db*`, `backend/reports/*.html`, and test profiles
 - `.github/workflows/ci.yml` — GitHub Actions CI pipeline (Lint, Trivy, Secret Scanner, Pytest)
 
 ### Key folders
 
+- `computer_use/` — **Hardened Computer Use (Levels 1–4)**: policy gate, HMAC tokens, `StopSignal`, default-OFF flags, `JobStore`, perception, Groq-only vision, Goal A `form_automation/`, Goal B `operator.py`, and `evals/` (11 test files: `92` hermetic + `2` GUI tests)
+- `faltu_browser_bridge/` — **Chrome MV3 Extension + Local WebSocket Bridge** (`ws://127.0.0.1:8765`, port `9222` CDP disabled)
+- `contracts/` — Cross-zone `events.py` & shared `audit_chain.py` (SHA-256 / HMAC chaining + external head anchor)
+- `src/` — **React 18 + TypeScript + Tailwind v4 + R3F SPA** (`/`, `/command-center`, `/brain`, `/studio`, `/orbital`, `/luffy`)
+- `GATE_2027/` — **GATE 2027 War Room** (official syllabus markdown, `gate_kb.py` crawler/indexer with `682` chunks, `PERFORMANCE_DB.json`, `error_db.json`)
+- `LUFFY_3D_PROJECT/` & `LUFFY_FINAL/` — **Luffy 3D Character Pipeline** (23-bone rig, 20 animations, 9 shape keys, 4K PBR normal maps)
+- `tests/fixtures/forms/` — Local HTML fixtures (`normal_application.html`, `success_page.html`, `youtube_search.html`)
+- `logs/dev/` — Diagnostic runtime logs (e.g., `bridge_boot.log`)
+- `desktop_dongle/` — **FALTU Desktop Anime Companion**: Native desktop resident assistant (`desktop_dongle/chibi/` PyQt6 + QWebChannel, Chat/Today/GATE/Dots tabs, AI Command Assistant, `Chrome ✓` badge)
+- `start_dongle.bat` — One-click launcher for the Desktop Anime Companion
+- `install_startup.bat` / `uninstall_startup.bat` — Windows Startup registry manager (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run`)
 - `backend/` — FastAPI core, routers, ORM models, graph engine, and dot swarm services
 - `frontend/` — Vanilla JS dashboard, Brain Hub (`brain_hub.html`), Command Center, 3D graph
 - `docs/` — Architecture specs, decisions (`docs/decisions/`), execution plans, and OpenAPI schema
@@ -125,7 +141,8 @@ Following the 8-phase execution plan in [docs/EXECUTION_PLAN.md](docs/EXECUTION_
 - `backend/app/services/dot_service.py` — **Unified dot execution engine** (`run_dot()`): State machine, timeout enforcement, transient retry loop, write guardrails, audit logging
 - `backend/app/services/dot_errors.py` — **Canonical exception hierarchy**: 6 typed error codes (`DOT_NOT_FOUND`, `VALIDATION_ERROR`, `PROVIDER_ERROR`, `TIMEOUT`, `EXECUTION_DISABLED`, `APPROVAL_REQUIRED`)
 - `backend/app/services/approval_service.py` — **Approval verification engine**: In-memory and DB plan approval verification required for write-capable dots
-- `backend/app/services/dots_engine.py` — 31-dot specialist swarm registry (`DOTS`), persona builder, skill appendix loader
+- `backend/app/services/dots_engine.py` — 32-dot specialist swarm registry (`DOTS`), persona builder, skill appendix loader (IntelligenceDot Nexus + 31 specialists)
+- `backend/app/services/anime_studio/` — **Anime & 3D Studio Automation**: Blender 3D cel-shading camera/lighting automation (`anime_scene_setup.py`), audio lip-sync sequence mixer (`add_voice_to_blender.py`), Coqui XTTS v2 multilingual zero-shot voice cloning engine with speaker latents (`voice_clone.py`, `audio_utils.py`)
 - `backend/app/services/sandbox_manager.py` — Filesystem sandbox staging (`stage_sandbox_write()`), promotion (`promote_sandbox_write()`), process isolation, dynamic port allocator (8081–8999), and secret scrubber
 - `backend/app/services/audit_logger.py` — Cryptographically chained (SHA-256) immutable audit ledger (`log_audit_event()`)
 - `backend/app/services/ingress_dispatcher.py` — Central intake seam for multi-channel leads (Web, WhatsApp, Telegram, Instagram)
@@ -151,11 +168,15 @@ Following the 8-phase execution plan in [docs/EXECUTION_PLAN.md](docs/EXECUTION_
 - `backend/app/blocks/growth_blocks.py` — `GenerateSitemapBlock`, `SetupAnalyticsBlock`, `AuditPageDOMBlock`
 - `backend/app/blocks/architecture_blocks.py` — `InspectAstDepthBlock`, `ScanModuleCouplingBlock`
 - `backend/app/blocks/spatial_blocks.py` — Geospatial and orbital tracking blocks
+- `backend/app/blocks/anime_studio_blocks.py` — `Anime3DSceneSetupBlock` (Blender 3D NPR cel-shaded scene setup) and `AnimeVoiceCloneBlock` (Coqui XTTS v2 multilingual zero-shot voice cloning)
 - `backend/app/blocks/reverse_engineering_blocks.py` — REA binary decompiler and cleanroom synthesis blocks
 - `backend/app/blocks/ai_search_blocks.py` — Perplexica & SearXNG search integration blocks
 - `backend/app/blocks/db_blocks.py` — Lead and build querying blocks
 
 #### Test Suites (`backend/tests/`)
+- `backend/tests/test_desktop_dongle.py` — Test suite for Desktop Anime Companion, config verification, dispatch mock, and Windows startup registry integration (4 tests, 100% passing)
+- `backend/tests/test_unslop_integration.py` — Test suite for UnslopDot 9-pass transformation and anti-slop rules (passing)
+- `backend/tests/test_swarm_orchestrator.py` — Test suite for 32-dot swarm orchestration and multi-dot pipeline execution (passing)
 - `backend/tests/test_dot_routes.py` — Phase 2 & Gate A: Auth, flag, 404, 422, 200 dispatch, registry count, chat (7 tests)
 - `backend/tests/test_dot_service.py` — Phase 1 & Gate E: Execution, error codes, deleted fallback, AST regression scanner (8 tests)
 - `backend/tests/test_dot_telemetry.py` — Phase 3 & Gate B: Telemetry persistence, fail-safe dispatch, windowed aggregates (4 tests)
@@ -169,9 +190,9 @@ Following the 8-phase execution plan in [docs/EXECUTION_PLAN.md](docs/EXECUTION_
 
 ## 4) Dot Inventory, Route Map, and Connection Matrix
 
-### 4.1 Full dot registry (31 total)
+### 4.1 Full dot registry (34 total)
 
-All 31 dots are registered in `backend/app/services/dots_engine.py`:
+All 34 dots are registered in `backend/app/services/dots_engine.py`:
 
 | # | Dot ID | Specialist Role | Default Provider | Model | Capability Tier | Writes? | Code Justification |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -183,7 +204,7 @@ All 31 dots are registered in `backend/app/services/dots_engine.py`:
 | 6 | `investigator` | InvestigatorDot (Codebase Investigator) | `opencode` | `opencode/step-5-preview-free` | `changes-git-or-deploy` | `True` | Contains `GitOpsBlock` (capable of git branch/status/diff operations). |
 | 7 | `tester` | TestingDot (QA & Testing Agent) | `opencode` | `opencode/mimo-v2.6-flash-free` | `writes-files` | `True` | Generates test cases on disk and executes pytest subprocesses. |
 | 8 | `devops` | DevOpsDot (DevOps Engineer) | `opencode` | `opencode/step-5-preview-free` | `changes-git-or-deploy` | `True` | Edits configuration/runners, runs security scanner, interacts with git. |
-| 9 | `self_improving` | SelfImprovingDot (Self-Improving Agent) | `opencode` | `opencode/nemotron-3-ultra-free` | `changes-git-or-deploy` | `True` | Autonomous repair loop: writes code patches, executes tests, commits git. |
+| 9 | `self_improving` | SelfImprovingDot (Continuous Self-Learning & Improving Engine) | `opencode` | `opencode/nemotron-3-ultra-free` | `changes-git-or-deploy` | `True` | Autonomous repair & learning loop: ingests user corrections, analyzes frontend quality scores, writes code patches, executes tests, commits git. |
 | 10 | `opencode` | OpenCodeDot (Senior Coder & Architect) | `opencode` | `opencode/nemotron-3.5-lightning-free` | `changes-git-or-deploy` | `True` | Full read/write/test/git development capabilities. |
 | 11 | `planner` | PlannerDot (Spec & TDD Architect) | `ollama` | `qwen3:4b` | `writes-files` | `True` | Scaffolds specs and tests into project directory; validates via test runner. |
 | 12 | `researcher` | ResearcherDot (Docs Specialist) | `ollama` | `qwen3:4b` | `read-only` | `False` | Web fetch and AST documentation inspection; read-only. |
@@ -206,11 +227,14 @@ All 31 dots are registered in `backend/app/services/dots_engine.py`:
 | 29 | `find_skills` | FindSkillsDot (Agent Skills Explorer) | `openrouter` | `meta-llama/llama-3.3-70b-instruct` | `read-only` | `False` | Discovers and inspects installed agent skills; read-only. |
 | 30 | `architect` | ArchitectDot (Deep-Module Sentinel) | `openrouter` | `meta-llama/llama-3.3-70b-instruct` | `changes-git-or-deploy` | `True` | Includes `git_ops` for architectural branch analysis. |
 | 31 | `intelligence` | IntelligenceDot (Swarm Nexus) | `openrouter` | `meta-llama/llama-3.3-70b-instruct` | `read-only` | `False` | Central coordination nexus; consumes read-only telemetry and audits. |
+| 32 | `unslop` | UnslopDot (Anti-AI-Slop 9-Pass UI Engine) | `ollama` | `qwen3:4b` | `writes-files` | `True` | 9-pass AST & CSS anti-AI-slop cleaner (spacing, colors, icons, layout, typography, motion). |
+| 33 | `clip` | ClipDot (Short-Form Video & Audio Engine) | `ollama` | `qwen3:4b` | `writes-files` | `True` | Generates MoneyPrinterTurbo vertical 9:16 shorts with Edge-TTS, subtitles, Pexels B-roll, ducked BGM. |
+| 34 | `frontend` | FrontendDot (Senior Product Designer & UI Protocol) | `ollama` | `qwen3:4b` | `writes-files` | `True` | Enforces 8-Phase Frontend Build Protocol, 6-state design verification, and automated 100-pt UI scoring. |
 
 **Capability Class Breakdown:**
 - **Read-Only (9 dots):** `lead`, `ops`, `researcher`, `leadership`, `office_hours`, `search`, `grill`, `find_skills`, `intelligence`. (Bypass write approval gates).
 - **Process Runners (4 dots):** `reviewer`, `design_critic`, `cso`, `qa`. (Enforce timeout and process sandbox; zero filesystem writes).
-- **Write-Capable (18 dots):** `build`, `sales`, `github_dev`, `investigator`, `tester`, `devops`, `self_improving`, `opencode`, `planner`, `cleaner`, `deslop`, `doc_engineer`, `instagram`, `web_design`, `spatial`, `reverse_engineer`, `growth`, `architect`. (Strictly gated by `dry_run: true`, `approval_service.py`, `sandbox_manager.py`, and SHA-256 audit logging).
+- **Write-Capable (21 dots):** `build`, `sales`, `github_dev`, `investigator`, `tester`, `devops`, `self_improving`, `opencode`, `planner`, `cleaner`, `deslop`, `doc_engineer`, `instagram`, `web_design`, `spatial`, `reverse_engineer`, `growth`, `architect`, `unslop`, `clip`, `frontend`. (Strictly gated by `dry_run: true`, `approval_service.py`, `sandbox_manager.py`, and SHA-256 audit logging).
 
 ---
 
@@ -218,12 +242,14 @@ All 31 dots are registered in `backend/app/services/dots_engine.py`:
 
 All dot execution flows through the canonical HTTP contract mounted on the FastAPI application:
 
-- `GET /api/dots` — Canonical registry of all 31 dots, their titles, providers, block IDs, skills, routes, and `writes` flag. (Protected by `require_api_key`).
+- `GET /api/dots` — Canonical registry of all 34 dots, their titles, providers, block IDs, skills, routes, and `writes` flag. (Protected by `require_api_key`).
 - `GET /api/dots/{dot_name}` — Detailed metadata for a single specialist dot. (Protected by `require_api_key`).
 - `POST /api/dots/dispatch` — Controlled execution of a named dot with payload validation, feature flagging, rate limiting, and write guardrails.
 - `POST /api/dots/{dot_name}/chat` — Direct conversational task execution with named dot.
 - `GET /api/observability/dots?window=24h` — Aggregated execution metrics (`count`, `error_rate`, `p50_ms`, `p95_ms`).
-- `GET /api/graph/topology` — Read-only visual graph representation of the swarm topology.
+- `GET /api/graph/topology` — Read-only visual graph representation of the DAG topology.
+- `GET /api/graph/3d-topology` — 3D Cybernetic Orbital Swarm topology returning 35 nodes (all 34 dots + `faltu_core`), 3 orbital shells, 18 photon data links, and 3D pod meshes.
+- `GET /frontend/orbital_3d_graph.html` — Interactive Three.js WebGL 3D Cockpit rendering the orbital swarm with live telemetry HUD.
 
 ---
 
@@ -274,7 +300,9 @@ The architectural issues identified in the original scan have been resolved:
 | `backend/app/services/approval_service.py` | **Approval Verification:** Validates plan approvals from database and in-memory tokens before write-capable dots can touch filesystem or git targets. |
 | `backend/app/services/sandbox_manager.py` | **Isolation & Sandbox Staging:** Filesystem staging (`stage_sandbox_write()`), promotion (`promote_sandbox_write()`), process runner with dynamic port allocation (8081–8999), and agency secret sanitizer. |
 | `backend/app/services/audit_logger.py` | **Immutable Audit Ledger:** SHA-256 hash-chained cryptographic audit trail logging all write attempts (`WRITE_ALLOWED`, `WRITE_DENIED`, `WRITE_DRY_RUN`). |
-| `backend/app/services/dots_engine.py` | **Dot Swarm Registry:** Specifications for all 31 specialist dots (`DOTS`), persona definitions, agent-skills loader, and block assignment. |
+| `backend/app/services/dots_engine.py` | **Dot Swarm Registry:** Specifications for all 32 specialist dots (`DOTS`), persona definitions, agent-skills loader, and block assignment (including `SpatialDot` and `BuildDot` empowered with anime 3D & voice blocks). |
+| `backend/app/services/anime_studio/` | **Anime & 3D Studio Automation:** Blender 3D cel-shading scene generator, audio track sequencer, and Coqui XTTS v2 multilingual zero-shot voice cloning engine with precomputed speaker latents. |
+| `desktop_dongle/` | **Desktop Anime Girl Companion:** Native Windows frameless, transparent floating anime companion widget (`desktop_anime_girl.py`) with gentle bobbing breathing animation, live speech bubble, popping cyber-purple glassmorphism dashboard, and Windows startup launcher. |
 | `backend/app/routers/dots.py` | **Canonical HTTP Contract:** API endpoints (`/api/dots`, `/api/dots/dispatch`, `/api/dots/{name}/chat`), auth, feature flag enforcement, and sliding window rate limiter. |
 | `backend/app/graph/engine.py` | **Single Canonical Orchestrator:** `workflow_graph` async pipeline runner for lead qualification and autonomous build subgraphs. |
 | `backend/app/graph/dag_engine.py` | `# DEPRECATED` (removal pending per ADR-002; lead pipeline exclusively routed through `workflow_graph`). |
@@ -438,6 +466,62 @@ git log --all --oneline -- *.db
 
 ---
 
+| 32 | `unslop` | UnslopDot (/unslop Anti-AI-Slop 9-Pass UI Designer) | `ollama` | `qwen3:4b` | `writes-files` | `True` | 9-pass AST & CSS anti-AI-slop cleaner (spacing, colors, icons, layout, typography, motion). |
+
+---
+
+## 5) Swarm Orchestration, 3D Cybernetics, Self-Learning & Frontend Protocol (November 2026)
+
+### 5.1 Desktop Anime Companion (`desktop_dongle/`)
+A resident desktop companion built with native frameless canvas rendering:
+- **Transparent Floating Anime Avatar**: Located on the bottom-right screen edge, featuring gentle floating bob animations and draggable repositioning.
+- **Sideways Popping Cyber Dashboard**: Clicking the anime avatar slides open a frameless glassmorphism dashboard containing:
+  - Real-time Clock & Weather widget (Hyderabad).
+  - Swarm Quick Actions (`🧹 Unslop`, `📁 Projects`, `>_ CLI`).
+  - Daily Briefing powered by live Google News RSS.
+  - Specialist Dots Selector (34 dots: `UnslopDot`, `FrontendDot`, `SelfImprovingDot`, `IntelligenceDot`, `QALeadDot`, `LeadDot`, `BuildDot`, etc.).
+  - Bottom Omnibar for conversational routing to `IntelligenceDot` or `/unslop`.
+- **Windows Startup Integration**: Managed via `desktop_dongle/startup_manager.py` using `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
+
+### 5.2 UnslopDot Integration (`UnslopDot`)
+The anti-AI-slop engine (`backend/app/services/web_design/skills/unslop_engine.py`) and blocks (`backend/app/blocks/unslop_blocks.py`) provide:
+- Automated detection of AI-generated UI slop signs (colored shadows, arbitrary off-grid padding/margins, unnecessary pills, emoji icons).
+- 9-pass automated refactoring engine with rollback protection.
+- Directly triggerable from the Desktop Companion UI, `/unslop` CLI, or `/api/dots/dispatch`.
+
+### 5.3 34-Dot Swarm & 3D Cybernetic Orbital Swarm
+- **Dynamic 3D Orbital Topology (`GET /api/graph/3d-topology`)**:
+  - Central Hub: `faltu_core` (Swarm Nexus).
+  - Concentric Shell 1 (`orbit_core`, r=160): 8 executive & CRM specialists (`intelligence`, `lead`, `sales`, `ops`, `leadership`, `office_hours`, `grill`, `investigator`).
+  - Concentric Shell 2 (`orbit_eng`, r=280): 12 architecture, engineering & UI specialists (`architect`, `planner`, `opencode`, `github_dev`, `reviewer`, `cleaner`, `deslop`, `design_critic`, `web_design`, `frontend`, `unslop`, `reverse_engineer`).
+  - Concentric Shell 3 (`orbit_outer`, r=420): 14 verification, operations, research & growth specialists (`build`, `qa`, `tester`, `cso`, `doc_engineer`, `devops`, `self_improving`, `growth`, `find_skills`, `search`, `instagram`, `spatial`, `researcher`, `clip`).
+  - **Photon Data Links**: 18 dynamic links connecting specialists to core orchestration pipelines.
+  - **Interactive 3D Cockpit (`frontend/orbital_3d_graph.html`)**: Three.js WebGL visualization featuring interactive camera orbits, node selection inspection cards, and live HUD tracking 34 specialists.
+
+### 5.4 Continuous Self-Learning Engine (`SelfImprovingDot`)
+Upgraded to a continuous self-learning agent with user-feedback ingestion:
+- **Correction Retention**: Ingests user directives (e.g., *"the colour and the design is still same"*) to permanently enforce domain-authentic color derivation, forbid template repetition, and require distinct layout archetypes for each distinct project.
+- **Frontend Quality Scoring**: Empowered with `frontend_quality_score` block evaluating design tokens, data density, 6 component states, WCAG contrast compliance, slop-free patterns, and mobile responsive stacking.
+- **Autonomous Repair Loop**: Evaluates scores, diagnoses AST/CSS weaknesses, generates patches, and commits fixes through `git_ops` and sandbox execution.
+
+### 5.5 Senior Frontend Build Protocol (`FrontendDot`)
+Embedded `# FRONTEND BUILD PROTOCOL` enforcing human-designed product quality:
+1. **Discover**: Analyze real verbs, data shapes, primary jobs, and user context.
+2. **Explore 3 Directions**: Propose 3 genuinely distinct layout archetypes (e.g., triage workspace, master-detail, table-first, canvas, feed, wizard) before committing.
+3. **Color & Style**: Derive 60-30-10 palette directly from domain physics; zero default AI purple/indigo gradients.
+4. **Typography & Rhythm**: 4pt/8pt strict grid; domain typography.
+5. **Component Realism & All 6 States**: Empty, loading, error with retry, partial, normal, and extreme data states.
+6. **Data Density & Polish**: Zero filler cards or decorative stat-card spam.
+7. **Prove with Headless Playwright**: Zero console errors, verified multi-viewport (1440px desktop & 390px mobile).
+
+### 5.6 Portfolio Multi-Archetype Redesign Case Study
+Audited and overhauled 3 distinct client projects in `D:\New folder (3)\portfolio`:
+- **Project 1 (QueueNow Salon Admin)**: Rebuilt as a Warm Studio POS (`#1C1917` espresso sidebar, `#F5F2EB` porcelain canvas, station spotlights, walk-in keypad). Score: **97/100 (A)**.
+- **Project 2 (SplitSmart Debt Settlement)**: Rebuilt as an Obsidian Mint Financial Vault (`#05070E`, `#10B981`, Merkle SHA-256 audit bar, greedy debt flow cards, double-entry ledger). Score: **97/100 (A)**.
+- **Project 3 (SnapAudit Safety Inspection)**: Rebuilt as a Heavy Cast-Iron Safety Inspector (`#121316`, `#F59E0B` amber, master-detail CAD canvas with live YOLOv8 INT8 bounding box overlays, error retry banners). Score: **97/100 (A)**.
+
+---
+
 ## 10) Conclusion
 
 The F.A.L.T.U platform's specialist dot swarm has been hardened with a production-grade runtime contract:
@@ -449,3 +533,35 @@ The F.A.L.T.U platform's specialist dot swarm has been hardened with a productio
 - A 44-test reliability test harness with 81.5% subsystem statement coverage and CI secret scanning guards against regression.
 
 Continuous milestone tracking and phase progress are maintained in [docs/STATUS.md](docs/STATUS.md).
+
+---
+
+## 11) Computer Use, Browser Bridge v2, Goal A/B & Current Wiring Gaps (2026-12-21)
+
+### 11.1 Verified Repository Inventory (2026-12-21)
+- **REST Routers (`backend/app/routers/`):** `15` router modules (excluding `__init__.py`)
+- **ReAct Block Modules (`backend/app/blocks/`):** `17` modules (excluding `__init__.py`)
+- **Backend Test Files (`backend/tests/`):** `67` `test_*.py` files
+- **Computer Use Eval Files (`computer_use/evals/`):** `11` `test_*.py` files (`92 passed, 2 deselected` under `-m "not gui"`; `2 passed` under `-m gui`; `14 passed` in `test_goal_b_operator.py`)
+- **Dot Registry (`backend/app/services/dots_engine.py`):** `35` specialist dots (including `CareerDot`)
+- **Live Chrome Pairing:** `~/.faltu/bridge_pair.json` paired to `chrome-extension://gpmdldbbdcbpmbcjjdijeiokkojhgmpm`; green **`Chrome ✓`** badge confirmed in real Chrome
+- **Live Goal A Fixture Run:** Headless Chrome (`channel='chrome'`) `Scan → Fill → Review` on `tests/fixtures/forms/normal_application.html` verified `phone`, `location`, `notice`, fresher-safe empty `total_exp`, `consent=False`, `resume`, and `SUBMISSION BLOCKED: True`
+
+### 11.2 Verified Recent Milestones (All Committed on `main`, tag `last-good` at `1aac3b3`)
+- **Computer Use L1–L4:** HMAC-SHA256 single-use action-bound tokens, `StopSignal` (`ctrl+alt+s`, fails closed), shared `contracts/audit_chain.py`, Level 2 Notepad GUI verified (`L1: 20/20`, `L2: 10/10` × 3 sessions), Level 4 safety (`20/20`), Level 3 planner with Ollama `qwen3:4b`.
+- **Chibi Autonomous Companion (Phases 0–7):** Default-OFF `FeatureFlags`, `JobStore`, privacy-aware `perception.py` (**👁️ Eyes** OFF by default), Groq-only `vision.py`, `approval_gate.py`, `job_runner.py`, and multi-step `router.py`.
+- **Goal A & Browser Bridge v2 (MV3):** `form_automation/` dynamic form engine, Chibi hover AI Command Assistant + Pre-Submission Review Modal + Floating Error Card, MV3 extension on `ws://127.0.0.1:8765` (port `9222` disabled), restricted profile storage outside the repo.
+- **Goal B Browser Operator (Phase 1):** Semantic actions (`navigate`, `click_element`, `media`, `scroll`, `go_back`, `new_tab`, `switch_tab`), deterministic `ClickTier` 1/2/3 safety, `SiteTrustManager`, `BudgetTracker` (25 steps / 180s), and `next`/`another one` media mapping.
+
+### 11.3 Current Wiring Gaps (Why "search walk-in drives and send to Telegram/WhatsApp" stopped at Google Search)
+Chibi successfully opened `https://www.google.com/search?q=any+walkin+drives+in+hyderabad` via `browser_search`, **but the end-to-end flow could not complete because two wires do not exist yet:**
+1. **No structured page-text / search-result extraction:** `faltu_browser_bridge/extension/background.js` `scan()` returns `fields`, `interactives`, `media`, `errors`, and `captcha` only — it does **not** extract Google AI Overview or search-result titles, links, and descriptions.
+2. **No Telegram/WhatsApp send tool in `computer_use/`:** Neither `computer_use/tools/registry.py` nor `BridgeRuntime` exposes a `telegram_send` or `whatsapp_send` action to forward extracted browser data to `@Preetikaa_bot` or WhatsApp.
+
+Additional known gaps:
+- `GROQ_API_KEY` in `backend/.env` is currently empty → `computer_use/vision.py` returns `VISION_UNAVAILABLE` (no silent fallback).
+- Win11 Store Notepad stub-PID handoff can fail outside a clean sandbox when another Notepad window is already open.
+- Playwright bundled Chromium is not installed (`playwright install` not run); live fixture test used `channel='chrome'`.
+- `BridgeRuntime` uses plain SHA-256 `HashChainedAudit` without an external head-hash anchor path configured yet.
+- Goal B Phase 2 (Windows UIA desktop app control, media/volume keys) is not built yet.
+- React-Select custom dropdowns, same-origin iframes, and open shadow DOM are not yet supported in `background.js`.
