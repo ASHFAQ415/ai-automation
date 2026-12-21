@@ -499,3 +499,39 @@ flowchart TD
 - **Desktop UIA (Goal B Phase 2):** Not yet implemented.
 - **Advanced DOM widgets:** React-Select dropdowns, same-origin iframes, and open shadow DOM are not yet handled in `background.js`.
 
+---
+
+## 12. Canonical Dot Dispatch Pipeline, Gate A Order & 3D Orbital Swarm
+
+*(Merged from the former `PROJECT_SCAN_REPORT.md`, `docs/ARCHITECTURE_GRAPH.md`, and `DOTS_ROUTE_ARCHITECTURE_MAP.md`.)*
+
+### 12.1 Canonical `/api/dots` HTTP Surface & CLI Parity
+Per `ADR-001`, both HTTP clients and the local CLI (`vibe_team.py`) invoke the single in-process `run_dot()` service layer in `backend/app/services/dot_service.py`:
+- `GET /api/dots` — Registry metadata for all 35 dots (titles, providers, block IDs, skills, `writes` flag).
+- `GET /api/dots/{dot_name}` — Detailed metadata for a single dot.
+- `POST /api/dots/dispatch` — Controlled dot execution with validation, feature flag, rate limit, and write guardrails.
+- `POST /api/dots/{dot_name}/chat` — Conversational task execution with a named dot.
+- `GET /api/observability/dots?window=24h` — Windowed telemetry aggregates (`count`, `error_rate`, `p50_ms`, `p95_ms`).
+- `GET /api/graph/3d-topology` — 3D Orbital Swarm topology JSON.
+
+### 12.2 Gate A Request & Execution Order
+```
+POST /api/dots/dispatch (or CLI vibe_team.py)
+  → require_api_key (401 if missing/invalid)
+  → require_dots_execution_enabled (503 if DOTS_EXECUTION_ENABLED=false)
+  → InMemoryRateLimiter (429 if >20 req/min per key; process-local)
+  → run_dot(): validation (422) → registry lookup (404; no silent fallback)
+  → write guardrail (if spec.writes && !dry_run): approval_service check (403) + SHA-256 audit
+  → sandbox staging (projects/.sandbox/<session_id>) via sandbox_manager.py
+  → persist status="running" in dot_executions
+  → execute_dot() with 120s timeout (1 retry on transient 429/5xx/timeout; 0 on 422/404/403)
+  → finally: write latency_ms & terminal status to dot_executions (fail-safe)
+```
+
+### 12.3 3D Cybernetic Orbital Swarm Shell Layout
+Central hub: `faltu_core` (Swarm Nexus), rendered by `/orbital` (React Three Fiber `src/features/orbital/OrbitalCanvas.tsx`):
+- **Shell 1 (`orbit_core`, r=160):** `intelligence`, `lead`, `sales`, `ops`, `leadership`, `office_hours`, `grill`, `investigator`.
+- **Shell 2 (`orbit_eng`, r=280):** `architect`, `planner`, `opencode`, `github_dev`, `reviewer`, `cleaner`, `deslop`, `design_critic`, `web_design`, `frontend`, `unslop`, `reverse_engineer`.
+- **Shell 3 (`orbit_outer`, r=420):** `build`, `qa`, `tester`, `cso`, `doc_engineer`, `devops`, `self_improving`, `growth`, `find_skills`, `search`, `instagram`, `spatial`, `researcher`, `clip` (+ `career`).
+- **Photon Links:** `18` dynamic data links connecting specialists to core orchestration pipelines.
+

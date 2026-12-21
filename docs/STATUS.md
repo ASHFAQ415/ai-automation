@@ -142,3 +142,12 @@
 - **Secret Scanner:** `backend/scripts/secret_scanner.py` passed across 384 files (0 leaks).
 - **Git History DB Audit:** `git log --all --oneline -- *.db` returned 0 commits (no SQLite DBs ever committed).
 - **Rate Limiter Note:** `InMemoryRateLimiter` (20 req/min default) is process-local and resets on restart; use Redis for multi-worker deployments.
+
+### 6.3 Core Dot Reliability Test Suite Breakdown (44 Tests / 7 Suites)
+- `backend/tests/test_dot_guardrails.py` (**6 tests**): 403 on unapproved write, byte-identical target, default `dry_run`, denied/approved SHA-256 audit entries, sandbox staging, 429 rate limit, read-only bypass.
+- `backend/tests/test_dot_retry.py` (**4 tests**): 120s timeout state marking, transient retry success, retry exhaustion after 2 attempts, zero retry on validation error.
+- `backend/tests/test_dot_telemetry.py` (**4 tests**): telemetry row on success/failure, fail-safe telemetry write failure, windowed aggregates endpoint.
+- `backend/tests/test_dot_routes.py` (**7 tests**): 401 auth, 503 flag off, 404 unknown dot, 422 invalid body, 200 dispatch with `request_id`, registry count, chat endpoint.
+- `backend/tests/test_dot_service.py` (**8 tests**): valid execution, `DOT_NOT_FOUND`, `VALIDATION_ERROR`, timeout/provider mapping, error codes, no silent `DOTS["lead"]` fallback, AST regression scanner.
+- `backend/tests/test_dots_smoke.py` (**12 tests**): fast-path routing, block existence, provider mapping, isolated memory, mock execution loops.
+- `backend/tests/test_api_auth.py` (**3 tests**): loopback admin auth, Hermes key scoping, dashboard client key security.
