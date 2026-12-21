@@ -109,8 +109,8 @@
 
 | # | Gap | Current Behavior | Impact |
 | :--- | :--- | :--- | :--- |
-| 1 | **Search-result / page-body extraction** | `background.js` `scan()` extracts `fields`, `interactives`, `media`, `errors`, `captcha` only. | Cannot read Google Search AI Overview or walk-in drive listings/descriptions from an open tab. |
-| 2 | **Chibi / `computer_use/` → Telegram or WhatsApp send** | No `telegram_send` or `whatsapp_send` tool exists in `computer_use/tools/registry.py` or `BridgeRuntime`. | Opening a search URL works, but extracted results cannot be forwarded to `@Preetikaa_bot` or WhatsApp automatically. |
+| 1 | **Search-result / page-body extraction** | 🟡 **closed behind a default-OFF flag, pending manual verification** | `page_text` & `page_links` added to `background.js`, `browser_bridge.py`, `adapter.py` (`is_privacy_sensitive_window` + `SiteTrustManager`), `TOOL_REGISTRY`, and `plan_executor.py` (with `is_valid_css_scope`). Behind default-OFF `CHIBI_GENERAL_PLANNER_ENABLED`. |
+| 2 | **Chibi / `computer_use/` → Telegram, file, or clipboard send** | 🟡 **closed behind a default-OFF flag, pending manual verification** | `send_message(telegram|file|clipboard)` added in `TOOL_REGISTRY`, `policy.py`, and `plan_executor.py` (post-upstream exact-message SHA-256 approval, hard-wired owner Telegram chat, fixed sanitized outputs dir, elevated `clipboard` risk tier). **Still unsupported:** `WhatsApp`, `email`, `Desktop UIA`, `React-Select/iframe/shadow DOM`. |
 | 3 | **Empty `GROQ_API_KEY` in `backend/.env`** | `computer_use/vision.py` returns `VISION_UNAVAILABLE` (no silent fallback). | Cloud vision fallback is inactive until a key is set. |
 | 4 | **Win11 Store Notepad stub-PID handoff** | Passes `10/10` × 3 sessions in clean sandbox; can fail if another Notepad window is already open. | Live desktop Notepad test sensitive to existing user windows. |
 | 5 | **Playwright bundled Chromium missing** | Not installed via `playwright install`. | Live fixture test used installed Chrome via `channel='chrome'`. |
@@ -126,7 +126,20 @@
 - **REST Routers (`backend/app/routers/`):** `15` router modules (excluding `__init__.py`)
 - **ReAct Block Modules (`backend/app/blocks/`):** `17` modules (excluding `__init__.py`)
 - **Backend Test Files (`backend/tests/`):** `67` `test_*.py` files
-- **Computer Use Eval Files (`computer_use/evals/`):** `11` `test_*.py` files (`92 passed, 2 deselected` under `-m "not gui"`; `2 passed` under `-m gui`; `14 passed` in `test_goal_b_operator.py`)
+- **Computer Use Eval Files (`computer_use/evals/`):** `15` `test_*.py` files (**`121 passed, 32 deselected`** under `-m "not gui and not live_model"`; **`2 passed`** under `-m gui`; first-run `live_model` baseline: **`18/20 passed (90.0%)`**, retry of 2 failed cases after planner/validator guards: **`2/2 passed (19.82s)`**, untuned holdout (`test_live_model_holdout.py`): **`9/10 passed (90.0%)` — first run; validator adjusted afterward (CSS scope handling), prompt not tuned** — single failure caught by `is_valid_css_scope()` on `scope='{{steps.step1.output}}'`).
+- **Channel-Swap Guard Note:** Word-boundary check against `UNSUPPORTED_MESSAGE_CHANNELS` is intentionally conservative — commands containing a quoted unsupported channel word (e.g. `'send "email me later" to telegram'`) are currently rejected as a false positive.
+- **Still Unsupported:** `WhatsApp`, `email`, `Desktop UIA` (Goal B Phase 2), and `React-Select / same-origin iframe / shadow DOM` widgets.
+- **BUG B Note:** BUG B was not reproduced; the idempotency store is hardening only. (`test_bug_b_probe_single_command_emits_no_duplicate_steps` passed on original code; SQLite `cu_idempotency` lives in `computer_use/plan_executor.py`.)
+- **Known pre-existing backend test failures (not caused by Zone 5 changes):** 9 failures in `backend/tests` (`9 failed, 470 passed, 2 skipped`) come from pre-existing uncommitted `backend/` & `frontend/` edits outside Steps 1–3 (`5` tracked tests pass on clean `HEAD` `6752173` before those uncommitted edits; `4` tests are in untracked files):
+  - `test_api_auth.py::test_dashboard_clients_do_not_fetch_admin_key_from_api` (tracked; passes on `HEAD`; working tree deleted `frontend/app.js` in favor of `src/`)
+  - `test_dot_routes.py::test_unknown_name_returns_404_dot_not_found` (tracked; passes on `HEAD`; uncommitted `backend/` change)
+  - `test_dots_engine.py::test_dot_api_registry_and_dispatch_contract` (tracked; passes on `HEAD`; uncommitted `backend/` change)
+  - `test_dots_smoke.py::test_every_dot_blocks_exist_in_registry` (tracked; passes on `HEAD`; **real missing block**: uncommitted `dots_engine.py:1056` gives `career` `ai_search_query`, which does not exist in `backend/app/blocks/*.py`)
+  - `test_self_improving_dot_hub.py::test_self_improving_dot_specification` (tracked; passes on `HEAD`; uncommitted title rename in `dots_engine.py`)
+  - `test_anime_studio_blocks.py::test_dots_empowered_with_anime_blocks` (untracked test file; expects `len(DOTS)==32`, now `35`)
+  - `test_desktop_dongle.py::test_startup_registration_functions` (untracked test file; expects legacy launcher name)
+  - `test_swarm_orchestrator.py::test_32_dot_knowledge_catalog_completeness` (untracked test file; `33 != 32`)
+  - `test_swarm_orchestrator.py::test_catalog_summary_generation` (untracked test file; missing `frontend` in old catalog)
 - **Dot Registry (`backend/app/services/dots_engine.py`):** `35` specialist dots (including `CareerDot`)
 - **Live Chrome Pairing:** `~/.faltu/bridge_pair.json` paired to `chrome-extension://gpmdldbbdcbpmbcjjdijeiokkojhgmpm`; green **`Chrome ✓`** badge confirmed in real Chrome
 - **Live Goal A Fixture Run:** Headless Chrome (`channel='chrome'`) `Scan → Fill → Review` on `tests/fixtures/forms/normal_application.html` verified `phone`, `location`, `notice`, fresher-safe empty `total_exp`, `consent=False`, `resume`, and `SUBMISSION BLOCKED: True`

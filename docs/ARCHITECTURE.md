@@ -493,11 +493,28 @@ flowchart TD
 
 ### 11.4 Current Wiring Gaps in Zone 5
 
-- **Search-result / page-body extraction:** `background.js` `scan()` returns form/interactive/media/error metadata, **not** structured search-result text (such as Google AI Overview / walk-in drive listings & descriptions).
-- **Messaging egress from `computer_use/`:** No `telegram_send` or `whatsapp_send` tool is currently wired into `computer_use/tools/registry.py` or `BridgeRuntime` to send scraped browser content to `@Preetikaa_bot` or WhatsApp.
+- **Search-result / page-body extraction (`page_text`, `page_links`):** **Implemented** in `background.js`, `browser_bridge.py`, `adapter.py` (with `is_privacy_sensitive_window` + `SiteTrustManager`), `TOOL_REGISTRY`, and `plan_executor.py`. Live Chibi routing is behind default-OFF `CHIBI_GENERAL_PLANNER_ENABLED`.
+- **Messaging egress from `computer_use/` (`send_message`):** **Implemented** for `telegram` (hard-wired owner chat, post-upstream SHA-256 approval), `file` (fixed outputs dir, sanitized filenames), and `clipboard` (elevated `IRREVERSIBLE` tier). **`whatsapp` and `email` remain `UNSUPPORTED`** and are reported honestly.
 - **Audit anchor:** `BridgeRuntime` currently writes plain SHA-256 `HashChainedAudit` without passing an external head-hash anchor path.
 - **Desktop UIA (Goal B Phase 2):** Not yet implemented.
 - **Advanced DOM widgets:** React-Select dropdowns, same-origin iframes, and open shadow DOM are not yet handled in `background.js`.
+
+### 11.5 Generalized Automation Pipeline (Implemented Behind `CHIBI_GENERAL_PLANNER_ENABLED` — Default OFF)
+
+**Architectural Classification:** **Extension of existing modules in Zone 5** (`computer_use/`, `faltu_browser_bridge/`, `desktop_dongle/chibi/`) — **NOT a new Dot** and **NOT a new DAG stage** in the Lead-to-Cash pipeline. All swarm access goes through a single generic `run_dot(dot_name, task)` registry tool calling the existing in-process `dot_service.run_dot()` (`ADR-001`).
+
+```mermaid
+flowchart TD
+    CMD(["User Command (any wording)"]) --> PLANNER["Planner (Level 3, qwen3:4b, JSON-schema constrained)<br/>Input: command + live Capability Registry (TOOL_REGISTRY)<br/>Output: ParsedCommandPlan (Pydantic extra='forbid')<br/>steps[] = {id, tool, args, depends_on, outputs}<br/>unsupported_clauses[] (explicit, never dropped)"]
+    PLANNER --> VALIDATE["Plan Validator<br/>schema • tool exists • args valid • DAG acyclic<br/>budget: 25 steps / 180s • idempotency key"]
+    VALIDATE --> POLICY["evaluate_policy() per step<br/>risk derived from ToolSpec metadata (NOT keywords)"]
+    POLICY --> APPROVE["Approval Card(s)<br/>exact action + exact args/message shown<br/>HMAC single-use token bound to SHA-256 digest"]
+    APPROVE --> EXEC["Executor (resolves {{steps.<id>.output}} as DATA only)<br/>• Perception: page_text, page_links, scan<br/>• Browser: navigate, click_element, media, scroll, fill<br/>• Reasoning: llm_transform (Ollama cascade, untrusted in)<br/>• Egress: send_message(telegram|file|clipboard)<br/>• Swarm: run_dot(dot_name, task) via dot_service<br/>• Unsupported sinks: whatsapp, email (reported plainly)"]
+    EXEC --> AUDIT["cu_audit SHA-256 hash chain + StopSignal check"]
+    EXEC --> STATUS["Final Status:<br/>SUCCEEDED only if every requested clause executed<br/>else PARTIAL with 'Did: ... / Can't do yet: ...'"]
+```
+
+**Design Invariant:** Zero use-case-specific code, regexes, or keyword lists for specific tasks (e.g., walk-in drives, jobs, YouTube, price checks, summaries). Adding a capability = **one `TOOL_REGISTRY` entry** (schema + risk tier + executor + tests).
 
 ---
 

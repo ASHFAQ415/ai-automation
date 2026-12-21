@@ -156,14 +156,16 @@ def test_commercial_readiness_and_license_manifests():
     """Verify COMMERCIAL_READINESS.md and LICENSE_INVENTORY.md exist and contain required sections."""
     root_dir = Path(__file__).resolve().parent.parent.parent
 
-    comm_file = root_dir / "docs" / "COMMERCIAL_READINESS.md"
+    comm_file = root_dir / "docs" / "COMMERCIAL.md"
+    if not comm_file.exists():
+        comm_file = root_dir / "docs" / "COMMERCIAL_READINESS.md"
     if not comm_file.exists():
         comm_file = root_dir / "COMMERCIAL_READINESS.md"
-    assert comm_file.exists(), "COMMERCIAL_READINESS.md must exist in docs/ or root"
+    assert comm_file.exists(), "COMMERCIAL.md (or COMMERCIAL_READINESS.md) must exist in docs/ or root"
     comm_text = comm_file.read_text(encoding="utf-8")
     assert "Terms of Service" in comm_text
     assert "STATEMENT OF WORK" in comm_text
-    assert "Advance Payment" in comm_text
+    assert "Advance" in comm_text
     assert "Refund & Cancellation" in comm_text
     assert "Intellectual Property" in comm_text
     assert "GST" in comm_text

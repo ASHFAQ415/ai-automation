@@ -177,6 +177,16 @@ class BrowserBridge:
         self.on_event({"event": "scan", "origin": data["tab"]["origin"], "fields": len(data["page"]["fields"])})
         return data
 
+    async def page_text(self, scope: str = "", max_chars: int = 8000) -> dict:
+        data = await self.request("page_text", scope=scope, max_chars=max_chars)
+        self.on_event({"event": "page_text", "origin": data["tab"]["origin"], "blocks": len(data.get("blocks", []))})
+        return data
+
+    async def page_links(self, scope: str = "", max_items: int = 80) -> dict:
+        data = await self.request("page_links", scope=scope, max_items=max_items)
+        self.on_event({"event": "page_links", "origin": data["tab"]["origin"], "links": len(data.get("links", []))})
+        return data
+
     async def apply(self, scan: dict, actions: list[dict]) -> dict:
         validate_actions(actions, scan)
         # audit without values/file bytes (privacy)

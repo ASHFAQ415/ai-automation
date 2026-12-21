@@ -26,17 +26,18 @@ from computer_use.models import (
     max_risk_tier,
 )
 from computer_use.stop_signal import StopSignal
+from computer_use.tools.registry import (
+    READ_ONLY_DOTS,
+    SUPPORTED_MESSAGE_CHANNELS,
+    TOOL_REGISTRY,
+    UNSUPPORTED_MESSAGE_CHANNELS,
+)
 
 # terminal, vscode, and browser removed until Level 4 passes
 DEFAULT_ALLOWED_APPS = frozenset({"notepad", "chibi", "workspace"})
 
-ACTION_RISK_TABLE: dict[str, RiskTier] = {
-    "inspect_file": RiskTier.READ_ONLY,
-    "verify_path": RiskTier.READ_ONLY,
-    "uia_read_window": RiskTier.READ_ONLY,
-    "inspect_form": RiskTier.READ_ONLY,
-    "validate_form": RiskTier.READ_ONLY,
-    "monitor_submission": RiskTier.READ_ONLY,
+# Low-level bridge/legacy actions not represented directly as top-level TOOL_REGISTRY entries
+_EXTRA_ACTION_RISK_TABLE: dict[str, RiskTier] = {
     "browser.scan": RiskTier.READ_ONLY,
     "browser.navigate": RiskTier.REVERSIBLE,
     "browser.click": RiskTier.REVERSIBLE,
@@ -45,14 +46,14 @@ ACTION_RISK_TABLE: dict[str, RiskTier] = {
     "browser.go_back": RiskTier.REVERSIBLE,
     "browser.new_tab": RiskTier.REVERSIBLE,
     "browser.switch_tab": RiskTier.REVERSIBLE,
-    "browser_search": RiskTier.REVERSIBLE,
-    "playwright_browse": RiskTier.REVERSIBLE,
     "browser.fill": RiskTier.IRREVERSIBLE,
     "browser.upload": RiskTier.IRREVERSIBLE,
-    "fill_form": RiskTier.IRREVERSIBLE,
-    "upload_resume": RiskTier.IRREVERSIBLE,
-    "write_note": RiskTier.IRREVERSIBLE,
-    "notepad_gui_write": RiskTier.IRREVERSIBLE,
+}
+
+# Single source of truth: risk tiers derived from TOOL_REGISTRY metadata (Change #5)
+ACTION_RISK_TABLE: dict[str, RiskTier] = {
+    **{name: spec.risk_tier for name, spec in TOOL_REGISTRY.items()},
+    **_EXTRA_ACTION_RISK_TABLE,
 }
 
 ALLOWED_SEARCH_SITES = frozenset(
@@ -89,7 +90,7 @@ def evaluate_policy(
             dry_run=dry_run,
         )
 
-    if action.action_type not in ACTION_RISK_TABLE:
+    if action.action_type not in ACTION_RISK_TABLE and action.action_type not in TOOL_REGISTRY:
         return PolicyDecision(
             allowed=False,
             reason=f"Unknown/unsupported action_type '{action.action_type}' (default-deny).",
@@ -97,7 +98,55 @@ def evaluate_policy(
             dry_run=dry_run,
         )
 
-    computed_risk = max_risk_tier(action.risk_tier, ACTION_RISK_TABLE[action.action_type])
+    registry_risk = (
+        TOOL_REGISTRY[action.action_type].risk_tier
+        if action.action_type in TOOL_REGISTRY
+        else ACTION_RISK_TABLE[action.action_type]
+    )
+    computed_risk = max_risk_tier(action.risk_tier, registry_risk)
+
+    # Change #4: clipboard sink carries elevated (IRREVERSIBLE) risk tier
+    if action.action_type == "send_message":
+        channel = str(action.payload.get("channel", "")).strip().lower()
+        if channel in UNSUPPORTED_MESSAGE_CHANNELS:
+            return PolicyDecision(
+                allowed=False,
+                reason=f"Channel '{channel}' is UNSUPPORTED (not built yet).",
+                error_code=ErrorCode.POLICY_DENIED.value,
+                dry_run=dry_run,
+                computed_risk=computed_risk,
+            )
+        if channel not in SUPPORTED_MESSAGE_CHANNELS:
+            return PolicyDecision(
+                allowed=False,
+                reason=f"Unknown send_message channel '{channel}'.",
+                error_code=ErrorCode.POLICY_DENIED.value,
+                dry_run=dry_run,
+                computed_risk=computed_risk,
+            )
+        # Never allow recipient overrides from plan/args/page
+        if any(k in action.payload for k in ("recipient", "to", "chat_id", "phone", "email")):
+            return PolicyDecision(
+                allowed=False,
+                reason="Recipient overrides are forbidden; recipient is hard-wired in config.",
+                error_code=ErrorCode.POLICY_DENIED.value,
+                dry_run=dry_run,
+                computed_risk=computed_risk,
+            )
+        if channel == "clipboard":
+            computed_risk = max_risk_tier(computed_risk, RiskTier.IRREVERSIBLE)
+
+    # Change #2: run_dot restricted strictly to the 10 read-only dots
+    if action.action_type == "run_dot":
+        dot_name = str(action.payload.get("dot_name", "")).strip().lower()
+        if dot_name not in READ_ONLY_DOTS:
+            return PolicyDecision(
+                allowed=False,
+                reason=f"Dot '{dot_name}' is not in the 10 read-only dots allowed via run_dot.",
+                error_code=ErrorCode.POLICY_DENIED.value,
+                dry_run=dry_run,
+                computed_risk=computed_risk,
+            )
 
     app_lower = action.target_app.lower()
     is_safe_browser_action = (
@@ -105,6 +154,8 @@ def evaluate_policy(
         in (
             "browser_search",
             "playwright_browse",
+            "page_text",
+            "page_links",
             "inspect_form",
             "validate_form",
             "fill_form",

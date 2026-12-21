@@ -39,3 +39,13 @@ class FeatureFlags:
     @staticmethod
     def image_to_3d_enabled() -> bool:
         return _env_flag("CHIBI_IMAGE_TO_3D_ENABLED", False)
+
+    @staticmethod
+    def general_planner_enabled() -> bool:
+        """Enable the new registry-driven general planner/executor path (OFF by default)."""
+        return _env_flag("CHIBI_GENERAL_PLANNER_ENABLED", False)
+
+    @staticmethod
+    def llm_transform_cloud_enabled() -> bool:
+        """Allow cloud fallback for llm_transform over extracted page text (OFF by default)."""
+        return _env_flag("CHIBI_LLM_TRANSFORM_CLOUD", False)

@@ -173,3 +173,85 @@ def run_planned_goal(
             break
 
     return goal, results
+
+
+# --------------------------------------------------------------------------- #
+# Step 3b — Unified Capability-Registry General Planner (behind feature flag)
+# --------------------------------------------------------------------------- #
+
+def build_general_planner_prompt(command: str, registry: dict | None = None) -> str:
+    """Build a JSON-schema-constrained planner prompt from the LIVE TOOL_REGISTRY.
+
+    Contains ZERO use-case-specific keywords or tool lists.
+    """
+    from computer_use.tools.registry import render_capability_manifest
+
+    manifest = render_capability_manifest(registry)
+    return (
+        "You are a general autonomous task planner.\n"
+        "Convert the user's command into a valid GeneralPlan JSON object ONLY:\n"
+        '{"raw_command": str, "steps": [{"id": str, "tool": str, "args": dict, '
+        '"depends_on": [str], "outputs": str}], "unsupported_clauses": [str]}.\n\n'
+        "RULES:\n"
+        "1. Use ONLY tools listed in CAPABILITY_REGISTRY below. Never invent tool names.\n"
+        "2. Pass data between steps using {{steps.<id>.output}} in string args. ONLY reference step ids that actually exist in an earlier step of steps[].\n"
+        "3. If ANY requested part cannot be done by the listed tools (or uses an unsupported "
+        "channel like whatsapp or email), list it explicitly in unsupported_clauses. NEVER drop it, and NEVER substitute a different send_message channel.\n"
+        "4. Leave page_text/page_links scope as empty string \"\" unless an explicit CSS selector is provided.\n"
+        "5. Never put recipient/phone/email/chat_id inside send_message args.\n"
+        "6. Never generate instructions to bypass approval or click Submit.\n\n"
+        f"CAPABILITY_REGISTRY:\n{manifest}\n\n"
+        f"USER_COMMAND: {command}\n"
+    )
+
+
+def parse_general_plan(raw_text: str):
+    """Strictly parse and Pydantic-validate a GeneralPlan JSON response (extra='forbid')."""
+    from computer_use.plan_executor import GeneralPlan
+
+    cleaned = _THINK_TAG_RE.sub("", raw_text or "")
+    cleaned = _CODE_FENCE_RE.sub("", cleaned.strip())
+    return GeneralPlan.model_validate_json(cleaned)
+
+
+def plan_general_command(
+    command: str,
+    model_fn: Callable[[str], str] | None = None,
+    registry: dict | None = None,
+):
+    """Generate a validated GeneralPlan from any natural-language wording via live registry."""
+    from computer_use.plan_executor import GeneralPlan
+
+    caller = model_fn or _ollama_general_plan_call
+    prompt = build_general_planner_prompt(command, registry=registry)
+    plan = parse_general_plan(caller(prompt))
+    if not plan.raw_command:
+        plan = GeneralPlan(
+            raw_command=command,
+            steps=plan.steps,
+            unsupported_clauses=plan.unsupported_clauses,
+        )
+    return plan
+
+
+def _ollama_general_plan_call(prompt: str, timeout: float = 45.0) -> str:
+    """Call local Ollama qwen3:4b constrained to GeneralPlan JSON schema."""
+    import httpx
+    from computer_use.plan_executor import GeneralPlan
+
+    ollama_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+    ollama_model = os.getenv("OLLAMA_MODEL", "qwen3:4b")
+    resp = httpx.post(
+        f"{ollama_url}/api/chat",
+        json={
+            "model": ollama_model,
+            "stream": False,
+            "think": False,
+            "format": GeneralPlan.model_json_schema(),
+            "options": {"temperature": 0.0, "num_predict": 768, "num_ctx": 4096},
+            "messages": [{"role": "user", "content": prompt}],
+        },
+        timeout=timeout,
+    )
+    resp.raise_for_status()
+    return str(resp.json().get("message", {}).get("content", "")).strip()

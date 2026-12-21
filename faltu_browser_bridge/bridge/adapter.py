@@ -287,6 +287,72 @@ class BridgeRuntime:
             raise PolicyError(dec.reason)
         return self._call(self.bridge.scan(), timeout=20.0)
 
+    def extract_page_text(
+        self,
+        allowed_roots: list[Path],
+        scope: str = "",
+        max_chars: int = 8000,
+        trust_manager=None,
+    ) -> dict[str, Any]:
+        """Extract visible structured text from active tab with privacy & SiteTrust checks."""
+        from computer_use.operator import SiteTrustManager
+        from computer_use.perception import get_foreground_window_title, is_privacy_sensitive_window
+
+        fg_title = get_foreground_window_title() or ""
+        if fg_title and is_privacy_sensitive_window(fg_title):
+            raise PolicyError("Blocked page_text on privacy-sensitive window.")
+        dec = evaluate_policy(
+            ProposedAction(action_type="page_text", target_app="browser", risk_tier=RiskTier.READ_ONLY, mutating=False),
+            allowed_roots=allowed_roots,
+            stop_signal=self.stop_signal,
+            dry_run=False,
+        )
+        if not dec.allowed:
+            raise PolicyError(dec.reason)
+        status = self._call(self.bridge.status(), timeout=10.0)
+        tab = status.get("tab", {})
+        tab_title = str(tab.get("title", ""))
+        tab_url = str(tab.get("url", ""))
+        if is_privacy_sensitive_window(tab_title) or is_privacy_sensitive_window(tab_url):
+            raise PolicyError("Blocked page_text on privacy-sensitive tab.")
+        trust = trust_manager or SiteTrustManager()
+        if not trust.is_trusted(tab_url):
+            raise PolicyError(f"Untrusted site for page_text: {tab_url}")
+        return self._call(self.bridge.page_text(scope=scope, max_chars=max_chars), timeout=20.0)
+
+    def extract_page_links(
+        self,
+        allowed_roots: list[Path],
+        scope: str = "",
+        max_items: int = 80,
+        trust_manager=None,
+    ) -> dict[str, Any]:
+        """Extract visible links from active tab with privacy & SiteTrust checks."""
+        from computer_use.operator import SiteTrustManager
+        from computer_use.perception import get_foreground_window_title, is_privacy_sensitive_window
+
+        fg_title = get_foreground_window_title() or ""
+        if fg_title and is_privacy_sensitive_window(fg_title):
+            raise PolicyError("Blocked page_links on privacy-sensitive window.")
+        dec = evaluate_policy(
+            ProposedAction(action_type="page_links", target_app="browser", risk_tier=RiskTier.READ_ONLY, mutating=False),
+            allowed_roots=allowed_roots,
+            stop_signal=self.stop_signal,
+            dry_run=False,
+        )
+        if not dec.allowed:
+            raise PolicyError(dec.reason)
+        status = self._call(self.bridge.status(), timeout=10.0)
+        tab = status.get("tab", {})
+        tab_title = str(tab.get("title", ""))
+        tab_url = str(tab.get("url", ""))
+        if is_privacy_sensitive_window(tab_title) or is_privacy_sensitive_window(tab_url):
+            raise PolicyError("Blocked page_links on privacy-sensitive tab.")
+        trust = trust_manager or SiteTrustManager()
+        if not trust.is_trusted(tab_url):
+            raise PolicyError(f"Untrusted site for page_links: {tab_url}")
+        return self._call(self.bridge.page_links(scope=scope, max_items=max_items), timeout=20.0)
+
     def apply_actions(
         self,
         scan: dict[str, Any],

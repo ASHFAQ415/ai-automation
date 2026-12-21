@@ -52,6 +52,7 @@ class ParsedCommandPlan(BaseModel):
     unsupported_clauses: list[str] = Field(default_factory=list)
     summary: str = ""
     has_unsupported: bool = False
+    final_status: Literal["SUCCEEDED", "PARTIAL", "UNSUPPORTED"] = "UNSUPPORTED"
     explanation: str = ""
 
 
@@ -186,9 +187,10 @@ def parse_multi_step_command(text: str, workspace_root: Path) -> ParsedCommandPl
         clauses.append(parsed)
         if parsed.supported and parsed.action is not None:
             supported.append(parsed.action)
-        elif parsed.kind == "unsupported":
+        elif not parsed.supported:
+            # Never silently drop ANY unsupported or unknown clause (BUG A fix)
             unsupported.append(parsed.raw_clause)
-            reasons.append(parsed.reason)
+            reasons.append(parsed.reason or f"'{parsed.raw_clause}' is not supported yet.")
 
     # Deduplicate e.g. ["open linkedin", "apply for jobs"] -> keep the more specific LinkedIn Jobs action
     if len(supported) >= 2 and supported[0].action_type == "browser_search" and supported[0].payload.get("query") == "":
@@ -197,7 +199,17 @@ def parse_multi_step_command(text: str, workspace_root: Path) -> ParsedCommandPl
 
     summary = "; ".join(c.reason for c in clauses if c.supported and c.reason)
     has_unsup = bool(unsupported)
-    explanation = " ".join(reasons) if has_unsup else ""
+    if supported and not has_unsup:
+        final_status: Literal["SUCCEEDED", "PARTIAL", "UNSUPPORTED"] = "SUCCEEDED"
+        explanation = ""
+    elif supported and has_unsup:
+        final_status = "PARTIAL"
+        detail = " ".join(r for r in reasons if r)
+        explanation = f"Did: {summary} | Can't do yet: {', '.join(unsupported)}." + (f" {detail}" if detail else "")
+    else:
+        final_status = "UNSUPPORTED"
+        detail = " ".join(r for r in reasons if r)
+        explanation = (f"Can't do yet: {', '.join(unsupported)}." + (f" {detail}" if detail else "")) if has_unsup else "No runnable steps found."
 
     return ParsedCommandPlan(
         raw_command=text,
@@ -206,6 +218,7 @@ def parse_multi_step_command(text: str, workspace_root: Path) -> ParsedCommandPl
         unsupported_clauses=unsupported,
         summary=summary,
         has_unsupported=has_unsup,
+        final_status=final_status,
         explanation=explanation,
     )
 

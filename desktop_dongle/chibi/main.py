@@ -527,8 +527,65 @@ class Bridge(QObject):
         steps, summary = routed
         return steps[0], summary
 
+    def _try_general_planner(self, rid: str, raw_cmd: str) -> bool:
+        """Step 3c: unified general planner path, active ONLY when CHIBI_GENERAL_PLANNER_ENABLED=1."""
+        from computer_use.flags import FeatureFlags
+
+        if not FeatureFlags.general_planner_enabled():
+            return False
+        try:
+            from computer_use.auth import get_or_create_secret, issue_approval_token
+            from computer_use.plan_executor import GeneralPlanExecutor, validate_plan
+            from computer_use.planner import plan_general_command
+            from computer_use.stop_signal import StopSignal
+
+            self._emit(type="form_status", busy=True, text="Planning steps...")
+            plan = plan_general_command(raw_cmd)
+            ok_val, val_msg, _ = validate_plan(plan)
+            if not ok_val:
+                self._emit(type="chat_reply", id=rid, ok=False, text=f"Plan rejected: {val_msg}", dot="computer_use")
+                self._emit(type="form_status", busy=False, text=f"Plan rejected: {val_msg[:80]}")
+                return True
+
+            stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag")
+            secret = get_or_create_secret()
+            ex = GeneralPlanExecutor(
+                db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
+                allowed_roots=[ROOT],
+                stop_signal=stop,
+                hmac_secret=secret,
+                navigate_fn=(lambda url: self._bridge_runtime._call(self._bridge_runtime.bridge.navigate(url), timeout=20.0)) if self._bridge_runtime else None,
+                page_text_fn=(lambda scope="", max_chars=8000: self._bridge_runtime.extract_page_text([ROOT], scope=scope, max_chars=max_chars)) if self._bridge_runtime else None,
+                page_links_fn=(lambda scope="", max_items=80: self._bridge_runtime.extract_page_links([ROOT], scope=scope, max_items=max_items)) if self._bridge_runtime else None,
+                approval_callback=lambda act, _preview: issue_approval_token(act, secret=secret, ttl_seconds=120),
+            )
+            res = ex.execute(task_id=f"chibi-{rid}", plan=plan)
+            self._emit(
+                type="chat_reply",
+                id=rid,
+                ok=(res.final_status == "SUCCEEDED"),
+                text=f"{res.final_status}: {res.summary}",
+                dot="computer_use",
+            )
+            self._emit(type="form_status", busy=False, text=f"{res.final_status}: {res.summary[:100]}")
+            return True
+        except Exception as exc:
+            self._emit(type="form_status", busy=False, text=f"Planner fallback: {str(exc)[:80]}")
+            return False
+
     @pyqtSlot(str, str, str)
     def chat(self, rid: str, dot: str, text: str):
+        from computer_use.flags import FeatureFlags
+
+        if FeatureFlags.general_planner_enabled() and dot in ("", "intelligence", "cu"):
+            def _gp_work():
+                if self._try_general_planner(rid, text):
+                    return
+                ok, reply = chat_with_dot(dot or DEFAULT_DOT, text)
+                self._emit(type="chat_reply", id=rid, ok=ok, text=reply, dot=dot)
+            threading.Thread(target=_gp_work, daemon=True).start()
+            return
+
         cu = self._parse_cu_intent(text)
         if cu is not None and (dot in ("", "intelligence", "cu")):
             act, summary = cu
@@ -654,6 +711,10 @@ class Bridge(QObject):
                 )
                 return
 
+            # 0) Unified General Planner path (ONLY when CHIBI_GENERAL_PLANNER_ENABLED=1)
+            if self._try_general_planner(f"fc_{int(time.time() * 1000)}", raw_cmd):
+                return
+
             # 1) Goal B Browser Operator (handles compound commands like "open youtube and play endgame movie")
             from computer_use.operator import parse_operator_plan
 
@@ -694,13 +755,18 @@ class Bridge(QObject):
             plan = parse_multi_step_command(raw_cmd, workspace_root=ROOT)
             if plan.has_unsupported:
                 unsup_list = ", ".join(f'"{u}"' for u in plan.unsupported_clauses)
+                card_label = (
+                    "PARTIAL — some steps not supported yet"
+                    if plan.final_status == "PARTIAL"
+                    else "Action not supported yet"
+                )
                 self._emit(
                     type="form_error",
-                    label="Action not supported yet",
-                    explanation=f"Skipped unsupported step(s): {unsup_list}. {plan.explanation}",
+                    label=card_label,
+                    explanation=f"{plan.explanation}",
                     suggested_fix="I can open sites/search URLs and fill forms. Click videos/Submit manually.",
                 )
-                self._emit(type="form_status", busy=False, text=f"Unsupported: {unsup_list}")
+                self._emit(type="form_status", busy=False, text=f"{plan.final_status}: {unsup_list}")
                 return
 
             if plan.supported_steps:

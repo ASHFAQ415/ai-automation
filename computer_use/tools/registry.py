@@ -32,13 +32,67 @@ class WriteNoteArgs(BaseModel):
 
 class BrowserSearchArgs(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    site: str = Field(..., pattern="^(youtube|google)$")
-    query: str = Field(..., min_length=1, max_length=200)
+    site: str = Field(..., min_length=2, max_length=40)
+    query: str = Field(..., max_length=200)
 
 
 class PlaywrightBrowseArgs(BaseModel):
     model_config = ConfigDict(extra="forbid")
     url: str = Field(..., min_length=8, max_length=500)
+
+
+class PageTextArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    scope: str = Field(default="", max_length=200)
+    max_chars: int = Field(default=8000, ge=200, le=20000)
+
+
+class PageLinksArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    scope: str = Field(default="", max_length=200)
+    max_items: int = Field(default=80, ge=1, le=200)
+
+
+class LlmTransformArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    data: str = Field(..., max_length=32000)
+    instruction: str = Field(..., min_length=1, max_length=1000)
+
+
+SUPPORTED_MESSAGE_CHANNELS = frozenset({"telegram", "file", "clipboard"})
+UNSUPPORTED_MESSAGE_CHANNELS = frozenset({"whatsapp", "email"})
+
+
+class SendMessageArgs(BaseModel):
+    """Outbound egress sink. Recipient is ALWAYS hard-wired in config, never in args."""
+
+    model_config = ConfigDict(extra="forbid")
+    channel: str = Field(..., pattern="^(telegram|file|clipboard|whatsapp|email)$")
+    body: str = Field(..., min_length=1, max_length=20000)
+    filename: str = Field(default="", max_length=120)
+
+
+# Exact 10 read-only dots from docs/STATUS.md (Change #2: run_dot restricted here, dry_run forced True)
+READ_ONLY_DOTS = frozenset(
+    {
+        "lead",
+        "ops",
+        "researcher",
+        "leadership",
+        "office_hours",
+        "search",
+        "grill",
+        "find_skills",
+        "intelligence",
+        "career",
+    }
+)
+
+
+class RunDotArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    dot_name: str = Field(..., min_length=1, max_length=60)
+    task: str = Field(..., min_length=1, max_length=4000)
 
 
 class ToolSpec(BaseModel):
@@ -136,11 +190,68 @@ TOOL_REGISTRY: dict[str, ToolSpec] = {
         description="Upload an explicitly approved resume file to the resume field.",
         schema_cls=EmptyArgs,
     ),
+    "page_text": ToolSpec(
+        name="page_text",
+        tier=ToolTier.T0_READ_ONLY,
+        risk_tier=RiskTier.READ_ONLY,
+        description="Extract visible structured text blocks (headings, list items, links) from the active trusted tab.",
+        schema_cls=PageTextArgs,
+    ),
+    "page_links": ToolSpec(
+        name="page_links",
+        tier=ToolTier.T0_READ_ONLY,
+        risk_tier=RiskTier.READ_ONLY,
+        description="List visible links (text + href) from the active trusted tab.",
+        schema_cls=PageLinksArgs,
+    ),
+    "llm_transform": ToolSpec(
+        name="llm_transform",
+        tier=ToolTier.T0_READ_ONLY,
+        risk_tier=RiskTier.READ_ONLY,
+        description="Transform untrusted input data (summarize, filter, rank, format as list) using local Ollama only.",
+        schema_cls=LlmTransformArgs,
+    ),
+    "send_message": ToolSpec(
+        name="send_message",
+        tier=ToolTier.T2_EXTERNAL_MUTATING,
+        risk_tier=RiskTier.IRREVERSIBLE,
+        description=(
+            "Send formatted output to a configured sink: telegram (hard-wired owner chat), "
+            "file (fixed outputs dir), or clipboard (elevated risk). whatsapp and email are UNSUPPORTED."
+        ),
+        schema_cls=SendMessageArgs,
+    ),
+    "run_dot": ToolSpec(
+        name="run_dot",
+        tier=ToolTier.T0_READ_ONLY,
+        risk_tier=RiskTier.READ_ONLY,
+        description="Invoke one of the 10 read-only backend Dots in-process with dry_run=True.",
+        schema_cls=RunDotArgs,
+    ),
 }
 
 
 def get_tool(name: str) -> ToolSpec | None:
     return TOOL_REGISTRY.get(name)
+
+
+def register_tool(spec: ToolSpec) -> None:
+    """Register a tool spec dynamically (supports registry-extensibility tests & plugins)."""
+    TOOL_REGISTRY[spec.name] = spec
+
+
+def render_capability_manifest(registry: dict[str, ToolSpec] | None = None) -> str:
+    """Render live Capability Registry metadata for planner prompts (no hardcoded tool lists)."""
+    reg = registry if registry is not None else TOOL_REGISTRY
+    lines: list[str] = []
+    for name, spec in reg.items():
+        schema = spec.schema_cls.model_json_schema()
+        props = list((schema.get("properties") or {}).keys())
+        args_sig = ", ".join(props) if props else "(no args)"
+        lines.append(
+            f"- {name}({args_sig}) [tier={spec.tier.value}, risk={spec.risk_tier.value}]: {spec.description}"
+        )
+    return "\n".join(lines)
 
 
 def validate_tool_args(name: str, payload: dict) -> tuple[bool, str]:

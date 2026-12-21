@@ -35,7 +35,7 @@ function connect() {
     ws = null;
     setTimeout(connect, 3000);
   };
-  ws.onerror = () => {};
+  ws.onerror = () => { };
 }
 
 chrome.alarms.create("faltu-reconnect", { periodInMinutes: 0.5 });
@@ -69,6 +69,30 @@ async function handle(msg) {
       const t = await activeTab();
       const [r] = await chrome.scripting.executeScript({ target: { tabId: t.id }, func: scanPage });
       return { ok: true, data: { tab: tabInfo(t), page: r.result } };
+    }
+
+    if (msg.cmd === "page_text") {
+      const t = await activeTab();
+      const scope = msg.scope ? String(msg.scope) : "";
+      const maxChars = Math.min(Math.max(Number(msg.max_chars) || 8000, 200), 20000);
+      const [r] = await chrome.scripting.executeScript({
+        target: { tabId: t.id },
+        func: extractPageText,
+        args: [scope, maxChars],
+      });
+      return { ok: true, data: { tab: tabInfo(t), ...(r.result || { blocks: [], text: "" }) } };
+    }
+
+    if (msg.cmd === "page_links") {
+      const t = await activeTab();
+      const scope = msg.scope ? String(msg.scope) : "";
+      const maxItems = Math.min(Math.max(Number(msg.max_items) || 80, 1), 200);
+      const [r] = await chrome.scripting.executeScript({
+        target: { tabId: t.id },
+        func: extractPageLinks,
+        args: [scope, maxItems],
+      });
+      return { ok: true, data: { tab: tabInfo(t), ...(r.result || { links: [] }) } };
     }
 
     if (msg.cmd === "navigate") {
@@ -258,8 +282,86 @@ function scanPage() {
     ? { found: true, paused: !!vid.paused, current_time: Math.round(vid.currentTime || 0), duration: Math.round(vid.duration || 0), title: clip(document.title, 120) }
     : { found: false, paused: true, current_time: 0, duration: 0, title: clip(document.title, 120) };
 
-  return { url: location.href, title: clip(document.title, 120), fields, interactives, media, custom_widgets: customWidgets,
-           submit_buttons: submitButtons, errors, captcha };
+  return {
+    url: location.href, title: clip(document.title, 120), fields, interactives, media, custom_widgets: customWidgets,
+    submit_buttons: submitButtons, errors, captcha
+  };
+}
+
+function extractPageText(scope, maxChars) {
+  const clip = (s, n) => (s || "").replace(/\s+/g, " ").trim().slice(0, n);
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    return cs.visibility !== "hidden" && cs.display !== "none" && (r.width > 0 || r.height > 0);
+  };
+  let root = document.body;
+  if (scope) {
+    try {
+      const found = document.querySelector(scope);
+      if (found) root = found;
+    } catch {
+      root = document.body;
+    }
+  }
+  const blocks = [];
+  let total = 0;
+  const seen = new Set();
+  const sel = "h1, h2, h3, h4, li, p, blockquote, article";
+  for (const el of root.querySelectorAll(sel)) {
+    if (total >= maxChars || blocks.length >= 200) break;
+    if (!visible(el)) continue;
+    const tag = el.tagName.toLowerCase();
+    // Skip container articles if they wrap child headings/paragraphs already captured
+    if (tag === "article" && el.querySelector("h1, h2, h3, p, li")) continue;
+    const txt = clip(el.innerText || el.textContent || "", 500);
+    if (!txt || txt.length < 3 || seen.has(txt)) continue;
+    seen.add(txt);
+    const kind = /^h[1-4]$/.test(tag) ? "heading" : tag === "li" ? "list_item" : "text";
+    const a = el.querySelector("a[href]");
+    const href = a && /^https?:\/\//i.test(a.href || "") ? clip(a.href, 300) : "";
+    blocks.push(href ? { type: kind, text: txt, href } : { type: kind, text: txt });
+    total += txt.length + 1;
+  }
+  const combined = blocks.map((b) => (b.href ? `${b.text} (${b.href})` : b.text)).join("\n").slice(0, maxChars);
+  return {
+    url: location.href,
+    title: clip(document.title, 160),
+    blocks,
+    text: combined,
+    truncated: total >= maxChars,
+  };
+}
+
+function extractPageLinks(scope, maxItems) {
+  const clip = (s, n) => (s || "").replace(/\s+/g, " ").trim().slice(0, n);
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    return cs.visibility !== "hidden" && cs.display !== "none" && (r.width > 0 || r.height > 0);
+  };
+  let root = document.body;
+  if (scope) {
+    try {
+      const found = document.querySelector(scope);
+      if (found) root = found;
+    } catch {
+      root = document.body;
+    }
+  }
+  const links = [];
+  const seen = new Set();
+  for (const el of root.querySelectorAll("a[href]")) {
+    if (links.length >= maxItems) break;
+    if (!visible(el)) continue;
+    const href = clip(el.href || "", 350);
+    if (!/^https?:\/\//i.test(href) || seen.has(href)) continue;
+    const text = clip(el.innerText || el.getAttribute("aria-label") || el.getAttribute("title") || "", 160);
+    if (!text) continue;
+    seen.add(href);
+    links.push({ text, href });
+  }
+  return { url: location.href, title: clip(document.title, 160), links };
 }
 
 function applyClick(fid) {
@@ -281,9 +383,9 @@ function applyMedia(op) {
     return { ok: false, error: "No next button found." };
   }
   if (!vid) return { ok: false, error: "No video element found on this page." };
-  if (op === "play") { vid.play().catch(() => {}); return { ok: !vid.paused, paused: !!vid.paused, op: "play" }; }
+  if (op === "play") { vid.play().catch(() => { }); return { ok: !vid.paused, paused: !!vid.paused, op: "play" }; }
   if (op === "pause") { vid.pause(); return { ok: !!vid.paused, paused: !!vid.paused, op: "pause" }; }
-  if (op === "fullscreen") { if (vid.requestFullscreen) vid.requestFullscreen().catch(() => {}); return { ok: true, op: "fullscreen" }; }
+  if (op === "fullscreen") { if (vid.requestFullscreen) vid.requestFullscreen().catch(() => { }); return { ok: true, op: "fullscreen" }; }
   return { ok: false, error: "Unknown media op: " + op };
 }
 
