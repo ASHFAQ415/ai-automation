@@ -1,9 +1,9 @@
 # PROJECT_SOUL.md — The Complete Nervous System of F.A.L.T.U
 
-> **Last Verified Repo Scan:** 2026-12-17  
+> **Last Verified Repo Scan:** 2026-12-21  
 > **Creator & Executive Owner:** Mohd Ashfaq  
-> **Version:** 2.4.0 (5 Integrated Zones: Swarm Backend + Chibi Companion + GATE 2027 War Room + Luffy 3D Pipeline + Computer Use)  
-> **Purpose:** Single source of truth describing all 5 zones, entrypoints, routers, DAG nodes, Dots, databases, security gates, desktop companion, GATE 2027 War Room, 3D asset pipeline, Computer Use L1–L2 control layer, and invariants in this repository.
+> **Version:** 2.5.0 (5 Integrated Zones: Swarm Backend + Chibi Companion + GATE 2027 War Room + Luffy 3D Pipeline + Computer Use L1–L4 & Browser Bridge v2 MV3)  
+> **Purpose:** Single portable source of truth describing all 5 zones, entrypoints, routers, DAG nodes, 35 Dots, databases, security gates, desktop companion, GATE 2027 War Room, 3D asset pipeline, Computer Use L1–L4, FALTU Browser Bridge v2 (MV3), Goal A/B, known automation gaps, and invariants in this repository.
 
 ---
 
@@ -46,9 +46,10 @@ flowchart TD
         LUFFY["LUFFY_FINAL/output/corrected_luffy_v2.glb -> public/models/"]
     end
 
-    subgraph ComputerUse["Zone 5: Computer Use (Standalone L1-L2)"]
-        CU["computer_use/ (5 Layers + HMAC Tokens + StopSignal)"]
-        CU_DB["state.sqlite (GoalState + cu_audit SHA-256 chain)"]
+    subgraph ComputerUse["Zone 5: Computer Use (L1-L4 + Goal A/B + Bridge v2 MV3)"]
+        CU["computer_use/ (policy, HMAC auth, StopSignal, router, operator, form_automation)"]
+        BRIDGE["faltu_browser_bridge/ (MV3 WS 127.0.0.1:8765, port 9222 disabled)"]
+        CU_DB["state.sqlite (GoalState + JobStore + cu_audit SHA-256 chain)"]
     end
 
     TG & WA & WEB & CHIBI & CLI --> API
@@ -56,6 +57,7 @@ flowchart TD
     DOTSVC --> SWARM --> BLOCKS["backend/app/blocks/"] --> LLM
     GRAPH --> SANDBOX --> GATES --> AUDIT --> SQL
     CHIBI --> GATE
+    CHIBI --> CU --> BRIDGE
     WEB --> LUFFY
     CU --> CU_DB
 ```
@@ -113,7 +115,7 @@ flowchart TD
 
 ## 6. Desktop Companion Nervous System (`desktop_dongle/`)
 - **Active App (`desktop_dongle/chibi/main.py` + `chibi/web/`):** PyQt6 `QWebEngineView` + Three.js (`chibi_style_anime_girl.glb`) + `QWebChannel` (`index.html`, `app.js`, `app.css`, `chibi.js`).
-- **4 Tabs:** `Chat` | `Today` | `GATE` | `Dots`.
+- **4 Tabs:** `Chat` | `Today` | `GATE` | `Dots`, plus hover-triggered glassmorphic **AI Command Assistant** (`FLOAT_OPENED = 576×460`), **Pre-Submission Review Modal**, **Floating Error Card**, **👁️ Eyes** toggle (OFF by default with visible attachment list), and live **`Chrome ✓` / `not linked`** pairing badge (`start_chibi.bat` sets `CHIBI_BROWSER_FORM_AUTOMATION_ENABLED=1`; Python default remains `False`).
 - **Silent Boot & Clean Game-Mode Quit:**
   - Single login launcher via `Startup\FaltuChibi.vbs` (`set_autostart()` cleans legacy `HKCU\Run` keys `FaltuDesktopDongle` and `FALTUChibi`).
   - `ensure_backend_running()` spawns `run_server.py` with `CREATE_NO_WINDOW` only.
@@ -150,7 +152,14 @@ flowchart TD
   - `policy.py` — Deterministic `evaluate_policy()` enforcing `StopSignal`, app allowlist (`notepad`, `chibi`, `workspace` — `terminal`, `vscode`, `browser` removed until Level 4), `ACTION_RISK_TABLE` (`max(declared, computed)`), injection rejection, `dry_run` from controller config, and **consume-last** cryptographic token verification.
   - `executor.py` & `verifier.py` — `notepad_gui_write` spawns its own `notepad.exe` PID (never attaches to user windows), uses `SendMessageTimeoutW` (`SMTO_ABORTIFHUNG`) with `StopSignal` polling, saves & verifies both live `WM_GETTEXT` and disk file, and terminates spawned PID in `finally`.
   - `stop_signal.py` — Thread-safe + file-backed `StopSignal` (stale stop file blocks until `reset()`) with Win32 `RegisterHotKey` (`ctrl+alt+s`, dedicated message-loop thread, no keylogger hook).
-- **Shared Contracts & Governance:** `contracts/events.py` (`ErrorCode` incl. `VISION_UNAVAILABLE`, `CLIPBOARD_UNAVAILABLE`, `PLAN_INVALID`, `STEP_TIMEOUT`, `OUTPUT_PATH_DENIED`, `BUDGET_EXCEEDED`, `AuditEvent`), `contracts/audit_chain.py` (supports HMAC-keyed chaining + external head-hash anchor, shared with `backend/app/services/audit_logger.py`), `computer_use/flags.py` (default-OFF `FeatureFlags`), `computer_use/jobs.py` (`JobStore` + `RUNNING -> INTERRUPTED` crash recovery), `ADR-004`, `ADR-005`, `ADR-006`, `.gitattributes` (Git LFS), and per-zone `README.md` files (`backend/`, `desktop_dongle/`, `GATE_2027/`, `LUFFY_FINAL/`, `computer_use/`).
+- **Goal A, Goal B & FALTU Browser Bridge v2 (`faltu_browser_bridge/`):**
+  - `router.py` — Multi-step command parser (`ParsedCommandPlan`, Pydantic `extra="forbid"`); never silently drops unsupported clauses.
+  - `form_automation/` — Goal A `Scan → Fill → Review` engine (`models.py`, `profile.py`, `command_parser.py`, `form_detector.py`, `error_recovery.py`, `browser_form_engine.py`). Profile saved outside repo (`~/.gemini/secrets/cu_user_profile.json`, `icacls` / `0o600`). **Hard rule: job-application Submit is never auto-clicked.**
+  - `operator.py` — Goal B semantic operator (`ClickTier` 1/2/3 deterministic safety, `SiteTrustManager`, `select_best_media_result`, `BudgetTracker` 25 steps / 180s, `next`/`another one` mapping).
+  - `vision.py`, `approval_gate.py`, `job_runner.py`, `tools/browser_tool.py` — Groq-only vision (`VISION_UNAVAILABLE` when `GROQ_API_KEY` empty), human approval gate, isolated subprocess worker with JSONL progress.
+  - `faltu_browser_bridge/` — Chrome MV3 extension + Python WebSocket server (`ws://127.0.0.1:8765`, paired via `~/.faltu/bridge_pair.json`). Port `9222` CDP is disabled (`RuntimeError`).
+  - **Known Gaps (Verified 2026-12-21):** (1) `background.js` `scan()` does not yet extract structured search-result / AI Overview body text (`page_text`); (2) no `telegram_send` / `whatsapp_send` tool exists inside `computer_use/` to forward scraped results to `@Preetikaa_bot` or WhatsApp; (3) `GROQ_API_KEY` is empty in `backend/.env`; (4) Win11 Store Notepad stub-PID handoff outside clean sandbox; (5) Playwright bundled Chromium not installed (fixture run used `channel='chrome'`); (6) `BridgeRuntime` uses plain SHA-256 chain without an external anchor path yet; (7) Goal B Phase 2 Desktop UIA pending; (8) React-Select / same-origin iframe / shadow DOM widgets not yet handled.
+- **Shared Contracts & Governance:** `contracts/events.py` (`ErrorCode` incl. `VISION_UNAVAILABLE`, `CLIPBOARD_UNAVAILABLE`, `PLAN_INVALID`, `STEP_TIMEOUT`, `OUTPUT_PATH_DENIED`, `BUDGET_EXCEEDED`, `AuditEvent`), `contracts/audit_chain.py` (supports HMAC-keyed chaining + external head-hash anchor, shared with `backend/app/services/audit_logger.py`), `computer_use/flags.py` (default-OFF `FeatureFlags`), `computer_use/jobs.py` (`JobStore` + `RUNNING -> INTERRUPTED` crash recovery), `ADR-004`, `ADR-005`, `ADR-006`, `.gitattributes` (Git LFS), and per-zone `README.md` files (`backend/`, `desktop_dongle/`, `GATE_2027/`, `LUFFY_FINAL/`, `computer_use/`, `faltu_browser_bridge/`).
 - **Engineering Logs (`logs/dev/`):** `DAILY_DEV_LOG.md`, `INCIDENT_LOG.md`, `EVAL_LOG.md` (strictly separated from `GATE_2027/DAILY_STUDY_LOG/`).
 
 ---
@@ -160,5 +169,6 @@ flowchart TD
 2. **Never overwrite originals:** Keep `luffy.glb`, `LUFFY_FINAL/original_backup/luffy_original.glb`, and `GATE_2027/RAW_SNAPSHOTS/991c8f31e582_GATE2027-IB.pdf` untouched.
 3. **Never fabricate GATE stats or PYQs:** `GATE_2027/PYQ_DATABASE/` currently has `0` parsed papers; only report statistics from parsed official files.
 4. **Never combine `CREATE_NO_WINDOW | DETACHED_PROCESS` on Windows:** Use `CREATE_NO_WINDOW` alone for silent subprocesses.
-5. **Graph-First Protocol:** Inspect `backend/app/graph/` and `dots_engine.py` and update `docs/ARCHITECTURE_GRAPH.md` before adding new Dots or DAG stages.
+5. **Graph-First Protocol:** Inspect `backend/app/graph/` and `dots_engine.py` and update `docs/ARCHITECTURE.md` before adding new Dots or DAG stages.
 6. **Verify before claiming done:** Run `run_tests.bat` (`67` `test_*.py` files in `backend/tests/`), `python -m pytest computer_use/evals -m "not gui" -v` (`92/92` passing), `python -m pytest computer_use/evals -m gui -v` (`2/2` passing), `python -m pytest backend/tests/test_phase9_legal_audit.py -v` (`4/4` passing), `run_level1_and_2_eval.py` (`20/20` L1, `10/10` L2 verified), `npm run typecheck` + `npm run build` for frontend, and `py_compile` for `desktop_dongle/`.
+7. **Job-Application Submit Invariant:** Across both Goal A and Goal B, a job-application **Submit** button is always clicked manually by the user.
