@@ -2,7 +2,7 @@
 
 > **Platform:** F.A.L.T.U Autonomous AI Lead-to-Sales & Project Builder Engine  
 > **Creator & Executive Owner:** Mohd Ashfaq  
-> **Version:** 2.3.0 (35-Dot Swarm, Computer Use L1–L4, Browser Bridge v2 MV3 & Goal A/B Release)  
+> **Version:** 2.3.0 (Consolidated Status & Verified Project Scan Report)  
 > **Last Updated:** 2026-12-21  
 
 ---
@@ -117,3 +117,28 @@
 | 6 | **External audit anchor on `BridgeRuntime`** | Uses plain SHA-256 `HashChainedAudit` without an external head-hash anchor path configured. | Casual edits detected, but HMAC + external anchor path still needs wiring. |
 | 7 | **Goal B Phase 2 (Desktop UIA)** | Not implemented yet. | Arbitrary desktop app control (volume/media keys, UIA tree actions) is pending. |
 | 8 | **Advanced DOM widgets** | React-Select dropdowns, same-origin iframes, and open shadow DOM not handled in `background.js`. | Some modern job portals require manual selection for custom widgets. |
+
+---
+
+## 6. Verified Repository Scan & Audit Summary (Merged from `PROJECT_SCAN_REPORT.md`)
+
+### 6.1 Verified Counts (2026-12-21)
+- **REST Routers (`backend/app/routers/`):** `15` router modules (excluding `__init__.py`)
+- **ReAct Block Modules (`backend/app/blocks/`):** `17` modules (excluding `__init__.py`)
+- **Backend Test Files (`backend/tests/`):** `67` `test_*.py` files
+- **Computer Use Eval Files (`computer_use/evals/`):** `11` `test_*.py` files (`92 passed, 2 deselected` under `-m "not gui"`; `2 passed` under `-m gui`; `14 passed` in `test_goal_b_operator.py`)
+- **Dot Registry (`backend/app/services/dots_engine.py`):** `35` specialist dots (including `CareerDot`)
+- **Live Chrome Pairing:** `~/.faltu/bridge_pair.json` paired to `chrome-extension://gpmdldbbdcbpmbcjjdijeiokkojhgmpm`; green **`Chrome ✓`** badge confirmed in real Chrome
+- **Live Goal A Fixture Run:** Headless Chrome (`channel='chrome'`) `Scan → Fill → Review` on `tests/fixtures/forms/normal_application.html` verified `phone`, `location`, `notice`, fresher-safe empty `total_exp`, `consent=False`, `resume`, and `SUBMISSION BLOCKED: True`
+
+### 6.2 Core Dot Reliability Statement Coverage (Historical Phase 6 Baseline)
+- `app/services/dot_service.py`: **87%**
+- `app/services/dot_errors.py`: **97%**
+- `app/routers/dots.py`: **76%**
+- `app/services/approval_service.py`: **55%**
+- `app/services/audit_logger.py`: **72%**
+- `app/config.py`: **94%** | `app/schemas.py`: **93%** | `app/models.py`: **100%**
+- **Core Dot Reliability Subsystem Average:** **81.5% statement coverage**
+- **Secret Scanner:** `backend/scripts/secret_scanner.py` passed across 384 files (0 leaks).
+- **Git History DB Audit:** `git log --all --oneline -- *.db` returned 0 commits (no SQLite DBs ever committed).
+- **Rate Limiter Note:** `InMemoryRateLimiter` (20 req/min default) is process-local and resets on restart; use Redis for multi-worker deployments.

@@ -13,7 +13,7 @@ An enterprise-grade autonomous platform designed by **Mohd Ashfaq**. It spans **
 > 📚 Full documentation → **[docs/](./docs/README.md)**  
 > 🗺️ System architecture → **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)**  
 > 🧬 Portable Soul / Nervous System → **[PROJECT_SOUL.md](./PROJECT_SOUL.md)**  
-> 🔍 Latest Scan Report → **[PROJECT_SCAN_REPORT.md](./PROJECT_SCAN_REPORT.md)**
+> 📊 Status & Verified Scan Report → **[docs/STATUS.md](./docs/STATUS.md)**
 
 ---
 
@@ -78,10 +78,9 @@ cp backend/.env.example backend/.env
 
 ```
 ai automation/
-├── README.md                  ← You are here
+├── README.md                  ← You are here (single root README)
 ├── AGENTS.md                  ← Agent instruction manifest
 ├── PROJECT_SOUL.md            ← Portable nervous-system specification (no local paths)
-├── PROJECT_SCAN_REPORT.md     ← Verified repository scan & gap report
 ├── pytest.ini                 ← Pytest configuration & markers (gui / not gui)
 ├── run_system.bat             ← 🚀 1-click system launcher
 ├── run_tests.bat              ← 🧪 1-click test runner
@@ -133,8 +132,8 @@ ai automation/
 │
 ├── docs/                      ← 📚 All documentation
 │   ├── README.md              ← Documentation index & project map
-│   ├── ARCHITECTURE.md        ← 5-zone architecture, DAG topology, security invariants
-│   ├── STATUS.md              ← Implementation phases ledger (Phases 0–10 + 9A–9E)
+│   ├── ARCHITECTURE.md        ← Single master architecture spec (all 5 zones + DAG + security)
+│   ├── STATUS.md              ← Single status ledger & verified scan report (Phases 0–10 + 9A–9E + gaps)
 │   ├── DEPLOYMENT.md          ← Setup, credentials, NSSM, VPS, Podman
 │   ├── COMMERCIAL.md          ← TOS, SOW, billing, IP, licenses, SBOM
 │   ├── INTEGRATIONS.md        ← OSS tools, design skills, anti-bloat decisions
