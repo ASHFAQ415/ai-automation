@@ -12,15 +12,15 @@
       "delta_note": "LU decomposition explicitly named; skip numerical methods & vector calculus.",
       "accent": "emerald",
       "source_file": "01_Engineering_Mathematics.md",
-      "section_count": 60,
-      "card_count": 696,
+      "section_count": 62,
+      "card_count": 204,
       "cards_by_type": {
-        "concept": 252,
-        "cloze": 137,
-        "table": 50,
-        "formula": 231,
+        "concept": 90,
+        "cloze": 26,
+        "table": 20,
+        "formula": 45,
         "trap": 11,
-        "example": 15
+        "example": 12
       },
       "formula_count": 226,
       "trap_count": 11
@@ -37,14 +37,14 @@
       "accent": "slate",
       "source_file": "02_Programming_and_Data_Structures.md",
       "section_count": 57,
-      "card_count": 631,
+      "card_count": 256,
       "cards_by_type": {
-        "concept": 216,
-        "cloze": 105,
-        "table": 120,
-        "formula": 158,
+        "table": 59,
+        "concept": 70,
+        "cloze": 5,
+        "formula": 95,
         "trap": 14,
-        "example": 18
+        "example": 13
       },
       "formula_count": 77,
       "trap_count": 14
@@ -61,14 +61,14 @@
       "accent": "slate",
       "source_file": "03_Algorithms.md",
       "section_count": 43,
-      "card_count": 688,
+      "card_count": 358,
       "cards_by_type": {
-        "concept": 146,
-        "cloze": 111,
-        "table": 169,
-        "formula": 229,
+        "table": 75,
+        "formula": 168,
+        "concept": 85,
+        "cloze": 4,
         "trap": 13,
-        "example": 20
+        "example": 13
       },
       "formula_count": 91,
       "trap_count": 13
@@ -85,14 +85,14 @@
       "accent": "slate",
       "source_file": "04_Theory_of_Computation.md",
       "section_count": 38,
-      "card_count": 593,
+      "card_count": 278,
       "cards_by_type": {
-        "concept": 113,
-        "cloze": 76,
-        "formula": 121,
-        "table": 249,
+        "concept": 51,
+        "formula": 42,
+        "cloze": 9,
+        "table": 146,
         "trap": 14,
-        "example": 20
+        "example": 16
       },
       "formula_count": 78,
       "trap_count": 14
@@ -109,14 +109,14 @@
       "accent": "slate",
       "source_file": "05_Compiler_Design.md",
       "section_count": 48,
-      "card_count": 525,
+      "card_count": 237,
       "cards_by_type": {
-        "concept": 191,
-        "cloze": 90,
-        "table": 136,
-        "formula": 74,
+        "table": 85,
+        "concept": 100,
+        "cloze": 3,
+        "formula": 23,
         "trap": 14,
-        "example": 20
+        "example": 12
       },
       "formula_count": 55,
       "trap_count": 14
@@ -133,14 +133,14 @@
       "accent": "slate",
       "source_file": "06_Operating_System.md",
       "section_count": 51,
-      "card_count": 624,
+      "card_count": 328,
       "cards_by_type": {
-        "concept": 265,
-        "cloze": 134,
-        "formula": 54,
-        "table": 137,
+        "concept": 165,
+        "cloze": 12,
+        "table": 85,
+        "formula": 35,
         "trap": 14,
-        "example": 20
+        "example": 17
       },
       "formula_count": 42,
       "trap_count": 14
@@ -157,14 +157,14 @@
       "accent": "slate",
       "source_file": "07_Databases.md",
       "section_count": 40,
-      "card_count": 589,
+      "card_count": 262,
       "cards_by_type": {
-        "concept": 262,
-        "cloze": 128,
-        "table": 91,
-        "formula": 74,
+        "concept": 145,
+        "formula": 52,
+        "table": 32,
+        "cloze": 1,
         "trap": 14,
-        "example": 20
+        "example": 18
       },
       "formula_count": 71,
       "trap_count": 14
@@ -181,14 +181,14 @@
       "accent": "amber",
       "source_file": "08_Computer_Networks.md",
       "section_count": 53,
-      "card_count": 830,
+      "card_count": 413,
       "cards_by_type": {
-        "concept": 315,
-        "cloze": 197,
-        "table": 195,
-        "formula": 88,
+        "concept": 188,
+        "table": 96,
+        "cloze": 37,
+        "formula": 62,
         "trap": 15,
-        "example": 20
+        "example": 15
       },
       "formula_count": 80,
       "trap_count": 15
@@ -205,14 +205,14 @@
       "accent": "amber",
       "source_file": "09_Digital_Logic.md",
       "section_count": 41,
-      "card_count": 683,
+      "card_count": 322,
       "cards_by_type": {
-        "concept": 263,
-        "cloze": 187,
-        "formula": 101,
-        "table": 98,
+        "concept": 153,
+        "cloze": 34,
+        "formula": 70,
+        "table": 37,
         "trap": 14,
-        "example": 20
+        "example": 14
       },
       "formula_count": 97,
       "trap_count": 14
@@ -229,12 +229,12 @@
       "accent": "amber",
       "source_file": "10_COA.md",
       "section_count": 40,
-      "card_count": 750,
+      "card_count": 375,
       "cards_by_type": {
-        "concept": 322,
-        "cloze": 183,
-        "table": 154,
-        "formula": 57,
+        "concept": 202,
+        "cloze": 14,
+        "table": 84,
+        "formula": 41,
         "trap": 14,
         "example": 20
       },

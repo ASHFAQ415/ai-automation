@@ -1,25 +1,25 @@
 {
-  "total_cards": 6609,
+  "total_cards": 3033,
   "cards_by_type": {
-    "concept": 2345,
-    "cloze": 1348,
-    "table": 1399,
-    "formula": 1187,
+    "concept": 1249,
+    "cloze": 145,
+    "table": 719,
+    "formula": 633,
     "trap": 137,
-    "example": 193
+    "example": 150
   },
   "duplicates_dropped": 4,
-  "rejected_short": 1,
+  "rejected_quality": 56,
   "per_subject": {
-    "01_Engineering_Mathematics": 696,
-    "02_Programming_and_Data_Structures": 631,
-    "03_Algorithms": 688,
-    "04_Theory_of_Computation": 593,
-    "05_Compiler_Design": 525,
-    "06_Operating_System": 624,
-    "07_Databases": 589,
-    "08_Computer_Networks": 830,
-    "09_Digital_Logic": 683,
-    "10_COA": 750
+    "01_Engineering_Mathematics": 204,
+    "02_Programming_and_Data_Structures": 256,
+    "03_Algorithms": 358,
+    "04_Theory_of_Computation": 278,
+    "05_Compiler_Design": 237,
+    "06_Operating_System": 328,
+    "07_Databases": 262,
+    "08_Computer_Networks": 413,
+    "09_Digital_Logic": 322,
+    "10_COA": 375
   }
 }

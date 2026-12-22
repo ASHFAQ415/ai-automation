@@ -6,7 +6,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "GATE 2027 CS Study Studio",
   description:
-    "Personal offline-first GATE 2027 CS revision studio with 6,609 source-grounded flashcards, KaTeX formulas, 2027 syllabus deltas, and a 46-day sprint tracker.",
+    "Personal offline-first GATE 2027 CS revision studio with 3,033 high-signal source-grounded Q&A flashcards, KaTeX formulas, 2027 syllabus deltas, and a 46-day sprint tracker.",
   manifest: "/manifest.webmanifest",
 };
 
