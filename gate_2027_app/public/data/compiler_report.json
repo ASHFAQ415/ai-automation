@@ -1,0 +1,25 @@
+{
+  "total_cards": 6609,
+  "cards_by_type": {
+    "concept": 2345,
+    "cloze": 1348,
+    "table": 1399,
+    "formula": 1187,
+    "trap": 137,
+    "example": 193
+  },
+  "duplicates_dropped": 4,
+  "rejected_short": 1,
+  "per_subject": {
+    "01_Engineering_Mathematics": 696,
+    "02_Programming_and_Data_Structures": 631,
+    "03_Algorithms": 688,
+    "04_Theory_of_Computation": 593,
+    "05_Compiler_Design": 525,
+    "06_Operating_System": 624,
+    "07_Databases": 589,
+    "08_Computer_Networks": 830,
+    "09_Digital_Logic": 683,
+    "10_COA": 750
+  }
+}

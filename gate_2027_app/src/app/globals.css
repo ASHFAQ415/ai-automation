@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-emerald-accent: var(--emerald-accent);
+  --color-amber-accent: var(--amber-accent);
+  --color-crimson-accent: var(--crimson-accent);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --paper: #f7f4ee;
+  --surface: #ffffff;
+  --surface-muted: #efeae0;
+  --ink: #131a24;
+  --ink-muted: #526071;
+  --line: #ddd6c9;
+  --emerald-accent: #047857;
+  --amber-accent: #b45309;
+  --crimson-accent: #be123c;
+}
+
+.dark {
+  --paper: #0e131a;
+  --surface: #151c26;
+  --surface-muted: #1e2734;
+  --ink: #f1eee7;
+  --ink-muted: #98a4b3;
+  --line: #283344;
+  --emerald-accent: #10b981;
+  --amber-accent: #f59e0b;
+  --crimson-accent: #fb7185;
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+  margin: 0.25rem 0;
+}
+
+.card-perspective {
+  perspective: 1200px;
+}
+
+.card-inner {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}

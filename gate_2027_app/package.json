@@ -1,0 +1,39 @@
+{
+  "name": "gate-2027-study-studio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3027",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "compile:data": "..\\backend\\.venv\\Scripts\\python.exe scripts/compile_content.py",
+    "test:sm2": "node --experimental-strip-types --test src/lib/sm2.test.ts"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@tanstack/react-query": "^5.66.0",
+    "clsx": "^2.1.1",
+    "dexie": "^4.0.11",
+    "faltu-ai-automation-portfolio": "file:..",
+    "framer-motion": "^12.4.7",
+    "katex": "^0.16.21",
+    "lucide-react": "^0.475.0",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.0.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@tailwindcss/postcss": "^4.0.9",
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3"
+  }
+}

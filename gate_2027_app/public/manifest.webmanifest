@@ -1,0 +1,10 @@
+{
+  "name": "GATE 2027 CS Study Studio",
+  "short_name": "GATE 2027",
+  "description": "Offline-first personal study studio with 6,609 source-grounded flashcards, KaTeX formulas, 2027 syllabus deltas, and 46-day sprint tracker.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#0f172a",
+  "icons": []
+}

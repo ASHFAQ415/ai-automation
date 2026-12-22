@@ -1,0 +1,492 @@
+[
+  {
+    "id": "D1",
+    "day_number": 1,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Tue Dec 22",
+    "focus": "**Diagnostic Round 1** + `01_Engineering_Mathematics.md` (Logic, Sets, Relations)",
+    "checkpoint": "Record baseline score in `PERFORMANCE_DB.json`",
+    "subjects": [
+      "01_Engineering_Mathematics"
+    ]
+  },
+  {
+    "id": "D2",
+    "day_number": 2,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Wed Dec 23",
+    "focus": "`01_Engineering_Mathematics.md` (Functions, Posets, Lattices, Groups)",
+    "checkpoint": "Minimal relation/group counts sheet",
+    "subjects": [
+      "01_Engineering_Mathematics"
+    ]
+  },
+  {
+    "id": "D3",
+    "day_number": 3,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Thu Dec 24",
+    "focus": "`01_Engineering_Mathematics.md` (Graph Theory & Combinatorics)",
+    "checkpoint": "Euler/Planarity/Cayley/Catalan drills",
+    "subjects": [
+      "01_Engineering_Mathematics"
+    ]
+  },
+  {
+    "id": "D4",
+    "day_number": 4,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Fri Dec 25",
+    "focus": "`01_Engineering_Mathematics.md` (Linear Algebra + **LU Decomposition**)",
+    "checkpoint": "Eigenvalues, rank-nullity, LU solves",
+    "subjects": [
+      "01_Engineering_Mathematics"
+    ]
+  },
+  {
+    "id": "D5",
+    "day_number": 5,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Sat Dec 26",
+    "focus": "`01_Engineering_Mathematics.md` (Calculus: Limits, MVT, Extrema, Integrals)",
+    "checkpoint": "25 PYQs + timed maths mini-test",
+    "subjects": [
+      "01_Engineering_Mathematics"
+    ]
+  },
+  {
+    "id": "D6",
+    "day_number": 6,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Sun Dec 27",
+    "focus": "`01_Engineering_Mathematics.md` (Probability & Statistics)",
+    "checkpoint": "Bayes, distributions, expectation drills",
+    "subjects": [
+      "01_Engineering_Mathematics"
+    ]
+  },
+  {
+    "id": "D7",
+    "day_number": 7,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Mon Dec 28",
+    "focus": "`02_Programming_and_Data_Structures.md` (C Basics, Operators, Pointers, Arrays)",
+    "checkpoint": "25 output-prediction dry-runs",
+    "subjects": [
+      "02_Programming_and_Data_Structures"
+    ]
+  },
+  {
+    "id": "D8",
+    "day_number": 8,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Tue Dec 29",
+    "focus": "`02_Programming_and_Data_Structures.md` (Recursion, Structs, Memory, Macros)",
+    "checkpoint": "Call-tree & static variable traces",
+    "subjects": [
+      "02_Programming_and_Data_Structures"
+    ]
+  },
+  {
+    "id": "D9",
+    "day_number": 9,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Wed Dec 30",
+    "focus": "`02_Programming_and_Data_Structures.md` (Stacks, Queues, Linked Lists)",
+    "checkpoint": "Catalan/stack perms, circular queue",
+    "subjects": [
+      "02_Programming_and_Data_Structures"
+    ]
+  },
+  {
+    "id": "D10",
+    "day_number": 10,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Thu Dec 31",
+    "focus": "`02_Programming_and_Data_Structures.md` (Trees, BST, AVL)",
+    "checkpoint": "Traversal reconstruction, AVL min-nodes",
+    "subjects": [
+      "02_Programming_and_Data_Structures"
+    ]
+  },
+  {
+    "id": "D11",
+    "day_number": 11,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Fri Jan 1",
+    "focus": "`02_Programming_and_Data_Structures.md` (Binary Heaps, Graphs, Hashing)",
+    "checkpoint": "Build-heap, open addressing + mini-test",
+    "subjects": [
+      "02_Programming_and_Data_Structures"
+    ]
+  },
+  {
+    "id": "D12",
+    "day_number": 12,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Sat Jan 2",
+    "focus": "`06_Operating_System.md` (Syscalls, `fork`, Processes, Threads, Scheduling)",
+    "checkpoint": "Gantt charts (FCFS/SJF/SRTF/RR)",
+    "subjects": [
+      "06_Operating_System"
+    ]
+  },
+  {
+    "id": "D13",
+    "day_number": 13,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Sun Jan 3",
+    "focus": "`06_Operating_System.md` (Sync, Semaphores, Classic Problems, Deadlock)",
+    "checkpoint": "Peterson/TSL, Banker's, `n(m-1)+1`",
+    "subjects": [
+      "06_Operating_System"
+    ]
+  },
+  {
+    "id": "D14",
+    "day_number": 14,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Mon Jan 4",
+    "focus": "`06_Operating_System.md` (Paging, TLB, Multilevel/Inverted, EAT)",
+    "checkpoint": "**Highest-yield OS block:** address splits & EAT",
+    "subjects": [
+      "06_Operating_System"
+    ]
+  },
+  {
+    "id": "D15",
+    "day_number": 15,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Tue Jan 5",
+    "focus": "`06_Operating_System.md` (Virtual Memory, Page Replacement, File Systems/Inodes)",
+    "checkpoint": "FIFO/LRU/OPT, Belady, inode max file size",
+    "subjects": [
+      "06_Operating_System"
+    ]
+  },
+  {
+    "id": "D16",
+    "day_number": 16,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Wed Jan 6",
+    "focus": "`10_COA.md` (Data Rep, IEEE-754, Instructions, Addressing Modes)",
+    "checkpoint": "Number systems & instruction decoding",
+    "subjects": [
+      "10_COA"
+    ]
+  },
+  {
+    "id": "D17",
+    "day_number": 17,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Thu Jan 7",
+    "focus": "`10_COA.md` (ALU, Control Unit — Hardwired & Microprogrammed)",
+    "checkpoint": "Control word & datapath timing",
+    "subjects": [
+      "10_COA"
+    ]
+  },
+  {
+    "id": "D18",
+    "day_number": 18,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Fri Jan 8",
+    "focus": "`10_COA.md` (Pipelining, Hazards, Speedup, CPI)",
+    "checkpoint": "Stall cycles, forwarding, branch penalty",
+    "subjects": [
+      "10_COA"
+    ]
+  },
+  {
+    "id": "D19",
+    "day_number": 19,
+    "phase": "Phase 1 — High-Weight Core (Days 1–19 | Dec 22 – Jan 9)",
+    "date": "Sat Jan 9",
+    "focus": "`10_COA.md` (Cache Mapping, AMAT, Memory Interfacing — *skip disk geometry*)",
+    "checkpoint": "Direct/set-assoc tag bits + **Full Mock #1**",
+    "subjects": [
+      "10_COA"
+    ]
+  },
+  {
+    "id": "D20",
+    "day_number": 20,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Sun Jan 10",
+    "focus": "`03_Algorithms.md` (Asymptotics, Recurrences, Master Theorem)",
+    "checkpoint": "Analyze Mock #1 + recurrence drills",
+    "subjects": [
+      "03_Algorithms"
+    ]
+  },
+  {
+    "id": "D21",
+    "day_number": 21,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Mon Jan 11",
+    "focus": "`03_Algorithms.md` (Divide & Conquer, Sorting, Searching)",
+    "checkpoint": "Lower bounds, merge/quick/heap comparisons",
+    "subjects": [
+      "03_Algorithms"
+    ]
+  },
+  {
+    "id": "D22",
+    "day_number": 22,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Tue Jan 12",
+    "focus": "`03_Algorithms.md` (Greedy: Huffman, MST, Dijkstra; DP: Knapsack, LCS, MCM)",
+    "checkpoint": "DP table traces & greedy proofs",
+    "subjects": [
+      "03_Algorithms"
+    ]
+  },
+  {
+    "id": "D23",
+    "day_number": 23,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Wed Jan 13",
+    "focus": "`03_Algorithms.md` (Graph Algos: Bellman-Ford, Floyd-Warshall, SCC, Topo)",
+    "checkpoint": "Complexity summary sheet",
+    "subjects": [
+      "03_Algorithms"
+    ]
+  },
+  {
+    "id": "D24",
+    "day_number": 24,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Thu Jan 14",
+    "focus": "`08_Computer_Networks.md` (Layering, Switching, Delays, Pipelining, Performance)",
+    "checkpoint": "BDP, Nyquist/Shannon, pipelining formula",
+    "subjects": [
+      "08_Computer_Networks"
+    ]
+  },
+  {
+    "id": "D25",
+    "day_number": 25,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Fri Jan 15",
+    "focus": "`08_Computer_Networks.md` (CRC/Hamming, Sliding Window, ALOHA, CSMA/CD, Ethernet)",
+    "checkpoint": "GBN/SR window bits, min frame size",
+    "subjects": [
+      "08_Computer_Networks"
+    ]
+  },
+  {
+    "id": "D26",
+    "day_number": 26,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Sat Jan 16",
+    "focus": "`08_Computer_Networks.md` (DV & LS Routing, IPv4 Frag, CIDR, NAT)",
+    "checkpoint": "Fragment offsets, LPM, NAT port mapping",
+    "subjects": [
+      "08_Computer_Networks"
+    ]
+  },
+  {
+    "id": "D27",
+    "day_number": 27,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Sun Jan 17",
+    "focus": "`08_Computer_Networks.md` (TCP Flow/Congestion, **Socket API**, DNS & HTTP)",
+    "checkpoint": "Reno vs Tahoe, `cwnd`, HTTP RTT + **Mock #2**",
+    "subjects": [
+      "08_Computer_Networks"
+    ]
+  },
+  {
+    "id": "D28",
+    "day_number": 28,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Mon Jan 18",
+    "focus": "`07_Databases.md` (ER Mapping, Relational Algebra, TRC)",
+    "checkpoint": "Analyze Mock #2 + ER table counts",
+    "subjects": [
+      "07_Databases"
+    ]
+  },
+  {
+    "id": "D29",
+    "day_number": 29,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Tue Jan 19",
+    "focus": "`07_Databases.md` (SQL, Joins, NULL 3VL, Division, Subqueries)",
+    "checkpoint": "Hand-trace `NOT IN`, `HAVING`, `EXISTS`",
+    "subjects": [
+      "07_Databases"
+    ]
+  },
+  {
+    "id": "D30",
+    "day_number": 30,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Wed Jan 20",
+    "focus": "`07_Databases.md` (FDs, Closure, Candidate Keys, 2NF/3NF/BCNF, Lossless)",
+    "checkpoint": "Standard key-finding & decomposition drills",
+    "subjects": [
+      "07_Databases"
+    ]
+  },
+  {
+    "id": "D31",
+    "day_number": 31,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Thu Jan 21",
+    "focus": "`07_Databases.md` (Serializability, 2PL, Timestamps, Indexing, B+ Trees)",
+    "checkpoint": "Precedence graphs + B+ order math",
+    "subjects": [
+      "07_Databases"
+    ]
+  },
+  {
+    "id": "D32",
+    "day_number": 32,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Fri Jan 22",
+    "focus": "`04_Theory_of_Computation.md` (DFA/NFA, Minimization, RE, Arden's Lemma)",
+    "checkpoint": "Minimal-DFA state counting table",
+    "subjects": [
+      "04_Theory_of_Computation"
+    ]
+  },
+  {
+    "id": "D33",
+    "day_number": 33,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Sat Jan 23",
+    "focus": "`04_Theory_of_Computation.md` (CFG, CNF, PDA, Closure & Pumping Lemma)",
+    "checkpoint": "Closure table memorized cold",
+    "subjects": [
+      "04_Theory_of_Computation"
+    ]
+  },
+  {
+    "id": "D34",
+    "day_number": 34,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Sun Jan 24",
+    "focus": "`04_Theory_of_Computation.md` (TM, Decidability, Rice, Chomsky Hierarchy)",
+    "checkpoint": "Decidability matrix + **Mock #3**",
+    "subjects": [
+      "04_Theory_of_Computation"
+    ]
+  },
+  {
+    "id": "D35",
+    "day_number": 35,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Mon Jan 25",
+    "focus": "`09_Digital_Logic.md` (Boolean, K-map, **Quine-McCluskey**, Comb. Circuits)",
+    "checkpoint": "Analyze Mock #3 + tabular minimization",
+    "subjects": [
+      "09_Digital_Logic"
+    ]
+  },
+  {
+    "id": "D36",
+    "day_number": 36,
+    "phase": "Phase 2 — Remaining Core & 2027 Deltas (Days 20–36 | Jan 10 – Jan 26)",
+    "date": "Tue Jan 26",
+    "focus": "`09_Digital_Logic.md` (Flip-Flops, Counters, Registers, Number Systems)",
+    "checkpoint": "State transitions & ripple/sync counters",
+    "subjects": [
+      "09_Digital_Logic"
+    ]
+  },
+  {
+    "id": "D37",
+    "day_number": 37,
+    "phase": "Phase 3 — Compiler Design + Final Mocks & Revision (Days 37–46 | Jan 27 – Feb 5)",
+    "date": "Wed Jan 27",
+    "focus": "`05_Compiler_Design.md` (Lexical, Tokens, FIRST/FOLLOW, LL(1), LR/SLR/LALR/CLR)",
+    "checkpoint": "Parser state/conflict comparison",
+    "subjects": [
+      "05_Compiler_Design"
+    ]
+  },
+  {
+    "id": "D38",
+    "day_number": 38,
+    "phase": "Phase 3 — Compiler Design + Final Mocks & Revision (Days 37–46 | Jan 27 – Feb 5)",
+    "date": "Thu Jan 28",
+    "focus": "`05_Compiler_Design.md` (SDT, Runtime, TAC, Basic Blocks, Data Flow)",
+    "checkpoint": "Liveness/reaching defs/available exprs",
+    "subjects": [
+      "05_Compiler_Design"
+    ]
+  },
+  {
+    "id": "D39",
+    "day_number": 39,
+    "phase": "Phase 3 — Compiler Design + Final Mocks & Revision (Days 37–46 | Jan 27 – Feb 5)",
+    "date": "Fri Jan 29",
+    "focus": "**Full-Length Mock #4** (09:30–12:30 exam slot) + full error autopsy",
+    "checkpoint": "Update `ERROR_BOOK.md`",
+    "subjects": []
+  },
+  {
+    "id": "D40",
+    "day_number": 40,
+    "phase": "Phase 3 — Compiler Design + Final Mocks & Revision (Days 37–46 | Jan 27 – Feb 5)",
+    "date": "Sat Jan 30",
+    "focus": "**Weak-Area Repair Day 1** (top 3 lowest-accuracy topics from Mocks #1–#4)",
+    "checkpoint": "Targeted redo of wrong PYQs",
+    "subjects": []
+  },
+  {
+    "id": "D41",
+    "day_number": 41,
+    "phase": "Phase 3 — Compiler Design + Final Mocks & Revision (Days 37–46 | Jan 27 – Feb 5)",
+    "date": "Sun Jan 31",
+    "focus": "**Full-Length Mock #5** (09:30–12:30) + full error autopsy",
+    "checkpoint": "Track speed + NAT accuracy",
+    "subjects": []
+  },
+  {
+    "id": "D42",
+    "day_number": 42,
+    "phase": "Phase 3 — Compiler Design + Final Mocks & Revision (Days 37–46 | Jan 27 – Feb 5)",
+    "date": "Mon Feb 1",
+    "focus": "**Weak-Area Repair Day 2** + 2027 Syllabus Delta Sweep (CN, COA, DL, LU)",
+    "checkpoint": "Re-verify every changed topic",
+    "subjects": []
+  },
+  {
+    "id": "D43",
+    "day_number": 43,
+    "phase": "Phase 3 — Compiler Design + Final Mocks & Revision (Days 37–46 | Jan 27 – Feb 5)",
+    "date": "Tue Feb 2",
+    "focus": "**Full-Length Mock #6** (09:30–12:30) + light review",
+    "checkpoint": "Final time-management calibration",
+    "subjects": []
+  },
+  {
+    "id": "D44",
+    "day_number": 44,
+    "phase": "Phase 3 — Compiler Design + Final Mocks & Revision (Days 37–46 | Jan 27 – Feb 5)",
+    "date": "Wed Feb 3",
+    "focus": "**Formula & Table Marathon** (all 10 notes' Formula Sheet & Traps sections)",
+    "checkpoint": "Zero new topics; pure recall",
+    "subjects": []
+  },
+  {
+    "id": "D45",
+    "day_number": 45,
+    "phase": "Phase 3 — Compiler Design + Final Mocks & Revision (Days 37–46 | Jan 27 – Feb 5)",
+    "date": "Thu Feb 4",
+    "focus": "**Error Book Only** + 20 GA questions + sleep discipline",
+    "checkpoint": "Stop studying by 19:00",
+    "subjects": []
+  },
+  {
+    "id": "D46",
+    "day_number": 46,
+    "phase": "Phase 3 — Compiler Design + Final Mocks & Revision (Days 37–46 | Jan 27 – Feb 5)",
+    "date": "Fri Feb 5",
+    "focus": "**Light Glance + Exam Logistics** (admit card, ID, virtual calc familiarity)",
+    "checkpoint": "Rest well for **Sat Feb 6**",
+    "subjects": []
+  }
+]
