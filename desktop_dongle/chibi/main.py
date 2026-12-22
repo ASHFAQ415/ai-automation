@@ -549,12 +549,42 @@ class Bridge(QObject):
 
             stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag")
             secret = get_or_create_secret()
+
+            def _navigate_and_wait(url: str, timeout: float = 12.0) -> dict:
+                from urllib.parse import urlparse
+
+                if self._bridge_runtime is None:
+                    raise RuntimeError("Chrome bridge is not connected.")
+                res = self._bridge_runtime._call(self._bridge_runtime.bridge.navigate(url), timeout=20.0)
+                target_host = urlparse(url).netloc.lower().removeprefix("www.")
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    if stop.is_stopped():
+                        raise RuntimeError("Stopped while waiting for navigation.")
+                    try:
+                        st = self._bridge_runtime._call(self._bridge_runtime.bridge.status(), timeout=5.0)
+                        tab_url = str((st.get("tab") or {}).get("url", ""))
+                        cur_host = urlparse(tab_url).netloc.lower().removeprefix("www.")
+                        if target_host and (cur_host == target_host or cur_host.endswith("." + target_host)):
+                            # Brief settle so search results DOM renders before page_text.
+                            for _ in range(4):
+                                if stop.is_stopped():
+                                    raise RuntimeError("Stopped while waiting for page render.")
+                                time.sleep(0.25)
+                            return res
+                    except RuntimeError:
+                        raise
+                    except Exception:
+                        pass
+                    time.sleep(0.25)
+                raise RuntimeError(f"Navigation timed out waiting for {target_host or url}.")
+
             ex = GeneralPlanExecutor(
                 db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
                 allowed_roots=[ROOT],
                 stop_signal=stop,
                 hmac_secret=secret,
-                navigate_fn=(lambda url: self._bridge_runtime._call(self._bridge_runtime.bridge.navigate(url), timeout=20.0)) if self._bridge_runtime else None,
+                navigate_fn=_navigate_and_wait if self._bridge_runtime else None,
                 page_text_fn=(lambda scope="", max_chars=8000: self._bridge_runtime.extract_page_text([ROOT], scope=scope, max_chars=max_chars)) if self._bridge_runtime else None,
                 page_links_fn=(lambda scope="", max_items=80: self._bridge_runtime.extract_page_links([ROOT], scope=scope, max_items=max_items)) if self._bridge_runtime else None,
                 approval_callback=lambda act, _preview: issue_approval_token(act, secret=secret, ttl_seconds=120),
