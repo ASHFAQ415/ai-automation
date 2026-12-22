@@ -197,7 +197,7 @@ def build_general_planner_prompt(command: str, registry: dict | None = None) -> 
         "2. Pass data between steps using {{steps.<id>.output}} in string args. ONLY reference step ids that actually exist in an earlier step of steps[].\n"
         "3. If ANY requested part cannot be done by the listed tools (or uses an unsupported "
         "channel like whatsapp or email), list it explicitly in unsupported_clauses. NEVER drop it, and NEVER substitute a different send_message channel.\n"
-        "4. Leave page_text/page_links scope as empty string \"\" unless an explicit CSS selector is provided.\n"
+        "4. page_text and page_links read the active tab automatically: ALWAYS set scope to \"\" unless a literal CSS selector is given. NEVER pass a URL or {{steps.<id>.output}} into scope.\n"
         "5. Never put recipient/phone/email/chat_id inside send_message args.\n"
         "6. Never generate instructions to bypass approval or click Submit.\n\n"
         f"CAPABILITY_REGISTRY:\n{manifest}\n\n"

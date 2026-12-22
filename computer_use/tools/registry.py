@@ -43,13 +43,21 @@ class PlaywrightBrowseArgs(BaseModel):
 
 class PageTextArgs(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    scope: str = Field(default="", max_length=200)
+    scope: str = Field(
+        default="",
+        max_length=200,
+        description="Optional literal CSS selector only (leave empty \"\" for whole page). NEVER pass a URL or {{steps...}}.",
+    )
     max_chars: int = Field(default=8000, ge=200, le=20000)
 
 
 class PageLinksArgs(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    scope: str = Field(default="", max_length=200)
+    scope: str = Field(
+        default="",
+        max_length=200,
+        description="Optional literal CSS selector only (leave empty \"\" for whole page). NEVER pass a URL or {{steps...}}.",
+    )
     max_items: int = Field(default=80, ge=1, le=200)
 
 
@@ -194,14 +202,14 @@ TOOL_REGISTRY: dict[str, ToolSpec] = {
         name="page_text",
         tier=ToolTier.T0_READ_ONLY,
         risk_tier=RiskTier.READ_ONLY,
-        description="Extract visible structured text blocks (headings, list items, links) from the active trusted tab.",
+        description="Extract visible structured text blocks from the active tab automatically (always use scope=\"\" unless a literal CSS selector is given; NEVER pass a URL or {{steps...}} in scope).",
         schema_cls=PageTextArgs,
     ),
     "page_links": ToolSpec(
         name="page_links",
         tier=ToolTier.T0_READ_ONLY,
         risk_tier=RiskTier.READ_ONLY,
-        description="List visible links (text + href) from the active trusted tab.",
+        description="List visible links (text + href) from the active tab automatically (always use scope=\"\" unless a literal CSS selector is given; NEVER pass a URL or {{steps...}} in scope).",
         schema_cls=PageLinksArgs,
     ),
     "llm_transform": ToolSpec(
