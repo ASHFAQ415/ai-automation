@@ -79,6 +79,8 @@ def test_chibi_chat_and_form_command_gated_by_flag(monkeypatch) -> None:
     from computer_use.flags import FeatureFlags
 
     monkeypatch.delenv("CHIBI_GENERAL_PLANNER_ENABLED", raising=False)
+    assert FeatureFlags.general_planner_enabled() is True
+    monkeypatch.setenv("CHIBI_GENERAL_PLANNER_ENABLED", "0")
     assert FeatureFlags.general_planner_enabled() is False
 
     main_py = Path(__file__).resolve().parents[2] / "desktop_dongle" / "chibi" / "main.py"
