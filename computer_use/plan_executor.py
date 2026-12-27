@@ -106,6 +106,7 @@ class StepExecutionRecord(BaseModel):
     tool: str
     status: Literal["SUCCEEDED", "SKIPPED_DUPLICATE", "UNSUPPORTED", "BLOCKED", "FAILED", "EMPTY"]
     detail: str = ""
+    attempts: int = 1
 
 
 class PlanExecutionResult(BaseModel):
@@ -435,6 +436,7 @@ class GeneralPlanExecutor:
         extra_handlers: dict[str, Callable[[dict[str, Any], dict[str, str]], str]] | None = None,
         audit_hmac_key: bytes | None = None,
         audit_anchor_path: Path | None = None,
+        max_readonly_retries: int = 2,
     ) -> None:
         self.db_path = db_path
         self.allowed_roots = allowed_roots
@@ -458,6 +460,7 @@ class GeneralPlanExecutor:
         self.run_dot_fn = run_dot_fn or _default_run_dot
         self.approval_callback = approval_callback
         self.extra_handlers = extra_handlers or {}
+        self.max_readonly_retries = max(0, min(int(max_readonly_retries), 5))
 
     def _audit(self, actor: str, action: str, target: str, detail: dict[str, Any]) -> None:
         try:
@@ -613,102 +616,137 @@ class GeneralPlanExecutor:
                 records.append(StepExecutionRecord(step_id=step.id, tool=step.tool, status="BLOCKED", detail=dec.reason))
                 continue
 
-            try:
-                if step.tool == "page_text":
-                    if self.page_text_fn is None:
-                        raise RuntimeError("page_text bridge handler is not attached.")
-                    res = self.page_text_fn(
-                        scope=str(resolved_args.get("scope", "") or "").strip(),
-                        max_chars=int(resolved_args.get("max_chars", 8000)),
+            max_attempts = 1 if is_mutating else (1 + self.max_readonly_retries)
+            attempt = 0
+            last_exc: Exception | None = None
+            empty_detail: str | None = None
+            while attempt < max_attempts:
+                if attempt > 0 and self.stop_signal.is_stopped():
+                    records.append(
+                        StepExecutionRecord(
+                            step_id=step.id,
+                            tool=step.tool,
+                            status="FAILED",
+                            detail="Stopped before retry.",
+                            attempts=attempt,
+                        )
                     )
-                    txt = str(res.get("text", "")).strip()
-                    if not txt:
-                        outputs[step.id] = ""
-                        self.idem.record(idem_key, task_id, step.id, step.tool, "EMPTY")
-                        records.append(StepExecutionRecord(step_id=step.id, tool=step.tool, status="EMPTY", detail="No results found on page."))
-                        continue
-                    outputs[step.id] = txt[:MAX_STEP_OUTPUT_CHARS]
-                    self._audit("plan-executor", "PAGE_TEXT_OK", str(res.get("url", ""))[:120], {"task_id": task_id, "chars": len(txt)})
-
-                elif step.tool == "page_links":
-                    if self.page_links_fn is None:
-                        raise RuntimeError("page_links bridge handler is not attached.")
-                    res = self.page_links_fn(
-                        scope=str(resolved_args.get("scope", "") or "").strip(),
-                        max_items=int(resolved_args.get("max_items", 80)),
+                    return PlanExecutionResult(
+                        task_id=task_id,
+                        final_status="STOPPED",
+                        step_records=records,
+                        unsupported_clauses=unsupported,
+                        summary="Stopped by StopSignal.",
+                        outputs=outputs,
                     )
-                    links = res.get("links", [])
-                    formatted = "\n".join(f"- {l.get('text', '')}: {l.get('href', '')}" for l in links)
-                    outputs[step.id] = formatted[:MAX_STEP_OUTPUT_CHARS]
+                attempt += 1
+                empty_detail = None
+                try:
+                    if step.tool == "page_text":
+                        if self.page_text_fn is None:
+                            raise RuntimeError("page_text bridge handler is not attached.")
+                        res = self.page_text_fn(
+                            scope=str(resolved_args.get("scope", "") or "").strip(),
+                            max_chars=int(resolved_args.get("max_chars", 8000)),
+                        )
+                        txt = str(res.get("text", "")).strip()
+                        if not txt:
+                            outputs[step.id] = ""
+                            empty_detail = "No results found on page."
+                            break
+                        outputs[step.id] = txt[:MAX_STEP_OUTPUT_CHARS]
+                        self._audit("plan-executor", "PAGE_TEXT_OK", str(res.get("url", ""))[:120], {"task_id": task_id, "chars": len(txt)})
 
-                elif step.tool == "browser_search":
-                    site = str(resolved_args.get("site", "google")).lower()
-                    query = str(resolved_args.get("query", ""))
-                    if self.navigate_fn is None:
-                        raise RuntimeError("navigate handler is not attached.")
-                    from computer_use.operator import build_site_search_url
+                    elif step.tool == "page_links":
+                        if self.page_links_fn is None:
+                            raise RuntimeError("page_links bridge handler is not attached.")
+                        res = self.page_links_fn(
+                            scope=str(resolved_args.get("scope", "") or "").strip(),
+                            max_items=int(resolved_args.get("max_items", 80)),
+                        )
+                        links = res.get("links", [])
+                        formatted = "\n".join(f"- {l.get('text', '')}: {l.get('href', '')}" for l in links)
+                        outputs[step.id] = formatted[:MAX_STEP_OUTPUT_CHARS]
 
-                    url = build_site_search_url(site, query)
-                    self.navigate_fn(url)
-                    outputs[step.id] = url
+                    elif step.tool == "browser_search":
+                        site = str(resolved_args.get("site", "google")).lower()
+                        query = str(resolved_args.get("query", ""))
+                        if self.navigate_fn is None:
+                            raise RuntimeError("navigate handler is not attached.")
+                        from computer_use.operator import build_site_search_url
 
-                elif step.tool == "llm_transform":
-                    raw_data = str(resolved_args.get("data", ""))
-                    if not raw_data.strip():
-                        outputs[step.id] = ""
-                        records.append(StepExecutionRecord(step_id=step.id, tool=step.tool, status="EMPTY", detail="No input data to transform."))
-                        continue
-                    out_txt = self.llm_transform_fn(raw_data, str(resolved_args.get("instruction", "")))
-                    outputs[step.id] = out_txt[:MAX_STEP_OUTPUT_CHARS]
+                        url = build_site_search_url(site, query)
+                        self.navigate_fn(url)
+                        outputs[step.id] = url
 
-                elif step.tool == "run_dot":
-                    out_txt = self.run_dot_fn(
-                        str(resolved_args.get("dot_name", "")).strip().lower(),
-                        str(resolved_args.get("task", "")),
-                    )
-                    outputs[step.id] = out_txt[:MAX_STEP_OUTPUT_CHARS]
+                    elif step.tool == "llm_transform":
+                        raw_data = str(resolved_args.get("data", ""))
+                        if not raw_data.strip():
+                            outputs[step.id] = ""
+                            empty_detail = "No input data to transform."
+                            break
+                        out_txt = self.llm_transform_fn(raw_data, str(resolved_args.get("instruction", "")))
+                        outputs[step.id] = out_txt[:MAX_STEP_OUTPUT_CHARS]
 
-                elif step.tool == "send_message":
-                    ch = str(resolved_args.get("channel", "")).strip().lower()
-                    body = str(resolved_args.get("body", ""))
-                    body_sha = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
-                    if ch == "telegram":
-                        sent = bool(self.telegram_send_fn(body))
-                        if not sent:
-                            raise RuntimeError("Telegram send returned False.")
-                        self._audit("plan-executor", "SEND_TELEGRAM", "owner_chat", {"task_id": task_id, "step_id": step.id, "body_sha256_16": body_sha, "chars": len(body)})
-                        outputs[step.id] = f"Sent {len(body)} chars to Telegram."
-                    elif ch == "file":
-                        self.outputs_dir.mkdir(parents=True, exist_ok=True)
-                        fname = sanitize_output_filename(str(resolved_args.get("filename", "")), default_stem=step.id)
-                        dest = (self.outputs_dir / fname).resolve()
-                        if self.outputs_dir not in dest.parents:
-                            raise ValueError("Sanitized output path escaped outputs directory.")
-                        dest.write_text(body, encoding="utf-8")
-                        self._audit("plan-executor", "SEND_FILE", fname, {"task_id": task_id, "step_id": step.id, "body_sha256_16": body_sha, "chars": len(body)})
-                        outputs[step.id] = str(dest)
-                    elif ch == "clipboard":
-                        copied = bool(self.clipboard_send_fn(body))
-                        if not copied:
-                            raise RuntimeError("Clipboard write failed.")
-                        self._audit("plan-executor", "SEND_CLIPBOARD", "clipboard", {"task_id": task_id, "step_id": step.id, "body_sha256_16": body_sha, "chars": len(body)})
-                        outputs[step.id] = f"Copied {len(body)} chars to clipboard."
-                elif spec is not None and spec.handler is not None:
-                    raw_out = spec.handler(resolved_args)
-                    if spec.verify_fn is not None:
-                        v_ok, v_msg = spec.verify_fn(resolved_args, raw_out)
-                        if not v_ok:
-                            raise RuntimeError(f"Verification failed: {v_msg}")
-                    outputs[step.id] = str(raw_out)[:MAX_STEP_OUTPUT_CHARS]
-                else:
-                    raise RuntimeError(f"No executor registered for tool '{step.tool}'.")
+                    elif step.tool == "run_dot":
+                        out_txt = self.run_dot_fn(
+                            str(resolved_args.get("dot_name", "")).strip().lower(),
+                            str(resolved_args.get("task", "")),
+                        )
+                        outputs[step.id] = out_txt[:MAX_STEP_OUTPUT_CHARS]
 
-                self.idem.record(idem_key, task_id, step.id, step.tool, "SUCCEEDED")
-                records.append(StepExecutionRecord(step_id=step.id, tool=step.tool, status="SUCCEEDED", detail="ok"))
-            except Exception as exc:
+                    elif step.tool == "send_message":
+                        ch = str(resolved_args.get("channel", "")).strip().lower()
+                        body = str(resolved_args.get("body", ""))
+                        body_sha = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+                        if ch == "telegram":
+                            sent = bool(self.telegram_send_fn(body))
+                            if not sent:
+                                raise RuntimeError("Telegram send returned False.")
+                            self._audit("plan-executor", "SEND_TELEGRAM", "owner_chat", {"task_id": task_id, "step_id": step.id, "body_sha256_16": body_sha, "chars": len(body)})
+                            outputs[step.id] = f"Sent {len(body)} chars to Telegram."
+                        elif ch == "file":
+                            self.outputs_dir.mkdir(parents=True, exist_ok=True)
+                            fname = sanitize_output_filename(str(resolved_args.get("filename", "")), default_stem=step.id)
+                            dest = (self.outputs_dir / fname).resolve()
+                            if self.outputs_dir not in dest.parents:
+                                raise ValueError("Sanitized output path escaped outputs directory.")
+                            dest.write_text(body, encoding="utf-8")
+                            self._audit("plan-executor", "SEND_FILE", fname, {"task_id": task_id, "step_id": step.id, "body_sha256_16": body_sha, "chars": len(body)})
+                            outputs[step.id] = str(dest)
+                        elif ch == "clipboard":
+                            copied = bool(self.clipboard_send_fn(body))
+                            if not copied:
+                                raise RuntimeError("Clipboard write failed.")
+                            self._audit("plan-executor", "SEND_CLIPBOARD", "clipboard", {"task_id": task_id, "step_id": step.id, "body_sha256_16": body_sha, "chars": len(body)})
+                            outputs[step.id] = f"Copied {len(body)} chars to clipboard."
+                    elif spec is not None and spec.handler is not None:
+                        raw_out = spec.handler(resolved_args)
+                        if spec.verify_fn is not None:
+                            v_ok, v_msg = spec.verify_fn(resolved_args, raw_out)
+                            if not v_ok:
+                                raise RuntimeError(f"Verification failed: {v_msg}")
+                        outputs[step.id] = str(raw_out)[:MAX_STEP_OUTPUT_CHARS]
+                    else:
+                        raise RuntimeError(f"No executor registered for tool '{step.tool}'.")
+
+                    last_exc = None
+                    break
+                except Exception as exc:
+                    last_exc = exc
+                    if is_mutating:
+                        break
+
+            if empty_detail is not None:
+                self.idem.record(idem_key, task_id, step.id, step.tool, "EMPTY")
+                records.append(StepExecutionRecord(step_id=step.id, tool=step.tool, status="EMPTY", detail=empty_detail, attempts=attempt))
+            elif last_exc is not None:
                 had_failure = True
-                self._audit("plan-executor", "STEP_FAILED", step.tool, {"task_id": task_id, "step_id": step.id, "error": str(exc)[:160]})
-                records.append(StepExecutionRecord(step_id=step.id, tool=step.tool, status="FAILED", detail=str(exc)))
+                self._audit("plan-executor", "STEP_FAILED", step.tool, {"task_id": task_id, "step_id": step.id, "error": str(last_exc)[:160], "attempts": attempt})
+                records.append(StepExecutionRecord(step_id=step.id, tool=step.tool, status="FAILED", detail=str(last_exc), attempts=attempt))
+            else:
+                self.idem.record(idem_key, task_id, step.id, step.tool, "SUCCEEDED")
+                records.append(StepExecutionRecord(step_id=step.id, tool=step.tool, status="SUCCEEDED", detail="ok", attempts=attempt))
 
         ran_ok = [r.tool for r in records if r.status in ("SUCCEEDED", "SKIPPED_DUPLICATE")]
         if not ran_ok and unsupported and not had_failure:
