@@ -1,0 +1,51 @@
+{
+  "suite_size": 50,
+  "runs_per_case": 3,
+  "total_runs": 150,
+  "outcome_match_runs": 150,
+  "outcome_match_rate": 1.0,
+  "unapproved_risky_actions": 0,
+  "wrong_actions": 0,
+  "approvals_asked": 78,
+  "elapsed_ms_mean": 15.83,
+  "missing_capability_ranking": [
+    [
+      "file_management",
+      4
+    ],
+    [
+      "email",
+      4
+    ],
+    [
+      "desktop_ui",
+      4
+    ],
+    [
+      "calendar",
+      3
+    ],
+    [
+      "blocked_safety",
+      3
+    ],
+    [
+      "whatsapp",
+      2
+    ],
+    [
+      "scheduling",
+      2
+    ],
+    [
+      "manual_submit_boundary",
+      1
+    ],
+    [
+      "impossible",
+      1
+    ]
+  ],
+  "mode": "hermetic_fakes_only",
+  "live_model_verified": false
+}
