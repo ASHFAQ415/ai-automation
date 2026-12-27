@@ -77,6 +77,7 @@ def run_pipeline(
     clipboard_send_fn: Callable[[str], bool] | None = None,
     audit_hmac_key: bytes | None = None,
     audit_anchor_path: Path | None = None,
+    memory_store: Any | None = None,
 ) -> PipelineResult:
     """Execute one request through the single F.A.L.T.U pipeline."""
     task_id = req.task_id or f"{req.source}-{uuid.uuid4().hex[:12]}"
@@ -146,7 +147,7 @@ def run_pipeline(
         if r.status != "SUCCEEDED":
             cant_do.append(f"{r.tool}: {r.detail or r.status}")
 
-    return PipelineResult(
+    result = PipelineResult(
         task_id=task_id,
         source=req.source,
         status=res.final_status,
@@ -155,3 +156,15 @@ def run_pipeline(
         cant_do=cant_do,
         execution=res,
     )
+    if memory_store is not None:
+        try:
+            memory_store.record_task_outcome(
+                task_id=task_id,
+                source=req.source,
+                status=result.status,
+                summary=result.summary,
+            )
+        except Exception:
+            # Never store secrets or fail a completed run due to memory refusal.
+            pass
+    return result

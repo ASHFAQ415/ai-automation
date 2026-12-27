@@ -81,3 +81,51 @@ def test_memory_refuses_secret_values_on_write_and_edit(tmp_path: Path, val: str
     with pytest.raises(SecretRejectedError):
         store.update_entry(ok_entry.id, val)
     assert store.get_entry(ok_entry.id).value == "safe value"
+
+
+def test_pipeline_records_outcome_in_memory_and_skips_secrets(tmp_path: Path):
+    from computer_use.memory import LocalMemoryStore
+    from computer_use.pipeline import PipelineRequest, run_pipeline
+    from computer_use.plan_executor import GeneralPlan
+    from computer_use.stop_signal import StopSignal
+
+    store = LocalMemoryStore(tmp_path / "memory.sqlite")
+    req = PipelineRequest(
+        source="cli",
+        text="check unsupported",
+        allowed_roots=[tmp_path],
+        db_path=tmp_path / "state.sqlite",
+        task_id="p4b-1",
+    )
+    run_pipeline(
+        req,
+        stop_signal=StopSignal(flag_file=tmp_path / "STOP.flag"),
+        planner_fn=lambda _t: GeneralPlan(raw_command="x", steps=[], unsupported_clauses=["email it"]),
+        memory_store=store,
+    )
+    entries = store.list_entries(kind="task_outcome")
+    assert len(entries) == 1
+    assert entries[0].key == "p4b-1"
+    assert "UNSUPPORTED" in entries[0].value
+
+    # Secret-bearing summary must be skipped without crashing run_pipeline.
+    req2 = PipelineRequest(
+        source="cli",
+        text="bad",
+        allowed_roots=[tmp_path],
+        db_path=tmp_path / "state.sqlite",
+        task_id="p4b-2",
+    )
+    res2 = run_pipeline(
+        req2,
+        stop_signal=StopSignal(flag_file=tmp_path / "STOP.flag"),
+        planner_fn=lambda _t: GeneralPlan(
+            raw_command="x",
+            steps=[],
+            unsupported_clauses=["send sk-1234567890abcdefghijklmnop"],
+        ),
+        memory_store=store,
+    )
+    assert res2.status == "UNSUPPORTED"
+    assert len(store.list_entries(kind="task_outcome")) == 1
+
