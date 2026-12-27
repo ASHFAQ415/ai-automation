@@ -83,3 +83,39 @@ def test_mutating_step_is_never_auto_retried(tmp_path: Path):
     assert res.final_status == "FAILED"
     assert calls["n"] == 1, "Mutating step must NEVER be auto-retried"
     assert res.step_records[0].attempts == 1
+
+
+def test_file_sink_readback_mismatch_fails_verification(tmp_path: Path, monkeypatch):
+    secret = b"phase3-secret-bytes-0123456789"
+    orig_write = Path.write_text
+
+    def _corrupt_write(self: Path, data: str, *args, **kwargs):
+        # Simulate silent corruption on disk so readback SHA-256 catches it.
+        return orig_write(self, "CORRUPTED", *args, **kwargs)
+
+    monkeypatch.setattr(Path, "write_text", _corrupt_write)
+    ex = GeneralPlanExecutor(
+        db_path=tmp_path / "state.sqlite",
+        allowed_roots=[tmp_path],
+        outputs_dir=tmp_path / "out",
+        stop_signal=StopSignal(flag_file=tmp_path / "STOP.flag"),
+        hmac_secret=secret,
+        approval_callback=lambda act, _preview: issue_approval_token(act, secret=secret, ttl_seconds=60),
+    )
+    res = ex.execute(
+        task_id="p3b-corrupt",
+        plan=GeneralPlan(
+            raw_command="save report",
+            steps=[
+                PlanStep(
+                    id="s1",
+                    tool="send_message",
+                    args={"channel": "file", "filename": "report.txt", "body": "EXPECTED_CONTENT"},
+                )
+            ],
+        ),
+    )
+    assert res.final_status == "FAILED"
+    assert "sha-256" in (res.step_records[0].detail or "").lower()
+    assert res.step_records[0].attempts == 1
+

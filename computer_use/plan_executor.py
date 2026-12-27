@@ -712,6 +712,12 @@ class GeneralPlanExecutor:
                             if self.outputs_dir not in dest.parents:
                                 raise ValueError("Sanitized output path escaped outputs directory.")
                             dest.write_text(body, encoding="utf-8")
+                            readback = dest.read_text(encoding="utf-8")
+                            readback_sha = hashlib.sha256(readback.encode("utf-8")).hexdigest()[:16]
+                            if readback_sha != body_sha:
+                                raise RuntimeError(
+                                    f"File readback SHA-256 mismatch (expected {body_sha}, got {readback_sha})."
+                                )
                             self._audit("plan-executor", "SEND_FILE", fname, {"task_id": task_id, "step_id": step.id, "body_sha256_16": body_sha, "chars": len(body)})
                             outputs[step.id] = str(dest)
                         elif ch == "clipboard":
