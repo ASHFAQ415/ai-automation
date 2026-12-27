@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-MF4HEGZXVH"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-MF4HEGZXVH");
+    </script>
+
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no"
+    />
+    <title>GATE 2027</title>
+    <meta
+      name="keywords"
+      content="GATE 2027, GATE2027, gate2027, gate, gate 2027, gate exam, GATE EXAM, IITM, IIT Madras, iit madras"
+    />
+    <meta
+      name="description"
+      content="GATE 2027 | Graduate Aptitude Test in Engineering (GATE)"
+    />
+    <meta name="author" content="IIT Madras" />
+
+    <!-- Favicons -->
+    <link href="static/img/G27_favicon.png" rel="icon" type="image/png" />
+    <link href="static/img/G27_favicon.png" rel="apple-touch-icon" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/header.css" />
+    <link rel="stylesheet" href="/static/css/footer.css" />
+
+    <!-- Page Specific CSS -->
+    
+    
+
+    <style>
+      @media (max-width: 768px) {
+        .table-scroll {
+          width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .table-scroll table {
+          width: max-content;
+          /* allows scroll if total width exceeds screen */
+          border-collapse: collapse;
+        }
+
+        .table-scroll th,
+        .table-scroll td {
+          min-width: 150px;
+          /* fixed column width */
+          border: 1px solid #ccc;
+          padding: 10px;
+          text-align: left;
+          white-space: nowrap;
+          /* prevent wrapping */
+        }
+      }
+    </style>
+  </head>
+
+  <body class="index-page">
+    <!-- Header Block -->
+    <!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-chip">
+        <i class="bi bi-envelope"></i>
+        &nbsp;helpdesk@gate.iitm.ac.in
+      </div>
+      <div class="topbar-divider"></div>
+      <div class="topbar-chip">
+        <i class="bi bi-telephone"></i>
+        &nbsp;044-22578200
+      </div>
+    </div>
+    <div class="topbar-social">
+      <a href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"  target="_blank"><i class="bi bi-whatsapp me-1"></i></a>
+      <a href="https://www.youtube.com/@GATE27iitm" target="_blank"><i class="bi bi-youtube me-1"></i></a>
+      <a href="https://x.com/GATE27iitm" target="_blank"><i class="bi bi-twitter-x me-1"></i></a>
+      <a href="https://www.instagram.com/gate27iitm/" target="_blank"><i class="bi bi-instagram me-1"></i></a>
+      <a href="https://www.linkedin.com/company/gate27iitm/" target="_blank"><i class="bi bi-linkedin"></i></a>
+      <a href="https://www.facebook.com/Gate27iitm/" target="_blank"><i class="bi bi-facebook me-1"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- IDENTITY BAND -->
+<div class="identity-band">
+  <div class="identity-inner">
+    <!-- HTML -->
+<div class="logo-circle">
+  <div class="flipper">
+    <div class="face">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>
+    <div class="identity-text">
+      <div class="gate-label">
+        <span></span>
+        GATE - 2027
+        <span></span>
+      </div>
+      <div class="gate-title">
+        <em><big>G</big></em>raduate <em><big>A</big></em>ptitude <em><big>T</big></em>est in <em><big>E</big></em>ngineering &nbsp;<big>2027</big>
+      </div>
+      <div class="gate-org">
+        Organizing Institute:&nbsp;
+        <strong>Indian Institute of Technology Madras</strong>
+      </div>
+    </div>
+    <div class="logo-circle">
+  <div class="flipper" id="logoFlipper2">
+    <div class="face face-front org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />      
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>   
+</div>
+</div>
+
+<!-- STICKY NAVBAR -->
+<div class="navbar-wrap">
+  <div class="navbar-inner">
+    <!-- brand shown only on mobile -->
+    <div class="nav-brand" id="nav-brand">
+      <div class="nav-brand-logo">
+        <img src="static/img/G27_favicon.png" alt="" />
+      </div>
+      <div>
+        <div class="nav-brand-text">GATE 2027</div>
+        <div class="nav-brand-sub">IIT Madras</div>
+      </div>
+    </div>
+
+    <!-- desktop nav -->
+    <nav class="nav-left">
+      <div class="nav-item">
+        <a href="/">
+          <i class="bi bi-house-fill" style="font-size: 12px"></i>
+          Home
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/important_dates">
+          <i class="bi bi-calendar-check" style="font-size: 12px"></i>
+          Important Dates
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          GATE Papers
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/exam_papers_and_syllabus">
+            <i class="bi bi-file-earmark-text"></i>
+            Test Papers &amp; Syllabus
+          </a>
+          <a href="/question_paper_pattern">
+            <i class="bi bi-layout-text-window"></i>
+            Question Paper Pattern
+          </a>
+          <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+         <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          Examination
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/opportunities">
+            <i class="bi bi-briefcase"></i>
+            Opportunities
+          </a>
+          <a href="/eligibility_criteria">
+            <i class="bi bi-person-check"></i>
+            Eligibility Criteria
+          </a>
+          <a href="/application_fees">
+            <i class="bi bi-credit-card"></i>
+            Application Fees
+          </a>
+          <a href="/exam_cities">
+            <i class="bi bi-geo-alt"></i>
+            Exam Cities
+          </a>
+          <a href="/photograph_and_signature">
+            <i class="bi bi-camera"></i>
+            Photograph &amp; Signature
+          </a>
+          <a href="/required_documents">
+            <i class="bi bi-folder2-open"></i>
+            Required Documents
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/download">
+          <i class="bi bi-download" style="font-size: 12px"></i>
+          Download
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/faqs">
+          <i class="bi bi-question-circle" style="font-size: 12px"></i>
+          FAQs
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/contact_us">
+          <i class="bi bi-envelope" style="font-size: 12px"></i>
+          Contact
+        </a>
+      </div>
+    </nav>
+
+    <div class="nav-right">
+      <a href="https://goaps.iitm.ac.in/login" target="_blank" class="btn-portal">
+        <i class="bi bi-box-arrow-up-right"></i>
+        Login
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+        <i class="bi bi-list" id="ham-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE COLLAPSIBLE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <a href="/" class="mob-link">
+        <span>
+          <i
+            class="bi bi-house-fill"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Home
+        </span>
+      </a>
+      <a href="/important_dates" class="mob-link">
+        <span>
+          <i
+            class="bi bi-calendar-check"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Important Dates
+        </span>
+      </a>
+
+      <div
+        class="mob-link"
+        id="mob-papers"
+        onclick="toggleSub('papers-sub', 'mob-papers')"
+      >
+        <span>
+          <i
+            class="bi bi-file-earmark-text"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          GATE Papers
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="papers-sub">
+        <a href="/exam_papers_and_syllabus">
+          <i class="bi bi-file-earmark-text"></i>
+          Test Papers &amp; Syllabus
+        </a>
+        <a href="/question_paper_pattern">
+          <i class="bi bi-layout-text-window"></i>
+          Question Paper Pattern
+        </a>
+        <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+          <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+      </div>
+
+      <div
+        class="mob-link"
+        id="mob-exam"
+        onclick="toggleSub('exam-sub', 'mob-exam')"
+      >
+        <span>
+          <i
+            class="bi bi-mortarboard"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Examination
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="exam-sub">
+        <a href="/opportunities">
+          <i class="bi bi-briefcase"></i>
+          Opportunities
+        </a>
+        <a href="/eligibility_criteria">
+          <i class="bi bi-person-check"></i>
+          Eligibility Criteria
+        </a>
+        <a href="/application_fees">
+          <i class="bi bi-credit-card"></i>
+          Application Fees
+        </a>
+        <a href="/exam_cities">
+          <i class="bi bi-geo-alt"></i>
+          Exam Cities
+        </a>
+        <a href="/photograph_and_signature">
+          <i class="bi bi-camera"></i>
+          Photograph &amp; Signature
+        </a>
+        <a href="/required_documents">
+          <i class="bi bi-folder2-open"></i>
+          Required Documents
+        </a>
+      </div>
+
+      <a href="/download" class="mob-link">
+        <span>
+          <i
+            class="bi bi-download"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Download
+        </span>
+      </a>
+      <a href="/faqs" class="mob-link">
+        <span>
+          <i
+            class="bi bi-question-circle"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          FAQs
+        </span>
+      </a>
+      <a href="/contact_us" class="mob-link">
+        <span>
+          <i
+            class="bi bi-envelope"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Contact
+        </span>
+      </a>
+
+      <div class="mob-apply">
+       <a href="https://goaps.iitm.ac.in/login" target="_blank">
+          <i class="bi bi-box-arrow-up-right"></i>
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <main class="main">
+      <!-- Contant Block -->
+      
+
+    <div class="page-header">
+      <div class="page-title text-center">ELIGIBILITY CRITERIA</div>
+    </div>
+    
+    <!--  <div class="container"> -->
+
+    <div class="custom-page p-relative z-index-2" data-aos="fade-down" data-aos-delay="100">
+      <div class="container pb-4">
+        <div class="row px-lg-3">
+          <div class="col">
+            <div class="responsive-paragraph">
+              <p class="text-4 line-height-7 pb-1 mb-4 mb-lg-2 mb-xl-4 text-justify">Before filing an application,
+                candidates are advised to ensure that they meet the eligibility criteria for GATE 2027.</p>
+              <p class="text-4 line-height-7 font-weight-bold pb-1 mb-4 mb-lg-2 mb-xl-4 text-justify">Candidates who are
+                currently studying in the 3<sup>rd</sup> or higher years of any undergraduate degree program or who have
+                completed any government approved degree program in
+                Engineering/Technology/Architecture/Science/Commerce/Arts/Humanities are eligible to appear for GATE
+                2027.</p>
+            </div>
+          </div>
+
+          <strong>Some Professional Societies*/Institutions, which conduct examination in various fields of engineering,
+            are given below.</strong>
+
+          <ul class="list list-icons list-icons-style-3 list-borders">
+            <li class="appear-animation" data-appear-animation="fadeInUp" data-appear-animation-delay="0"><i
+                class="bi bi-arrow-right-circle-fill"></i> The Institution of Engineers (India) (IE)</li>
+            <li class="appear-animation" data-appear-animation="fadeInUp" data-appear-animation-delay="300"><i
+                class="bi bi-arrow-right-circle-fill"></i> The Institution of Civil Engineers (ICE)</li>
+            <li class="appear-animation" data-appear-animation="fadeInUp" data-appear-animation-delay="600"><i
+                class="bi bi-arrow-right-circle-fill"></i> The Institution of Electronics and Telecommunication
+              Engineers (IETE)</li>
+            <li class="appear-animation" data-appear-animation="fadeInUp" data-appear-animation-delay="900"><i
+                class="bi bi-arrow-right-circle-fill"></i> The Aeronautical Society of India (AeSI)</li>
+            <li class="appear-animation" data-appear-animation="fadeInUp" data-appear-animation-delay="1200"><i
+                class="bi bi-arrow-right-circle-fill"></i> The Indian Institute of Chemical Engineers, including Polymer
+              and Environmental Group (IIChE)</li>
+            <li class="appear-animation" data-appear-animation="fadeInUp" data-appear-animation-delay="1500"><i
+                class="bi bi-arrow-right-circle-fill"></i> The Indian Institute of Metals (IIM)</li>
+            <li class="appear-animation" data-appear-animation="fadeInUp" data-appear-animation-delay="1800"><i
+                class="bi bi-arrow-right-circle-fill"></i> The Indian Institute of Industrial Engineers (IIIE)</li>
+          </ul>
+
+          <div class="col">
+            <div class="responsive-paragraph">
+              <p class="text-4 line-height-7 pb-1 mb-4 mb-lg-2 mb-xl-4 text-justify">Candidates who possess
+                certification from any such professional societies must ensure that those examinations are approved by
+                MoE/AICTE/UGC/ UPSC as being equivalent to B.E./B.Tech./B.Arch./B.Planning, etc.</p>
+              <p class="text-4 line-height-7 pb-1 mb-4 mb-lg-2 mb-xl-4 text-justify">Candidates who have obtained/are
+                pursuing their qualifying degree from countries other than India: Candidates must be currently in the
+                3<sup>rd</sup> or higher years or must have completed their Bachelor’s degree (of at least three years
+                duration) in Engineering/Technology/Architecture/Science/Commerce/Arts/Humanities.</p>
+              <p class="text-4 line-height-7 pb-1 mb-4 mb-lg-2 mb-xl-4 text-justify">Any candidate fulfilling the
+                above-mentioned criteria is eligible to appear for GATE 2027.</p>
+              <p class="text-4 line-height-7 pb-1 mb-4 mb-lg-2 mb-xl-4 text-justify">More details of eligibility
+                criteria are given below.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row px-lg-3">
+          <div class="col">
+            <div class="card border-warning mb-3">
+              <div class="card-header dark">NOTE</div>
+              <div class="card-body">
+                <ul class="list list-borders list-icons list-icons-style-3">
+                  <li class="appear-animation" data-appear-animation="fadeInUp" data-appear-animation-delay="0"><i
+                      class="bi bi-arrow-right-circle-fill"></i> Candidates pursuing any higher degree or in possession
+                    of a degree higher than that mentioned in the table below, will be allowed to appear for GATE 2027.
+                  </li>
+                  <li class="appear-animation" data-appear-animation="fadeInUp" data-appear-animation-delay="300"><i
+                      class="bi bi-arrow-right-circle-fill"></i> Candidates with B.Sc./B.A./B.Com. degrees (3-year
+                    program) desirous of seeking admission to Master’s programs in IITs and IISc.</li>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="row px-lg-3">
+          <div class="col-12 mb-2">
+            <div class="fade show active table-responsive-css">
+              <div class="table-scroll">
+                <table class="table table-responsive table-striped table-bordered mt-4">
+
+                  <thead>
+                    <tr class="headings align-middle">
+                      <th class="font-weight-bold table-header">Degree/Program</th>
+                      <th class="font-weight-bold table-header">Qualifying Degree/Examination</th>
+                      <th class="font-weight-bold table-header">Description of Eligible Candidates</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="text-zoom font-weight-bold alternative-font-2">B.E. / B.Tech. / B.Pharm.</span></td>
+                      <td><span class="text-zoom">Bachelor’s degree in Engineering / Technology (4 years after 10+2 or 3
+                          years after B.Sc. / Diploma in Engineering / Technology)</span></td>
+                      <td><span class="text-zoom">Currently in the 3<sup>rd</sup> year or higher or already
+                          completed</span></td>
+                    </tr>
+
+                    <tr>
+                      <td><span class="text-zoom  font-weight-bold alternative-font-2">B.Arch. </span></td>
+                      <td><span class="text-zoom">Bachelor’s degree of Architecture (5-year course) / Naval Architecture
+                          (4-year course) / Planning (4-year course) </span></td>
+                      <td><span class="text-zoom">Currently in the 3<sup>rd</sup> year or higher or already completed
+                        </span></td>
+                    </tr>
+
+                    <tr>
+                      <td><span class="text-zoom  font-weight-bold alternative-font-2"> B.Sc. (Research) / B.S.</span>
+                      </td>
+                      <td><span class="text-zoom"> Bachelor’s degree in Science (Post-Diploma / 4 years after 10+2)</span>
+                      </td>
+                      <td><span class="text-zoom"> Currently in the 3<sup>rd</sup> year or higher or already
+                          completed</span></td>
+                    </tr>
+
+                    <tr>
+                      <td><span class="text-zoom  font-weight-bold alternative-font-2"> Pharm.D. (after 10+2)</span>
+                      </td>
+                      <td><span class="text-zoom"> A Professional Pharmacy doctoral program of 6 years duration after
+                          10+2 which includes 1 year of internship or residency</span></td>
+                      <td><span class="text-zoom"> Currently in the
+                          3<sup>rd</sup>/4<sup>th</sup>/5<sup>th</sup>/6<sup>th</sup> year or already completed</span>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td><span class="text-zoom  font-weight-bold alternative-font-2"> M.B.B.S. / B.D.S./ B.V.Sc. / B.S.M.S / B.A.M.S / B.U.M.S / B.H.M.S / B.N.Y.S</span>
+                      </td>
+                      <td><span class="text-zoom"> Professional Medical degree programs - M.B.B.S. / B.D.S. / B.V.Sc. / B.S.M.S / B.A.M.S / B.U.M.S / B.H.M.S / B.N.Y.S</span>
+                      </td>
+                      <td><span class="text-zoom"> 5<sup>th</sup>/6<sup>th</sup>/7<sup>th</sup> or higher semester or
+                          already completed</span></td>
+                    </tr>
+
+                    <tr>
+                      <td><span class="text-zoom  font-weight-bold alternative-font-2"> M.Sc. / M.A. / MCA or
+                          equivalent</span></td>
+                      <td><span class="text-zoom"> Master’s degree in any branch of
+                          Arts / Science / Mathematics / Statistics / Computer Applications or equivalent</span></td>
+                      <td><span class="text-zoom"> Currently in the 1<sup>st</sup> year or higher or already
+                          completed</span></td>
+                    </tr>
+
+                    <tr>
+                      <td><span class="text-zoom  font-weight-bold alternative-font-2"> Int. M.E. / M.Tech.
+                          (Post-B.Sc.)</span></td>
+                      <td><span class="text-zoom"> Post-B.Sc. Integrated Master’s degree programs in
+                          Engineering / Technology (4-year program)</span></td>
+                      <td><span class="text-zoom"> Currently in the
+                          1<sup>st</sup>/2<sup>nd</sup>/3<sup>rd</sup>/4<sup>th</sup> year or already completed</span>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td><span class="text-zoom  font-weight-bold alternative-font-2"> Int. M.E. / M.Tech. / M.Pharm. or
+                          Dual Degree (after Diploma or 10+2)</span></td>
+                      <td><span class="text-zoom"> Integrated Master’s degree program or Dual Degree program in
+                          Engineering / Technology (5-year program)</span></td>
+                      <td><span class="text-zoom"> Currently in the 3<sup>rd</sup>/4<sup>th</sup>/5<sup>th</sup> year or
+                          already completed</span></td>
+                    </tr>
+
+                    <tr>
+                      <td><span class="text-zoom  font-weight-bold alternative-font-2"> B.Sc. / B.A. / B.Com. / BCA or equivalent</span></td>
+                      <td><span class="text-zoom"> Bachelor’s degree in any branch of Science / Arts / Commerce (3-year
+                          program)</span></td>
+                      <td><span class="text-zoom"> Currently in the 3<sup>rd</sup> year or already completed</span></td>
+                    </tr>
+
+                    <tr>
+                      <td><span class="text-zoom  font-weight-bold alternative-font-2"> Int. M.Sc. / Int. B.S. / M.S.</span>
+                      </td>
+                      <td><span class="text-zoom"> Integrated M.Sc. or 5-year integrated B.S. - M.S. program</span></td>
+                      <td><span class="text-zoom"> Currently in the 3<sup>rd</sup> year or higher or already
+                          completed</span></td>
+                    </tr>
+
+                    <tr>
+                      <td><span class="text-zoom  font-weight-bold alternative-font-2"> Professional Society*
+                          Examinations (equivalent to B.E. / B.Tech. / B.Arch.)</span></td>
+                      <td><span class="text-zoom"> B.E. / B.Tech. / B.Arch. equivalent examinations of Professional
+                          Societies, recognized by MoE/UPSC/AICTE (e.g. AMIE by Institution of Engineers-India, AMICE by
+                          the Institute of Civil Engineers-India and so on)</span></td>
+                      <td><span class="text-zoom"> Completed Section A or equivalent of such professional courses</span>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td><span class="text-zoom  font-weight-bold alternative-font-2"> B.Sc. (Agriculture,
+                          Horticulture, Forestry)</span></td>
+                      <td><span class="text-zoom"> 4-year program</span></td>
+                      <td><span class="text-zoom"> Currently in the 3<sup>rd</sup>/4<sup>th</sup> year or already
+                          completed</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row px-lg-3">
+          <div class="col">
+            <p class="text-4 line-height-7 pb-1 mb-4 mb-lg-2 mb-xl-4 text-justify">*Students enrolled with the
+              professional bodies and institutions as per MHRD OM (No. 11-15/2011-AR (TS.II)) with permanent recognition
+              upto May 31, 2013, stand recognized. Please see <a
+                href="https://aicte.gov.in/sites/default/files/professional%20bodies.pdf" target="_blank"><span
+                  class="text-primary font-weight-bold alternative-font-2">circular No. 13/56/PC/ODL-Mode/AICTE/2020,
+                  Dated November 23, 2020</span></a> for more details.</p>
+          </div>
+
+        </div>
+      </div>
+    </div> 
+  
+    </main>
+
+    <!-- Footer Block -->
+    <footer id="gate-footer">
+  <div class="footer-topline"></div>
+
+  <div class="footer-body">
+    <div class="footer-grid">
+      <!-- COL 1: BRAND + CONTACT -->
+      <div class="fcol">
+        <div class="brand-logo-row">
+          <div class="brand-circle">
+            <img src="static/img/G27_favicon.png" alt="" />
+          </div>
+          <div>
+            <div class="brand-name">GATE 2027</div>
+            <div class="brand-sub">Indian Institute of Technology Madras</div>
+          </div>
+        </div>
+
+        <p class="brand-tagline">
+          Graduate Aptitude Test in Engineering — the gateway to premier
+          postgraduate programs and PSU recruitment across India.
+        </p>
+
+        <div class="social-row">
+          <a
+            href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"
+            target="_blank"
+            title="WhatsApp"
+          >
+            <i class="bi bi-whatsapp"></i>
+          </a>
+          <a
+            href="https://www.youtube.com/@GATE27iitm"
+            target="_blank"
+            title="Youtube"
+          >
+            <i class="bi bi-youtube"></i>
+          </a>
+          <a href="https://x.com/GATE27iitm" target="_blank" title="Twitter/X">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+          <a
+            href="https://www.instagram.com/gate27iitm/"
+            target="_blank"
+            title="Instagram"
+          >
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a
+            href="https://www.linkedin.com/company/gate27iitm/"
+            target="_blank"
+            title="LinkedIn"
+          >
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a
+            href="https://www.facebook.com/Gate27iitm/"
+            target="_blank"
+            title="Facebook"
+          >
+            <i class="bi bi-facebook"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- COL 3: QR + VISITOR -->
+      <div class="fcol">
+        <h4>Contact Us</h4>
+
+        <div class="contact-row">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>GATE-JAM Office, IIT Madras, Chennai – 600 036</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-telephone-fill"></i>
+          <span>044 – 2257 8200</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-envelope-fill"></i>
+          <span>helpdesk@gate.iitm.ac.in</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-clock-fill"></i>
+          <span>Mon – Fri &nbsp;|&nbsp; 5:00 PM – 7:00 PM (Application related query)</span>
+        </div>
+        <!--<h4>Scan &amp; Connect</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img src="static/img/qr.jpeg" alt="GATE 2027 QR Code"
+              onerror="this.parentElement.innerHTML='<div class=\'qr-img-placeholder\'><i class=\'bi bi-qr-code\' style=\'font-size:48px;color:#641c1c\'></i></div>'">
+          </div>
+          <div class="qr-label">Scan for<br>Quick Access</div>
+        </div>
+
+        <div class="visitor-badge">
+          <i class="bi bi-eye"></i>
+          <div>
+            <strong id="visit-count">—</strong><br>
+            <span>Total Visitors</span>
+          </div>
+        </div>-->
+      </div>
+
+      <!-- COL 2: IMPORTANT LINKS -->
+      <div class="fcol">
+        <h4>Whatsapp Channel</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img
+              src="static/img/waqr.jpeg"
+              alt="GATE 2027 QR Code"             
+            />
+          </div>
+          <div class="qr-label">
+            Scan for
+            <br />
+            Quick Access
+          </div>
+        </div>        
+      </div>
+
+      <!-- COL 4: DISCLAIMER -->
+      <div class="fcol">
+        <h4>Disclaimer</h4>
+        <ul class="disclaimer-list">
+          <li>
+            <div class="disc-icon">
+              <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <span>
+              In case of any unforeseen circumstances beyond control, the
+              examination may be postponed or cancelled without prior notice.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-info-circle"></i></div>
+            <span>
+              Qualifying in GATE does not guarantee admission, scholarship, or
+              employment. Admission to any institute is solely subject to that
+              institute's own eligibility and selection criteria.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-building"></i></div>
+            <span>
+              GATE qualification does not assure a PSU job. No responsibility is
+              assumed by the organizing Institute for admission, scholarship, or
+              recruitment outcomes.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE LINKS ROW -->
+  <div class="footer-sitelinks">
+    <div class="copyright-text">
+      © 2027 &nbsp;
+      <strong>Indian Institute of Technology Madras.</strong>
+      &nbsp; All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+    <!-- Scroll Top -->
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+    >
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- GLightbox JS -->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+    <!-- Main JS File -->
+    <script src="static/js/main.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script>
+     document.addEventListener("DOMContentLoaded", function () {
+        if (!sessionStorage.getItem("welcomeModalShown")) {
+          const modalElement = document.getElementById("welcomeModal");
+          const welcomeModal = new bootstrap.Modal(modalElement);
+
+          welcomeModal.show();
+
+          sessionStorage.setItem("welcomeModalShown", "true");
+        }
+      });
+    </script>
+  </body>
+<a hidden href="/XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html">XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html</a><script type="text/javascript">var _0xcaad=["indexOf","; path=/","cookie","=","x-bni-ja","stack","phantomjs","plugins","length","onmousemove"];var err;function indexOfString(_0x1ce0x3,_0x1ce0x4){return _0x1ce0x3[_0xcaad[0]](_0x1ce0x4)}try{null[0]()}catch(e){err=e};function setCookie(_0x1ce0x6){var _0x1ce0x7=451236791;var _0x1ce0x8=659876274;var _0x1ce0x9=_0x1ce0x7+_0x1ce0x8+_0xcaad[1];document[_0xcaad[2]]=_0x1ce0x6+_0xcaad[3]+_0x1ce0x9}function set_answer_cookie(){setCookie(_0xcaad[4])}function set_answer_cookie_1(){set_answer_cookie()}if((indexOfString(err[_0xcaad[5]],_0xcaad[6])> -1)||(!(navigator[_0xcaad[7]] instanceof PluginArray)||navigator[_0xcaad[7]][_0xcaad[8]]==0)){}else {document[_0xcaad[9]]=function() {set_answer_cookie_1();};}</script></html>

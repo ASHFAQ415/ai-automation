@@ -10,19 +10,25 @@ from app.routers.stats import router as stats_router
 from app.routers.whatsapp import router as whatsapp_router
 from app.routers.instagram import router as instagram_router
 from app.routers.web_design import router as web_design_router
+from app.routers.tasks import router as tasks_router
+from app.routers.intelligence import router as intelligence_router
 
 __all__ = [
     "approvals_router",
     "dots_router",
     "graph_router",
     "instagram_router",
+    "intelligence_router",
     "leads_router",
     "observability_router",
     "payments_router",
     "projects_router",
     "stats_router",
+    "tasks_router",
     "web_design_router",
     "whatsapp_router",
 ]
+
+
 
 

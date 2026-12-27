@@ -15,3 +15,7 @@ python-multipart~=0.0.17
 jinja2~=3.1.4
 reportlab~=4.0.0
 slowapi~=0.1.9         # H-5 Fix: rate limiting to prevent lead/webhook flooding
+edge-tts~=7.3.1        # Zero-cost neural TTS narration for ClipDot video pipeline
+moviepy~=2.2.1         # Video composition, audio ducking, and 9:16 vertical render
+imageio-ffmpeg~=0.8.1  # Bundled cross-platform FFmpeg binaries
+

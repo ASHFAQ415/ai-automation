@@ -41,13 +41,14 @@ EXPECTED_DOT_NAMES = {
     "design_critic", "deslop", "cso", "qa", "doc_engineer",
     "instagram", "web_design", "spatial", "reverse_engineer", "search",
     "growth", "grill", "find_skills", "architect", "intelligence",
+    "unslop", "clip", "frontend", "career",
 }
 
 
 def test_all_26_dots_registered():
-    """Verify all 31 Dots exist in DOTS specification map."""
+    """Verify all 35 Dots exist in DOTS specification map."""
     assert set(DOTS.keys()) == EXPECTED_DOT_NAMES
-    assert len(DOTS) == 31
+    assert len(DOTS) == 35
 
 
 def test_every_dot_blocks_exist_in_registry():

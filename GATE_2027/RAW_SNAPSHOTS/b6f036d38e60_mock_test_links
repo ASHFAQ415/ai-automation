@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-MF4HEGZXVH"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-MF4HEGZXVH");
+    </script>
+
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no"
+    />
+    <title>GATE 2027</title>
+    <meta
+      name="keywords"
+      content="GATE 2027, GATE2027, gate2027, gate, gate 2027, gate exam, GATE EXAM, IITM, IIT Madras, iit madras"
+    />
+    <meta
+      name="description"
+      content="GATE 2027 | Graduate Aptitude Test in Engineering (GATE)"
+    />
+    <meta name="author" content="IIT Madras" />
+
+    <!-- Favicons -->
+    <link href="static/img/G27_favicon.png" rel="icon" type="image/png" />
+    <link href="static/img/G27_favicon.png" rel="apple-touch-icon" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/header.css" />
+    <link rel="stylesheet" href="/static/css/footer.css" />
+
+    <!-- Page Specific CSS -->
+    
+    
+
+    <style>
+      @media (max-width: 768px) {
+        .table-scroll {
+          width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .table-scroll table {
+          width: max-content;
+          /* allows scroll if total width exceeds screen */
+          border-collapse: collapse;
+        }
+
+        .table-scroll th,
+        .table-scroll td {
+          min-width: 150px;
+          /* fixed column width */
+          border: 1px solid #ccc;
+          padding: 10px;
+          text-align: left;
+          white-space: nowrap;
+          /* prevent wrapping */
+        }
+      }
+    </style>
+  </head>
+
+  <body class="index-page">
+    <!-- Header Block -->
+    <!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-chip">
+        <i class="bi bi-envelope"></i>
+        &nbsp;helpdesk@gate.iitm.ac.in
+      </div>
+      <div class="topbar-divider"></div>
+      <div class="topbar-chip">
+        <i class="bi bi-telephone"></i>
+        &nbsp;044-22578200
+      </div>
+    </div>
+    <div class="topbar-social">
+      <a href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"  target="_blank"><i class="bi bi-whatsapp me-1"></i></a>
+      <a href="https://www.youtube.com/@GATE27iitm" target="_blank"><i class="bi bi-youtube me-1"></i></a>
+      <a href="https://x.com/GATE27iitm" target="_blank"><i class="bi bi-twitter-x me-1"></i></a>
+      <a href="https://www.instagram.com/gate27iitm/" target="_blank"><i class="bi bi-instagram me-1"></i></a>
+      <a href="https://www.linkedin.com/company/gate27iitm/" target="_blank"><i class="bi bi-linkedin"></i></a>
+      <a href="https://www.facebook.com/Gate27iitm/" target="_blank"><i class="bi bi-facebook me-1"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- IDENTITY BAND -->
+<div class="identity-band">
+  <div class="identity-inner">
+    <!-- HTML -->
+<div class="logo-circle">
+  <div class="flipper">
+    <div class="face">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>
+    <div class="identity-text">
+      <div class="gate-label">
+        <span></span>
+        GATE - 2027
+        <span></span>
+      </div>
+      <div class="gate-title">
+        <em><big>G</big></em>raduate <em><big>A</big></em>ptitude <em><big>T</big></em>est in <em><big>E</big></em>ngineering &nbsp;<big>2027</big>
+      </div>
+      <div class="gate-org">
+        Organizing Institute:&nbsp;
+        <strong>Indian Institute of Technology Madras</strong>
+      </div>
+    </div>
+    <div class="logo-circle">
+  <div class="flipper" id="logoFlipper2">
+    <div class="face face-front org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />      
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>   
+</div>
+</div>
+
+<!-- STICKY NAVBAR -->
+<div class="navbar-wrap">
+  <div class="navbar-inner">
+    <!-- brand shown only on mobile -->
+    <div class="nav-brand" id="nav-brand">
+      <div class="nav-brand-logo">
+        <img src="static/img/G27_favicon.png" alt="" />
+      </div>
+      <div>
+        <div class="nav-brand-text">GATE 2027</div>
+        <div class="nav-brand-sub">IIT Madras</div>
+      </div>
+    </div>
+
+    <!-- desktop nav -->
+    <nav class="nav-left">
+      <div class="nav-item">
+        <a href="/">
+          <i class="bi bi-house-fill" style="font-size: 12px"></i>
+          Home
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/important_dates">
+          <i class="bi bi-calendar-check" style="font-size: 12px"></i>
+          Important Dates
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          GATE Papers
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/exam_papers_and_syllabus">
+            <i class="bi bi-file-earmark-text"></i>
+            Test Papers &amp; Syllabus
+          </a>
+          <a href="/question_paper_pattern">
+            <i class="bi bi-layout-text-window"></i>
+            Question Paper Pattern
+          </a>
+          <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+         <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          Examination
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/opportunities">
+            <i class="bi bi-briefcase"></i>
+            Opportunities
+          </a>
+          <a href="/eligibility_criteria">
+            <i class="bi bi-person-check"></i>
+            Eligibility Criteria
+          </a>
+          <a href="/application_fees">
+            <i class="bi bi-credit-card"></i>
+            Application Fees
+          </a>
+          <a href="/exam_cities">
+            <i class="bi bi-geo-alt"></i>
+            Exam Cities
+          </a>
+          <a href="/photograph_and_signature">
+            <i class="bi bi-camera"></i>
+            Photograph &amp; Signature
+          </a>
+          <a href="/required_documents">
+            <i class="bi bi-folder2-open"></i>
+            Required Documents
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/download">
+          <i class="bi bi-download" style="font-size: 12px"></i>
+          Download
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/faqs">
+          <i class="bi bi-question-circle" style="font-size: 12px"></i>
+          FAQs
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/contact_us">
+          <i class="bi bi-envelope" style="font-size: 12px"></i>
+          Contact
+        </a>
+      </div>
+    </nav>
+
+    <div class="nav-right">
+      <a href="https://goaps.iitm.ac.in/login" target="_blank" class="btn-portal">
+        <i class="bi bi-box-arrow-up-right"></i>
+        Login
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+        <i class="bi bi-list" id="ham-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE COLLAPSIBLE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <a href="/" class="mob-link">
+        <span>
+          <i
+            class="bi bi-house-fill"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Home
+        </span>
+      </a>
+      <a href="/important_dates" class="mob-link">
+        <span>
+          <i
+            class="bi bi-calendar-check"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Important Dates
+        </span>
+      </a>
+
+      <div
+        class="mob-link"
+        id="mob-papers"
+        onclick="toggleSub('papers-sub', 'mob-papers')"
+      >
+        <span>
+          <i
+            class="bi bi-file-earmark-text"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          GATE Papers
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="papers-sub">
+        <a href="/exam_papers_and_syllabus">
+          <i class="bi bi-file-earmark-text"></i>
+          Test Papers &amp; Syllabus
+        </a>
+        <a href="/question_paper_pattern">
+          <i class="bi bi-layout-text-window"></i>
+          Question Paper Pattern
+        </a>
+        <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+          <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+      </div>
+
+      <div
+        class="mob-link"
+        id="mob-exam"
+        onclick="toggleSub('exam-sub', 'mob-exam')"
+      >
+        <span>
+          <i
+            class="bi bi-mortarboard"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Examination
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="exam-sub">
+        <a href="/opportunities">
+          <i class="bi bi-briefcase"></i>
+          Opportunities
+        </a>
+        <a href="/eligibility_criteria">
+          <i class="bi bi-person-check"></i>
+          Eligibility Criteria
+        </a>
+        <a href="/application_fees">
+          <i class="bi bi-credit-card"></i>
+          Application Fees
+        </a>
+        <a href="/exam_cities">
+          <i class="bi bi-geo-alt"></i>
+          Exam Cities
+        </a>
+        <a href="/photograph_and_signature">
+          <i class="bi bi-camera"></i>
+          Photograph &amp; Signature
+        </a>
+        <a href="/required_documents">
+          <i class="bi bi-folder2-open"></i>
+          Required Documents
+        </a>
+      </div>
+
+      <a href="/download" class="mob-link">
+        <span>
+          <i
+            class="bi bi-download"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Download
+        </span>
+      </a>
+      <a href="/faqs" class="mob-link">
+        <span>
+          <i
+            class="bi bi-question-circle"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          FAQs
+        </span>
+      </a>
+      <a href="/contact_us" class="mob-link">
+        <span>
+          <i
+            class="bi bi-envelope"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Contact
+        </span>
+      </a>
+
+      <div class="mob-apply">
+       <a href="https://goaps.iitm.ac.in/login" target="_blank">
+          <i class="bi bi-box-arrow-up-right"></i>
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <main class="main">
+      <!-- Contant Block -->
+      
+		<div class="page-header">
+			<div class="page-title text-center">MOCK TEST LINKS</div>
+		</div>
+		<div class="custom-page-content z-index-2">
+			<div class="container">
+				<div class="row px-lg-3">
+					<div class="col">
+						The Mock Test links are provided to help GATE 2027 candidates familiarise themselves
+						with the look and feel of the GATE 2027 computer-based test.
+					</div>
+				</div>
+
+				<!-- TCS-->
+				<div class="div_center">
+					<div class="row px-lg-3">
+						<div class="col-12 mb-2">
+							<div class="fade show active table-responsive-css">
+								<div class="table-scroll">
+									<!--table class="table table-bordered table-responsive table-striped mt-4" style="width: 80%;"-->
+									<table class="table table-bordered table-responsive table-striped mt-4">
+										<thead>
+											<tr class="headings">
+												<th class="font-weight-bold table-header">Paper Code</th>
+												<th class="font-weight-bold table-header">Paper Name</th>
+												<th class="font-weight-bold table-header">Mock Link</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td><span class="text-zoom">AE</span></td>
+												<td><span class="text-zoom">Aerospace Engineering</span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M511"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">AG</span></td>
+												<td><span class="text-zoom">Agricultural Engineering</span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M501"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">AR</a></span></td>
+												<td><span class="text-zoom">Architecture and Planning</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M531"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">BM</a></span></td>
+												<td><span class="text-zoom">Biomedical Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M528"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>													
+
+											<tr>
+												<td><span class="text-zoom">CH</a></span></td>
+												<td><span class="text-zoom">Chemical Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M513"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+
+											<tr>
+												<td><span class="text-zoom">CS-1</a></span></td>
+												<td><span class="text-zoom">Computer Science & Information
+														Technology</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M537"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">CS-2</a></span></td>
+												<td><span class="text-zoom">Computer Science & Information
+														Technology</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M536"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>											
+
+											<tr>
+												<td><span class="text-zoom">DA</a></span></td>
+												<td><span class="text-zoom">Data Science & Artificial
+														Intelligence</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M530"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">EC</a></span></td>
+												<td><span class="text-zoom">Electronics & Communication
+														Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M529"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">EE</a></span></td>
+												<td><span class="text-zoom">Electrical Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M524"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">ES</a></span></td>
+												<td><span class="text-zoom">Environmental Science &
+														Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M502"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">EY</a></span></td>
+												<td><span class="text-zoom">Ecology and Evolution</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M535"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">GE</a></span></td>
+												<td><span class="text-zoom">Geomatics Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M532"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>							
+
+
+											<tr>
+												<td><span class="text-zoom">GG-B1</a></span></td>
+												<td><span class="text-zoom">Geology & Geophysics - Geology</a></span>
+												</td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?eID=PSlg7ms5py_ouhYtZILGsw"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">GG-B2</a></span></td>
+												<td><span class="text-zoom">Geology & Geophysics - Geophysics</a></span>
+												</td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?eID=6gzqsw08kLRKCpwRjyjQtw"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">IN</a></span></td>
+												<td><span class="text-zoom">Instrumentation Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M505"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+											
+
+											<tr>
+												<td><span class="text-zoom">ME</a></span></td>
+												<td><span class="text-zoom">Mechanical Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M526"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">MN</a></span></td>
+												<td><span class="text-zoom">Mining Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M507"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">MT</a></span></td>
+												<td><span class="text-zoom">Metallurgical Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M538"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>								
+
+
+											<tr>
+												<td><span class="text-zoom">PE</a></span></td>
+												<td><span class="text-zoom">Petroleum Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M534"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>										
+
+											<tr>
+												<td><span class="text-zoom">PI</a></span></td>
+												<td><span class="text-zoom">Production & Industrial
+														Engineering</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M523"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">ST</a></span></td>
+												<td><span class="text-zoom">Statistics</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M522"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<!--<tr>
+
+												<td><span class="text-zoom">Textile Engineering & Fibre
+														Science</a></span></td>
+												<td><span class="text-zoom">TF</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M469"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>-->
+
+											<tr>
+												<td><span class="text-zoom">XE</a></span></td>
+												<td><span class="text-zoom">Engineering Sciences</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M509"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">XH1</a></span></td>
+												<td><span class="text-zoom">Humanities & Social Sciences -
+														Economics</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M516"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">XH2</a></span></td>
+												<td><span class="text-zoom">Humanities & Social Sciences -
+														English</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M517"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">XH3</a></span></td>
+												<td><span class="text-zoom">Humanities & Social Sciences -
+														Linguistics</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M518"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">XH4</a></span></td>
+												<td><span class="text-zoom">Humanities & Social Sciences -
+														Philosophy</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M519"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">XH5</a></span></td>
+												<td><span class="text-zoom">Humanities & Social Sciences -
+														Psychology</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M520"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">XH6</a></span></td>
+												<td><span class="text-zoom">Humanities & Social Sciences -
+														Sociology</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M521"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+
+											<tr>
+												<td><span class="text-zoom">XL</a></span></td>
+												<td><span class="text-zoom">Life Sciences</a></span></td>
+												<td><span class="text-zoom"><a
+															href="https://cdn4.digialm.com//OnlineAssessment/index.html?585@@M510"
+															target="_blank" class="link2">Click here <i
+																class="fa fa-external-link" style="font-size:18px"></i>
+														</a>
+													</span>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div> 
+
+				<!-- Dexit-->
+				<div class="div_center">
+					<div class="row px-lg-3">
+						<div class="col-12 mb-2">
+							<div class="fade show active table-responsive-css">
+								<div class="table-scroll">
+									<!--table class="table table-bordered table-responsive table-striped mt-4" style="width: 80%;"-->
+									<table class="table table-bordered table-responsive table-striped mt-4">
+										<thead>
+											<tr class="headings">
+												<th class="font-weight-bold table-header">Paper Code</th>
+												<th class="font-weight-bold table-header">Paper Name</th>
+												<th class="font-weight-bold table-header">Mock Link</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td><span class="text-zoom">BT</a></span></td>
+												<td><span class="text-zoom">Biotechnology</a></span></td>
+												<td>
+													<a href="#" class="link2" data-bs-toggle="modal" data-bs-target="#biote">
+													Click here
+													</a>
+												</td>
+											</tr>
+													<!-- Modal -->
+													<div class="modal fade" id="biote" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+													<div class="modal-dialog">
+														<div class="modal-content">      
+														<div class="modal-body">
+															You can enter a dummy Roll Number to proceed with the mock test.
+														</div>    
+														<div class="modal-footer justify-content-center">
+															<a href="https://gate7multiptr425.onlineregistrationform.org/biotechnology/AttemptQPaperNorm.html" type="button" target="_blank" class="btn-portal">Ok</a>
+															<button type="button" class="btn-portal" data-bs-dismiss="modal">Close</button>
+														</div>  
+														</div>
+													</div>
+													</div>
+												
+
+											<tr>
+												<td><span class="text-zoom">CE-1</a></span></td>
+												<td><span class="text-zoom">Civil Engineering</a></span></td>
+												<td>
+													<a href="#" class="link2" data-bs-toggle="modal" data-bs-target="#civil1">
+													Click here
+													</a>
+												</td>
+											</tr>
+													<!-- Modal -->
+													<div class="modal fade" id="civil1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+													<div class="modal-dialog">
+														<div class="modal-content">      
+														<div class="modal-body">
+															You can enter a dummy Roll Number to proceed with the mock test.
+														</div>
+														<div class="modal-footer justify-content-center">
+															<a href="https://gate7multiptr425.onlineregistrationform.org/civilengineering1/AttemptQPaperNorm.html" type="button" target="_blank" class="btn-portal">Ok</a>
+															<button type="button" class="btn-portal" data-bs-dismiss="modal">Close</button>
+														</div>      
+														</div>
+													</div>
+													</div>
+												
+
+											<tr>
+												<td><span class="text-zoom">CE-2</a></span></td>
+												<td><span class="text-zoom">Civil Engineering</a></span></td>
+												<td>
+													<a href="#" class="link2" data-bs-toggle="modal" data-bs-target="#civil2">
+													Click here
+													</a>
+												</td>
+											</tr>
+													<!-- Modal -->
+													<div class="modal fade" id="civil2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+													<div class="modal-dialog">
+														<div class="modal-content">      
+														<div class="modal-body">
+															You can enter a dummy Roll Number to proceed with the mock test.
+														</div>
+														<div class="modal-footer justify-content-center">
+															<a href="https://gate7multiptr425.onlineregistrationform.org/civilengineering2/AttemptQPaperNorm.html" type="button" target="_blank" class="btn-portal">Ok</a>
+															<button type="button" class="btn-portal" data-bs-dismiss="modal">Close</button>
+														</div>      
+														</div>
+													</div>
+													</div>
+																
+
+
+
+											<tr>
+												<td><span class="text-zoom">CY</a></span></td>
+												<td><span class="text-zoom">Chemistry</a></span></td>
+												<td>
+													<a href="#" class="link2" data-bs-toggle="modal" data-bs-target="#chem">
+													Click here
+													</a>
+												</td>
+											</tr>
+													<!-- Modal -->
+													<div class="modal fade" id="chem" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+													<div class="modal-dialog">
+														<div class="modal-content">      
+														<div class="modal-body">
+															You can enter a dummy Roll Number to proceed with the mock test.
+														</div>
+														<div class="modal-footer justify-content-center">
+															<a href="https://gate7multiptr425.onlineregistrationform.org/chemistry/AttemptQPaperNorm.html" type="button" target="_blank" class="btn-portal">Ok</a>
+															<button type="button" class="btn-portal" data-bs-dismiss="modal">Close</button>
+														</div>      
+														</div>
+													</div>
+													</div>
+												
+
+											<tr>
+												<td><span class="text-zoom">MA</a></span></td>
+												<td><span class="text-zoom">Mathematics</a></span></td>
+												<td>
+													<a href="#" class="link2" data-bs-toggle="modal" data-bs-target="#maths">
+													Click here
+													</a>
+												</td>
+											</tr>
+													<!-- Modal -->
+													<div class="modal fade" id="maths" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+													<div class="modal-dialog">
+														<div class="modal-content">      
+														<div class="modal-body">
+															You can enter a dummy Roll Number to proceed with the mock test.
+														</div>
+														<div class="modal-footer justify-content-center">
+															<a href="https://gate7multiptr425.onlineregistrationform.org/mathematics/AttemptQPaperNorm.html" type="button" target="_blank" class="btn-portal">Ok</a>
+															<button type="button" class="btn-portal" data-bs-dismiss="modal">Close</button>
+														</div>      
+														</div>
+													</div>
+													</div>
+																	
+
+											<tr>
+												<td><span class="text-zoom">NM</a></span></td>
+												<td><span class="text-zoom">Naval Architecture & Marine
+														Engineering</a></span></td>
+												<td>																										<!-- Button trigger modal -->
+													<a href="#" class="link2" data-bs-toggle="modal" data-bs-target="#naval">
+													Click here
+													</a>
+												</td>
+											</tr>
+													<!-- Modal -->
+													<div class="modal fade" id="naval" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+													<div class="modal-dialog">
+														<div class="modal-content">      
+														<div class="modal-body">
+															You can enter a dummy Roll Number to proceed with the mock test.
+														</div>
+														<div class="modal-footer justify-content-center">
+															<a href="https://gate7multiptr425.onlineregistrationform.org/naval-architecture-and-marine-engineering/AttemptQPaperNorm.html" type="button" target="_blank" class="btn-portal">Ok</a>
+															<button type="button" class="btn-portal" data-bs-dismiss="modal">Close</button>
+														</div>      
+														</div>
+													</div>
+													</div>
+												
+
+											<tr>
+												<td><span class="text-zoom">PH</a></span></td>
+												<td><span class="text-zoom">Physics</a></span></td>
+												<td>
+													<!-- Button trigger modal -->
+													<a href="#" class="link2" data-bs-toggle="modal" data-bs-target="#phy">
+													Click here
+													</a>
+
+												</td>
+											</tr>
+													<!-- Modal -->
+													<div class="modal fade" id="phy" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+													<div class="modal-dialog">
+														<div class="modal-content">      
+														<div class="modal-body">
+															You can enter a dummy Roll Number to proceed with the mock test.
+														</div>
+														<div class="modal-footer justify-content-center">
+															<a href="https://gate7multiptr425.onlineregistrationform.org/physics/AttemptQPaperNorm.html" type="button" target="_blank" class="btn-portal">Ok</a>
+															<button type="button" class="btn-portal" data-bs-dismiss="modal">Close</button>
+														</div>      
+														</div>
+													</div>
+													</div>																							
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div> 
+				
+				
+				<!-- center div-->
+
+				<!-- <div class="row px-lg-3 py-4"> -->
+				<!-- <div class="col"> -->
+				<!-- <p class="text-4 line-height-7 pb-1 mb-4 mb-lg-2 mb-xl-4 text-justify">The test papers will be in English. Each GATE 2026 paper is for a total of 100 marks, <a href="doc/GATE2026_Syllabus/GA_2026.pdf" target="_blank" class="text-primary font-weight-bold alternative-font-2">General Aptitude (GA)</a> is common for all papers (15 marks), and the rest of the paper covers the respective test paper syllabus (85 marks). <a href="question-paper-pattern.html" class="text-primary font-weight-bold alternative-font-2">Click here for detailed pattern of the question papers</a>.</p> -->
+				<!-- </div> -->
+				<!-- </div> -->
+				<div class="recruit-disclaimer d-flex gap-2 mb-2">
+            			<i class="bi bi-info-circle-fill flex-shrink-0"></i>
+            			<p class="mb-2 align-content-center">						
+							<strong>Disclaimer:</strong> The features in the actual GATE 2027 exam may be different from
+							those available in the static
+							mock test links. The mock test is not an indication of the topics from which the questions
+							will appear in the GATE 2027 exam. Please consult the syllabus page for more details.
+							The relative number of MCQ, MSQ, and NAT questions in the GATE 2027 exam may be different
+							from that in the Mock Test.
+						</p>				
+				</div>
+				<p class="text-danger">Mock Test answers will
+							not be evaluated, and Score Cards will not be generated for mock test.</p>
+			</div>
+		</div>
+		<!--End Content Div-->
+
+    </main>
+
+    <!-- Footer Block -->
+    <footer id="gate-footer">
+  <div class="footer-topline"></div>
+
+  <div class="footer-body">
+    <div class="footer-grid">
+      <!-- COL 1: BRAND + CONTACT -->
+      <div class="fcol">
+        <div class="brand-logo-row">
+          <div class="brand-circle">
+            <img src="static/img/G27_favicon.png" alt="" />
+          </div>
+          <div>
+            <div class="brand-name">GATE 2027</div>
+            <div class="brand-sub">Indian Institute of Technology Madras</div>
+          </div>
+        </div>
+
+        <p class="brand-tagline">
+          Graduate Aptitude Test in Engineering — the gateway to premier
+          postgraduate programs and PSU recruitment across India.
+        </p>
+
+        <div class="social-row">
+          <a
+            href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"
+            target="_blank"
+            title="WhatsApp"
+          >
+            <i class="bi bi-whatsapp"></i>
+          </a>
+          <a
+            href="https://www.youtube.com/@GATE27iitm"
+            target="_blank"
+            title="Youtube"
+          >
+            <i class="bi bi-youtube"></i>
+          </a>
+          <a href="https://x.com/GATE27iitm" target="_blank" title="Twitter/X">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+          <a
+            href="https://www.instagram.com/gate27iitm/"
+            target="_blank"
+            title="Instagram"
+          >
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a
+            href="https://www.linkedin.com/company/gate27iitm/"
+            target="_blank"
+            title="LinkedIn"
+          >
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a
+            href="https://www.facebook.com/Gate27iitm/"
+            target="_blank"
+            title="Facebook"
+          >
+            <i class="bi bi-facebook"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- COL 3: QR + VISITOR -->
+      <div class="fcol">
+        <h4>Contact Us</h4>
+
+        <div class="contact-row">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>GATE-JAM Office, IIT Madras, Chennai – 600 036</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-telephone-fill"></i>
+          <span>044 – 2257 8200</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-envelope-fill"></i>
+          <span>helpdesk@gate.iitm.ac.in</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-clock-fill"></i>
+          <span>Mon – Fri &nbsp;|&nbsp; 5:00 PM – 7:00 PM (Application related query)</span>
+        </div>
+        <!--<h4>Scan &amp; Connect</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img src="static/img/qr.jpeg" alt="GATE 2027 QR Code"
+              onerror="this.parentElement.innerHTML='<div class=\'qr-img-placeholder\'><i class=\'bi bi-qr-code\' style=\'font-size:48px;color:#641c1c\'></i></div>'">
+          </div>
+          <div class="qr-label">Scan for<br>Quick Access</div>
+        </div>
+
+        <div class="visitor-badge">
+          <i class="bi bi-eye"></i>
+          <div>
+            <strong id="visit-count">—</strong><br>
+            <span>Total Visitors</span>
+          </div>
+        </div>-->
+      </div>
+
+      <!-- COL 2: IMPORTANT LINKS -->
+      <div class="fcol">
+        <h4>Whatsapp Channel</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img
+              src="static/img/waqr.jpeg"
+              alt="GATE 2027 QR Code"             
+            />
+          </div>
+          <div class="qr-label">
+            Scan for
+            <br />
+            Quick Access
+          </div>
+        </div>        
+      </div>
+
+      <!-- COL 4: DISCLAIMER -->
+      <div class="fcol">
+        <h4>Disclaimer</h4>
+        <ul class="disclaimer-list">
+          <li>
+            <div class="disc-icon">
+              <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <span>
+              In case of any unforeseen circumstances beyond control, the
+              examination may be postponed or cancelled without prior notice.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-info-circle"></i></div>
+            <span>
+              Qualifying in GATE does not guarantee admission, scholarship, or
+              employment. Admission to any institute is solely subject to that
+              institute's own eligibility and selection criteria.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-building"></i></div>
+            <span>
+              GATE qualification does not assure a PSU job. No responsibility is
+              assumed by the organizing Institute for admission, scholarship, or
+              recruitment outcomes.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE LINKS ROW -->
+  <div class="footer-sitelinks">
+    <div class="copyright-text">
+      © 2027 &nbsp;
+      <strong>Indian Institute of Technology Madras.</strong>
+      &nbsp; All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+    <!-- Scroll Top -->
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+    >
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- GLightbox JS -->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+    <!-- Main JS File -->
+    <script src="static/js/main.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script>
+     document.addEventListener("DOMContentLoaded", function () {
+        if (!sessionStorage.getItem("welcomeModalShown")) {
+          const modalElement = document.getElementById("welcomeModal");
+          const welcomeModal = new bootstrap.Modal(modalElement);
+
+          welcomeModal.show();
+
+          sessionStorage.setItem("welcomeModalShown", "true");
+        }
+      });
+    </script>
+  </body>
+<a hidden href="/XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html">XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html</a><script type="text/javascript">var _0xcaad=["indexOf","; path=/","cookie","=","x-bni-ja","stack","phantomjs","plugins","length","onmousemove"];var err;function indexOfString(_0x1ce0x3,_0x1ce0x4){return _0x1ce0x3[_0xcaad[0]](_0x1ce0x4)}try{null[0]()}catch(e){err=e};function setCookie(_0x1ce0x6){var _0x1ce0x7=451236791;var _0x1ce0x8=1806122681;var _0x1ce0x9=_0x1ce0x7+_0x1ce0x8+_0xcaad[1];document[_0xcaad[2]]=_0x1ce0x6+_0xcaad[3]+_0x1ce0x9}function set_answer_cookie(){setCookie(_0xcaad[4])}function set_answer_cookie_1(){set_answer_cookie()}if((indexOfString(err[_0xcaad[5]],_0xcaad[6])> -1)||(!(navigator[_0xcaad[7]] instanceof PluginArray)||navigator[_0xcaad[7]][_0xcaad[8]]==0)){}else {document[_0xcaad[9]]=function() {set_answer_cookie_1();};}</script></html>

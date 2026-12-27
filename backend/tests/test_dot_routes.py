@@ -146,7 +146,7 @@ async def test_get_dots_returns_count_equal_to_registry_length():
         data = resp.json()
         assert data["count"] == len(DOTS)
         assert len(data["dots"]) == len(DOTS)
-        assert data["count"] == 31
+        assert data["count"] == 35
 
 
 @pytest.mark.asyncio

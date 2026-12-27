@@ -37,6 +37,18 @@ _HERMES_CORE_TOOLS = [
     "computer_use",
     # Service-gated connector account status and authorization links.
     "manage_connections",
+    # FALTU Autonomous AI business automation tools
+    "faltu_lead_summary",
+    "faltu_build_summary",
+    "faltu_backend_status",
+    "faltu_propose_build",
+]
+
+_FALTU_TOOLS = [
+    "faltu_lead_summary",
+    "faltu_build_summary",
+    "faltu_backend_status",
+    "faltu_propose_build",
 ]
 
 # Webhook payloads are untrusted third-party content: no file/system execution.
@@ -145,6 +157,7 @@ TOOLSETS = {
     "code_execution": _ts("Run Python scripts that call tools programmatically (reduces LLM round trips)", ["execute_code"]),
     "delegation": _ts("Spawn subagents with isolated context for complex subtasks", ["delegate_task"]),
     "homeassistant": _ts("Home Assistant smart home control and monitoring", _HA_TOOLS),
+    "faltu_business": _ts("FALTU Autonomous AI business automation tools: leads, builds, backend status, and build proposals", _FALTU_TOOLS),
     "kanban": _ts(
         "Kanban multi-agent coordination — only active when the agent is spawned by "
         "the kanban dispatcher (HERMES_KANBAN_TASK env set). The dispatcher runs "

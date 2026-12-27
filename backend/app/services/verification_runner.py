@@ -89,6 +89,22 @@ class VerificationRunner:
         except Exception as e:
             logger.warning("Playwright QA pass exception: %s", e)
 
+        # 5B. Frontend Quality & Anti-Slop Audit (/unslop)
+        html_files = list(project_dir.glob("*.html"))
+        if html_files:
+            try:
+                from app.blocks.frontend_blocks import _scan_slop
+                for hf in html_files:
+                    hcontent = hf.read_text(encoding="utf-8", errors="replace")
+                    slop = _scan_slop(hcontent, hf.name)
+                    if slop:
+                        slop_types = [s["type"] for s in slop]
+                        log(f"Unslop Audit: ⚠ Detected slop patterns in {hf.name}: {', '.join(slop_types)}")
+                    else:
+                        log(f"Unslop Audit: ✓ {hf.name} passed zero-slop verification.")
+            except Exception as e:
+                logger.warning("Unslop verification exception: %s", e)
+
         # 6. Growth, SEO, AEO & Analytics Engine (/growth)
         try:
             growth_res = growth_service.run_full_growth_suite(str(project_dir))

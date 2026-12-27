@@ -66,7 +66,8 @@ class SpatialTLEFetchBlock(Block):
         # Primary live endpoint: Open-Notify ISS tracker
         if target in ("ISS", "INTERNATIONAL SPACE STATION"):
             try:
-                async with httpx.AsyncClient(timeout=4.0) as client:
+                timeout_cfg = httpx.Timeout(2.0, connect=1.5)
+                async with httpx.AsyncClient(timeout=timeout_cfg) as client:
                     resp = await client.get("http://api.open-notify.org/iss-now.json")
                     if resp.status_code == 200:
                         data = resp.json()

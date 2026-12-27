@@ -119,6 +119,7 @@ class Settings(BaseSettings):
 
     # ── OpenRouter Cloud API ────────────────────────────────────────────────
     OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY", "")
+    OPENROUTER_API_KEY_2: str = os.getenv("OPENROUTER_API_KEY_2", "")  # Secondary/fallback key
     OPENROUTER_MODEL: str = os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct")
 
     # ── Bytez API ───────────────────────────────────────────────────────────
@@ -194,6 +195,8 @@ class Settings(BaseSettings):
     # ── Directories ──────────────────────────────────────────────────────────
     PROJECTS_DIR: Path = BASE_DIR / "projects"
     HERMES_DIR: Path = BASE_DIR / "hermes"
+    BLENDER_PATH: Path = Path(os.getenv("BLENDER_PATH", r"D:\New folder (3)\blender\blender.exe"))
+    XTTS_MODEL_DIR: Path = Path(os.getenv("XTTS_MODEL_DIR", r"D:\New folder (3)\anime\models\tts\tts_models--multilingual--multi-dataset--xtts_v2"))
 
 
     # ── Observability & Monitoring ───────────────────────────────────────────

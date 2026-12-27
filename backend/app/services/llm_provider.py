@@ -266,18 +266,29 @@ class NvidiaProvider(BaseLLMProvider):
 
 
 class OpenRouterProvider(BaseLLMProvider):
-    """OpenRouter Cloud Provider with multi-model cascade."""
+    """OpenRouter Cloud Provider with multi-model cascade and dual-key rotation."""
 
     provider_id = "openrouter"
     name = "OpenRouter Cloud"
 
     def __init__(self, api_key: Optional[str] = None, default_model: Optional[str] = None):
-        self.api_key = api_key or os.getenv("OPENROUTER_API_KEY", "") or getattr(settings, "OPENROUTER_API_KEY", "")
+        # Primary key: passed in, or env OPENROUTER_API_KEY, or settings
+        primary = api_key or os.getenv("OPENROUTER_API_KEY", "") or getattr(settings, "OPENROUTER_API_KEY", "")
+        # Secondary key: env OPENROUTER_API_KEY_2, or settings — rotated to on 401/429/exhaustion
+        secondary = os.getenv("OPENROUTER_API_KEY_2", "") or getattr(settings, "OPENROUTER_API_KEY_2", "")
+        # Build key list: primary first, secondary second (deduplicated, non-empty only)
+        seen: set[str] = set()
+        self._api_keys: list[str] = []
+        for k in (primary, secondary):
+            if k and len(k) > 10 and k not in seen:
+                self._api_keys.append(k)
+                seen.add(k)
+        self.api_key = self._api_keys[0] if self._api_keys else ""
         self.base_url = "https://openrouter.ai/api/v1"
         self.default_model = default_model or os.getenv("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct")
 
     def is_configured(self) -> bool:
-        return bool(self.api_key and len(self.api_key) > 5)
+        return bool(self._api_keys)
 
     async def generate(
         self,
@@ -295,13 +306,6 @@ class OpenRouterProvider(BaseLLMProvider):
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": prompt})
 
-        headers = {
-            "Authorization": f"Bearer {self.api_key}",
-            "HTTP-Referer": "https://hermes.ai",
-            "X-Title": "Hermes AI Platform",
-            "Content-Type": "application/json",
-        }
-
         candidates = [
             model or self.default_model,
             "meta-llama/llama-3.3-70b-instruct",
@@ -309,33 +313,51 @@ class OpenRouterProvider(BaseLLMProvider):
             "mistralai/mistral-large-2407",
             "google/gemini-2.0-flash-exp:free",
         ]
-        models_to_try = []
+        models_to_try: list[str] = []
         for c in candidates:
             if c and c not in models_to_try:
                 models_to_try.append(c)
 
-        for m in models_to_try:
-            try:
-                payload = {
-                    "model": m,
-                    "messages": messages,
-                    "temperature": temperature,
-                    "max_tokens": max_tokens,
-                }
-                async with httpx.AsyncClient(timeout=60.0) as client:
-                    resp = await client.post(f"{self.base_url}/chat/completions", json=payload, headers=headers)
-                    if resp.status_code == 200:
-                        raw = resp.json()["choices"][0]["message"].get("content", "").strip()
-                        return strip_thinking_tokens(raw)
-                    elif resp.status_code == 429:
-                        logger.warning("OpenRouter rate limit on %s, trying next model", m)
-                        continue
-                    else:
-                        logger.warning("OpenRouter %s returned %s: %s", m, resp.status_code, resp.text[:100])
-            except Exception as e:
-                logger.warning("OpenRouter model %s failed: %s", m, e)
+        last_error: Exception | None = None
 
-        raise RuntimeError("All OpenRouter models failed")
+        # Outer loop: rotate keys; inner loop: rotate models per key
+        for api_key in self._api_keys:
+            headers = {
+                "Authorization": f"Bearer {api_key}",
+                "HTTP-Referer": "https://hermes.ai",
+                "X-Title": "Hermes AI Platform",
+                "Content-Type": "application/json",
+            }
+            key_exhausted = False
+            for m in models_to_try:
+                try:
+                    payload = {
+                        "model": m,
+                        "messages": messages,
+                        "temperature": temperature,
+                        "max_tokens": max_tokens,
+                    }
+                    async with httpx.AsyncClient(timeout=60.0) as client:
+                        resp = await client.post(f"{self.base_url}/chat/completions", json=payload, headers=headers)
+                        if resp.status_code == 200:
+                            raw = resp.json()["choices"][0]["message"].get("content", "").strip()
+                            return strip_thinking_tokens(raw)
+                        elif resp.status_code == 429:
+                            logger.warning("OpenRouter rate limit on key[...%s] model %s, trying next", api_key[-6:], m)
+                            continue
+                        elif resp.status_code in (401, 403):
+                            logger.warning("OpenRouter auth failed on key[...%s], rotating to next key", api_key[-6:])
+                            key_exhausted = True
+                            break
+                        else:
+                            logger.warning("OpenRouter key[...%s] model %s returned %s: %s", api_key[-6:], m, resp.status_code, resp.text[:100])
+                except Exception as e:
+                    logger.warning("OpenRouter key[...%s] model %s failed: %s", api_key[-6:], m, e)
+                    last_error = e
+            if key_exhausted:
+                continue  # Try next key with all models
+
+        raise RuntimeError(f"All OpenRouter keys and models failed. Last error: {last_error}")
 
 
 class BytezProvider(BaseLLMProvider):

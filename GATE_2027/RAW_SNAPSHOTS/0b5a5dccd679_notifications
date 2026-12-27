@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-MF4HEGZXVH"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-MF4HEGZXVH");
+    </script>
+
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no"
+    />
+    <title>GATE 2027</title>
+    <meta
+      name="keywords"
+      content="GATE 2027, GATE2027, gate2027, gate, gate 2027, gate exam, GATE EXAM, IITM, IIT Madras, iit madras"
+    />
+    <meta
+      name="description"
+      content="GATE 2027 | Graduate Aptitude Test in Engineering (GATE)"
+    />
+    <meta name="author" content="IIT Madras" />
+
+    <!-- Favicons -->
+    <link href="static/img/G27_favicon.png" rel="icon" type="image/png" />
+    <link href="static/img/G27_favicon.png" rel="apple-touch-icon" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/header.css" />
+    <link rel="stylesheet" href="/static/css/footer.css" />
+
+    <!-- Page Specific CSS -->
+    
+    
+
+    <style>
+      @media (max-width: 768px) {
+        .table-scroll {
+          width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .table-scroll table {
+          width: max-content;
+          /* allows scroll if total width exceeds screen */
+          border-collapse: collapse;
+        }
+
+        .table-scroll th,
+        .table-scroll td {
+          min-width: 150px;
+          /* fixed column width */
+          border: 1px solid #ccc;
+          padding: 10px;
+          text-align: left;
+          white-space: nowrap;
+          /* prevent wrapping */
+        }
+      }
+    </style>
+  </head>
+
+  <body class="index-page">
+    <!-- Header Block -->
+    <!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-chip">
+        <i class="bi bi-envelope"></i>
+        &nbsp;helpdesk@gate.iitm.ac.in
+      </div>
+      <div class="topbar-divider"></div>
+      <div class="topbar-chip">
+        <i class="bi bi-telephone"></i>
+        &nbsp;044-22578200
+      </div>
+    </div>
+    <div class="topbar-social">
+      <a href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"  target="_blank"><i class="bi bi-whatsapp me-1"></i></a>
+      <a href="https://www.youtube.com/@GATE27iitm" target="_blank"><i class="bi bi-youtube me-1"></i></a>
+      <a href="https://x.com/GATE27iitm" target="_blank"><i class="bi bi-twitter-x me-1"></i></a>
+      <a href="https://www.instagram.com/gate27iitm/" target="_blank"><i class="bi bi-instagram me-1"></i></a>
+      <a href="https://www.linkedin.com/company/gate27iitm/" target="_blank"><i class="bi bi-linkedin"></i></a>
+      <a href="https://www.facebook.com/Gate27iitm/" target="_blank"><i class="bi bi-facebook me-1"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- IDENTITY BAND -->
+<div class="identity-band">
+  <div class="identity-inner">
+    <!-- HTML -->
+<div class="logo-circle">
+  <div class="flipper">
+    <div class="face">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>
+    <div class="identity-text">
+      <div class="gate-label">
+        <span></span>
+        GATE - 2027
+        <span></span>
+      </div>
+      <div class="gate-title">
+        <em><big>G</big></em>raduate <em><big>A</big></em>ptitude <em><big>T</big></em>est in <em><big>E</big></em>ngineering &nbsp;<big>2027</big>
+      </div>
+      <div class="gate-org">
+        Organizing Institute:&nbsp;
+        <strong>Indian Institute of Technology Madras</strong>
+      </div>
+    </div>
+    <div class="logo-circle">
+  <div class="flipper" id="logoFlipper2">
+    <div class="face face-front org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />      
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>   
+</div>
+</div>
+
+<!-- STICKY NAVBAR -->
+<div class="navbar-wrap">
+  <div class="navbar-inner">
+    <!-- brand shown only on mobile -->
+    <div class="nav-brand" id="nav-brand">
+      <div class="nav-brand-logo">
+        <img src="static/img/G27_favicon.png" alt="" />
+      </div>
+      <div>
+        <div class="nav-brand-text">GATE 2027</div>
+        <div class="nav-brand-sub">IIT Madras</div>
+      </div>
+    </div>
+
+    <!-- desktop nav -->
+    <nav class="nav-left">
+      <div class="nav-item">
+        <a href="/">
+          <i class="bi bi-house-fill" style="font-size: 12px"></i>
+          Home
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/important_dates">
+          <i class="bi bi-calendar-check" style="font-size: 12px"></i>
+          Important Dates
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          GATE Papers
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/exam_papers_and_syllabus">
+            <i class="bi bi-file-earmark-text"></i>
+            Test Papers &amp; Syllabus
+          </a>
+          <a href="/question_paper_pattern">
+            <i class="bi bi-layout-text-window"></i>
+            Question Paper Pattern
+          </a>
+          <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+         <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          Examination
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/opportunities">
+            <i class="bi bi-briefcase"></i>
+            Opportunities
+          </a>
+          <a href="/eligibility_criteria">
+            <i class="bi bi-person-check"></i>
+            Eligibility Criteria
+          </a>
+          <a href="/application_fees">
+            <i class="bi bi-credit-card"></i>
+            Application Fees
+          </a>
+          <a href="/exam_cities">
+            <i class="bi bi-geo-alt"></i>
+            Exam Cities
+          </a>
+          <a href="/photograph_and_signature">
+            <i class="bi bi-camera"></i>
+            Photograph &amp; Signature
+          </a>
+          <a href="/required_documents">
+            <i class="bi bi-folder2-open"></i>
+            Required Documents
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/download">
+          <i class="bi bi-download" style="font-size: 12px"></i>
+          Download
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/faqs">
+          <i class="bi bi-question-circle" style="font-size: 12px"></i>
+          FAQs
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/contact_us">
+          <i class="bi bi-envelope" style="font-size: 12px"></i>
+          Contact
+        </a>
+      </div>
+    </nav>
+
+    <div class="nav-right">
+      <a href="https://goaps.iitm.ac.in/login" target="_blank" class="btn-portal">
+        <i class="bi bi-box-arrow-up-right"></i>
+        Login
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+        <i class="bi bi-list" id="ham-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE COLLAPSIBLE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <a href="/" class="mob-link">
+        <span>
+          <i
+            class="bi bi-house-fill"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Home
+        </span>
+      </a>
+      <a href="/important_dates" class="mob-link">
+        <span>
+          <i
+            class="bi bi-calendar-check"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Important Dates
+        </span>
+      </a>
+
+      <div
+        class="mob-link"
+        id="mob-papers"
+        onclick="toggleSub('papers-sub', 'mob-papers')"
+      >
+        <span>
+          <i
+            class="bi bi-file-earmark-text"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          GATE Papers
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="papers-sub">
+        <a href="/exam_papers_and_syllabus">
+          <i class="bi bi-file-earmark-text"></i>
+          Test Papers &amp; Syllabus
+        </a>
+        <a href="/question_paper_pattern">
+          <i class="bi bi-layout-text-window"></i>
+          Question Paper Pattern
+        </a>
+        <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+          <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+      </div>
+
+      <div
+        class="mob-link"
+        id="mob-exam"
+        onclick="toggleSub('exam-sub', 'mob-exam')"
+      >
+        <span>
+          <i
+            class="bi bi-mortarboard"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Examination
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="exam-sub">
+        <a href="/opportunities">
+          <i class="bi bi-briefcase"></i>
+          Opportunities
+        </a>
+        <a href="/eligibility_criteria">
+          <i class="bi bi-person-check"></i>
+          Eligibility Criteria
+        </a>
+        <a href="/application_fees">
+          <i class="bi bi-credit-card"></i>
+          Application Fees
+        </a>
+        <a href="/exam_cities">
+          <i class="bi bi-geo-alt"></i>
+          Exam Cities
+        </a>
+        <a href="/photograph_and_signature">
+          <i class="bi bi-camera"></i>
+          Photograph &amp; Signature
+        </a>
+        <a href="/required_documents">
+          <i class="bi bi-folder2-open"></i>
+          Required Documents
+        </a>
+      </div>
+
+      <a href="/download" class="mob-link">
+        <span>
+          <i
+            class="bi bi-download"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Download
+        </span>
+      </a>
+      <a href="/faqs" class="mob-link">
+        <span>
+          <i
+            class="bi bi-question-circle"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          FAQs
+        </span>
+      </a>
+      <a href="/contact_us" class="mob-link">
+        <span>
+          <i
+            class="bi bi-envelope"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Contact
+        </span>
+      </a>
+
+      <div class="mob-apply">
+       <a href="https://goaps.iitm.ac.in/login" target="_blank">
+          <i class="bi bi-box-arrow-up-right"></i>
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <main class="main">
+      <!-- Contant Block -->
+      
+    <div class="page-header">
+      <div class="page-title text-center">Notifications</div>
+      <!-- <div class="page-title text-center">TO BE UPDATED SOON</div> -->
+    </div>
+
+    <div class="custom-page p-relative z-index-2" data-aos="fade-down" data-aos-delay="100">
+      <div class="container pt-4">
+        <div class="row px-lg-3">
+          <div class="col-12 mb-2">
+            <div class="fade show active table-responsive-css">
+              <div class="table-scroll">
+                <table class="table table-bordered table-responsive table-striped mt-4">
+                  <thead>
+                    <tr class="headings text-center">
+                      <th class="font-weight-bold table-header align-middle" style="min-width: 215px;">Date of Notify</th>
+                      <th class="font-weight-bold table-header align-middle">Activity</th>
+                    </tr>
+                  </thead>
+                  <tbody>  
+                    <tr>
+                      <td class="text-left align-content-center">26<sup>th</sup> November 2026</td>
+                      <td class="text-left">Mock Test Links are live now.</td>
+                    </tr> 
+                    <tr>
+                      <td class="text-left align-content-center">10<sup>th</sup> November 2026</td>
+                      <td class="text-left">The Application Data Correction Window will be open from <strong style="color: #0e6568;">10<sup>th</sup> November 2026 to 14<sup>th</sup> November 2026.</strong></td>
+                    </tr>                 
+                    <tr>
+                      <td class="text-left align-content-center">16<sup>th</sup> October 2026</td>
+                      <td class="text-left">GATE 2027 application registration portal is closed.</td>
+                    </tr>                 
+                    <tr>
+                      <td class="text-left align-content-center">14<sup>th</sup> October 2026</td>
+                      <td class="text-left">The Application Rectification Window will be open from <strong style="color: #0e6568;">14<sup>th</sup> October 2026 to 5<sup>th</sup> December 2026.</strong></td>
+                    </tr>                   
+                    <tr>
+                      <td class="text-left align-content-center">14<sup>th</sup> October 2026</td>
+                      <td class="text-left">Due to multiple requests received and upon consideration, the online registration portal (with late fee) will be reopened from <strong style="color: #0e6568;">15 October 2026, 10:30 AM to 16 October 2026, 10:29 AM.</strong></td>
+                    </tr>                   
+                    <tr>
+                      <td class="text-left align-content-center">6<sup>th</sup> October 2026</td>
+                      <td class="text-left">GATE 2027 registration with late fee window is open till 12<sup>th</sup> October 2026.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left align-content-center">27<sup>th</sup> September 2026</td>
+                      <td class="text-left">GATE 2027 Online Application Regular registration closing date has been extended till 5<sup>th</sup> Oct 2026.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left align-content-center">26<sup>th</sup> September 2026</td>
+                      <td class="text-left">GATE 2027 Registration: Solutions to <a href="https://gate2027ib.iitm.ac.in/GATE2027_Registration_Issues_and_solutions.pdf" target="_blank"><strong>Frequently Faced Issues</strong></a> document released.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left align-content-center">19<sup>th</sup> September 2026</td>
+                      <td class="text-left">Candidates are advised NOT to delete their verified or unverified DigiLocker accounts after GATE 2027 application submission and the payment of application fee. Future communications from GATE 2027 will ONLY be made with respect to the DigiLocker account using which the candidate has submitted the application.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left align-content-center" rowspan="2">17<sup>th</sup> September 2026</td>
+                      <td class="text-left">Please ensure that each file is uploaded to the DigiLocker Drive under the 'GATE2027' folder with the specified file name. The file size should be between 10 KB and 600 KB.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">GATE aspirants have an option of registering through unverified digilocker account. They can select the default ID proof during application filling process. These candidates' applications will be scrutinized after the registration deadline for necessary documents. Additionally, the original documents will be verified at the examination halls for the candidates registered with unverified digilocker accounts. It is recommended to the aspirants to use verified digilocker account for smoother experience at the examination venue.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left align-content-center" rowspan="2">10<sup>th</sup> September 2026</td>
+                      <td class="text-left">Candidates with disabilities (specifically those with visual impairments) who are experiencing issues with live facial capture should contact the helpdesk (helpdesk@gate.iitm.ac.in) to complete their application process.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">If you encounter any data mismatch between DigiLocker and the GATE 2027 portal, please complete your e-kyc in DigiLocker and try again.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left align-content-center">7<sup>th</sup> September 2026</td>
+                      <td class="text-left">The GATE 2027 registration fee is non-refundable. Refunds will be processed only for the duplicate transactions upon submission of valid proof. Unpaid accounts / accounts where transactions are not available will be deleted after the GATE 2027 registration portal closes.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left align-content-center">6<sup>th</sup> September 2026</td>
+                      <td class="text-left">During GATE 2027 registration, you can select and continue with your verified DigiLocker account, if you have one (NOTE: A verified DigiLocker account means, your profile is verified through
+e-kyc. Simply creating a DigiLocker account does not make it a verified account).</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left align-content-center">2<sup>nd</sup> September 2026</td>
+                      <td class="text-left">Application Portal is LIVE now.</td>
+                    </tr>               
+                    <tr>
+                      <td class="text-left align-content-center">13<sup>th</sup> August 2026</td>
+                      <td class="text-left">Registration rescheduled to 27<sup>th</sup> August 2026. The closing date has also been changed. Kindly check the Important Dates section for details.</td>
+                    </tr>               
+                    <tr>
+                      <td class="text-left align-content-center">10<sup>th</sup> August 2026</td>
+                      <td class="text-left">Information Brochure revised version 1.2 released - Exam cities and Two paper combinations updated.</td>
+                    </tr>               
+                    <tr>
+                      <td class="text-left align-content-center">1<sup>st</sup> August 2026</td>
+                      <td class="text-left">GATE 2027 Registration through DigiLocker is mandatory for all Indian nationals. Please create/update your VERIFIED <a href="http://www.digilocker.gov.in/" target="_blank">DigiLocker</a> account NOW!</td>
+                    </tr>               
+                    <tr>
+                      <td rowspan="2" class="text-left align-content-center">23<sup>rd</sup> July 2026</td>
+                      <td class="text-left">Information Brochure revised version 1.1 is released.</td>
+                    </tr>               
+                    <tr>
+                      <td class="text-left">Please note updates on BT syllabus & Two-paper Combinations.</td>
+                    </tr>               
+                    <tr>
+                      <td rowspan="7" class="text-left align-content-center">20<sup>th</sup> July 2026</td>
+                      <td class="text-left">Tentative Two-Paper Combinations and a Tentative List of Examination Cities are
+                        released.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">GATE 2027 Poster and Information Brochure version 1.0 is released.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">Changes have been made to the XE, XH, XL sectional paper codes.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">Note the changes made to the Textile Engineering & Fibre Science (TF) paper.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">A new GATE test paper Robotics and Automation (RA) has been introduced.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">The syllabi for the GATE 2027 test papers have been revised. Candidates are advised to check the updated syllabi.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-left">GATE 2027 Website Launched.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row px-lg-3">
+
+        </div>
+
+        <a name="application-rectification"></a>
+
+
+      </div>
+    </div>
+    </div>
+    </div>
+  
+    </main>
+
+    <!-- Footer Block -->
+    <footer id="gate-footer">
+  <div class="footer-topline"></div>
+
+  <div class="footer-body">
+    <div class="footer-grid">
+      <!-- COL 1: BRAND + CONTACT -->
+      <div class="fcol">
+        <div class="brand-logo-row">
+          <div class="brand-circle">
+            <img src="static/img/G27_favicon.png" alt="" />
+          </div>
+          <div>
+            <div class="brand-name">GATE 2027</div>
+            <div class="brand-sub">Indian Institute of Technology Madras</div>
+          </div>
+        </div>
+
+        <p class="brand-tagline">
+          Graduate Aptitude Test in Engineering — the gateway to premier
+          postgraduate programs and PSU recruitment across India.
+        </p>
+
+        <div class="social-row">
+          <a
+            href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"
+            target="_blank"
+            title="WhatsApp"
+          >
+            <i class="bi bi-whatsapp"></i>
+          </a>
+          <a
+            href="https://www.youtube.com/@GATE27iitm"
+            target="_blank"
+            title="Youtube"
+          >
+            <i class="bi bi-youtube"></i>
+          </a>
+          <a href="https://x.com/GATE27iitm" target="_blank" title="Twitter/X">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+          <a
+            href="https://www.instagram.com/gate27iitm/"
+            target="_blank"
+            title="Instagram"
+          >
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a
+            href="https://www.linkedin.com/company/gate27iitm/"
+            target="_blank"
+            title="LinkedIn"
+          >
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a
+            href="https://www.facebook.com/Gate27iitm/"
+            target="_blank"
+            title="Facebook"
+          >
+            <i class="bi bi-facebook"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- COL 3: QR + VISITOR -->
+      <div class="fcol">
+        <h4>Contact Us</h4>
+
+        <div class="contact-row">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>GATE-JAM Office, IIT Madras, Chennai – 600 036</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-telephone-fill"></i>
+          <span>044 – 2257 8200</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-envelope-fill"></i>
+          <span>helpdesk@gate.iitm.ac.in</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-clock-fill"></i>
+          <span>Mon – Fri &nbsp;|&nbsp; 5:00 PM – 7:00 PM (Application related query)</span>
+        </div>
+        <!--<h4>Scan &amp; Connect</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img src="static/img/qr.jpeg" alt="GATE 2027 QR Code"
+              onerror="this.parentElement.innerHTML='<div class=\'qr-img-placeholder\'><i class=\'bi bi-qr-code\' style=\'font-size:48px;color:#641c1c\'></i></div>'">
+          </div>
+          <div class="qr-label">Scan for<br>Quick Access</div>
+        </div>
+
+        <div class="visitor-badge">
+          <i class="bi bi-eye"></i>
+          <div>
+            <strong id="visit-count">—</strong><br>
+            <span>Total Visitors</span>
+          </div>
+        </div>-->
+      </div>
+
+      <!-- COL 2: IMPORTANT LINKS -->
+      <div class="fcol">
+        <h4>Whatsapp Channel</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img
+              src="static/img/waqr.jpeg"
+              alt="GATE 2027 QR Code"             
+            />
+          </div>
+          <div class="qr-label">
+            Scan for
+            <br />
+            Quick Access
+          </div>
+        </div>        
+      </div>
+
+      <!-- COL 4: DISCLAIMER -->
+      <div class="fcol">
+        <h4>Disclaimer</h4>
+        <ul class="disclaimer-list">
+          <li>
+            <div class="disc-icon">
+              <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <span>
+              In case of any unforeseen circumstances beyond control, the
+              examination may be postponed or cancelled without prior notice.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-info-circle"></i></div>
+            <span>
+              Qualifying in GATE does not guarantee admission, scholarship, or
+              employment. Admission to any institute is solely subject to that
+              institute's own eligibility and selection criteria.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-building"></i></div>
+            <span>
+              GATE qualification does not assure a PSU job. No responsibility is
+              assumed by the organizing Institute for admission, scholarship, or
+              recruitment outcomes.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE LINKS ROW -->
+  <div class="footer-sitelinks">
+    <div class="copyright-text">
+      © 2027 &nbsp;
+      <strong>Indian Institute of Technology Madras.</strong>
+      &nbsp; All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+    <!-- Scroll Top -->
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+    >
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- GLightbox JS -->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+    <!-- Main JS File -->
+    <script src="static/js/main.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script>
+     document.addEventListener("DOMContentLoaded", function () {
+        if (!sessionStorage.getItem("welcomeModalShown")) {
+          const modalElement = document.getElementById("welcomeModal");
+          const welcomeModal = new bootstrap.Modal(modalElement);
+
+          welcomeModal.show();
+
+          sessionStorage.setItem("welcomeModalShown", "true");
+        }
+      });
+    </script>
+  </body>
+<a hidden href="/XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html">XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html</a><script type="text/javascript">var _0xcaad=["indexOf","; path=/","cookie","=","x-bni-ja","stack","phantomjs","plugins","length","onmousemove"];var err;function indexOfString(_0x1ce0x3,_0x1ce0x4){return _0x1ce0x3[_0xcaad[0]](_0x1ce0x4)}try{null[0]()}catch(e){err=e};function setCookie(_0x1ce0x6){var _0x1ce0x7=451236791;var _0x1ce0x8=1360369083;var _0x1ce0x9=_0x1ce0x7+_0x1ce0x8+_0xcaad[1];document[_0xcaad[2]]=_0x1ce0x6+_0xcaad[3]+_0x1ce0x9}function set_answer_cookie(){setCookie(_0xcaad[4])}function set_answer_cookie_1(){set_answer_cookie()}if((indexOfString(err[_0xcaad[5]],_0xcaad[6])> -1)||(!(navigator[_0xcaad[7]] instanceof PluginArray)||navigator[_0xcaad[7]][_0xcaad[8]]==0)){}else {document[_0xcaad[9]]=function() {set_answer_cookie_1();};}</script></html>

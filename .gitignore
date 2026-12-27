@@ -76,3 +76,14 @@ backend/reports/*.html
 .vscode/
 skills-lock.json
 
+# Nested external clones (separate GitHub repos)
+ecc/
+hermes/skills/social-media/instagram-agent-skill/
+
+# Large local 3D binaries (>100 MB; keep locally, exceeds free Git LFS 1 GB quota)
+LUFFY_FINAL/output/*.glb
+LUFFY_FINAL/working/*.blend
+LUFFY_FINAL/working/*.blend1
+LUFFY_FINAL/original_backup/*.glb
+public/models/Luffy_Animated.glb
+

@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-MF4HEGZXVH"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-MF4HEGZXVH");
+    </script>
+
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no"
+    />
+    <title>GATE 2027</title>
+    <meta
+      name="keywords"
+      content="GATE 2027, GATE2027, gate2027, gate, gate 2027, gate exam, GATE EXAM, IITM, IIT Madras, iit madras"
+    />
+    <meta
+      name="description"
+      content="GATE 2027 | Graduate Aptitude Test in Engineering (GATE)"
+    />
+    <meta name="author" content="IIT Madras" />
+
+    <!-- Favicons -->
+    <link href="static/img/G27_favicon.png" rel="icon" type="image/png" />
+    <link href="static/img/G27_favicon.png" rel="apple-touch-icon" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/header.css" />
+    <link rel="stylesheet" href="/static/css/footer.css" />
+
+    <!-- Page Specific CSS -->
+    
+  <link rel="stylesheet" href="/static/css/index.css" />
+
+
+    <style>
+      @media (max-width: 768px) {
+        .table-scroll {
+          width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .table-scroll table {
+          width: max-content;
+          /* allows scroll if total width exceeds screen */
+          border-collapse: collapse;
+        }
+
+        .table-scroll th,
+        .table-scroll td {
+          min-width: 150px;
+          /* fixed column width */
+          border: 1px solid #ccc;
+          padding: 10px;
+          text-align: left;
+          white-space: nowrap;
+          /* prevent wrapping */
+        }
+      }
+    </style>
+  </head>
+
+  <body class="index-page">
+    <!-- Header Block -->
+    <!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-chip">
+        <i class="bi bi-envelope"></i>
+        &nbsp;helpdesk@gate.iitm.ac.in
+      </div>
+      <div class="topbar-divider"></div>
+      <div class="topbar-chip">
+        <i class="bi bi-telephone"></i>
+        &nbsp;044-22578200
+      </div>
+    </div>
+    <div class="topbar-social">
+      <a href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"  target="_blank"><i class="bi bi-whatsapp me-1"></i></a>
+      <a href="https://www.youtube.com/@GATE27iitm" target="_blank"><i class="bi bi-youtube me-1"></i></a>
+      <a href="https://x.com/GATE27iitm" target="_blank"><i class="bi bi-twitter-x me-1"></i></a>
+      <a href="https://www.instagram.com/gate27iitm/" target="_blank"><i class="bi bi-instagram me-1"></i></a>
+      <a href="https://www.linkedin.com/company/gate27iitm/" target="_blank"><i class="bi bi-linkedin"></i></a>
+      <a href="https://www.facebook.com/Gate27iitm/" target="_blank"><i class="bi bi-facebook me-1"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- IDENTITY BAND -->
+<div class="identity-band">
+  <div class="identity-inner">
+    <!-- HTML -->
+<div class="logo-circle">
+  <div class="flipper">
+    <div class="face">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>
+    <div class="identity-text">
+      <div class="gate-label">
+        <span></span>
+        GATE - 2027
+        <span></span>
+      </div>
+      <div class="gate-title">
+        <em><big>G</big></em>raduate <em><big>A</big></em>ptitude <em><big>T</big></em>est in <em><big>E</big></em>ngineering &nbsp;<big>2027</big>
+      </div>
+      <div class="gate-org">
+        Organizing Institute:&nbsp;
+        <strong>Indian Institute of Technology Madras</strong>
+      </div>
+    </div>
+    <div class="logo-circle">
+  <div class="flipper" id="logoFlipper2">
+    <div class="face face-front org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />      
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>   
+</div>
+</div>
+
+<!-- STICKY NAVBAR -->
+<div class="navbar-wrap">
+  <div class="navbar-inner">
+    <!-- brand shown only on mobile -->
+    <div class="nav-brand" id="nav-brand">
+      <div class="nav-brand-logo">
+        <img src="static/img/G27_favicon.png" alt="" />
+      </div>
+      <div>
+        <div class="nav-brand-text">GATE 2027</div>
+        <div class="nav-brand-sub">IIT Madras</div>
+      </div>
+    </div>
+
+    <!-- desktop nav -->
+    <nav class="nav-left">
+      <div class="nav-item">
+        <a href="/">
+          <i class="bi bi-house-fill" style="font-size: 12px"></i>
+          Home
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/important_dates">
+          <i class="bi bi-calendar-check" style="font-size: 12px"></i>
+          Important Dates
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          GATE Papers
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/exam_papers_and_syllabus">
+            <i class="bi bi-file-earmark-text"></i>
+            Test Papers &amp; Syllabus
+          </a>
+          <a href="/question_paper_pattern">
+            <i class="bi bi-layout-text-window"></i>
+            Question Paper Pattern
+          </a>
+          <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+         <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          Examination
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/opportunities">
+            <i class="bi bi-briefcase"></i>
+            Opportunities
+          </a>
+          <a href="/eligibility_criteria">
+            <i class="bi bi-person-check"></i>
+            Eligibility Criteria
+          </a>
+          <a href="/application_fees">
+            <i class="bi bi-credit-card"></i>
+            Application Fees
+          </a>
+          <a href="/exam_cities">
+            <i class="bi bi-geo-alt"></i>
+            Exam Cities
+          </a>
+          <a href="/photograph_and_signature">
+            <i class="bi bi-camera"></i>
+            Photograph &amp; Signature
+          </a>
+          <a href="/required_documents">
+            <i class="bi bi-folder2-open"></i>
+            Required Documents
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/download">
+          <i class="bi bi-download" style="font-size: 12px"></i>
+          Download
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/faqs">
+          <i class="bi bi-question-circle" style="font-size: 12px"></i>
+          FAQs
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/contact_us">
+          <i class="bi bi-envelope" style="font-size: 12px"></i>
+          Contact
+        </a>
+      </div>
+    </nav>
+
+    <div class="nav-right">
+      <a href="https://goaps.iitm.ac.in/login" target="_blank" class="btn-portal">
+        <i class="bi bi-box-arrow-up-right"></i>
+        Login
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+        <i class="bi bi-list" id="ham-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE COLLAPSIBLE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <a href="/" class="mob-link">
+        <span>
+          <i
+            class="bi bi-house-fill"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Home
+        </span>
+      </a>
+      <a href="/important_dates" class="mob-link">
+        <span>
+          <i
+            class="bi bi-calendar-check"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Important Dates
+        </span>
+      </a>
+
+      <div
+        class="mob-link"
+        id="mob-papers"
+        onclick="toggleSub('papers-sub', 'mob-papers')"
+      >
+        <span>
+          <i
+            class="bi bi-file-earmark-text"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          GATE Papers
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="papers-sub">
+        <a href="/exam_papers_and_syllabus">
+          <i class="bi bi-file-earmark-text"></i>
+          Test Papers &amp; Syllabus
+        </a>
+        <a href="/question_paper_pattern">
+          <i class="bi bi-layout-text-window"></i>
+          Question Paper Pattern
+        </a>
+        <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+          <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+      </div>
+
+      <div
+        class="mob-link"
+        id="mob-exam"
+        onclick="toggleSub('exam-sub', 'mob-exam')"
+      >
+        <span>
+          <i
+            class="bi bi-mortarboard"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Examination
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="exam-sub">
+        <a href="/opportunities">
+          <i class="bi bi-briefcase"></i>
+          Opportunities
+        </a>
+        <a href="/eligibility_criteria">
+          <i class="bi bi-person-check"></i>
+          Eligibility Criteria
+        </a>
+        <a href="/application_fees">
+          <i class="bi bi-credit-card"></i>
+          Application Fees
+        </a>
+        <a href="/exam_cities">
+          <i class="bi bi-geo-alt"></i>
+          Exam Cities
+        </a>
+        <a href="/photograph_and_signature">
+          <i class="bi bi-camera"></i>
+          Photograph &amp; Signature
+        </a>
+        <a href="/required_documents">
+          <i class="bi bi-folder2-open"></i>
+          Required Documents
+        </a>
+      </div>
+
+      <a href="/download" class="mob-link">
+        <span>
+          <i
+            class="bi bi-download"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Download
+        </span>
+      </a>
+      <a href="/faqs" class="mob-link">
+        <span>
+          <i
+            class="bi bi-question-circle"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          FAQs
+        </span>
+      </a>
+      <a href="/contact_us" class="mob-link">
+        <span>
+          <i
+            class="bi bi-envelope"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Contact
+        </span>
+      </a>
+
+      <div class="mob-apply">
+       <a href="https://goaps.iitm.ac.in/login" target="_blank">
+          <i class="bi bi-box-arrow-up-right"></i>
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <main class="main">
+      <!-- Contant Block -->
+      
+  <!-- Notification Bar -->
+  <div class="demo-page">
+    <div class="notif-bar">
+      <div class="notif-inner">
+        <!-- LEFT LABEL -->
+        <a
+          href="/notifications"
+          class="notif-label"
+          title="View all notifications"
+        >
+          <i class="bi bi-bell-fill notif-label-icon"></i>
+          <span class="notif-label-text">Notifications</span>
+          <i class="bi bi-chevron-double-right notif-label-chev"></i>
+        </a>
+
+        <!-- TICKER -->
+        <div class="notif-ticker">
+          <div class="ticker-track" id="ticker-track">
+            <!-- First copy -->           
+
+            <span class="ticker-item">
+              The syllabi for the GATE 2027 test papers have been revised.
+              Candidates are advised to
+              <a href="/exam_papers_and_syllabus">
+                <span class="highlight">check the updated syllabi.</span>
+              </a>
+            </span>
+            <span class="ticker-sep"></span>
+
+           <!-- <span class="ticker-item">The Application <a href="/application_fees"><span class="highlight">Data Correction Window</span></a> will be open from 10th November 2026 to 14th November 2026.
+            <span class="new-badge blink-text">New</span>                     
+            </span>
+            <span class="ticker-sep"></span> -->          
+
+            <span class="ticker-item">Application registration is 
+            <span class="live-badge">CLOSED</span>                     
+            </span>
+            <span class="ticker-sep"></span>
+
+            <span class="ticker-item"><a href="/mock_test_links">
+                <span class="highlight">Mock Test Links</span>
+              </a> are live now. 
+            <span class="new-badge blink-text">New</span>                     
+            </span>
+            <span class="ticker-sep"></span>
+            
+           <!-- <span class="ticker-item">The online registration portal (with late fee) will be reopened from 15 October 2026, 10:30 AM to 16 October 2026, 10:29 AM.
+            <span class="new-badge">New</span>
+            <span class="ticker-sep"></span> -->
+
+           <!-- <span class="ticker-item">Application <a href="/application_fees"><span class="highlight">rectification window</span></a> is open now.
+            <span class="new-badge">New</span>                     
+            </span>
+            <span class="ticker-sep"></span> 
+
+            <span class="ticker-item"><span class="new-badge blink-text">New</span>Application Portal is now 
+            <span class="live-badge">CLOSED</span>                     
+            </span>
+            <span class="ticker-sep"></span> -->
+
+           <!-- <span class="ticker-item">GATE 2027 registration with late fee window is open till 12<sup>th</sup> October 2026.
+            <span class="new-badge">New</span>
+            <span class="ticker-sep"></span> -->
+
+            <span class="ticker-item">
+                Candidates are advised <span class="highlight">NOT</span> to delete their verified or unverified DigiLocker accounts after GATE 2027 application submission and the payment of application fee. Future communications from GATE 2027 will <span class="highlight">ONLY</span> be made with respect to the DigiLocker account using which the candidate has submitted the application.                
+            </span>
+            <span class="ticker-sep"></span>
+
+           <!-- <span class="ticker-item">
+            GATE 2027 Registration through DigiLocker is mandatory for all Indian nationals. Please create/update your VERIFIED <a href="http://www.digilocker.gov.in/" target="_blank"><span class="highlight">DigiLocker</span></a> account NOW!
+            <span class="new-badge">New</span>
+            </span>
+            <span class="ticker-sep"></span> -->       
+
+            <span class="ticker-item">
+              A new GATE test paper
+              <span class="highlight">Robotics and Automation (RA)</span>
+              has been introduced.
+            </span>
+            <span class="ticker-sep"></span>
+
+
+            <span class="ticker-item">
+              Changes have been made to the
+              <a href="/exam_papers_and_syllabus">
+                <span class="highlight">XE, XH, XL</span>
+              </a>
+              sectional paper codes.
+            </span>
+            <span class="ticker-sep"></span> 
+
+
+            <!-- Duplicate copy for seamless loop -->        
+
+            <span class="ticker-item">
+              The syllabi for the GATE 2027 test papers have been revised.
+              Candidates are advised to
+              <a href="/exam_papers_and_syllabus">
+                <span class="highlight">check the updated syllabi.</span>
+              </a>
+            </span>
+            <span class="ticker-sep"></span>
+
+            <!-- <span class="ticker-item">The Application <a href="/application_fees"><span class="highlight">Data Correction Window</span></a> will be open from 10th November 2026 to 14th November 2026.
+            <span class="new-badge blink-text">New</span>                     
+            </span>
+            <span class="ticker-sep"></span> -->           
+
+            <span class="ticker-item">Application registration is
+            <span class="live-badge">CLOSED</span>                     
+            </span>
+            <span class="ticker-sep"></span>
+
+            <span class="ticker-item"><a href="/mock_test_links">
+                <span class="highlight">Mock Test Links</span>
+              </a> are live now. 
+            <span class="new-badge blink-text">New</span>                     
+            </span>
+            <span class="ticker-sep"></span>
+
+           <!-- <span class="ticker-item">The online registration portal (with late fee) will be reopened from 15 October 2026, 10:30 AM to 16 October 2026, 10:29 AM.
+            <span class="new-badge">New</span>
+            <span class="ticker-sep"></span> -->
+
+           <!-- <span class="ticker-item">Application <a href="/application_fees"><span class="highlight">rectification window</span></a> is open now.
+            <span class="new-badge">New</span>                     
+            </span>
+            <span class="ticker-sep"></span> 
+
+            <span class="ticker-item"><span class="new-badge blink-text">New</span>Application Portal is now 
+            <span class="live-badge">CLOSED</span>                     
+            </span>
+            <span class="ticker-sep"></span> -->
+
+           <!-- <span class="ticker-item">GATE 2027 registration with late fee window is open till 12<sup>th</sup> October 2026.
+            <span class="new-badge">New</span>
+            <span class="ticker-sep"></span> -->
+
+            <span class="ticker-item">
+                Candidates are advised <span class="highlight">NOT</span> to delete their verified or unverified DigiLocker accounts after GATE 2027 application submission and the payment of application fee. Future communications from GATE 2027 will <span class="highlight">ONLY</span> be made with respect to the DigiLocker account using which the candidate has submitted the application.                
+            </span>
+            <span class="ticker-sep"></span>
+
+           <!-- <span class="ticker-item">
+            GATE 2027 Registration through DigiLocker is mandatory for all Indian nationals. Please create/update your VERIFIED <a href="http://www.digilocker.gov.in/" target="_blank"><span class="highlight">DigiLocker</span></a> account NOW!
+            <span class="new-badge">New</span>
+            </span>
+            <span class="ticker-sep"></span> -->      
+
+            <span class="ticker-item">
+              A new GATE test paper
+              <span class="highlight">Robotics and Automation (RA)</span>
+              has been introduced.
+            </span>
+            <span class="ticker-sep"></span>
+                        
+
+            <span class="ticker-item">
+              Changes have been made to the
+              <a href="/exam_papers_and_syllabus">
+                <span class="highlight">XE, XH, XL</span>
+              </a>
+              sectional paper codes.
+            </span>
+            <span class="ticker-sep"></span>
+                      
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--Carousel block -->
+  <div class="gate-carousel">
+    <!-- Background layers -->
+    <div class="carousel-bg"></div>
+    <div class="carousel-overlay"></div>
+    <div class="carousel-accent-bar"></div>
+
+    <!-- Main content -->
+    <div class="carousel-content">
+      <div class="carousel-inner-box">
+        <div class="carousel-eyebrow">
+          <span>National Level Examination</span>
+        </div>
+
+        <h2 class="carousel-heading">
+          GATE
+          <em>2027</em>
+        </h2>
+
+        <div class="carousel-subtitle">Graduate Aptitude Test in Engineering</div>
+
+        <div class="carousel-divider"></div>
+
+        <ul class="carousel-bullets">
+          <li>
+            <div class="bullet-icon"><i class="bi bi-award"></i></div>
+            <span>
+              A
+              <strong>prestigious national-level examination</strong>
+              that evaluates candidates’ understanding of undergraduate-level
+              subjects in Engineering, Technology, Science, Commerce, Arts,
+              Architecture, and Humanities.
+            </span>
+          </li>
+          <li>
+            <div class="bullet-icon"><i class="bi bi-buildings"></i></div>
+            <span>
+              Conducted jointly by
+              <strong>IISc & IITs</strong>
+              on behalf of the National Coordination Board (NCB), Department of
+              Higher Education, Ministry of Education (MoE), Government of India.
+            </span>
+          </li>
+          <li>
+            <div class="bullet-icon"><i class="bi bi-award-fill"></i></div>
+            <span>
+              Qualified candidates can use
+              <strong>GATE Scores</strong>
+              for admission to postgraduate and doctoral programs, with possible
+              financial assistance, in MoE-supported institutions, while several
+              <strong>Public Sector Undertakings</strong>
+              also use GATE scores for recruitment.
+            </span>
+          </li>
+        </ul>
+
+        <div class="carousel-badges">
+          <div class="carousel-badge highlight">
+            <i class="bi bi-calendar-check"></i>
+            GATE 2027
+          </div>
+          <div class="carousel-badge">
+            <i class="bi bi-mortarboard"></i>
+            30 Test Papers
+          </div>
+          <div class="carousel-badge">
+            <i class="bi bi-journal-check"></i>
+            3 years validity
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-deco">
+      <!-- Right decorative ring 
+                  <div class="deco-ring">
+                    <div class="deco-ring-inner">
+                      <div class="deco-label">GATE</div>
+                      <div class="deco-year">2027</div>
+                    </div>
+                  </div> -->
+      <div class="deco-org">
+        <i class="bi bi-robot"></i>
+        AI Modified Image.
+      </div>
+    </div>
+  </div>
+
+  <!--Top to Bottom structure of Important Dates -->
+  <section class="container">
+    <div class="" data-aos="zoom-in" data-aos-delay="200">
+      <div class="tl-header-v2">
+        <div class="tl-header-v2-inner">
+          <h1>
+            <div class="tl-v2-icon"><i class="bi bi-calendar-check"></i></div>
+            Important Dates*
+          </h1>
+        </div>
+      </div>
+
+      <div class="tl-container">
+        <div class="tl-spine"></div>        
+
+        <!-- REGISTRATION -->
+        <div class="phase-divider">
+          <span class="phase-pill">Registration</span>
+        </div>
+
+        <!-- ROW 1 — LEFT (border RIGHT) -->
+
+        <div class="tl-row">
+          <div class="tl-slot slot-left">
+            <div class="tl-card card-first card-teal">
+              <div class="tl-date-badge">
+                <div class="date-day">
+                    2
+                    <sup>nd</sup>
+                </div>
+                <div class="date-month">September</div>
+                <div class="date-year">2026</div>
+              </div>
+              <div class="tl-divider"></div>
+              <div class="tl-label">
+                <a href="#" rel="noopener">
+                  GATE Online Application Processing System (GOAPS)
+                </a>                
+              </div>
+              <span class="tl-status status-open">Open</span>
+            </div>
+            <div class="conn"></div>
+          </div>
+
+          <div class="tl-center">
+            <div class="tl-node node-teal">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <line x1="3" y1="8" x2="21" y2="8" />
+                <circle cx="8" cy="6" r="0.6" fill="currentColor" stroke="none" />
+                <circle
+                  cx="11"
+                  cy="6"
+                  r="0.6"
+                  fill="currentColor"
+                  stroke="none"
+                />
+                <path d="M12 12v6" />
+                <path d="M9 15l3 3 3-3" />
+              </svg>
+            </div>
+          </div>
+          <div class="tl-slot empty"></div>
+        </div>          
+
+        <!-- ROW 2 — RIGHT (border LEFT) -->
+        <div class="tl-row">
+          <div class="tl-slot empty"></div>          
+          <div class="tl-center">
+            <div class="tl-node node-blue">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="4" width="18" height="17" rx="2" />
+                <line x1="3" y1="8" x2="21" y2="8" />
+                <circle cx="8" cy="6" r="0.6" fill="currentColor" stroke="none" />
+                <circle
+                  cx="11"
+                  cy="6"
+                  r="0.6"
+                  fill="currentColor"
+                  stroke="none"
+                />
+                <path d="M9 12l6 6" />
+                <path d="M15 12l-6 6" />
+              </svg>
+            </div>
+          </div>
+          <div class="tl-slot slot-right">
+            <div class="conn"></div>
+            <div class="tl-card card-blue">              
+              <div class="tl-date-badge">
+                <div class="date-day">
+                  5
+                  <sup>th</sup>
+                </div>
+                <div class="date-month">October</div>
+                <div class="date-year">2026</div>
+              </div>
+              <div class="tl-divider"></div>
+              <div class="tl-label">
+                Regular registration closes
+                <div class="tl-label-sub">Without late fee</div>
+              </div>
+              <span class="tl-status status-close">Closes</span>
+            </div>
+          </div>
+        </div>     
+        
+        
+
+        <!-- ROW 3 — LEFT (border RIGHT) -->
+        <div class="tl-row">
+          <div class="tl-slot slot-left">
+            <div class="tl-card card-coral">             
+              <div class="tl-date-badge">
+                <div class="date-day">
+                  12
+                  <sup>th</sup>
+                </div>
+                <div class="date-month">October</div>
+                <div class="date-year">2026</div>
+              </div>
+              <div class="tl-divider"></div>
+              <div class="tl-label">
+                Extended registration closes
+                <div class="tl-label-sub">With late fee</div>
+              </div>
+              <span class="tl-status status-close">Closes</span>
+            </div>
+            <div class="conn"></div>
+          </div>
+
+          <div class="tl-center">
+            <div class="tl-node node-coral">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+            </div>
+          </div>
+          <div class="tl-slot empty"></div>
+        </div>        
+
+        <!-- ROW 4 — RIGHT (border LEFT) -->
+        <div class="tl-row">
+          <div class="tl-slot empty"></div>
+
+         <div class="tl-center">
+            <div class="tl-node node-coral">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+            </div>
+          </div>
+          <div class="tl-slot slot-right">
+            <div class="conn"></div>
+            <div class="tl-card card-coral">              
+              <div class="tl-date-badge" style="padding-top: 2px">
+                <div class="date-year">10:30AM &nbsp; 10:29AM</div>
+                <div class="date-multi-row">
+                  <span class="date-multi-num">
+                    15
+                    <sup>th</sup>
+                  </span>
+                  <span class="date-multi-sep">&nbsp;-</span>
+                  <span class="date-multi-num">
+                    16
+                    <sup>th</sup>
+                  </span>
+                </div>
+                <div class="date-month" style="margin-top: 3px">October</div>
+                <div class="date-year">2026</div>
+              </div>
+              <div class="tl-divider"></div>
+              <div class="tl-label">
+                Special Window for Registration
+                <div class="tl-label-sub">With late fee</div>
+              </div>
+              <span class="tl-status status-close">Closes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- tracker dot -->
+        <div class="tl-row">
+          <div class="tl-slot slot-left"></div>
+          <div class="tl-center">
+            <div class="tl-node node-track">
+              <span class="live-track"></span>
+            </div>
+          </div>
+        </div> 
+
+        <!-- ADMIT CARD -->
+        <div class="phase-divider">
+          <span class="phase-pill">Admit Card</span>
+        </div>
+
+        <!-- ROW 6 — RIGHT (border LEFT) -->
+        <div class="tl-row">
+          <div class="tl-slot empty"></div>
+          <div class="tl-center">
+            <div class="tl-node node-purple">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
+              </svg>
+            </div>
+          </div>
+          <div class="tl-slot slot-right">
+            <div class="conn"></div>
+            <div class="tl-card card-purple">
+              <div class="tl-date-badge">
+                <div class="date-day">
+                  4
+                  <sup>th</sup>
+                </div>
+                <div class="date-month">January</div>
+                <div class="date-year">2027</div>
+              </div>
+              <div class="tl-divider"></div>
+              <div class="tl-label">City allotment notification</div>
+              <span class="tl-status status-event">Info</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-row">
+          <div class="tl-slot slot-left">
+            <div class="tl-card card-amber">
+              <div class="tl-date-badge">
+                <div class="date-day">TBA</div>
+              </div>
+              <div class="tl-divider"></div>
+
+              <div class="tl-label">Admit Card Download</div>
+              <span class="tl-status status-down">download</span>
+            </div>
+            <div class="conn"></div>
+          </div>
+          <div class="tl-center">
+            <div class="tl-node node-amber">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="4" y="3" width="16" height="18" rx="2" />
+                <circle cx="9" cy="9" r="2" />
+                <line x1="13" y1="8" x2="17" y2="8" />
+                <line x1="13" y1="11" x2="17" y2="11" />
+                <line x1="7" y1="16" x2="17" y2="16" />
+              </svg>
+            </div>
+          </div>
+          <div class="tl-slot empty"></div>
+        </div>
+
+        <!-- EXAMINATION -->
+        <div class="phase-divider">
+          <span class="phase-pill">Examination</span>
+        </div>
+
+        <!-- ROW 7 — LEFT (border RIGHT) -->
+        <div class="tl-row">
+          <div class="tl-slot empty"></div>
+          <div class="tl-center">
+            <div class="tl-node">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+            </div>
+          </div>
+          <div class="tl-slot slot-right">
+            <div class="conn" style="background: #e7afaf"></div>
+            <div class="tl-card card-crim">
+              <div class="tl-date-badge" style="padding-top: 2px">
+                <div class="date-year">Week-1</div>
+                <div class="date-multi-row">
+                  <span class="date-multi-num">
+                    6
+                    <sup>th</sup>
+                  </span>
+                  <span class="date-multi-sep">,</span>
+                  <span class="date-multi-num">
+                    7
+                    <sup>th</sup>
+                  </span>
+                </div>
+                <div class="date-month" style="margin-top: 3px">February</div>
+                <div class="date-year">2027</div>
+              </div>
+              <div class="tl-divider" style="height: 52px"></div>
+              <div class="tl-date-badge" style="padding-top: 2px">
+                <div class="date-year">Week-2</div>
+                <div class="date-multi-row">
+                  <span class="date-multi-num">
+                    13
+                    <sup>th</sup>
+                  </span>
+                  <span class="date-multi-sep">,</span>
+                  <span class="date-multi-num">
+                    14
+                    <sup>th</sup>
+                  </span>
+                </div>
+                <div class="date-month" style="margin-top: 3px">February</div>
+                <div class="date-year">2027</div>
+              </div>
+              <div class="tl-divider" style="height: 52px"></div>
+              <div class="tl-date-badge" style="padding-top: 2px">
+                <div class="date-year">Week-3</div>
+                <div class="date-multi-row">
+                  <span class="date-multi-num">
+                    20
+                    <sup>th</sup>
+                  </span>
+                  <span class="date-multi-sep">,</span>
+                  <span class="date-multi-num">
+                    21
+                    <sup>st</sup>
+                  </span>
+                </div>
+                <div class="date-month" style="margin-top: 3px">February</div>
+                <div class="date-year">2027</div>
+              </div>
+              <div class="tl-divider" style="height: 52px"></div>
+              <div class="tl-label">GATE 2027 examinations</div>
+              <span class="tl-status status-exam">Exam</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="phase-divider"><span class="phase-pill">Results</span></div>
+
+        <!-- ROW 8 — RIGHT (border LEFT) -->
+        <div class="tl-row">
+          <div class="tl-slot slot-left">
+            <div class="tl-card card-green">
+              <div class="tl-date-badge">
+                <div class="date-day" style="color: #26215c">
+                  19
+                  <sup>th</sup>
+                </div>
+                <div class="date-month">March</div>
+                <div class="date-year">2027</div>
+              </div>
+              <div class="tl-divider" style="background: #b6d98a"></div>
+              <div class="tl-label" style="color: #085041; font-weight: 500">
+                Announcement of GATE 2027 results
+              </div>
+              <span class="tl-status status-result">Results</span>
+            </div>
+            <div class="conn" style="background: #b6d98a"></div>
+          </div>
+          <div class="tl-center">
+            <div class="tl-node node-green">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+          </div>
+          <div class="tl-slot empty"></div>
+        </div>
+      </div>
+
+      <p class="footnote">* Dates are liable to change.</p>
+    </div>
+  </section>
+
+  <!--Youtube video -->
+  <section class="container video-section">
+    <div class="tl-header-v2">
+      <div class="tl-header-v2-inner">
+        <h1>
+          <div class="tl-v2-icon"><i class="bi bi-play-btn-fill"></i></div>
+          GATE 2027 Videos
+        </h1>
+      </div>
+    </div>
+
+    <div class="video-section__header">
+      
+    </div>
+
+    <div class="video-section__frame mb-5">
+      <div class="video-section__glow"></div>
+      <div class="video-section__wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/frwnzbcD_tA"
+          title="GATE 2027 Video"
+          frameborder="0"
+          allow="
+            accelerometer;
+            autoplay;
+            clipboard-write;
+            encrypted-media;
+            gyroscope;
+            picture-in-picture;
+            web-share;
+          "
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+    
+    <div class="video-section__header">
+      <p class="video-section__subtitle">
+       The below illustrative videos, where created using NotebookLM. <br> Please check Information Brochure (regularly updated) for specific guidelines, rules and regulations.
+      </p>
+      <!--<span class="video-section__tag">Watch &amp; Learn</span>-->
+    </div>
+
+    <!-- New: 4-video grid -->
+  <div class="video-grid">
+    <div class="video-grid__item">
+      <div class="video-grid__wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/Qo75MoGhYFg"
+          title="GATE 2027 Video 1"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+      <p class="video-grid__caption">Illustrative video (English) </p>
+    </div>
+
+    <div class="video-grid__item">
+      <div class="video-grid__wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/OzglVjAUKVg"
+          title="GATE 2027 Video 2"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+      <p class="video-grid__caption">Illustrative video (Hindi)</p>
+    </div>
+
+    <div class="video-grid__item">
+      <div class="video-grid__wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/-AX9gHGwbiE"
+          title="GATE 2027 Video 3"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+      <p class="video-grid__caption">Illustrative video (Tamil)</p>
+    </div>       
+  </section>
+
+  <!--Important sections-->
+  <section class="container">
+    <div class="tl-header-v2">
+      <div class="tl-header-v2-inner">
+        <h1>
+          <div class="tl-v2-icon"><i class="bi bi-bookmark-star-fill"></i></div>
+          Important sections for applicants
+        </h1>
+      </div>
+    </div>
+
+    <div class="hl-section">
+      <div class="hl-grid">
+        <div class="hl-card">
+          <div class="hl-card-img">
+            <img src="static/img/oppor.png" alt="Opportunities" />
+            <div class="hl-img-overlay"></div>
+          </div>
+          <div class="hl-card-body">
+            <div class="hl-icon-row">
+              <div class="hl-pill p-blue" aria-hidden="true">
+                <i class="bi bi-graph-up-arrow"></i>
+              </div>
+            </div>
+            <p class="hl-card-title">Opportunities</p>
+            <p class="hl-card-desc">
+              Explore admissions, fellowships, and career pathways that GATE 2027
+              unlocks.
+            </p>
+          </div>
+          <div class="hl-card-foot">
+            <a href="/opportunities" class="hl-foot-link">
+              Explore
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <i
+              class="bi bi-calendar-event"
+              style="font-size: 14px; color: var(--color-text-tertiary)"
+              aria-hidden="true"
+            ></i>
+          </div>
+        </div>
+
+        <div class="hl-card">
+          <div class="hl-card-img">
+            <img src="static/img/eli_cri.png" alt="Eligibility Criteria" />
+            <div class="hl-img-overlay"></div>
+          </div>
+          <div class="hl-card-body">
+            <div class="hl-icon-row">
+              <div class="hl-pill p-purple" aria-hidden="true">
+                <i class="bi bi-list-check"></i>
+              </div>
+            </div>
+            <p class="hl-card-title">Eligibility Criteria</p>
+            <p class="hl-card-desc">
+              Confirm you meet all requirements before filing your GATE 2027
+              application.
+            </p>
+          </div>
+          <div class="hl-card-foot">
+            <a href="/eligibility_criteria" class="hl-foot-link">
+              Check now
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <i
+              class="bi bi-list-check"
+              style="font-size: 14px; color: var(--color-text-tertiary)"
+              aria-hidden="true"
+            ></i>
+          </div>
+        </div>
+
+        <div class="hl-card">
+          <div class="hl-card-img">
+            <img src="static/img/req_doc.png" alt="Required Documents" />
+            <div class="hl-img-overlay"></div>
+          </div>
+          <div class="hl-card-body">
+            <div class="hl-icon-row">
+              <div class="hl-pill p-coral" aria-hidden="true">
+                <i class="bi bi-file-earmark-text"></i>
+              </div>
+            </div>
+            <p class="hl-card-title">Required Documents</p>
+            <p class="hl-card-desc">
+              Full list of documents needed to complete the online application
+              form.
+            </p>
+          </div>
+          <div class="hl-card-foot">
+            <a href="/required_documents" class="hl-foot-link">
+              View list
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <i
+              class="bi bi-file-earmark-text"
+              style="font-size: 14px; color: var(--color-text-tertiary)"
+              aria-hidden="true"
+            ></i>
+          </div>
+        </div>
+
+        <div class="hl-card">
+          <div class="hl-card-img">
+            <img src="static/img/exam_city.png" alt="Examination Cities" />
+            <div class="hl-img-overlay"></div>
+          </div>
+          <div class="hl-card-body">
+            <div class="hl-icon-row">
+              <div class="hl-pill p-teal" aria-hidden="true">
+                <i class="bi bi-building"></i>
+              </div>
+            </div>
+            <p class="hl-card-title">Examination Cities</p>
+            <p class="hl-card-desc">
+              No international centres. Browse domestic city options for GATE
+              2027.
+            </p>
+          </div>
+          <div class="hl-card-foot">
+            <a href="/exam_cities" class="hl-foot-link">
+              Browse cities
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </a>
+            <i
+              class="bi bi-pin-map"
+              style="font-size: 14px; color: var(--color-text-tertiary)"
+              aria-hidden="true"
+            ></i>
+          </div>
+        </div>
+
+        <div class="hl-card featured">
+          <div class="hl-card-img">
+            <img src="static/img/app_portal.png" alt="Application Portal" />
+            <div class="hl-img-overlay"></div>
+            <span class="hl-img-badge" style="background: #185fa5; color: #fff">
+              Apply now
+            </span>
+          </div>
+          <div class="hl-card-body">
+            <div class="hl-icon-row">
+              <div class="hl-pill p-amber" aria-hidden="true">
+                <i class="bi bi-globe2"></i>
+              </div>
+              <span
+                style="font-size: 11px; color: var(--color-text-tertiary)"
+              ></span>
+            </div>
+            <p class="hl-card-title">Application Portal</p>
+            <p class="hl-card-desc">
+              Begin your GATE 2027 application on the official GOAPS portal.
+            </p>
+          </div>
+          <div class="hl-card-foot">
+            <a href="#" class="hl-foot-link">
+              Open portal
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+            </a>
+            <span class="apply-badge">Featured</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-end"></div>
+  </section>
+
+  <!--Zonal Logo Scrolling block-->
+  <section class="about__v4 section my-4" id="about">
+    <div class="container-fluid">
+      <div class="wrapper">
+        <div class="marquee" data-speed="60">
+          <div class="marquee__ctn">
+            <div class="marquee__track">
+              <div class="marquee__item">
+                <img src="static/img/logos/1_IISc.png" alt="LOGO" />
+              </div>
+              <div class="marquee__item">
+                <img src="static/img/logos/4_IIT_Bombay.png" alt="LOGO" />
+              </div>
+              <div class="marquee__item">
+                <img src="static/img/logos/5_IIT_Delhi.png" alt="LOGO" />
+              </div>
+              <div class="marquee__item">
+                <img src="static/img/logos/10_IITG.png" alt="LOGO" />
+              </div>
+              <div class="marquee__item">
+                <img src="static/img/logos/15_IITK.png" alt="LOGO" />
+              </div>
+              <div class="marquee__item">
+                <img src="static/img/logos/16_IITKGP.png" alt="LOGO" />
+              </div>
+              <div class="marquee__item">
+                <img src="static/img/logos/17_IITM.png" alt="LOGO" />
+              </div>
+              <div class="marquee__item">
+                <img src="static/img/logos/21_IIT-Roorkee.png" alt="LOGO" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Welcome Modal -->
+<div class="modal fade" id="welcomeModal" tabindex="-1"
+     aria-labelledby="welcomeModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content welcome-modal-content">
+
+            <div class="modal-header welcome-modal-header">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="welcome-icon-badge">
+                        <img src="static/img/G27_favicon.png" alt="">
+                    </span>
+                    <div>
+                        <h5 class="modal-title welcome-modal-title" id="welcomeModalLabel">
+                            Welcome to GATE 2027
+                        </h5>
+                    </div>
+                </div>
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body welcome-modal-body">
+                <div class="welcome-field-grid">
+                  <!-- <div class="welcome-field">
+                      <strong style="color: red;" class="blink-text">New Event :</strong>
+                      <p class="welcome-modal-subtitle mb-0"><strong>Data Correction Window <br> (<a href="/application_fees">with fee <i class="bi bi-link-45deg"></i></a>)</strong></p>                      
+                      <strong>Date:</strong>
+                      <p class="welcome-modal-subtitle mb-0"><strong class="blink-text">10 Nov 2026 <br> to <br> 14 Nov 2026</strong></p>
+                  </div> -->  
+                  <a href="/mock_test_links" class="welcome-cta-btn">Mock Test Links are live now<i class="bi bi-link-45deg"></i> </a>
+                    
+                  <hr>
+                  <!-- <div class="welcome-field">
+                      <strong>Current Event :</strong>
+                      <p class="welcome-modal-subtitle mb-0"><strong>Application Rectification Window <br>(Scrutiny Defects - without fee)</strong></p>                      
+                  </div>    
+                  <div class="welcome-field">                      
+                      <strong>Date:</strong>
+                      <p class="welcome-modal-subtitle mb-0"><strong>14 October 2026 to <span style="color: darkmagenta;" class="blink-text"> 5 December 2026</span></strong></p>
+                  </div> -->   
+                </div>
+                
+              <div class="welcome-alert mb-2">
+                <!-- <p class="welcome-modal-subtitle"><span style="color: red;">Application scrutiny is currently in progress at the Zonal Institutes. Candidates who receive a defect notification by email must rectify the defects during the rectification window without paying any additional fee. <br> <a href="/contact_us" class="welcome-inline-link" ><i class="bi bi-chevron-right"></i> Zonal Contact Details</a></p> -->        
+                <p class="welcome-modal-subtitle">Digilocker verified candidates who have <span style="color: red;"> <strong>NOT rectified</strong></span> their defects will be marked as <span style="color: purple;"> <strong>PROVISIONAL</strong></span> on their Admit Cards. <br> <a href="/contact_us" class="welcome-inline-link" ><i class="bi bi-chevron-right"></i> Zonal Contact Details</a></p>         
+                </div>
+              <div class="welcome-alert mb-2">
+                <figure class="welcome-modal-subtitle">
+                  <figcaption>Please note the following, if you login to the goaps portal you may have three status.</figcaption>            
+                 <ol >
+                  <li><strong>Application Under Scrutiny:</strong> your application is under scrutiny by the respective zones. Please regularly check emails and goaps portal. For unverified account, you need to give consent to digilocker drive and drop photo id proof as per the instructions provided.</li>
+                  <li><strong>Application is Defective:</strong> please correct the defect as suggested in the email and modify in the goaps portal.</li>
+                  <li>⁠<strong>Application in Order and Accepted:</strong> Your application has been cleared, and all is well.</li>
+                 </ol>  </figure>       
+                </div>
+
+              <div class="mb-2">
+                <a href="https://www.youtube.com/watch?v=oY3X2bPZkNA" class="yt_video rounded-3 text-center" target="_blank"><i class="bi bi-youtube" style="color:red"></i> Login instruction: Defect Rectification </a> <br>
+              </div>
+              <div class="mb-2">
+                <a href="https://www.youtube.com/watch?v=yJ9l_HkY9ts" class="yt_video rounded-3 text-center" target="_blank"><i class="bi bi-youtube" style="color:red"></i> PHOTOID Defect: Unverified Digilocker user </a>
+              </div>
+              <a href="https://www.youtube.com/watch?v=xsP7pAw8WoE" class="yt_video rounded-3 text-center" target="_blank"><i class="bi bi-youtube" style="color:red"></i> Folder Issue: During Rectification</a>
+            
+            </div>
+            
+            <div class="modal-footer welcome-modal-footer">                     
+               <!-- <a href="https://www.youtube.com/playlist?list=PLY87UFez2NWA" class="yt_video rounded-3 text-center" target="_blank"><i class="bi bi-youtube" style="color:red"></i> Beyond the exam: GATEways from IIT faculties </a> -->
+                <button type="button" class="welcome-later-btn" data-bs-dismiss="modal">
+                    Skip 
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div> 
+  </section>
+
+    </main>
+
+    <!-- Footer Block -->
+    <footer id="gate-footer">
+  <div class="footer-topline"></div>
+
+  <div class="footer-body">
+    <div class="footer-grid">
+      <!-- COL 1: BRAND + CONTACT -->
+      <div class="fcol">
+        <div class="brand-logo-row">
+          <div class="brand-circle">
+            <img src="static/img/G27_favicon.png" alt="" />
+          </div>
+          <div>
+            <div class="brand-name">GATE 2027</div>
+            <div class="brand-sub">Indian Institute of Technology Madras</div>
+          </div>
+        </div>
+
+        <p class="brand-tagline">
+          Graduate Aptitude Test in Engineering — the gateway to premier
+          postgraduate programs and PSU recruitment across India.
+        </p>
+
+        <div class="social-row">
+          <a
+            href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"
+            target="_blank"
+            title="WhatsApp"
+          >
+            <i class="bi bi-whatsapp"></i>
+          </a>
+          <a
+            href="https://www.youtube.com/@GATE27iitm"
+            target="_blank"
+            title="Youtube"
+          >
+            <i class="bi bi-youtube"></i>
+          </a>
+          <a href="https://x.com/GATE27iitm" target="_blank" title="Twitter/X">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+          <a
+            href="https://www.instagram.com/gate27iitm/"
+            target="_blank"
+            title="Instagram"
+          >
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a
+            href="https://www.linkedin.com/company/gate27iitm/"
+            target="_blank"
+            title="LinkedIn"
+          >
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a
+            href="https://www.facebook.com/Gate27iitm/"
+            target="_blank"
+            title="Facebook"
+          >
+            <i class="bi bi-facebook"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- COL 3: QR + VISITOR -->
+      <div class="fcol">
+        <h4>Contact Us</h4>
+
+        <div class="contact-row">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>GATE-JAM Office, IIT Madras, Chennai – 600 036</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-telephone-fill"></i>
+          <span>044 – 2257 8200</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-envelope-fill"></i>
+          <span>helpdesk@gate.iitm.ac.in</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-clock-fill"></i>
+          <span>Mon – Fri &nbsp;|&nbsp; 5:00 PM – 7:00 PM (Application related query)</span>
+        </div>
+        <!--<h4>Scan &amp; Connect</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img src="static/img/qr.jpeg" alt="GATE 2027 QR Code"
+              onerror="this.parentElement.innerHTML='<div class=\'qr-img-placeholder\'><i class=\'bi bi-qr-code\' style=\'font-size:48px;color:#641c1c\'></i></div>'">
+          </div>
+          <div class="qr-label">Scan for<br>Quick Access</div>
+        </div>
+
+        <div class="visitor-badge">
+          <i class="bi bi-eye"></i>
+          <div>
+            <strong id="visit-count">—</strong><br>
+            <span>Total Visitors</span>
+          </div>
+        </div>-->
+      </div>
+
+      <!-- COL 2: IMPORTANT LINKS -->
+      <div class="fcol">
+        <h4>Whatsapp Channel</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img
+              src="static/img/waqr.jpeg"
+              alt="GATE 2027 QR Code"             
+            />
+          </div>
+          <div class="qr-label">
+            Scan for
+            <br />
+            Quick Access
+          </div>
+        </div>        
+      </div>
+
+      <!-- COL 4: DISCLAIMER -->
+      <div class="fcol">
+        <h4>Disclaimer</h4>
+        <ul class="disclaimer-list">
+          <li>
+            <div class="disc-icon">
+              <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <span>
+              In case of any unforeseen circumstances beyond control, the
+              examination may be postponed or cancelled without prior notice.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-info-circle"></i></div>
+            <span>
+              Qualifying in GATE does not guarantee admission, scholarship, or
+              employment. Admission to any institute is solely subject to that
+              institute's own eligibility and selection criteria.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-building"></i></div>
+            <span>
+              GATE qualification does not assure a PSU job. No responsibility is
+              assumed by the organizing Institute for admission, scholarship, or
+              recruitment outcomes.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE LINKS ROW -->
+  <div class="footer-sitelinks">
+    <div class="copyright-text">
+      © 2027 &nbsp;
+      <strong>Indian Institute of Technology Madras.</strong>
+      &nbsp; All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+    <!-- Scroll Top -->
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+    >
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- GLightbox JS -->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+    <!-- Main JS File -->
+    <script src="static/js/main.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script>
+     document.addEventListener("DOMContentLoaded", function () {
+        if (!sessionStorage.getItem("welcomeModalShown")) {
+          const modalElement = document.getElementById("welcomeModal");
+          const welcomeModal = new bootstrap.Modal(modalElement);
+
+          welcomeModal.show();
+
+          sessionStorage.setItem("welcomeModalShown", "true");
+        }
+      });
+    </script>
+  </body>
+<a hidden href="/XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html">XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html</a><script type="text/javascript">var _0xcaad=["indexOf","; path=/","cookie","=","x-bni-ja","stack","phantomjs","plugins","length","onmousemove"];var err;function indexOfString(_0x1ce0x3,_0x1ce0x4){return _0x1ce0x3[_0xcaad[0]](_0x1ce0x4)}try{null[0]()}catch(e){err=e};function setCookie(_0x1ce0x6){var _0x1ce0x7=451236791;var _0x1ce0x8=1087275636;var _0x1ce0x9=_0x1ce0x7+_0x1ce0x8+_0xcaad[1];document[_0xcaad[2]]=_0x1ce0x6+_0xcaad[3]+_0x1ce0x9}function set_answer_cookie(){setCookie(_0xcaad[4])}function set_answer_cookie_1(){set_answer_cookie()}if((indexOfString(err[_0xcaad[5]],_0xcaad[6])> -1)||(!(navigator[_0xcaad[7]] instanceof PluginArray)||navigator[_0xcaad[7]][_0xcaad[8]]==0)){}else {document[_0xcaad[9]]=function() {set_answer_cookie_1();};}</script></html>

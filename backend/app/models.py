@@ -248,6 +248,7 @@ class ConversationMemory(Base):
     created_at = Column(DateTime(timezone=True), default=_now, index=True)
 
 
+
 class AgentSkill(Base):
     """Reusable parameterized multi-step workflow learned or defined for Hermes."""
     __tablename__ = "agent_skills"
@@ -297,3 +298,15 @@ class DotExecution(Base):
     error_code = Column(String(50), nullable=True)  # e.g. DOT_NOT_FOUND, TIMEOUT, PROVIDER_ERROR
     latency_ms = Column(Float, nullable=False, default=0.0)
     created_at = Column(DateTime(timezone=True), default=_now, index=True)
+
+
+# Re-export agent task runtime models (Stage 2) and project memory (Stage 5)
+from app.services.agent_tasks.models import (  # noqa: E402, F401
+    AgentTask,
+    AgentTaskEvent,
+    AgentTaskAttempt,
+    AgentArtifact,
+)
+from app.services.project_memory.models import AgentProjectFact  # noqa: E402, F401
+
+

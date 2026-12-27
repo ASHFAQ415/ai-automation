@@ -1,7 +1,7 @@
 """Perplexica & Khoj Inspired AI Search & Question Answering Tool Blocks.
 
 Provides unrestricted, live web grounded question answering:
-1. WebSearchQueryBlock (web_search_query): Live web search using DuckDuckGo HTML engine
+1. WebSearchQueryBlock (web_search_query): Live web search using multi-engine fallback
 2. WebDeepReadBlock (web_deep_read): Full-text page extraction and cleaning
 3. AISearchSynthesizeBlock (ai_search_synthesize): Multi-source synthesis with citations [1], [2]
 """
@@ -34,7 +34,7 @@ DEFAULT_USER_AGENT = (
 
 
 # ==============================================================================
-# 1. LIVE WEB SEARCH QUERY BLOCK (DuckDuckGo HTML Engine)
+# 1. LIVE WEB SEARCH QUERY BLOCK (Multi-Engine Fallback)
 # ==============================================================================
 
 class WebSearchQueryInput(BlockInput):
@@ -61,14 +61,14 @@ class WebSearchQueryBlock(Block):
     id: ClassVar[str] = "web_search_query"
     name: ClassVar[str] = "Live Web Search Query"
     description: ClassVar[str] = (
-        "Performs unrestricted live web searches via DuckDuckGo HTML engine, "
-        "extracting titles, destination URLs, and content snippets (powered by Perplexica & SearXNG)."
+        "Performs unrestricted live web searches via multi-engine fallback (SearXNG, DDG, Bing, Wikipedia), "
+        "extracting titles, destination URLs, and content snippets."
     )
     category: ClassVar[BlockCategory] = BlockCategory.WEB
     input_schema: ClassVar[Type[BlockInput]] = WebSearchQueryInput
     output_schema: ClassVar[Type[BlockOutput]] = WebSearchQueryOutput
     side_effect: ClassVar[SideEffect] = SideEffect.READ
-    timeout_s: ClassVar[float] = 12.0
+    timeout_s: ClassVar[float] = 20.0
 
     async def run(self, input_data: WebSearchQueryInput) -> WebSearchQueryOutput:
         q = input_data.query.strip()
@@ -83,57 +83,149 @@ class WebSearchQueryBlock(Block):
 
         results: list[dict[str, str]] = []
 
-        try:
-            async with httpx.AsyncClient(timeout=8.0, follow_redirects=True, headers=headers) as client:
-                resp = await client.post(
-                    "https://html.duckduckgo.com/html/",
-                    data={"q": q},
-                )
-                if resp.status_code == 200:
-                    raw_html = resp.text
+        # 1. Local SearXNG / Perplexica instance (unrestricted meta-search)
+        import os
+        searx_endpoints = [
+            os.environ.get("SEARXNG_URL", "").rstrip("/"),
+            os.environ.get("PERPLEXICA_SEARXNG_URL", "").rstrip("/"),
+            "http://127.0.0.1:8080",
+            "http://localhost:8080",
+            "http://127.0.0.1:8888",
+        ]
+        searx_endpoints = [u for u in searx_endpoints if u]
+        for s_url in searx_endpoints:
+            try:
+                async with httpx.AsyncClient(timeout=3.5, follow_redirects=True) as s_client:
+                    s_resp = await s_client.get(f"{s_url}/search", params={"q": q, "format": "json"})
+                    if s_resp.status_code == 200:
+                        s_data = s_resp.json()
+                        for item in s_data.get("results", [])[:input_data.max_results]:
+                            results.append({
+                                "title": item.get("title", ""),
+                                "url": item.get("url", ""),
+                                "snippet": item.get("content", ""),
+                            })
+                        if results:
+                            logger.info("Retrieved %d results from SearXNG at %s", len(results), s_url)
+                            break
+            except Exception:
+                pass
 
-                    # Regex patterns for DDG HTML results
-                    snippet_pattern = re.compile(r'<a[^>]+class=[\'"]result__snippet[\'"][^>]*>(.*?)</a>', re.DOTALL)
-                    snippets = [
-                        html.unescape(re.sub(r"<[^>]+>", "", m.group(1)).strip())
-                        for m in snippet_pattern.finditer(raw_html)
-                    ]
+        # 2a. DuckDuckGo Lite (lighter endpoint, less bot-block risk)
+        if not results:
+            try:
+                async with httpx.AsyncClient(timeout=8.0, follow_redirects=True, headers=headers) as client:
+                    resp = await client.get("https://lite.duckduckgo.com/lite/", params={"q": q})
+                    if resp.status_code == 200:
+                        raw_html = resp.text
+                        # DDG Lite: links in <a class="result-link">, snippets in <td class="result-snippet">
+                        snip_re = re.compile(r'class="result-snippet"[^>]*>(.*?)</td>', re.DOTALL | re.I)
+                        link_re = re.compile(r'class="result-link"[^>]*href="(.*?)"[^>]*>(.*?)</a>', re.DOTALL | re.I)
+                        snippets_raw = [
+                            html.unescape(re.sub(r"<[^>]+>", "", m.group(1)).strip())
+                            for m in snip_re.finditer(raw_html)
+                        ]
+                        for i, m in enumerate(link_re.finditer(raw_html)):
+                            href = m.group(1)
+                            if "uddg=" in href:
+                                try:
+                                    href = unquote(href.split("uddg=")[1].split("&")[0])
+                                except Exception:
+                                    pass
+                            results.append({
+                                "title": html.unescape(re.sub(r"<[^>]+>", "", m.group(2)).strip()),
+                                "url": href,
+                                "snippet": snippets_raw[i] if i < len(snippets_raw) else "",
+                            })
+                            if len(results) >= input_data.max_results:
+                                break
+            except Exception as exc:
+                logger.warning("DDG Lite search failed: %s", exc)
 
-                    title_pattern = re.compile(r'<a[^>]+class=[\'"]result__a[\'"][^>]*href=[\'"](.*?)[\'"][^>]*>(.*?)</a>', re.DOTALL)
-                    titles_links = []
-                    for m in title_pattern.finditer(raw_html):
-                        href = m.group(1)
-                        # Extract clean URL from DDG redirect url: //duckduckgo.com/l/?uddg=https%3A%2F%2F...
-                        if "uddg=" in href:
-                            try:
-                                href = unquote(href.split("uddg=")[1].split("&")[0])
-                            except Exception:
-                                pass
-                        title_text = html.unescape(re.sub(r"<[^>]+>", "", m.group(2)).strip())
-                        titles_links.append((title_text, href))
+        # 2b. DuckDuckGo HTML full (fallback)
+        if not results:
+            try:
+                async with httpx.AsyncClient(timeout=8.0, follow_redirects=True, headers=headers) as client:
+                    resp = await client.post("https://html.duckduckgo.com/html/", data={"q": q})
+                    if resp.status_code == 200:
+                        raw_html = resp.text
+                        snip_re = re.compile(r'class="result__snippet"[^>]*>(.*?)</a>', re.DOTALL)
+                        snips = [
+                            html.unescape(re.sub(r"<[^>]+>", "", m.group(1)).strip())
+                            for m in snip_re.finditer(raw_html)
+                        ]
+                        title_re = re.compile(r'class="result__a"[^>]*href="(.*?)"[^>]*>(.*?)</a>', re.DOTALL)
+                        tlinks: list[tuple[str, str]] = []
+                        for m in title_re.finditer(raw_html):
+                            href = m.group(1)
+                            if "uddg=" in href:
+                                try:
+                                    href = unquote(href.split("uddg=")[1].split("&")[0])
+                                except Exception:
+                                    pass
+                            tlinks.append((html.unescape(re.sub(r"<[^>]+>", "", m.group(2)).strip()), href))
+                        for i, (t, link) in enumerate(tlinks[: input_data.max_results]):
+                            results.append({
+                                "title": t,
+                                "url": link,
+                                "snippet": snips[i] if i < len(snips) else "",
+                            })
+            except Exception as exc:
+                logger.warning("DDG HTML search failed: %s", exc)
 
-                    for i, (t_text, link) in enumerate(titles_links[:input_data.max_results]):
-                        snip = snippets[i] if i < len(snippets) else ""
-                        results.append({
-                            "title": t_text,
-                            "url": link,
-                            "snippet": snip,
-                        })
-        except Exception as exc:
-            logger.warning("DDG live search request failed: %s", exc)
+        # 2c. Bing scrape (zero-key, good for news & current events)
+        if not results:
+            try:
+                bing_headers = {**headers, "Accept-Language": "en-US,en;q=0.9"}
+                async with httpx.AsyncClient(timeout=8.0, follow_redirects=True, headers=bing_headers) as client:
+                    resp = await client.get(
+                        "https://www.bing.com/search",
+                        params={"q": q, "count": input_data.max_results},
+                    )
+                    if resp.status_code == 200:
+                        raw_html = resp.text
+                        # Bing result links: <h2><a href="https://...">Title</a></h2>
+                        link_re = re.compile(
+                            r'<h2[^>]*><a[^>]+href="(https?://[^"]+)"[^>]*>(.*?)</a>',
+                            re.DOTALL | re.I,
+                        )
+                        # Bing snippets: <p class="b_lineclamp3 ...">...</p>
+                        snip_re2 = re.compile(
+                            r'<p class="b_lineclamp[^"]*"[^>]*>(.*?)</p>',
+                            re.DOTALL | re.I,
+                        )
+                        bsnips = [
+                            html.unescape(re.sub(r"<[^>]+>", "", m.group(1)).strip())
+                            for m in snip_re2.finditer(raw_html)
+                        ]
+                        for i, m in enumerate(link_re.finditer(raw_html)):
+                            results.append({
+                                "title": html.unescape(re.sub(r"<[^>]+>", "", m.group(2)).strip()),
+                                "url": m.group(1),
+                                "snippet": bsnips[i] if i < len(bsnips) else "",
+                            })
+                            if len(results) >= input_data.max_results:
+                                break
+            except Exception as exc:
+                logger.warning("Bing scrape fallback failed: %s", exc)
 
-        # Fallback to Wikipedia API if DDG returned 0 results
+        # 3. Wikipedia API (last resort: good for definitions, poor for current events)
         if not results:
             try:
                 async with httpx.AsyncClient(timeout=6.0, follow_redirects=True, headers=headers) as client:
-                    wiki_url = f"https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={httpx.URL(q)}&format=json"
+                    wiki_url = (
+                        f"https://en.wikipedia.org/w/api.php"
+                        f"?action=query&list=search&srsearch={q}&format=json"
+                    )
                     r = await client.get(wiki_url)
                     if r.status_code == 200:
                         data = r.json()
                         wiki_items = data.get("query", {}).get("search", [])
-                        for item in wiki_items[:input_data.max_results]:
+                        for item in wiki_items[: input_data.max_results]:
                             page_title = item.get("title", "")
-                            snippet_clean = html.unescape(re.sub(r"<[^>]+>", "", item.get("snippet", "")).strip())
+                            snippet_clean = html.unescape(
+                                re.sub(r"<[^>]+>", "", item.get("snippet", "")).strip()
+                            )
                             results.append({
                                 "title": f"{page_title} - Wikipedia",
                                 "url": f"https://en.wikipedia.org/wiki/{page_title.replace(' ', '_')}",
@@ -208,11 +300,16 @@ class WebDeepReadBlock(Block):
 
         # Strip scripts, styles, navigations
         clean = re.sub(r"<!--.*?-->", "", raw_html, flags=re.DOTALL)
-        clean = re.sub(r"<(?:script|style|nav|footer|header|aside)[^>]*>.*?</(?:script|style|nav|footer|header|aside)>", " ", clean, flags=re.DOTALL | re.I)
+        clean = re.sub(
+            r"<(?:script|style|nav|footer|header|aside)[^>]*>.*?</(?:script|style|nav|footer|header|aside)>",
+            " ",
+            clean,
+            flags=re.DOTALL | re.I,
+        )
         clean = re.sub(r"<[^>]+>", " ", clean)
         clean = re.sub(r"\s+", " ", clean).strip()
 
-        excerpt = clean[:input_data.max_chars]
+        excerpt = clean[: input_data.max_chars]
         words = len(excerpt.split())
 
         return WebDeepReadOutput(

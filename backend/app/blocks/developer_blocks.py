@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 from typing import Any, ClassVar, Optional, Type
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from app.blocks._base import (
     Block,
@@ -127,6 +127,18 @@ class ReadCodeFileInput(BlockInput):
     file_path: str = Field(..., description="Relative path of file to read within repository")
     start_line: int = Field(default=1, description="1-indexed line to start reading from")
     end_line: int = Field(default=200, description="1-indexed line to end reading at")
+
+    @model_validator(mode="before")
+    @classmethod
+    def _coerce_file_path(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            data_copy = dict(data)
+            if "file_path" not in data_copy and "file" in data_copy:
+                data_copy["file_path"] = data_copy.pop("file")
+            elif "file_path" not in data_copy and "path" in data_copy:
+                data_copy["file_path"] = data_copy.pop("path")
+            return data_copy
+        return data
 
 
 class ReadCodeFileOutput(BlockOutput):

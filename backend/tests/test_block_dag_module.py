@@ -68,3 +68,4 @@ async def test_block_dag_executes_in_dependency_order():
     assert result.status == "COMPLETED"
     assert execution_trace == ["A", "B", "C"], f"Expected ['A', 'B', 'C'], got {execution_trace}"
     assert result.node_results["node_c"]["val_c"] == 25
+

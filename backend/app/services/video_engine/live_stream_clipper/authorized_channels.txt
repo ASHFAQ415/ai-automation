@@ -1,0 +1,4 @@
+# Allowed Twitch channels (one per line)
+# Set '*' to allow any channel passed by the user
+*
+rockstargames

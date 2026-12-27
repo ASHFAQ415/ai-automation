@@ -1,4 +1,4 @@
-const CACHE_NAME = "gate2027-studio-v1";
+const CACHE_NAME = "gate2027-studio-v2";
 const CORE_ASSETS = ["/", "/flashcards/", "/subjects/", "/syllabus/", "/sprint/", "/error-book/", "/data/manifest.json", "/data/sprint.json", "/data/syllabus.json"];
 
 self.addEventListener("install", (event) => {

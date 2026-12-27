@@ -1,0 +1,2155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-MF4HEGZXVH"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-MF4HEGZXVH");
+    </script>
+
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no"
+    />
+    <title>GATE 2027</title>
+    <meta
+      name="keywords"
+      content="GATE 2027, GATE2027, gate2027, gate, gate 2027, gate exam, GATE EXAM, IITM, IIT Madras, iit madras"
+    />
+    <meta
+      name="description"
+      content="GATE 2027 | Graduate Aptitude Test in Engineering (GATE)"
+    />
+    <meta name="author" content="IIT Madras" />
+
+    <!-- Favicons -->
+    <link href="static/img/G27_favicon.png" rel="icon" type="image/png" />
+    <link href="static/img/G27_favicon.png" rel="apple-touch-icon" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/header.css" />
+    <link rel="stylesheet" href="/static/css/footer.css" />
+
+    <!-- Page Specific CSS -->
+    
+    
+
+    <style>
+      @media (max-width: 768px) {
+        .table-scroll {
+          width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .table-scroll table {
+          width: max-content;
+          /* allows scroll if total width exceeds screen */
+          border-collapse: collapse;
+        }
+
+        .table-scroll th,
+        .table-scroll td {
+          min-width: 150px;
+          /* fixed column width */
+          border: 1px solid #ccc;
+          padding: 10px;
+          text-align: left;
+          white-space: nowrap;
+          /* prevent wrapping */
+        }
+      }
+    </style>
+  </head>
+
+  <body class="index-page">
+    <!-- Header Block -->
+    <!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-chip">
+        <i class="bi bi-envelope"></i>
+        &nbsp;helpdesk@gate.iitm.ac.in
+      </div>
+      <div class="topbar-divider"></div>
+      <div class="topbar-chip">
+        <i class="bi bi-telephone"></i>
+        &nbsp;044-22578200
+      </div>
+    </div>
+    <div class="topbar-social">
+      <a href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"  target="_blank"><i class="bi bi-whatsapp me-1"></i></a>
+      <a href="https://www.youtube.com/@GATE27iitm" target="_blank"><i class="bi bi-youtube me-1"></i></a>
+      <a href="https://x.com/GATE27iitm" target="_blank"><i class="bi bi-twitter-x me-1"></i></a>
+      <a href="https://www.instagram.com/gate27iitm/" target="_blank"><i class="bi bi-instagram me-1"></i></a>
+      <a href="https://www.linkedin.com/company/gate27iitm/" target="_blank"><i class="bi bi-linkedin"></i></a>
+      <a href="https://www.facebook.com/Gate27iitm/" target="_blank"><i class="bi bi-facebook me-1"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- IDENTITY BAND -->
+<div class="identity-band">
+  <div class="identity-inner">
+    <!-- HTML -->
+<div class="logo-circle">
+  <div class="flipper">
+    <div class="face">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>
+    <div class="identity-text">
+      <div class="gate-label">
+        <span></span>
+        GATE - 2027
+        <span></span>
+      </div>
+      <div class="gate-title">
+        <em><big>G</big></em>raduate <em><big>A</big></em>ptitude <em><big>T</big></em>est in <em><big>E</big></em>ngineering &nbsp;<big>2027</big>
+      </div>
+      <div class="gate-org">
+        Organizing Institute:&nbsp;
+        <strong>Indian Institute of Technology Madras</strong>
+      </div>
+    </div>
+    <div class="logo-circle">
+  <div class="flipper" id="logoFlipper2">
+    <div class="face face-front org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />      
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>   
+</div>
+</div>
+
+<!-- STICKY NAVBAR -->
+<div class="navbar-wrap">
+  <div class="navbar-inner">
+    <!-- brand shown only on mobile -->
+    <div class="nav-brand" id="nav-brand">
+      <div class="nav-brand-logo">
+        <img src="static/img/G27_favicon.png" alt="" />
+      </div>
+      <div>
+        <div class="nav-brand-text">GATE 2027</div>
+        <div class="nav-brand-sub">IIT Madras</div>
+      </div>
+    </div>
+
+    <!-- desktop nav -->
+    <nav class="nav-left">
+      <div class="nav-item">
+        <a href="/">
+          <i class="bi bi-house-fill" style="font-size: 12px"></i>
+          Home
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/important_dates">
+          <i class="bi bi-calendar-check" style="font-size: 12px"></i>
+          Important Dates
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          GATE Papers
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/exam_papers_and_syllabus">
+            <i class="bi bi-file-earmark-text"></i>
+            Test Papers &amp; Syllabus
+          </a>
+          <a href="/question_paper_pattern">
+            <i class="bi bi-layout-text-window"></i>
+            Question Paper Pattern
+          </a>
+          <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+         <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          Examination
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/opportunities">
+            <i class="bi bi-briefcase"></i>
+            Opportunities
+          </a>
+          <a href="/eligibility_criteria">
+            <i class="bi bi-person-check"></i>
+            Eligibility Criteria
+          </a>
+          <a href="/application_fees">
+            <i class="bi bi-credit-card"></i>
+            Application Fees
+          </a>
+          <a href="/exam_cities">
+            <i class="bi bi-geo-alt"></i>
+            Exam Cities
+          </a>
+          <a href="/photograph_and_signature">
+            <i class="bi bi-camera"></i>
+            Photograph &amp; Signature
+          </a>
+          <a href="/required_documents">
+            <i class="bi bi-folder2-open"></i>
+            Required Documents
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/download">
+          <i class="bi bi-download" style="font-size: 12px"></i>
+          Download
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/faqs">
+          <i class="bi bi-question-circle" style="font-size: 12px"></i>
+          FAQs
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/contact_us">
+          <i class="bi bi-envelope" style="font-size: 12px"></i>
+          Contact
+        </a>
+      </div>
+    </nav>
+
+    <div class="nav-right">
+      <a href="https://goaps.iitm.ac.in/login" target="_blank" class="btn-portal">
+        <i class="bi bi-box-arrow-up-right"></i>
+        Login
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+        <i class="bi bi-list" id="ham-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE COLLAPSIBLE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <a href="/" class="mob-link">
+        <span>
+          <i
+            class="bi bi-house-fill"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Home
+        </span>
+      </a>
+      <a href="/important_dates" class="mob-link">
+        <span>
+          <i
+            class="bi bi-calendar-check"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Important Dates
+        </span>
+      </a>
+
+      <div
+        class="mob-link"
+        id="mob-papers"
+        onclick="toggleSub('papers-sub', 'mob-papers')"
+      >
+        <span>
+          <i
+            class="bi bi-file-earmark-text"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          GATE Papers
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="papers-sub">
+        <a href="/exam_papers_and_syllabus">
+          <i class="bi bi-file-earmark-text"></i>
+          Test Papers &amp; Syllabus
+        </a>
+        <a href="/question_paper_pattern">
+          <i class="bi bi-layout-text-window"></i>
+          Question Paper Pattern
+        </a>
+        <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+          <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+      </div>
+
+      <div
+        class="mob-link"
+        id="mob-exam"
+        onclick="toggleSub('exam-sub', 'mob-exam')"
+      >
+        <span>
+          <i
+            class="bi bi-mortarboard"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Examination
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="exam-sub">
+        <a href="/opportunities">
+          <i class="bi bi-briefcase"></i>
+          Opportunities
+        </a>
+        <a href="/eligibility_criteria">
+          <i class="bi bi-person-check"></i>
+          Eligibility Criteria
+        </a>
+        <a href="/application_fees">
+          <i class="bi bi-credit-card"></i>
+          Application Fees
+        </a>
+        <a href="/exam_cities">
+          <i class="bi bi-geo-alt"></i>
+          Exam Cities
+        </a>
+        <a href="/photograph_and_signature">
+          <i class="bi bi-camera"></i>
+          Photograph &amp; Signature
+        </a>
+        <a href="/required_documents">
+          <i class="bi bi-folder2-open"></i>
+          Required Documents
+        </a>
+      </div>
+
+      <a href="/download" class="mob-link">
+        <span>
+          <i
+            class="bi bi-download"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Download
+        </span>
+      </a>
+      <a href="/faqs" class="mob-link">
+        <span>
+          <i
+            class="bi bi-question-circle"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          FAQs
+        </span>
+      </a>
+      <a href="/contact_us" class="mob-link">
+        <span>
+          <i
+            class="bi bi-envelope"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Contact
+        </span>
+      </a>
+
+      <div class="mob-apply">
+       <a href="https://goaps.iitm.ac.in/login" target="_blank">
+          <i class="bi bi-box-arrow-up-right"></i>
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <main class="main">
+      <!-- Contant Block -->
+      
+  <div class="page-header">
+    <div class="page-title text-center">FREQUENTLY ASKED QUESTIONS (FAQs)</div>
+  </div>
+
+  <section class="section faq container" id="accordion">
+    <!-- <div class="page-title text-center" data-aos="fade-down" data-aos-delay="200">FREQUENTLY ASKED QUESTIONS (FAQS)</div> -->
+
+    <div class="accordion accordion-flush" id="faqs">
+      <!-- FAQs for application status starts -->
+      <div class="accordion-item" data-aos="fade-down" data-aos-delay="100">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#flush-collapse6"
+            aria-expanded="false"
+            aria-controls="flush-collapse6"
+          >
+            Application Status
+          </button>
+        </h2>
+        <div
+          id="flush-collapse6"
+          class="accordion-collapse collapse"
+          data-bs-parent="#faqs"
+        >
+          <strong>What does the different application status mean?</strong>
+          <table class="table">
+            <tr>
+              <th width="6%">Sl. No.</th>
+              <th width="30%">Status</th>
+              <th width="64%">Description</th>
+            </tr>
+            <tr>
+              <td>
+                <center>1.</center>
+              </td>
+              <td><strong>Application submitted</strong></td>
+              <td>You have not made the payment yet.</td>
+            </tr>
+            <tr>
+              <td>
+                <center>2.</center>
+              </td>
+              <td>
+                <strong>
+                  Your application is submitted and payment received successfully
+                </strong>
+              </td>
+              <td>
+                You have submitted the application and made payment successfully.
+                Next, it will go to “Scrutiny” process.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <center>3.</center>
+              </td>
+              <td><strong>Under Scrutiny</strong></td>
+              <td>
+                Your application is under review and verification is in progress.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <center>4.</center>
+              </td>
+              <td>
+                <strong>
+                  Your application is incomplete or defective. Read the
+                  instructions below and take actions accordingly
+                </strong>
+              </td>
+              <td>
+                Some defects are there in your application and you have not
+                rectified the defects yet. Please read the message and
+                <a href="https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf" target="_blank">
+                  Information Brochure
+                </a>
+                to attend the defects.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <center>5.</center>
+              </td>
+              <td><strong>Under Scrutiny: Defect Rectification Done</strong></td>
+              <td>
+                Some defects were there in your application and you have rectified
+                the defects. It will again go for “Scrutiny”.
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <center>6.</center>
+              </td>
+              <td><strong>Application accepted</strong></td>
+              <td>
+                After scrutiny, your application has been accepted and no action
+                is required from you.
+              </td>
+            </tr>
+          </table>
+
+          <!--ol>
+                    <li><strong>Under Scrutiny</strong> : Your application is under review and verification is in progress.</li>
+                    <li><strong>Application accepted</strong> : After scrutiny, your application has been accepted and no action is required from you.</li>
+                    <li><strong>Application submitted</strong> : Your application is under review and verification is in progress.</li>
+                    <li><strong>Your application is submitted and payment received successfully</strong> : After scrutiny, your application has been accepted and no action is required from you.</li>
+                    <li><strong>Under Scrutiny: Defect Rectification Done</strong> : Your application is under review and verification is in progress.</li>
+                    <li><strong>Your application is incomplete or defective. Read the instructions below and take actions accordingly</strong> : After scrutiny, your application has been accepted and no action is required from you.</li>
+              
+                  </ol-->
+          <!--p><b>Scribes arranged by Examination Body</b></p>
+                  <ul class="scribes-01">
+                  <li>Scribes will be arranged for those PwD candidates who have requested for a scribe at the time of application along with the supporting documents as described in <a href="doc/Annexs/Appendix-B.pdf"target="_blank" rel="noopener">Appendix-B</a>.</li>
+                  <li>Qualification of the scribe arranged by test center will follow the Office Memorandum issued by the Ministry of Social Justice and Empowerment (<a href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2025/08/20250804901462826.pdf"target="_blank" rel="noopener">F. No. P-13013/75/2023-Policy-DD-III dated August 01, 2025</a>).</li>
+                  </ul>
+                  <p><strong>NOTE:</strong> If it is discovered at any stage that a candidate has used the services of a scribe, but does not possess the extent of disability that warrants the use of a scribe, then his/her GATE 2026 candidature will stand disqualified.<b></b></p-->
+        </div>
+      </div>
+      <!-- FAQs for application status ends -->
+
+      <!-- Application Process FAQ start -->
+      <div class="accordion-item" data-aos="fade-down" data-aos-delay="200">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#flush-collapse1"
+            aria-expanded="false"
+            aria-controls="flush-collapse1"
+          >
+            Application process
+          </button>
+        </h2>
+        <div
+          id="flush-collapse1"
+          class="accordion-collapse collapse p-2"
+          data-bs-parent="#faqs"
+        >
+          <ol>
+            <li><strong>What happens if my mobile number is linked to multiple DigiLocker accounts?</strong><br>
+            If your mobile number is linked to multiple DigiLocker accounts, DigiLocker will ask you to select the account you want to use for signing in.
+            </li>
+            <li><strong>What should I do if I have two unverified DigiLocker accounts?</strong><br>
+            If both DigiLocker accounts linked to your mobile number are unverified, you must first visit the <b>DigiLocker website</b> and verify at least one of the accounts.
+            After verifying an account, return to the GATE 2027 application portal and continue with the verified account.
+            </li>
+            <li><strong>What should I do if I have one verified and one unverified DigiLocker account?</strong><br>
+            You must select and continue with the <b>verified DigiLocker account</b>.
+            The verified account can be identified by the <b>blue verification checkmark</b> displayed next to the account.
+            </li>
+            <li><strong>How can I identify my verified DigiLocker account?</strong><br>
+            Look for the <b>blue verification checkmark</b> next to the account name. This indicates that the account is verified.</li>
+            <li>
+              <strong style="display: inline-flex; align-items: center; gap: 5px;">
+               What documents need to be uploaded to the GATE 2027 DigiLocker folder?
+              </strong>
+              <br />
+              <ul>
+                <li>
+                  <b>General, OBC-NCL, and EWS</b> candidates: No documents are required to be uploaded to the <b>“GATE2027”</b> DigiLocker folder.
+                </li>
+                <li>
+                  <b>SC / ST</b> candidates: Only the <b>category certificate</b> is required to be uploaded to the <b>“GATE2027”</b> (without space) DigiLocker folder, using the file name <b>“CATEGORY.pdf”</b> as specified in the GATE 2027 application portal.
+                </li>
+                <li>
+                  <b>PwD</b> candidates: All the required documents, as specified on <b>Page 30 of the GATE 2027 Information Brochure (IB),</b> must be uploaded to the <b>“GATE2027”</b> (without space) DigiLocker folder, using the file name formats specified in the GATE 2027 application portal:
+                  <br>
+                  <ul>
+                    <li>
+                      PwD Certificate - <b>PWD_CERT.pdf</b>
+                    </li>
+                    <li>
+                      Unique Disability ID (UDID) Card - <b>UDID_CERT.pdf</b>
+                    </li>
+                    <li>APPENDIX-B1 - If required, compile Appendix B1 and PWD certificate as a single document and upload in the same drive as PWD_CERT.pdf</li>
+                    <li>APPENDIX-B2 - If required, compile Appendix B2 and PWD certificate as a single document and upload in the same drive as PWD_CERT.pdf</li>
+                  </ul>
+                </li>
+                <li>
+                 No other documents are required to be uploaded to the <b>“GATE2027”</b> DigiLocker folder.
+                </li>                
+              </ul>
+            </li>
+            <li>
+              <strong style="display: inline-flex; align-items: center; gap: 5px;">
+                I have an old, blurred, or mismatched photo in my Aadhaar
+                card / DigiLocker? Will this cause any issue during the GATE 2027
+                application?
+              </strong>
+              <br />
+              No. The photo in your Aadhaar card / DigiLocker will not be
+              considered for the GATE 2027 application. Your live photo and the
+              recent photo uploaded during the application process will be
+              considered.
+            </li>
+            <li>
+              <strong style="display: inline-flex; align-items: center; gap: 5px;">
+                I have a name / DOB mismatch in my Aadhaar card / DigiLocker. Will this cause any issues during verification or admission?
+              </strong>
+              <br />
+              <ul>
+                <li>
+                  You will have an option in DigiLocker to choose one of the verified documents from the list it displays, such as <b>Aadhaar, PAN, Driving Licence, or APAAR ID.</b> You may choose the ID with correct <b>name and date of birth (DOB).</b>
+                </li>
+                <li>
+                  Candidates are advised to ensure that the details in the selected photo ID in DigiLocker are correct before submitting the GATE 2027 application.
+                </li>
+                <li>
+                  If a candidate wishes to change her/his name in the GATE 2027 Scorecard after its release, the candidate will be required to submit the necessary name correction documents/acknowledgement/proof, as per procedure.
+                </li>
+                <li>
+                  Admission based on the GATE score is not under the purview of the GATE 2027 Organizing Institute. Admission is solely subject to the eligibility and selection criteria of the respective admitting institute.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>
+                Will my Address and Date of Birth (DOB) be fetched from
+                DigiLocker/Aadhaar during GATE 2027 registration?
+              </strong>
+              <br />
+              Yes. Your Address and Date of Birth (DOB) details will be fetched
+              from DigiLocker/Aadhaar during the GATE 2027 registration process.
+            </li>
+            <li>
+              <strong>
+                Do I need to upload my 10th, 12th, UG or PG marksheets in
+                DigiLocker for GATE 2027 registration?
+              </strong>
+              <br />
+              No. You do not need to upload your 10th, 12th, UG or PG marksheets
+              in DigiLocker for GATE 2027 registration. Academic documents are not
+              required during the examination process.
+            </li>
+            <li>
+              <strong>
+                I am currently studying in 3
+                <sup>rd</sup>
+                year B.A./B.Com./B.Sc. Am I eligible to appear for GATE-2027?
+                <br />
+              </strong>
+              YES, any undergraduate student currently in 3
+              <sup>rd</sup>
+              <span></span>
+              year or higher years of any government approved program in
+              Engineering/Technology/Architecture/Science/Commerce/Arts/Humanities
+              is eligible to appear for GATE 2027.
+            </li>
+            <li>
+              <strong>
+                I am currently studying in 3
+                <sup>rd</sup>
+                year B.E., but through parallel entry in the 2
+                <sup>nd</sup>
+                year after finishing Diploma, am I eligible to appear for GATE
+                2027?
+                <br />
+              </strong>
+              YES, any undergraduate student currently in 3
+              <sup>rd</sup>
+              <span></span>
+              year or higher years of any government approved program in
+              Engineering/Technology/Architecture/Science/Commerce/Arts/Humanities
+              is eligible to appear for GATE 2027.
+            </li>
+            <li>
+              <strong>
+                Is there any age limit to appear for GATE 2027?
+                <br />
+              </strong>
+              NO. There is NO age limit to appear for GATE 2027.
+            </li>
+            <li>
+              <strong>
+                Are there any restrictions on the number of times one can appear
+                for GATE?
+                <br />
+              </strong>
+              NO. One can appear for the GATE examination any number of times.
+            </li>
+            <li>
+              <strong>
+                Can I appear in any of the GATE 2027 papers?
+                <br />
+              </strong>
+              Although the candidate is free to choose any of the papers (up to
+              two from the given combinations), candidate should select paper
+              appropriate to the discipline of qualifying degree.
+            </li>
+            <li>
+              <strong>
+                How do I apply ONLINE?
+                <br />
+              </strong>
+              Visit Application Portal link at the
+              <a
+                href="https://gate2027.iitm.ac.in/"
+                target="_blank"
+                rel="noopener"
+              >
+                official website.
+              </a>
+              It will become active once GATE 2027 registration opens.
+            </li>
+            <li>
+              <strong>
+                Can I use one email address to fill multiple application forms?
+                <br />
+              </strong>
+              NO. One email address can be used to submit only ONE application
+              form.
+            </li>
+            <li>
+              <strong>
+                Do I need to fill two forms to appear in two papers?
+                <br />
+              </strong>
+              NO. The two papers option must be selected based on the given set of
+              combinations in a SINGLE form only.
+            </li>
+            <li>
+              <strong>
+                Why should I choose SIX examination cities?
+                <br />
+              </strong>
+              The candidates will most likely be allotted a centre in the
+              examination city of their first choice. Only in cases, where there
+              are too many candidates opting for a certain city as their first
+              choice, the other FIVE choices become relevant. The candidates are
+              required to fill their choices of cities to appear in the
+              examination, but should remember that because of operational
+              constraints, the GATE committee reserves the right to add a new city
+              or remove an existing one, and allot a city that may not be any of
+              the options provided by the candidate.
+            </li>
+            <li>
+              <strong>
+                What do I do, if the power/internet connection failed during the
+                submission of application process?
+                <br />
+              </strong>
+              Please login to your account at the Application Portal again and
+              continue the application process.
+            </li>
+            <li>
+              <strong>
+                Does the OBC (non-creamy layer) or EWS candidate need to upload
+                the category certificate?
+                <br />
+              </strong>
+              NO.
+            </li>
+            <li>
+              <strong>
+                Does the SC/ST/PwD candidate need to upload the category
+                certificate?
+                <br />
+              </strong>
+              YES, category certificate is required to avail the concession in
+              application fee.
+            </li>
+            <li>
+              <strong>
+                How do I make the fee payment for GATE 2027 examination?
+                <br />
+              </strong>
+              The payment option will appear after filling the online application
+              form at GATE 2027 Application Portal. The candidate can opt for any
+              of the listed payment options. The additional charges such as
+              service charges, processing fees or bank charges, have to be borne
+              by the candidate.
+            </li>
+            <li>
+              <strong>
+                How much fee should I pay to appear in Two papers of GATE 2027
+                examination?
+                <br />
+              </strong>
+              For Application Fee structure, please check:
+              <a href="/application_fees" target="_blank">
+                Application fees page.
+              </a>
+            </li>
+            <li>
+              <strong>
+                What is the fee for candidates with foreign nationality/NRIs?
+              </strong>
+              <br />
+              The fee for foreign nationals is the full Application Fee. See
+              <a href="/application_fees" target="_blank">
+                application fees page
+              </a>
+              for more information.
+            </li>
+            <li>
+              <strong>
+                What is the fee for candidates with Indian nationality appearing
+                at International centres?
+              </strong>
+              <br />
+              GATE 2027 will be conducted only in centres within India. It will
+              not be conducted in centres outside India. Foreign nationals and
+              Indian citizens residing abroad may appear for GATE 2027 by paying
+              the full application fee, but they must choose examination cities
+              within India. They must make their own arrangements for travel and
+              accommodation to appear for the exam at an assigned centre within
+              India. See
+              <a href="/application_fees" target="_blank">
+                application fees page
+              </a>
+              for more information.
+              <strong></strong>
+            </li>
+            <li>
+              <strong>
+                What do I do, if power/Internet connection failed during an online
+                payment?
+              </strong>
+              <br />
+              When you can get back online, login again to GATE 2027 Application
+              Portal and check the status of the payment. If the payment was
+              received by GATE, you can continue the process of printing the
+              application form. If the payment was not received by GATE 2027, you
+              may initiate a fresh payment. In case, any fee amount that has been
+              debited (deducted) from your bank account, but you have not received
+              any acknowledgement for fee payment from GATE 2027, then the money
+              will be credited back to your account. However, this may take about
+              fifteen working days.
+            </li>
+            <li>
+              <strong>
+                Money has been debited from my account more than once. How do I
+                get the money back?
+              </strong>
+              <br />
+              Any extra payments received by GATE 2027 from your account for one
+              application, will automatically be returned (credited) to the same
+              bank account. However, this may take about fifteen working days.
+            </li>
+            <li>
+              <strong>
+                Do I have to send the print out of the application form?
+              </strong>
+              <br />
+              NO. The print out of the application form is not required to be sent
+              to the Organizing Institute or any other GATE zonal offices.
+            </li>
+            <li>
+              <strong>
+                When and how will I know the status of my application?
+              </strong>
+              <br />
+              You can check the status of your application by logging into GATE
+              2027 Application Portal from time to time.
+            </li>
+            <li>
+              <strong>
+                After completing the ONLINE application process and generating a
+                PDF file, will I be able to change my application data?
+              </strong>
+              <br />
+              NO. After completing all the steps up to PDF application form
+              generation in the ONLINE application process, you can only download
+              the application form and CANNOT modify the data. Hence, you need to
+              be very careful while entering the data.
+            </li>
+            <li>
+              <strong>
+                I have missed to take a print out of my ONLINE application at the
+                end of my application process. How will I get access to it?
+              </strong>
+              <br />
+              You can login using Enrolment ID and password and take a print out
+              for your own reference.The print out must not be sent to GATE
+              Organizing Institute or Zonal Office.
+            </li>
+            <li>
+              <strong>
+                If I have not uploaded photograph as per the specifications
+                mentioned, will my application be rejected?
+              </strong>
+              <br />
+              Your application will be marked DEFECTIVE. You will be intimated by
+              email, SMS, or phone call from your respective Zone to RECTIFY your
+              DEFECT (by uploading a new photograph). You will be given chances
+              for rectification up to a deadline, beyond which your application
+              will either be considered as PROVISIONAL or REJECTED.
+            </li>
+            <li>
+              <strong>
+                If I have not uploaded signature as per the specifications
+                mentioned, will my application be rejected?
+              </strong>
+              <br />
+              Your application will be marked DEFECTIVE. You will be intimated by
+              email, SMS, or phone call from your respective Zone to RECTIFY your
+              DEFECT (by uploading a new signature image). You will be given
+              chances for rectification up to a deadline, beyond which your
+              application will either be considered as PROVISIONAL or REJECTED.
+            </li>
+            <li>
+              <strong>
+                Which Identity Document (ID) will be accepted in the application
+                form?
+              </strong>
+              <br />
+              For Indian candidates, the following valid photo identification
+              documents/cards will be accepted: Aadhaar-UID (preferable),
+              Passport, PAN Card, Voter ID, and Driving License. For foreign
+              nationals, documents like valid Passport, any other valid photo ID
+              issued by their government, Driving License is acceptable.
+            </li>
+            <li>
+              <strong>
+                Is there a relaxation in qualifying mark and fee for the EWS
+                (Economically weaker section) candidates?
+              </strong>
+              <br />
+              The application fee for EWS candidates will be same as that of
+              General candidates, however, the qualifying mark is 90% as that of
+              the General candidates.
+            </li>
+            <li>
+              <strong>
+                What will happen if I am not able to produce EWS certificate at
+                the time of admission/counselling etc.?
+              </strong>
+              <br />
+              GATE has nothing to do with subsequent admission or recruitment
+              process.
+            </li>
+            <li>
+              <strong>
+                Do I have to upload my EWS certificate during the application
+                process?
+              </strong>
+              <br />
+              NO
+            </li>
+            <li>
+              <strong>
+                I want to take TWO papers from the two papers combination.
+                However, while filling online form I have added only one paper and
+                made the payment. Can I add the second paper to the same enrolment
+                ID?
+              </strong>
+              <br />
+              Yes, you can add second paper from the allowed two paper
+              combinations after payment.
+              <br />
+            </li>
+            <li>
+              <strong>
+                I want to take TWO papers from the two papers combination.
+                However, while filling online form I have added only one paper and
+                made the payment. Can I create a new enrolment ID for TWO papers?
+              </strong>
+              <br />
+              NO, you should not create another enrolment ID. Instead follow FAQ
+              No. 29.
+            </li>
+            <!-- <li><strong>I have requested for examination city change with the new city/cities by paying additional fee. Will I get the new city added?</strong><br />
+      It is not ensured that you will get newly added city only. You will get one of the cities out of three choices given depending upon the availability of the seats in that city.</li> -->
+            <li>
+              <strong>
+                My photograph and Photo ID are exchanged in the application while
+                registering online. Will my application be REJECTED?
+              </strong>
+              <br />
+              Your application will be marked DEFECTIVE. You will be intimated by
+              email, SMS or phone call from your respective Zone to RECTIFY your
+              DEFECT (by uploading the correct images). You will be given chances
+              for rectification up to a deadline, beyond which your application
+              will either be considered as PROVISIONAL or REJECTED.
+            </li>
+            <li>
+              <strong>What part of the photo ID should be uploaded?</strong>
+              <br />
+              The part of the photo ID with your photo and your details like name,
+              date of birth (DOB), and ID number should be uploaded. If the
+              details are spread over two pages (that is, backside of the Photo
+              ID) then both (front and backside) pages in a single PDF must be
+              uploaded.
+            </li>
+            <li>
+              <strong>
+                I want to withdraw my application. Will my application fee be
+                refunded?
+              </strong>
+              <br />
+              NO.
+            </li>
+           <!--<li>
+              <strong>
+                I have more than 12-15 years older Aadhar card as my photo ID. Can
+                I use it to complete the application registration?
+              </strong>
+              <br />
+              The photo ID is supposed to have the recent photo so that the
+              identity of the candidate can be matched against the photo ID card
+              during the examination. If your facial features are difficult to
+              match with your photo ID, then your candidature may be marked as
+              DOUBTFUL IDENTITY during the examination. Hence, the candidate must
+              upload the photo ID which bears the recent photo.
+            </li>-->
+            <li>
+              <strong>
+                I have uploaded Aadhar Card as my photo ID but entered the PAN
+                Card number in place of ID Number (or vice-a-versa). Will my
+                application be REJECTED?
+              </strong>
+              <br />
+              Your application will be marked DEFECTIVE. You will be intimated by
+              e-mail, SMS or phone call from your respective Zone to RECTIFY your
+              DEFECT by either uploading the correct image of the photo ID or
+              making the correction in ID Number field. You will be given chances
+              for rectification up to a deadline, beyond which your application
+              will either be considered as PROVISIONAL or REJECTED.
+            </li>
+            <li>
+              <strong>
+                I have chosen a wrong paper. Can I make correction to the
+                application form to the paper?
+              </strong>
+              <br />
+              Immediately after completion of the application form you will not be
+              able to make any changes to it. However, you can change the paper in
+              a given time duration at later stage by paying additional fee per
+              change in your application.
+              <a href="/important_dates" target="_blank" rel="noopener">
+                <span></span>
+                See important dates for GATE 2027.
+              </a>
+            </li>
+            <li>
+              <strong>
+                There is a spelling mistake in my name and my application has been
+                marked as DEFECTIVE. Can I make corrections in my name spelling?
+              </strong>
+              <br />
+              Immediately after completion of the application form you will not be
+              able to make any changes to it. However, you can make corrections in
+              a given time duration at later stage by furnishing supporting
+              documents.
+            </li>
+            <li>
+              <strong>
+                I want to use my new name taken after the marriage. I have photo
+                ID with older name. Will my application be REJECTED?
+              </strong>
+              <br />
+              You can upload the photo ID with old name along with an affidavit.
+              Otherwise, your application will either be considered as PROVISIONAL
+              or REJECTED. Also, you SHOULD carry affidavit along with the photo
+              ID in the examination hall.
+            </li>
+          </ol>
+        </div>
+      </div>
+      <!-- End Application Process FAQ -->
+
+      <!-- GATE 2027 Examination FAQ start -->
+      <div class="accordion-item" data-aos="fade-down" data-aos-delay="300">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#flush-collapse3"
+            aria-expanded="false"
+            aria-controls="flush-collapse3"
+          >
+            GATE 2027 Examination
+          </button>
+        </h2>
+        <div
+          id="flush-collapse3"
+          class="accordion-collapse collapse p-2"
+          data-bs-parent="#faqs"
+        >
+          <ol>
+            <li>
+              <strong>Which GATE paper is suitable for me?</strong>
+              <br />
+              GATE does not provide any personalized recommendations or suggestion
+              for a candidate to choose a particular GATE paper. It is entirely a
+              student’s interest and choice.
+              <span></span>
+            </li>
+            <li>
+              <strong>
+                I am planning to write ‘XX GATE’ paper, and I want a ‘YY’ program
+                for admission? Is that possible?
+              </strong>
+              <br />
+              Admission to any institute is solely subject to that institute's own
+              eligibility and selection criteria. Kindly check that before
+              choosing a GATE examination paper.
+              <span></span>
+            </li>
+            <li>
+              <strong>
+                I am planning to write a GATE Paper, kindly provide me guidance to
+                qualify the examination?
+              </strong>
+              <br />
+              GATE does not provide examination preparation guidance or coaching
+              to qualify in a GATE paper. However, all aspirants may refer to the
+              previous years’ question papers and official syllabus to prepare
+              effectively for the examination.
+              <span></span>
+            </li>
+            <li>
+              <strong>
+                I have a name mismatch in ID cards and educational documents? Will
+                that cause issues at the verification or admission time?
+              </strong>
+              <br />
+              GATE verifies a candidate’s identity based on the photo ID card
+              submitted during the application process. Academic documents are not
+              collected or used for identity verification during the examination
+              process. Admission based on GATE Score is not under the purview of
+              GATE-2027 Examination Committee and it is solely subject to that
+              institute's own eligibility and selection criteria.
+              <span></span>
+            </li>
+            <li>
+              <strong>For how many GATE papers can I apply?</strong>
+              <br />
+              A candidate can apply for ONE or TWO papers (from the given set of
+              combinations as per
+              <span></span>
+              <a href="/two_paper_combinations" target="_blank">
+                Two Paper Combinations)
+              </a>
+              out of the 30 papers listed in the GATE 2027 INFORMATION BROCHURE or
+              GATE 2027 website. The choice of the appropriate paper is the
+              responsibility of the candidate. Some guidelines in this respect are
+              suggested below:
+              <ul>
+                <li>
+                  The candidates are expected to appear in paper(s) [up to two as
+                  per the given set of combinations in
+                  <span></span>
+                  <a href="/two_paper_combinations" target="_blank">
+                    Two Paper Combinations]
+                  </a>
+                  appropriate to the discipline of their qualifying degree.
+                </li>
+                <li>
+                  The candidates are however, free to choose any other paper
+                  according to their admission plan, keeping in mind the
+                  eligibility criteria of the institutions in which they wish to
+                  seek admission.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>
+                If a paper is being held in more than one session, can I appear in
+                any of the sessions of that particular paper?
+              </strong>
+              <br />
+              NO. Each candidate will be assigned to ONLY ONE of the multiple
+              sessions of a particular paper. The assigned session will be
+              mentioned in the admit card.
+            </li>
+            <li>
+              <strong>
+                After submission of application, am I permitted to change my GATE
+                Examination Paper?
+              </strong>
+              <br />
+              YES. ONLY after the last date for application submission, a request
+              for the change of GATE Examination Paper will be entertained against
+              additional payment. Dates for the same will be announced later. Any
+              request after that date will NOT be considered.
+            </li>
+            <li>
+              <strong>
+                After submission of application, am I permitted to change my GATE
+                Examination City?
+              </strong>
+              <br />
+              YES. ONLY after the last date for application submission, a request
+              for the change of examination city will be entertained against
+              additional payment. Dates for the same will be announced later. Any
+              request after that date will NOT be considered.
+            </li>
+            <li>
+              <strong>
+                After submission of application, am I permitted to change my
+                Category?
+              </strong>
+              <br />
+              YES. ONLY after the last date for application submission, category
+              change request will be entertained against additional payment. Dates
+              for the same will be announced later. Any request after that date
+              will NOT be considered.
+            </li>
+            <li>
+              <strong>
+                Will I be provided with any white paper for rough work and
+                calculations during the examination?
+              </strong>
+              <br />
+              Only one scribble pad at any point of time will be provided to the
+              candidate that can be used to do the rough work. To obtain a second
+              scribble pad, the candidate MUST return the first scribble pad. The
+              candidates have to return any scribble pad in their possession at
+              the end of the examination. The virtual scientific calculator will
+              be available on the computer screen.
+            </li>
+            <li>
+              <strong>
+                Am I allowed to enter the examination hall at any time during the
+                examination?
+              </strong>
+              <br />
+              NO. Candidates MUST enter before the starting time of the
+              examination. However, delayed entry is permitted such that a
+              candidate is able to login NOT later than 15 minutes from the
+              starting time of the examination. NO relaxation is given under any
+              circumstances.
+            </li>
+            <li>
+              <strong>
+                In case of permitted delayed entry in the examination hall, will I
+                get extra time corresponding to my delayed entry?
+              </strong>
+              <br />
+              NO. The candidate with permitted delayed entry will NOT get any
+              extra time.
+            </li>
+            <li>
+              <strong>
+                Am I allowed to leave the examination hall during the examination?
+              </strong>
+              <br />
+              NO. Candidates will NOT be allowed to leave the examination hall for
+              any reason during the examination. Candidates are allowed to leave
+              the examination hall only after the scheduled end of examination.
+            </li>
+            <li>
+              <strong>
+                What items are not permitted to be brought with me inside the
+                examination venue?
+              </strong>
+              <br />
+              Mobile phones, physical calculators, wallets, watches of any type,
+              any electronic or communicating devices (including internet/ Wi-Fi/
+              Bluetooth-enabled devices, such as smartwatches, smart glasses,
+              etc), books, papers, loose sheets, pen or pencil boxes/pouches and
+              any other similar items are NOT PERMITTED inside the examination
+              hall.
+            </li>
+            <li>
+              <strong>
+                Can I use a physical calculator during the examination?
+              </strong>
+              <br />
+              NO. Candidates are not allowed to bring a physical calculator inside
+              the examination hall. During the online GATE 2027 examination, all
+              candidates will be provided with a virtual scientific calculator
+              which has to be used to answer the questions. The virtual scientific
+              calculator will be available on the computer screen.
+            </li>
+            <li>
+              <strong>
+                Will there be any arrangement at the examination centre for the
+                safe keeping of my personal items such as my mobile phone?
+              </strong>
+              <br />
+              NO. Such arrangements will not be made at the examination centre. If
+              a candidate brings personal belongings including mobile phones, they
+              have to be kept outside the examination hall at the candidate’s own
+              risk. The GATE officials are not responsible for safe keeping of
+              your personal items.
+            </li>
+            <li>
+              <strong>
+                What happens if a physical calculator (even on an electronic
+                watch) or a mobile phone (even in switched off mode) is found in
+                my possession in the examination hall?
+              </strong>
+              <br />
+              Such cases are in violation of GATE 2027 code of conduct and will
+              lead to disqualification of the candidature.
+            </li>
+            <li>
+              <strong>
+                Is there a separate rank/paper for Architecture and Planning (AR)
+                candidates in GATE 2027?
+              </strong>
+              <br />
+              NO separate scores and ranks will be provided for candidates
+              attempting either Part B1 (Architecture) or Part B2 (Planning).
+            </li>
+            <li>
+              <strong>
+                Is there a separate rank/paper for Geomatics Engineering (GE)
+                candidates in GATE 2027?
+              </strong>
+              <br />
+              NO separate scores and ranks will be provided for candidates
+              attempting either Part B (Section I &#8211; Surveying and Mapping)
+              or Part B (Section II &#8211; Image Processing and Analysis).
+            </li>
+            <li>
+              <strong>
+                Is there a separate rank/paper for Geology and Geophysics (GG)
+                candidates in GATE 2027?
+              </strong>
+              <br />
+              Separate scores and ranks will be provided for the candidates based
+              on the Part B section in GG paper.
+              <br />
+              For this, separate cut-off marks will be obtained as per the common
+              procedure but by considering the following sections of GG paper:
+              <ul>
+                <li>
+                  For Geology (GL) candidates: GA Section + Part A: Common Section
+                  + Part B (Section -1): Geology
+                </li>
+                <li>
+                  For Geophysics (GP) candidates: GA Section + Part A: Common
+                  Section + Part B (Section-2): Geophysics
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>
+                Is there a separate rank/paper for Robotics and Automation (RA)
+                candidates in GATE 2027?
+              </strong>
+              <br />
+              NO separate scores and ranks will be provided for candidates
+              attempting either Part B1 (Electrical) or Part B2 (Mechanical).
+            </li>
+          </ol>
+        </div>
+      </div>
+      <!-- End GATE 2027 Examination FAQ -->
+
+      <!-- PwD and Dyslexic Candidates FAQ start -->
+      <div class="accordion-item" data-aos="fade-down" data-aos-delay="400">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#flush-collapse4"
+            aria-expanded="false"
+            aria-controls="flush-collapse4"
+          >
+            PwD and Dyslexic Candidates
+          </button>
+        </h2>
+        <div
+          id="flush-collapse4"
+          class="accordion-collapse collapse"
+          data-bs-parent="#faqs"
+        >
+          <ol>
+            <li>
+              <strong> Requirements of Appendix B1/B2 form: Who should fill and upload? <br />
+              </strong>
+              The following self-explanatory table shows which category of PWD candidates should fill Appendix B1/B2 form. <br>
+              <b>Example 1:</b> PWD A category with no requirement of a scribe but needs only compensatory time should NOT fill up Appendix B1/B2. <br>
+              <b>Example 2:</b> PWD B category with/without a scribe request but requesting compensatory time should fill up Appendix B1 form. For own scribe, candidates need to fill both Appendix B1 and B2 forms. <br>
+              <div class="container">              
+              <div class="table-scroll">
+                <table class="table table-bordered table-responsive table-striped mt-4">
+                  <thead>
+                    <tr class="headings text-center">
+                      <th class="font-weight-bold table-header align-middle" rowspan="2">Category</th>
+                      <th class="font-weight-bold table-header align-middle">Scribe </th>
+                      <th class="font-weight-bold table-header align-middle">Compensatory Time</th>
+                      <th class="font-weight-bold table-header align-middle">Certificates/Documents needed</th>
+                    </tr>                    
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td rowspan="2" class="text-left"><span
+                          class="text-zoom font-weight-bold alternative-font-2"><strong>PwD-A:</strong> PwD having one or more of the following disabilities: <br>
+                            a) Blindness <br>
+                            b) Locomotor Disability (Both arms only) <br>
+                            c) Cerebral Palsy
+                          </span></td>
+                      <td class="text-center"><span class="text-zoom">No</span></td>
+                      <td class="text-center"><span class="text-zoom">Yes</span></td>
+                      <td class="text-left"><span class="text-zoom">&#9679; Valid PwD certificate/UDID</span></td>
+                    </tr>
+                    <tr>                      
+                      <td class="text-center"><span class="text-zoom">Yes</span></td>
+                      <td class="text-center"><span class="text-zoom">Yes</span></td>
+                      <td class="text-left"><span class="text-zoom">&#9679; Valid PwD certificate/UDID <br> &#9679;	Appendix-B2 if the candidate is allowed to have own scribe </span></td>
+                    </tr>
+
+                    <tr>
+                      <td rowspan="2" class="text-left"><span
+                          class="text-zoom font-weight-bold alternative-font-2"><strong>PwD-B:</strong> Type of disability other than those described in PwD-A category </span></td>
+                      <td class="text-center"><span class="text-zoom">No</span></td>
+                      <td class="text-center"><span class="text-zoom">Yes</span></td>
+                      <td class="text-left"><span class="text-zoom">&#9679; Valid PwD certificate/UDID <br> &#9679; Appendix-B1 </span></td>
+                    </tr>
+
+                    <tr>                     
+                      <td class="text-center"><span class="text-zoom">Yes</span></td>
+                      <td class="text-center"><span class="text-zoom">Yes</span></td>
+                      <td class="text-left"><span class="text-zoom">&#9679; Valid PwD certificate/UDID <br> &#9679; Appendix-B1 <br> &#9679; Appendix-B2 if the candidate is allowed to have own scribe </span></td>
+                    </tr>
+                    
+                  </tbody>
+                </table>
+              </div>
+              </div>
+
+            </li>
+
+            <li>
+              <strong>Is it mandatory to upload PWD/UDID certificate? <br />
+              </strong>
+              a. Candidates opting for PWD status with reduced registration fee need to submit valid PWD/UDID certificate. <br>
+              b. Additionally, the candidate may need to submit Appendix B1/B2 form(s) as the case may be, as discussed in FAQ No.1.
+            </li>
+
+            <li>
+              <strong>Do I need to submit both Appendix forms B1 and B2? <br />
+              </strong>
+              As mentioned in the FAQ No.1 and its table, ONLY category PWD-B candidates requesting for both scribe and compensatory time need to submit both Appendix B1 and B2 forms.
+            </li>           
+
+            <li>
+              <strong>
+                What are the details of the guidelines that will be followed about
+                PwD candidates writing GATE 2027 examination?
+                <br />
+              </strong>
+              GATE 2027 will follow the guidelines as mentioned in the O.M.
+              <a
+                href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2025/08/20250804901462826.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                F. No. P-13013/75/2023-Policy-DD-III dated August 01, 2025
+              </a>
+            </li>
+            <li>
+              <strong>
+                Will the facility of scribe be given to all PwD candidates?
+                <br />
+              </strong>
+              Following the O.M.
+              <a
+                href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2025/08/20250804901462826.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                F. No. P-13013/75/2023-Policy-DD-III dated August 01, 2025
+              </a>
+              , a PwD candidate, in the category of blindness, locomotor
+              disability (both arms only) and cerebral palsy, can request for the
+              facility of scribe upon production of valid disability
+              certificate/UDID card.
+              <p>
+                In case of all other specified disabilities the facility of scribe
+                will be allowed on production of a certificate to the effect that
+                the person concerned has a functional limitation to write, caused
+                by the specified disability and, therefore, a scribe is essential
+                to write the examination on his/her behalf. The certificate is to
+                be issued, after due medical examination by a multi-member medical
+                authority chaired by Chief Medical Officer/Civil Surgeon/Chief
+                District Medical Officer/Medical Superintendent of a Government
+                healthcare institution as per the proforma at
+                <a
+                  href="https://gate2027ib.iitm.ac.in/Appendix-B.pdf"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Appendix-B1.
+                </a>
+              </p>
+            </li>
+            <li>
+              <strong>
+                Will there be a “magnified question paper” for visually challenged
+                PwD candidates?
+                <br />
+              </strong>
+              YES. Before beginning of the examination, please contact the GATE
+              Institute Representative through the invigilator in your examination
+              hall and they will do the needful.
+            </li>
+            <li>
+              <strong>
+                Will the facility of scribe and/or compensatory (extra) time be
+                given to dyslexic candidates?
+                <br />
+              </strong>
+              Yes, dyslexic candidates can avail the services of scribe and/or
+              compensatory time. Such candidates need to submit two certificates:
+              a proper dyslexic certificate issued by the competent authorities
+              (see GATE 2027 information brochure) and a certificate mentioning
+              that the person concerned has a functional limitation to write,
+              caused by the specified disability and, therefore, a scribe is
+              essential to write the examination on his/her behalf. The
+              certificate is to be issued, after due medical examination by a
+              multi-member medical authority chaired by Chief Medical
+              Officer/Civil Surgeon/Chief District Medical Officer/Medical
+              Superintendent of a Government healthcare institution as per the
+              proforma at
+              <a
+                href="https://gate2027ib.iitm.ac.in/Appendix-B.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                Appendix-B1.
+              </a>
+              The scribe will be provided by the GATE 2027. The compensatory
+              (extra) time of one hour would be applicable to such dyslexic
+              candidates availing the scribe facility.
+            </li>
+            <li>
+              <strong>
+                Is there a provision of getting compensatory (extra) time for a
+                PwD/dyslexic candidate?
+                <br />
+              </strong>
+              PwD candidates with disabilities (including candidates with Dyslexic
+              or similar learning disabilities), having functional limitations in
+              writing, even if they are not using the services of a scribe can
+              request for compensatory time during application. On-spot requests
+              for compensatory time at the examination hall will not be
+              entertained. Please refer to the O.M.
+              <a
+                href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2025/08/20250804901462826.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                F. No. P-13013/75/2023-Policy-DD-III dated August 01, 2025
+              </a>
+            </li>
+            <!-- <li><strong>Will the facility of own scribe be given to a PwD candidate?<br /></strong>
+      NO, as per the O.M. <a href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2025/08/20250804901462826.pdf"target="_blank" rel="noopener">F. No. P-13013/75/2023-Policy-DD-III dated August 01, 2025</a>, GATE 2026 will provide scribe facility to all eligible PwD candidates, based upon their request.</li> -->
+            <li>
+              <strong>
+                Can I request for a scribe at the examination centre on the day of
+                examination?
+                <br />
+              </strong>
+              NO. On-the-spot request for scribe at the examination hall will NOT
+              be entertained.
+            </li>
+          </ol>
+        </div>
+      </div>
+      <!-- End PwD and Dyslexic Candidates FAQ -->
+
+      <!-- Additional Information FAQ start -->
+      <div class="accordion-item" data-aos="fade-down" data-aos-delay="500">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#flush-collapse5"
+            aria-expanded="false"
+            aria-controls="flush-collapse5"
+          >
+            Additional Information for availing Scribe services and Compensatory
+            Time
+          </button>
+        </h2>
+        <div
+          id="flush-collapse5"
+          class="accordion-collapse collapse"
+          data-bs-parent="#faqs"
+        >
+          <ol>
+            <li>
+              <strong>PwD-A:</strong>
+              Person with disabilities in the category of blindness, locomotor
+              disability (both arms only) and cerebral palsy, thereby preventing
+              them from properly taking the Computer Based Test may avail the
+              services of a scribe in accordance with the Office Memorandum issued
+              by the Ministry of Social Justice and Empowerment
+              <a
+                href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2025/08/20250804901462826.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                (F. No. P-13013/75/2023-Policy-DD-III dated August 01, 2025).
+              </a>
+            </li>
+            <li>
+              <strong>PwD-B:</strong>
+              In case of all other specified disabilities the facility of scribe
+              will be allowed on production of a certificate to the effect that
+              the person concerned has a functional limitation to write, caused by
+              the specified disability and, therefore, a scribe is essential to
+              write the examination on his/her behalf. The certificate is to be
+              issued, after due medical examination by a multi-member medical
+              authority chaired by Chief Medical Officer/Civil Surgeon/Chief
+              District Medical Officer/Medical Superintendent of a Government
+              healthcare institution as per the proforma at
+              <a
+                href="https://gate2027ib.iitm.ac.in/Appendix-B.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                Appendix-B1.
+              </a>
+            </li>
+            <li>
+              If the eligible candidates (as described in 1, and 2) choose to
+              utilize the services of a scribe, scribe will be provided by the
+              examination body GATE 2027.
+            </li>
+            <li>
+              The assistance that the scribe can render to the candidate is
+              limited to ONLY reading the instructions and test paper displayed on
+              the computer screen verbatim and in assisting with the mouse-clicks,
+              if the candidate is not able to do so. The scribe shall NOT
+              translate/interpret/emphasize the Test Paper Contents to the
+              Candidate.
+            </li>
+            <li>
+              PwD candidates having disability in terms of vision will be given an
+              option to view the Test Paper on the computer screen in a magnified
+              font.
+            </li>
+            <!-- <li>PwD candidates who have opted for Scribe in their application, must log-in to their account and select appropriate option and correspondingly submit appropriate forms, where necessary This must be done latest by<span> </span><b>26<sup>th</sup> December 2023.</b></li> -->
+          </ol>
+          <!-- <p><b>Scribes arranged by Candidates:<br /></b></p>
+    <ul class="scribes">
+    <li>Following the Office Memorandum issued by the Ministry of Social Justice and Empowerment (<a href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2025/08/20250804901462826.pdf"target="_blank" rel="noopener">F. No. P-13013/75/2023-Policy-DD-III dated August 01, 2025</a>), candidates will not be given an option of using their own scribe. GATE 2026 will provide a scribe, if a candidate is eligible and requested for the same during the application.</li>
+    </ul> -->
+          <p><b>Scribes arranged by Examination Body</b></p>
+          <ul class="scribes-01">
+            <li>
+              Scribes will be arranged for those PwD candidates who have requested
+              for a scribe at the time of application along with the supporting
+              documents as described in
+              <a
+                href="https://gate2027ib.iitm.ac.in/Appendix-B.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                Appendix-B.
+              </a>
+            </li>
+            <li>
+              Qualification of the scribe arranged by test center will follow the
+              Office Memorandum issued by the Ministry of Social Justice and
+              Empowerment
+              <a
+                href="https://cdnbbsr.s3waas.gov.in/s3e58aea67b01fa747687f038dfde066f6/uploads/2025/08/20250804901462826.pdf"
+                target="_blank"
+                rel="noopener"
+              >
+                (F. No. P-13013/75/2023-Policy-DD-III dated August 01, 2025).
+              </a>
+            </li>
+          </ul>
+          <p>
+            <strong>NOTE:</strong>
+            If it is discovered at any stage that a candidate has used the
+            services of a scribe, but does not possess the extent of disability
+            that warrants the use of a scribe, then his/her GATE 2027 candidature
+            will stand disqualified.
+            <b></b>
+          </p>
+          <!-- <p><b>Compensatory Time:</b></p>
+    <ul class="scribes-01">
+    <li>This compensatory time of 60 minutes will be provided automatically to candidates who have opted and have been approved for Scribe.</li>
+    <li>Candidates who are eligible to avail the facility of scribe can also opt for compensatory time of one hour, for the three-hour examination, even if they do not utilize the services of a scribe.</li>
+    <li>PwD candidates who wish to avail compensatory time, but have not opted for scribe, must send an email requesting for compensatory time. PwD candidates, falling under category PwD-A can directly send an email requesting compensatory time. PwD candidates, falling under category PwD-B are requested to fill Appendix-I of the<span> </span><a href="https://gate2026.iitg.ac.in/wp-content/uploads/2023/07/PWD_Guidelines.pdf" target="_blank" rel="noopener">F.No. 34-02/2015-DD-III</a><span> </span>and send via email. The email should be sent to <a href="#">pwd</a><span> </span>with subject as<span> </span><b>“Compensatory Time”</b>. The email must be received latest by<span> </span><b>26<sup>th</sup> December 2023. </b>Candidates can also login to GOAPS (<a href="#" target="_blank" rel="noopener">#</a>) and exercise their options for Scribe and compensatory time.</li>
+    </ul>
+    <p><b>Please note that even if the candidate in category PwD-B opts only for compensatory time and not for a scribe, they need to submit Appendix-I, as mentioned above.</b></p>
+    <p><a href="https://gate2026.iitg.ac.in/wp-content/uploads/2023/12/PwDAndCertificatesNeededWithAppendices.docx" target="_blank" rel="noopener"><b>Pro Forma Appendices pertaining to PwD Candidates</b></a></p> -->
+        </div>
+      </div>
+      <!-- End Additional Information FAQ -->
+
+      <!-- Admit Card FAQ start -->
+      <div class="accordion-item" data-aos="fade-down" data-aos-delay="200">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#flush-collapse2"
+            aria-expanded="false"
+            aria-controls="flush-collapse2"
+          >
+            Admit Card
+          </button>
+        </h2>
+        <div
+          id="flush-collapse2"
+          class="accordion-collapse collapse"
+          data-bs-parent="#faqs"
+        >
+          <ol>
+            <li>
+              <strong>When will I receive my Admit Card?</strong>
+              <br />
+              The Admit Card can ONLY be downloaded from the GATE 2027 website.
+              Please check the website for announcements. Admit Cards will NOT be
+              sent by post or as an email attachments.
+            </li>
+            <li>
+              <strong>
+                Is the Admit Card alone sufficient to gain entry to the
+                examination centre?
+              </strong>
+              <br />
+              NO. Candidates MUST also bring original and valid photo Identity
+              Document (NO photocopy/scanned copy/NOT an expired document), which
+              was specified during filling up of the online application. For
+              Indian candidates, only following identification cards will be
+              accepted: Aadhaar-UID (preferable), Passport, PAN card, Voter ID and
+              Driving License. For foreign nationals, documents like valid
+              Passport, any other valid photo ID issued by their government,
+              Driving License is acceptable.
+            </li>
+            <li>
+              <strong>
+                Can I bring soft copy of the Admit Card (in mobile
+                phone/tablet/laptop) to gain entry to the examination centre?
+              </strong>
+              <br />
+              NO. Hard copy (preferably printed in colour) of the Admit Card is
+              required to gain entry to the examination centre.
+            </li>
+          </ol>
+        </div>
+      </div>
+      <!-- End Admin Card FAQ -->
+
+      <!-- Score Card FAQ starts -->
+      <div class="accordion-item" data-aos="fade-down" data-aos-delay="600">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#flush-collapse7"
+            aria-expanded="false"
+            aria-controls="flush-collapse7"
+          >
+            GATE Score Card
+          </button>
+        </h2>
+        <div
+          id="flush-collapse7"
+          class="accordion-collapse collapse"
+          data-bs-parent="#faqs"
+        >
+          <ol>
+            <li>
+              <div class="question">
+                <strong>
+                  Can I download the marks displayed on the GOAPS portal? Or Can I
+                  print a hard copy of the same?
+                </strong>
+              </div>
+              <div class="answer">
+                The marks provided on the
+                <a href="#" target="_blank">
+                  GOAPS Portal
+                </a>
+                are for your information only. An electronic or paper copy of this
+                document is not valid.
+              </div>
+            </li>
+            <li>
+              <div class="question">
+                <strong>Can I get the hard copy of my Score Card?</strong>
+              </div>
+              <div class="answer">
+                NO. You have to download the Score Card for GATE 2027 by logging
+                into
+                <a href="#" target="_blank">
+                  GOAPS portal
+                </a>
+                during end of March. Please note that there is no fee applicable
+                during this period.
+              </div>
+            </li>
+            <li>
+              <div class="question">
+                <strong>
+                  How can I download my Score Card after the download period?
+                </strong>
+              </div>
+              <div class="answer">
+                The GATE 2027 Score Card can be downloaded from GOAPS portal by
+                paying a fee of ₹ 500/- upto 31
+                <sup>st</sup>
+                December 2027. It is highly recommended that an electronic version
+                of the Scorecard be preserved by the candidates for future use.
+              </div>
+            </li>
+            <li>
+              <div class="question">
+                <strong>Who are eligible to get Score Card?</strong>
+              </div>
+              <div class="answer">
+                The GATE 2027 Score Card is issued only to those candidates who
+                have secured marks greater than or equal to the qualifying marks
+                mentioned for SC/ST/PwD category of that paper. Other candidates
+                will NOT get any scorecard for GATE 2027.
+              </div>
+            </li>
+
+            <li>
+              <div class="question">
+                <strong>What is the validity of GATE 2027 Score Card?</strong>
+              </div>
+              <div class="answer">
+                GATE 2027 Score Card will be valid for THREE YEARS. The Score Card
+                validity is mentioned in the GATE 2027 Score Card also.
+              </div>
+            </li>
+
+            <li>
+              <div class="question">
+                <strong>
+                  The portal shows that I have been awarded negative marks in GATE
+                  examination. Is it an error?
+                </strong>
+              </div>
+              <div class="answer">
+                Net total marks for some candidates may be negative.
+              </div>
+            </li>
+            <li>
+              <div class="question">
+                <strong>
+                  The portal shows that my GATE score is negative, even though my
+                  marks are positive. Is it an error?
+                </strong>
+              </div>
+              <div class="answer">
+                An equation is used for translating marks obtained, into GATE
+                score (please see Information Brochure), which uses various result
+                related parameters. It is possible that some candidates may be
+                awarded negative GATE score, even if their marks are positive.
+              </div>
+            </li>
+            <li>
+              <div class="question">
+                <strong>I need to correct my details in the Score Card.</strong>
+              </div>
+              <div class="answer">
+                It is not possible to carry out any change in the data of issued
+                score cards. This data is already shared with all the admitting
+                institutes/COAP/PSU. Any discrepancy in candidate details has to
+                be pursued with the admitting institutes/COAP/PSU. Data
+                change/correction window will be open during
+                <strong>October 2026.</strong>
+              </div>
+            </li>
+            <li>
+              <strong>
+                I have received marks less than the qualifying marks mentioned for
+                SC/ST/PwD category of that paper. Can I still download the
+                performance report?
+              </strong>
+              <br />
+              Yes, candidates who have obtained marks less than the qualifying
+              marks mentioned for SC/ST/PwD category of that paper, will be able
+              to download the performance report, at a later date. The date will
+              be announced on the website.
+            </li>
+            <!--<li>
+                <div class="question">
+                  For the normalization of marks, please follow the instructions
+                  provided in the score card for multi-session papers.
+                </div>
+              </li>-->
+          </ol>
+        </div>
+      </div>
+      <!-- End Score Card FAQ -->
+
+      <!-- <div class="accordion-item" data-aos="fade-down" data-aos-delay="800">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#flush-collapse8" aria-expanded="false" aria-controls="flush-collapse8">
+                  INFORMATION RELATED TO GATE
+                </button>
+              </h2>
+              <div id="flush-collapse8" class="accordion-collapse collapse" data-bs-parent="#faqs">
+                <p><strong>Can I obtain data pertaining to various aspects related to GATE examination?</strong></p>
+                <p>The data pertaining to GATE examination will be available only after the exam is completed. After the
+                  examination is completed, data related to the number of candidates appearing for various test papers under
+                  various categories, category-wise cut-offs, gender statistics, etc. will be published online in the month
+                  of May 2026.</p>
+
+              </div>
+            </div> -->
+    </div>
+  
+    </main>
+
+    <!-- Footer Block -->
+    <footer id="gate-footer">
+  <div class="footer-topline"></div>
+
+  <div class="footer-body">
+    <div class="footer-grid">
+      <!-- COL 1: BRAND + CONTACT -->
+      <div class="fcol">
+        <div class="brand-logo-row">
+          <div class="brand-circle">
+            <img src="static/img/G27_favicon.png" alt="" />
+          </div>
+          <div>
+            <div class="brand-name">GATE 2027</div>
+            <div class="brand-sub">Indian Institute of Technology Madras</div>
+          </div>
+        </div>
+
+        <p class="brand-tagline">
+          Graduate Aptitude Test in Engineering — the gateway to premier
+          postgraduate programs and PSU recruitment across India.
+        </p>
+
+        <div class="social-row">
+          <a
+            href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"
+            target="_blank"
+            title="WhatsApp"
+          >
+            <i class="bi bi-whatsapp"></i>
+          </a>
+          <a
+            href="https://www.youtube.com/@GATE27iitm"
+            target="_blank"
+            title="Youtube"
+          >
+            <i class="bi bi-youtube"></i>
+          </a>
+          <a href="https://x.com/GATE27iitm" target="_blank" title="Twitter/X">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+          <a
+            href="https://www.instagram.com/gate27iitm/"
+            target="_blank"
+            title="Instagram"
+          >
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a
+            href="https://www.linkedin.com/company/gate27iitm/"
+            target="_blank"
+            title="LinkedIn"
+          >
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a
+            href="https://www.facebook.com/Gate27iitm/"
+            target="_blank"
+            title="Facebook"
+          >
+            <i class="bi bi-facebook"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- COL 3: QR + VISITOR -->
+      <div class="fcol">
+        <h4>Contact Us</h4>
+
+        <div class="contact-row">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>GATE-JAM Office, IIT Madras, Chennai – 600 036</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-telephone-fill"></i>
+          <span>044 – 2257 8200</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-envelope-fill"></i>
+          <span>helpdesk@gate.iitm.ac.in</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-clock-fill"></i>
+          <span>Mon – Fri &nbsp;|&nbsp; 5:00 PM – 7:00 PM (Application related query)</span>
+        </div>
+        <!--<h4>Scan &amp; Connect</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img src="static/img/qr.jpeg" alt="GATE 2027 QR Code"
+              onerror="this.parentElement.innerHTML='<div class=\'qr-img-placeholder\'><i class=\'bi bi-qr-code\' style=\'font-size:48px;color:#641c1c\'></i></div>'">
+          </div>
+          <div class="qr-label">Scan for<br>Quick Access</div>
+        </div>
+
+        <div class="visitor-badge">
+          <i class="bi bi-eye"></i>
+          <div>
+            <strong id="visit-count">—</strong><br>
+            <span>Total Visitors</span>
+          </div>
+        </div>-->
+      </div>
+
+      <!-- COL 2: IMPORTANT LINKS -->
+      <div class="fcol">
+        <h4>Whatsapp Channel</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img
+              src="static/img/waqr.jpeg"
+              alt="GATE 2027 QR Code"             
+            />
+          </div>
+          <div class="qr-label">
+            Scan for
+            <br />
+            Quick Access
+          </div>
+        </div>        
+      </div>
+
+      <!-- COL 4: DISCLAIMER -->
+      <div class="fcol">
+        <h4>Disclaimer</h4>
+        <ul class="disclaimer-list">
+          <li>
+            <div class="disc-icon">
+              <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <span>
+              In case of any unforeseen circumstances beyond control, the
+              examination may be postponed or cancelled without prior notice.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-info-circle"></i></div>
+            <span>
+              Qualifying in GATE does not guarantee admission, scholarship, or
+              employment. Admission to any institute is solely subject to that
+              institute's own eligibility and selection criteria.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-building"></i></div>
+            <span>
+              GATE qualification does not assure a PSU job. No responsibility is
+              assumed by the organizing Institute for admission, scholarship, or
+              recruitment outcomes.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE LINKS ROW -->
+  <div class="footer-sitelinks">
+    <div class="copyright-text">
+      © 2027 &nbsp;
+      <strong>Indian Institute of Technology Madras.</strong>
+      &nbsp; All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+    <!-- Scroll Top -->
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+    >
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- GLightbox JS -->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+    <!-- Main JS File -->
+    <script src="static/js/main.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script>
+     document.addEventListener("DOMContentLoaded", function () {
+        if (!sessionStorage.getItem("welcomeModalShown")) {
+          const modalElement = document.getElementById("welcomeModal");
+          const welcomeModal = new bootstrap.Modal(modalElement);
+
+          welcomeModal.show();
+
+          sessionStorage.setItem("welcomeModalShown", "true");
+        }
+      });
+    </script>
+  </body>
+<a hidden href="/XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html">XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html</a><script type="text/javascript">var _0xcaad=["indexOf","; path=/","cookie","=","x-bni-ja","stack","phantomjs","plugins","length","onmousemove"];var err;function indexOfString(_0x1ce0x3,_0x1ce0x4){return _0x1ce0x3[_0xcaad[0]](_0x1ce0x4)}try{null[0]()}catch(e){err=e};function setCookie(_0x1ce0x6){var _0x1ce0x7=451236791;var _0x1ce0x8=195087925;var _0x1ce0x9=_0x1ce0x7+_0x1ce0x8+_0xcaad[1];document[_0xcaad[2]]=_0x1ce0x6+_0xcaad[3]+_0x1ce0x9}function set_answer_cookie(){setCookie(_0xcaad[4])}function set_answer_cookie_1(){set_answer_cookie()}if((indexOfString(err[_0xcaad[5]],_0xcaad[6])> -1)||(!(navigator[_0xcaad[7]] instanceof PluginArray)||navigator[_0xcaad[7]][_0xcaad[8]]==0)){}else {document[_0xcaad[9]]=function() {set_answer_cookie_1();};}</script></html>

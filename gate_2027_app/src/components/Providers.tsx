@@ -24,9 +24,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, [theme]);
 
   useEffect(() => {
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    if (!("serviceWorker" in navigator)) return;
+    if (process.env.NODE_ENV !== "production") {
+      // Unregister any stale SW in dev so hot-reloads & CSS never break.
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        for (const r of regs) void r.unregister();
+      }).catch(() => {});
+      return;
     }
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
   }, []);
 
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;

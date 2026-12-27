@@ -1,0 +1,124 @@
+# GTA VI Live Stream AI Clipper — settings.yaml
+# 100% free tools only. No paid APIs. No cloud. No credit card.
+
+channel:
+  name: "RockstarGames"
+  authorized_channels_file: "authorized_channels.txt"
+  recheck_authorization_every_s: 600
+
+clock_sync:
+  offset_seconds: 5.0
+  offset_min: 2.0
+  offset_max: 15.0
+  remeasure_interval_s: 300
+  pdt_fallback: "pdt"
+  manual_offset_seconds: 5.0
+
+capture:
+  quality: "720p60"
+  segment_duration_s: 2
+  buffer_dir: "buffer"
+  disable_ads: true
+
+buffer:
+  retention_s: 120
+
+chat_source:
+  preferred: "anonymous_irc"
+  oauth_token_env: "TWITCH_OAUTH_TOKEN"
+  twitch_client_id_env: "TWITCH_CLIENT_ID"
+
+spike_detector:
+  window_s: 10
+  history_windows: 30
+  mad_multiplier: 3.0
+  minimum_messages: 5
+  minimum_increase: 2.0
+  cooldown_s: 60
+  chat_weight: 0.70
+  audio_weight: 0.30
+  adaptive_chatters_threshold: 100
+  adaptive_chat_weight: 0.50
+  adaptive_audio_weight: 0.50
+  # FIX Bug#6: configurable adaptive-mode hype baseline (tune up for high-spam channels)
+  # For high-volume streams (Kai Cenat, Speed), baseline hype is ~25%, sigma ~0.10
+  adaptive_hype_baseline: 0.25
+  adaptive_hype_sigma: 0.10
+
+audio:
+  sample_rate: 8000
+  window_s: 10
+  music_suppress_threshold: 0.9
+  music_suppress_duration_s: 30
+
+clip:
+  pre_roll_s: 20
+  post_roll_s: 25
+  min_duration_s: 15
+  max_duration_s: 60
+  codec_video: "libx264"
+  crf: 23
+  codec_audio: "aac"
+  audio_bitrate: "192k"
+  contiguity_check: true
+  max_packet_gap_ms: 500
+  clips_dir: "clips"
+
+whisper:
+  model_size: "medium"
+  device: "cuda"
+  compute_type: "float16"
+  language: "en"
+  vad_filter: true
+  vad_min_speech_duration_ms: 500
+  condition_on_previous_text: false
+  no_speech_threshold: 0.60
+  compression_ratio_threshold: 2.4
+  hallucination_phrases:
+    - "Thank you for watching"
+    - "Thanks for watching"
+    - "Subscribe to"
+    - "Like and subscribe"
+    - "www."
+    - "subtitles by"
+    - "amara.org"
+    - "Subtitles by the Amara.org community"
+  ship_uncaptioned_on_no_speech: true
+  word_timestamps: true
+  vram_budget_gb: 3.2
+
+output:
+  vertical_reframe: false
+  vertical_width: 1080
+  vertical_height: 1920
+  blur_background_radius: 10
+  word_highlight_captions: false
+  word_highlight_color: "&H00FFFF&"
+
+disk:
+  minimum_free_gb: 15.0
+  buffer_dir: "buffer"
+  clips_dir: "clips"
+  rejected_clips_log: "logs/rejected_clips.log"
+  retention_policy_days: 7
+  max_clips_dir_gb: 10.0
+  retention_check_interval_s: 3600
+
+telegram:
+  enabled: true
+  notify_on_clip: true
+  notify_on_session_start: true
+  notify_on_error: true
+
+tuning:
+  vod_chat_dir: "tuning/vod_chat"
+  audio_rms_log_dir: "tuning/audio_rms"
+  ground_truth_clips_dir: "tuning/ground_truth"
+  offline_sweep_output: "tuning/precision_recall_sweep.csv"
+  twitchdownloader_exe: "tools/TwitchDownloaderCLI.exe"
+
+logging:
+  level: "INFO"
+  log_file: "logs/autoclip.log"
+  caption_skip_log: "logs/caption_skipped.log"
+  clock_offset_log: "logs/clock_offsets.yaml"

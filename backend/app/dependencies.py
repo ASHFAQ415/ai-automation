@@ -39,8 +39,17 @@ async def require_api_key(
             detail="Server authentication is not configured.",
         )
 
-    if x_api_key and secrets.compare_digest(x_api_key, settings.API_SECRET_KEY):
-        return
+    token = x_api_key
+    if not token:
+        auth = request.headers.get("Authorization", "")
+        if auth.startswith("Bearer "):
+            token = auth[7:].strip()
+
+    if token:
+        if settings.API_SECRET_KEY and secrets.compare_digest(token, settings.API_SECRET_KEY):
+            return
+        if settings.FALTU_AGENT_API_KEY and secrets.compare_digest(token, settings.FALTU_AGENT_API_KEY):
+            return
 
     if not x_api_key:
         raise HTTPException(

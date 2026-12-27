@@ -16,7 +16,7 @@ from app.database import init_db
 from app.routers import (
     leads_router, approvals_router, projects_router,
     stats_router, graph_router, whatsapp_router, instagram_router, web_design_router, payments_router,
-    observability_router, dots_router,
+    observability_router, dots_router, tasks_router, intelligence_router,
 )
 from app.routers.faltu import router as faltu_router
 from app.routers.agent_tools import router as agent_tools_router
@@ -53,6 +53,26 @@ async def lifespan(app: FastAPI):
     logger.info("Initializing database...")
     await init_db()
     logger.info("Database initialized.")
+
+    # 1b. Reconcile stale interrupted builds so double-build guard never deadlocks
+    try:
+        from datetime import datetime, timezone
+        from sqlalchemy import update
+        from app.database import AsyncSessionLocal
+        from app.models import ProjectBuild
+
+        async with AsyncSessionLocal() as db:
+            res = await db.execute(
+                update(ProjectBuild)
+                .where(ProjectBuild.status.in_(["GENERATING_CODE", "BUILDING"]))
+                .where(ProjectBuild.completed_at.is_(None))
+                .values(status="INTERRUPTED", completed_at=datetime.now(timezone.utc))
+            )
+            await db.commit()
+            if res.rowcount:
+                logger.warning("Reconciled %d stale interrupted build(s) on startup.", res.rowcount)
+    except Exception as exc:
+        logger.warning("Stale build reconciliation skipped: %s", exc)
 
     # 2. Ensure projects output directory exists
     settings.PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -157,6 +177,8 @@ app.include_router(projects_router)
 app.include_router(stats_router)
 app.include_router(graph_router)
 app.include_router(dots_router)
+app.include_router(tasks_router)
+app.include_router(intelligence_router)
 app.include_router(whatsapp_router)
 app.include_router(instagram_router)
 app.include_router(web_design_router)
@@ -257,18 +279,6 @@ async def readiness_probe():
     )
 
 
-# ── Hermes Brain Hub — Command Center ────────────────────────────────────────
-HERMES_BRAIN_HTML = Path(__file__).resolve().parent.parent / "frontend" / "command_center.html"
-
-@app.get("/brain", tags=["Hermes Brain"])
-async def hermes_brain_hub():
-    """Serve the Hermes Brain Hub Command Center UI."""
-    from fastapi.responses import HTMLResponse
-    if HERMES_BRAIN_HTML.exists():
-        return HTMLResponse(content=HERMES_BRAIN_HTML.read_text(encoding="utf-8"))
-    return HTMLResponse(content="<h1>Hermes Brain Hub UI not found</h1>", status_code=404)
-
-
 @app.get("/docs/operator-guide.pdf", tags=["Documentation"])
 async def download_operator_guide():
     """Download the current Hermes operator guide PDF."""
@@ -286,18 +296,19 @@ async def download_operator_guide():
     )
 
 
-@app.get("/orbital", tags=["Visualization"])
-@app.get("/3d", tags=["Visualization"])
-async def faltu_orbital_3d():
-    """Serve the F.A.L.T.U 3D Cybernetic Orbital Swarm Cockpit."""
-    from fastapi.responses import FileResponse, HTMLResponse
-    orbital_html = STATIC_DIR / "orbital_3d_graph.html"
-    if orbital_html.exists():
-        return FileResponse(orbital_html)
-    return HTMLResponse("<h1>Orbital 3D graph not found</h1>", status_code=404)
-
-
-# ── Static Frontend (served last — after all API routes) ─────────────────────
-STATIC_DIR = Path(__file__).resolve().parent.parent / "frontend"
+# ── Static Frontend (React dist/ with SPA fallback) ──────────────────────────
+DIST_DIR = Path(__file__).resolve().parent.parent / "dist"
+LEGACY_FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+STATIC_DIR = DIST_DIR if DIST_DIR.exists() else LEGACY_FRONTEND_DIR
 if STATIC_DIR.exists():
     app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="static")
+
+    @app.exception_handler(404)
+    async def spa_fallback(request, exc):
+        from fastapi.responses import FileResponse, JSONResponse
+        if request.url.path.startswith("/api") or request.url.path.startswith("/ws"):
+            return JSONResponse({"detail": "Not found"}, status_code=404)
+        index_file = STATIC_DIR / "index.html"
+        if index_file.exists():
+            return FileResponse(index_file)
+        return JSONResponse({"detail": "Frontend not built"}, status_code=404)

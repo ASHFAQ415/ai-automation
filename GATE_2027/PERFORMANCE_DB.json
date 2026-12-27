@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "candidate": "Mohd Ashfaq",
+  "target_exam": "GATE 2027",
+  "primary_paper": "CS",
+  "secondary_paper": null,
+  "updated_at": "2026-12-10T14:05:00+05:30",
+  "overall": {
+    "pyqs_solved": 0,
+    "questions_attempted": 0,
+    "questions_correct": 0,
+    "accuracy_pct": null,
+    "mocks_taken": 0
+  },
+  "subjects": {
+    "Engineering Mathematics": {
+      "status": "NOT STARTED",
+      "attempted": 0,
+      "correct": 0,
+      "pyqs_solved": 0,
+      "weak_topics": []
+    },
+    "Digital Logic": {
+      "status": "NOT STARTED",
+      "attempted": 0,
+      "correct": 0,
+      "pyqs_solved": 0,
+      "weak_topics": []
+    },
+    "COA": {
+      "status": "LEARNING",
+      "attempted": 0,
+      "correct": 0,
+      "pyqs_solved": 0,
+      "weak_topics": []
+    },
+    "Programming & DS": {
+      "status": "LEARNING",
+      "attempted": 0,
+      "correct": 0,
+      "pyqs_solved": 0,
+      "weak_topics": []
+    },
+    "Algorithms": {
+      "status": "NOT STARTED",
+      "attempted": 0,
+      "correct": 0,
+      "pyqs_solved": 0,
+      "weak_topics": []
+    },
+    "Theory of Computation": {
+      "status": "NOT STARTED",
+      "attempted": 0,
+      "correct": 0,
+      "pyqs_solved": 0,
+      "weak_topics": []
+    },
+    "Compiler Design": {
+      "status": "NOT STARTED",
+      "attempted": 0,
+      "correct": 0,
+      "pyqs_solved": 0,
+      "weak_topics": []
+    },
+    "Operating Systems": {
+      "status": "NOT STARTED",
+      "attempted": 0,
+      "correct": 0,
+      "pyqs_solved": 0,
+      "weak_topics": []
+    },
+    "Databases": {
+      "status": "NOT STARTED",
+      "attempted": 0,
+      "correct": 0,
+      "pyqs_solved": 0,
+      "weak_topics": []
+    },
+    "Computer Networks": {
+      "status": "NOT STARTED",
+      "attempted": 0,
+      "correct": 0,
+      "pyqs_solved": 0,
+      "weak_topics": []
+    },
+    "General Aptitude": {
+      "status": "NOT STARTED",
+      "attempted": 0,
+      "correct": 0,
+      "pyqs_solved": 0,
+      "weak_topics": []
+    }
+  },
+  "diagnostic_history": [],
+  "active_session": "DIAG_R1"
+}

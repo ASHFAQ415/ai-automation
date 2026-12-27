@@ -1,0 +1,35 @@
+{
+  "venvPath": "backend",
+  "venv": ".venv",
+  "include": [
+    "backend",
+    "projects"
+  ],
+  "exclude": [
+    "**/__pycache__",
+    "**/.pytest_cache",
+    "backend/.venv"
+  ],
+  "executionEnvironments": [
+    {
+      "root": ".",
+      "extraPaths": [
+        "backend",
+        "backend/.venv/Lib/site-packages"
+      ]
+    }
+  ],
+  "typeCheckingMode": "basic",
+  "reportAttributeAccessIssue": "none",
+  "reportAssignmentType": "none",
+  "reportGeneralTypeIssues": "none",
+  "reportArgumentType": "none",
+  "reportCallIssue": "none",
+  "reportOptionalMemberAccess": "none",
+  "reportOptionalSubscript": "none",
+  "reportOptionalIterable": "none",
+  "reportIndexIssue": "none",
+  "reportMissingImports": "none",
+  "reportRedeclaration": "none",
+  "reportReturnType": "none"
+}

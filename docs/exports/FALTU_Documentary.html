@@ -1,0 +1,3050 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.13" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>F.A.L.T.U Project Documentary</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+});
+</script>
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 30px;
+    color: #24292f;
+    background-color: #ffffff;
+}
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 24px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #0d1117;
+}
+h1 { font-size: 2em; border-bottom: 1px solid #d0d7de; padding-bottom: 0.3em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid #d0d7de; padding-bottom: 0.3em; }
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+    display: table;
+}
+th, td {
+    border: 1px solid #d0d7de;
+    padding: 8px 14px;
+    text-align: left;
+}
+th {
+    background-color: #f6f8fa;
+    font-weight: 600;
+}
+tr:nth-child(even) {
+    background-color: #fbfcfd;
+}
+pre {
+    background: #f6f8fa;
+    padding: 14px;
+    border-radius: 6px;
+    border: 1px solid #e1e4e8;
+    overflow-x: auto;
+    font-size: 85%;
+}
+code {
+    background: #f6f8fa;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+    font-size: 85%;
+}
+blockquote {
+    border-left: 4px solid #0969da;
+    color: #57606a;
+    padding: 4px 16px;
+    margin: 16px 0;
+    background: #f6f8fa;
+    border-radius: 0 4px 4px 0;
+}
+.mermaid {
+    text-align: center;
+    margin: 24px 0;
+    background: #ffffff;
+    padding: 10px;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+}
+@media print {
+    body { max-width: 100%; margin: 12mm; padding: 0; }
+    .mermaid, table, pre { page-break-inside: avoid; }
+    h1, h2, h3 { page-break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">F.A.L.T.U Project Documentary</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#f.a.l.t.u-project-documentary"
+id="toc-f.a.l.t.u-project-documentary">F.A.L.T.U — Project
+Documentary</a>
+<ul>
+<li><a href="#autonomous-ai-lead-to-sales-project-builder-engine"
+id="toc-autonomous-ai-lead-to-sales-project-builder-engine"><em>Autonomous
+AI Lead-to-Sales &amp; Project Builder Engine</em></a></li>
+<li><a href="#table-of-contents" id="toc-table-of-contents">Table of
+Contents</a></li>
+<li><a href="#executive-summary" id="toc-executive-summary">1. Executive
+Summary</a></li>
+<li><a href="#project-origin-vision" id="toc-project-origin-vision">2.
+Project Origin &amp; Vision</a>
+<ul>
+<li><a href="#the-problem" id="toc-the-problem">2.1 The Problem</a></li>
+<li><a href="#the-hypothesis" id="toc-the-hypothesis">2.2 The
+Hypothesis</a></li>
+<li><a href="#design-philosophy" id="toc-design-philosophy">2.3 Design
+Philosophy</a></li>
+</ul></li>
+<li><a href="#terminology-glossary" id="toc-terminology-glossary">3.
+Terminology Glossary</a></li>
+<li><a href="#system-architecture" id="toc-system-architecture">4.
+System Architecture</a>
+<ul>
+<li><a href="#top-level-system-view" id="toc-top-level-system-view">4.1
+Top-Level System View</a></li>
+<li><a href="#request-lifecycle-http-api"
+id="toc-request-lifecycle-http-api">4.2 Request Lifecycle — HTTP
+API</a></li>
+<li><a href="#approval-token-flow-for-write-operations"
+id="toc-approval-token-flow-for-write-operations">4.3 Approval Token
+Flow for Write Operations</a></li>
+</ul></li>
+<li><a href="#core-components-deep-dive"
+id="toc-core-components-deep-dive">5. Core Components Deep Dive</a>
+<ul>
+<li><a href="#backend-application-structure"
+id="toc-backend-application-structure">5.1 Backend Application
+Structure</a></li>
+<li><a href="#data-models-entity-relationship"
+id="toc-data-models-entity-relationship">5.2 Data Models (Entity
+Relationship)</a></li>
+</ul></li>
+<li><a href="#the-dots-swarm-multi-agent-design"
+id="toc-the-dots-swarm-multi-agent-design">6. The Dots Swarm —
+Multi-Agent Design</a>
+<ul>
+<li><a href="#what-is-a-dot" id="toc-what-is-a-dot">6.1 What is a
+Dot?</a></li>
+<li><a href="#dot-categories" id="toc-dot-categories">6.2 Dot
+Categories</a></li>
+<li><a href="#dot-execution-flow" id="toc-dot-execution-flow">6.3 Dot
+Execution Flow</a></li>
+</ul></li>
+<li><a href="#the-lead-to-cash-pipeline-dag"
+id="toc-the-lead-to-cash-pipeline-dag">7. The Lead-to-Cash Pipeline
+(DAG)</a>
+<ul>
+<li><a href="#lead-state-machine" id="toc-lead-state-machine">7.1 Lead
+State Machine</a></li>
+</ul></li>
+<li><a href="#llm-multi-tier-fallback-system"
+id="toc-llm-multi-tier-fallback-system">8. LLM Multi-Tier Fallback
+System</a>
+<ul>
+<li><a href="#provider-configuration-table"
+id="toc-provider-configuration-table">8.1 Provider Configuration
+Table</a></li>
+</ul></li>
+<li><a href="#security-architecture" id="toc-security-architecture">9.
+Security Architecture</a>
+<ul>
+<li><a href="#defense-in-depth-model"
+id="toc-defense-in-depth-model">9.1 Defense-in-Depth Model</a></li>
+<li><a href="#security-checks-passing-phase-8a"
+id="toc-security-checks-passing-phase-8a">9.2 Security Checks Passing —
+Phase 8A</a></li>
+</ul></li>
+<li><a href="#engineering-phases-timeline"
+id="toc-engineering-phases-timeline">10. Engineering Phases —
+Timeline</a>
+<ul>
+<li><a href="#commit-timeline" id="toc-commit-timeline">10.1 Commit
+Timeline</a></li>
+</ul></li>
+<li><a href="#reliability-engineering-phase-8a"
+id="toc-reliability-engineering-phase-8a">11. Reliability Engineering
+(Phase 8A)</a>
+<ul>
+<li><a href="#tasks-completed" id="toc-tasks-completed">11.1 Tasks
+Completed</a></li>
+<li><a href="#final-verification-table-33-of-33-pass"
+id="toc-final-verification-table-33-of-33-pass">11.2 Final Verification
+Table — 33 of 33 PASS</a></li>
+</ul></li>
+<li><a href="#testing-quality-gates" id="toc-testing-quality-gates">12.
+Testing &amp; Quality Gates</a>
+<ul>
+<li><a href="#test-coverage-by-domain"
+id="toc-test-coverage-by-domain">12.1 Test Coverage by Domain</a></li>
+<li><a href="#ci-pipeline-architecture"
+id="toc-ci-pipeline-architecture">12.2 CI Pipeline Architecture</a></li>
+</ul></li>
+<li><a href="#technology-stack" id="toc-technology-stack">13. Technology
+Stack</a>
+<ul>
+<li><a href="#backend-stack" id="toc-backend-stack">13.1 Backend
+Stack</a></li>
+<li><a href="#frontend-stack" id="toc-frontend-stack">13.2 Frontend
+Stack</a></li>
+<li><a href="#infrastructure" id="toc-infrastructure">13.3
+Infrastructure</a></li>
+</ul></li>
+<li><a href="#project-statistics" id="toc-project-statistics">14.
+Project Statistics</a>
+<ul>
+<li><a href="#codebase-scale" id="toc-codebase-scale">14.1 Codebase
+Scale</a></li>
+<li><a href="#api-surface" id="toc-api-surface">14.2 API
+Surface</a></li>
+<li><a href="#quality-metrics-at-phase-8a-completion"
+id="toc-quality-metrics-at-phase-8a-completion">14.3 Quality Metrics at
+Phase 8A Completion</a></li>
+</ul></li>
+<li><a href="#known-limitations-future-work"
+id="toc-known-limitations-future-work">15. Known Limitations &amp;
+Future Work</a>
+<ul>
+<li><a href="#current-limitations" id="toc-current-limitations">15.1
+Current Limitations</a></li>
+<li><a href="#proposed-phase-8b-task-runtime"
+id="toc-proposed-phase-8b-task-runtime">15.2 Proposed Phase 8B: Task
+Runtime</a></li>
+<li><a href="#scalability-roadmap" id="toc-scalability-roadmap">15.3
+Scalability Roadmap</a></li>
+</ul></li>
+<li><a href="#research-directions-paper-outline"
+id="toc-research-directions-paper-outline">16. Research Directions &amp;
+Paper Outline</a>
+<ul>
+<li><a href="#novel-contributions" id="toc-novel-contributions">16.1
+Novel Contributions</a></li>
+<li><a href="#suggested-paper-structure"
+id="toc-suggested-paper-structure">16.2 Suggested Paper
+Structure</a></li>
+<li><a href="#key-citations-to-build-on"
+id="toc-key-citations-to-build-on">16.3 Key Citations to Build
+On</a></li>
+</ul></li>
+<li><a href="#acknowledgements" id="toc-acknowledgements">17.
+Acknowledgements</a></li>
+<li><a href="#appendix-a-environment-variables-reference"
+id="toc-appendix-a-environment-variables-reference">Appendix A —
+Environment Variables Reference</a></li>
+<li><a href="#appendix-b-all-31-dots-registry-summary"
+id="toc-appendix-b-all-31-dots-registry-summary">Appendix B — All 31
+Dots Registry Summary</a></li>
+<li><a href="#appendix-c-architecture-decision-records-index"
+id="toc-appendix-c-architecture-decision-records-index">Appendix C —
+Architecture Decision Records Index</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="f.a.l.t.u-project-documentary">F.A.L.T.U — Project
+Documentary</h1>
+<h2
+id="autonomous-ai-lead-to-sales-project-builder-engine"><em>Autonomous
+AI Lead-to-Sales &amp; Project Builder Engine</em></h2>
+<blockquote>
+<p><strong>Author &amp; Creator:</strong> Mohd Ashfaq<br />
+<strong>Document Type:</strong> Technical Documentary / Research
+Reference<br />
+<strong>Version:</strong> 2.1.0 — Phase 8A Complete<br />
+<strong>Date:</strong> November 2026<br />
+<strong>Repository:</strong>
+<code>github.com/ASHFAQ415/ai-automation</code></p>
+</blockquote>
+<hr />
+<blockquote>
+<p><strong>How to Use This Document</strong><br />
+This documentary is a full narrative record of the FALTU project: its
+origin, design decisions, architecture evolution, security hardening,
+and research directions. It is written to support academic paper
+writing, patent applications, investor briefings, and onboarding future
+contributors. Every section uses consistent terminology matching the
+codebase.</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a href="#1-executive-summary">Executive Summary</a><br />
+</li>
+<li><a href="#2-project-origin--vision">Project Origin &amp;
+Vision</a><br />
+</li>
+<li><a href="#3-terminology-glossary">Terminology Glossary</a><br />
+</li>
+<li><a href="#4-system-architecture">System Architecture</a><br />
+</li>
+<li><a href="#5-core-components-deep-dive">Core Components Deep
+Dive</a><br />
+</li>
+<li><a href="#6-the-dots-swarm--multi-agent-design">The Dots Swarm —
+Multi-Agent Design</a><br />
+</li>
+<li><a href="#7-the-lead-to-cash-pipeline-dag">The Lead-to-Cash Pipeline
+(DAG)</a><br />
+</li>
+<li><a href="#8-llm-multi-tier-fallback-system">LLM Multi-Tier Fallback
+System</a><br />
+</li>
+<li><a href="#9-security-architecture">Security Architecture</a><br />
+</li>
+<li><a href="#10-engineering-phases--timeline">Engineering Phases —
+Timeline</a><br />
+</li>
+<li><a href="#11-reliability-engineering-phase-8a">Reliability
+Engineering (Phase 8A)</a><br />
+</li>
+<li><a href="#12-testing--quality-gates">Testing &amp; Quality
+Gates</a><br />
+</li>
+<li><a href="#13-technology-stack">Technology Stack</a><br />
+</li>
+<li><a href="#14-project-statistics">Project Statistics</a><br />
+</li>
+<li><a href="#15-known-limitations--future-work">Known Limitations &amp;
+Future Work</a><br />
+</li>
+<li><a href="#16-research-directions--paper-outline">Research Directions
+&amp; Paper Outline</a></li>
+<li><a href="#17-acknowledgements">Acknowledgements</a></li>
+<li><a
+href="#appendix-a--environment-variables-reference">Appendices</a></li>
+</ol>
+<hr />
+<h2 id="executive-summary">1. Executive Summary</h2>
+<p><strong>F.A.L.T.U</strong> (<em>Fully Autonomous
+Lead-To-Utility</em>) is a <strong>self-contained, locally-hosted AI
+consultancy engine</strong> that accepts leads from any communication
+channel (Telegram, WhatsApp, web forms), qualifies them, generates
+invoices, gates payment, autonomously builds software deliverables, runs
+acceptance tests, and delivers the finished product — all without human
+intervention.</p>
+<p>The system operates in two modes:</p>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 24%" />
+<col style="width: 52%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Mode</th>
+<th style="text-align: left;">Name</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Mode A</strong></td>
+<td style="text-align: left;">Autonomous Agency</td>
+<td style="text-align: left;">Full Lead-to-Cash pipeline. Runs as a
+persistent background service.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Mode B</strong></td>
+<td style="text-align: left;">Vibe Coder CLI</td>
+<td style="text-align: left;">Interactive terminal; human developer
+triggers slash commands to run specialist “Dot” agents on demand.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Core numbers at v2.1.0:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Registered Dot agents</td>
+<td style="text-align: left;">31</td>
+</tr>
+<tr>
+<td style="text-align: left;">Passing tests</td>
+<td style="text-align: left;">290 (0 failures)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Verification checks (Phase 8A)</td>
+<td style="text-align: left;">33/33 PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Total repository files</td>
+<td style="text-align: left;">12,624</td>
+</tr>
+<tr>
+<td style="text-align: left;">Python source files</td>
+<td style="text-align: left;">6,448</td>
+</tr>
+<tr>
+<td style="text-align: left;">Primary LLM</td>
+<td style="text-align: left;"><code>qwen3:4b</code> on local Ollama
+(NVIDIA RTX 3050)</td>
+</tr>
+<tr>
+<td style="text-align: left;">API backend</td>
+<td style="text-align: left;">FastAPI + SQLite</td>
+</tr>
+<tr>
+<td style="text-align: left;">Credential exposure after hardening</td>
+<td style="text-align: left;">Zero</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="project-origin-vision">2. Project Origin &amp; Vision</h2>
+<h3 id="the-problem">2.1 The Problem</h3>
+<p>Solo developers and micro-agencies waste most of their time on
+<strong>non-creative busywork</strong>: responding to inquiries,
+generating quotes, chasing payments, writing boilerplate, running tests.
+This overhead prevents deep technical work and limits scalability to a
+single operator’s bandwidth.</p>
+<h3 id="the-hypothesis">2.2 The Hypothesis</h3>
+<p>If a single machine can: 1. Listen on multiple channels
+simultaneously 2. Understand natural-language project requests 3.
+Execute the full sales-to-delivery pipeline autonomously 4. Generate and
+verify working software</p>
+<p>…then a single person can run what appears to be a full software
+agency.</p>
+<h3 id="design-philosophy">2.3 Design Philosophy</h3>
+<pre><code>Principle 1: Every decision is audited.
+Principle 2: Every write operation requires explicit approval.
+Principle 3: The system fails loudly, never silently.
+Principle 4: No credential ever touches a git commit.
+Principle 5: Local compute first; cloud fallback second.</pre>
+<hr />
+<h2 id="terminology-glossary">3. Terminology Glossary</h2>
+<p>Understanding FALTU requires precise vocabulary. These terms are used
+consistently across all source files, documentation, and tests.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 40%" />
+<col style="width: 40%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Definition</th>
+<th style="text-align: left;">Where Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Dot</strong></td>
+<td style="text-align: left;">A named, config-driven specialist AI
+agent. Each Dot has a persona, skill set, model assignment, and tool
+list.</td>
+<td style="text-align: left;"><code>dots_engine.py</code>, all test
+files</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dots Engine</strong></td>
+<td style="text-align: left;">The runtime router that selects the
+correct Dot for a user message using LLM intent classification.</td>
+<td style="text-align: left;"><code>services/dots_engine.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>run_dot()</strong></td>
+<td style="text-align: left;">The single canonical function through
+which ALL dot executions must pass. Enforces auth, telemetry,
+write-gating, and retry logic.</td>
+<td style="text-align: left;"><code>services/dot_service.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dot Registry</strong></td>
+<td style="text-align: left;">The in-memory dictionary mapping dot names
+to DotSpec objects, populated at startup.</td>
+<td style="text-align: left;"><code>routers/dots.py</code>,
+<code>dots_engine.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DotSpec</strong></td>
+<td style="text-align: left;">A dataclass holding a Dot’s config: name,
+persona, model, skills, tools, writes flag, dry_run flag.</td>
+<td style="text-align: left;"><code>services/dots_engine.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>BlockDAG</strong></td>
+<td style="text-align: left;">A Directed Acyclic Graph engine that
+orchestrates multi-step workflows with dependency resolution.</td>
+<td style="text-align: left;"><code>graph/block_dag.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Lead</strong></td>
+<td style="text-align: left;">An incoming business inquiry from any
+channel. Modeled as a SQLite row with stage, status, metadata.</td>
+<td style="text-align: left;"><code>models.py</code>,
+<code>routers/leads.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Lead Stage</strong></td>
+<td style="text-align: left;">Enum of pipeline stages:
+<code>new → qualified → quoted → invoiced → paid → building → delivered</code>.</td>
+<td style="text-align: left;"><code>models.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FALTU_AGENT_API_KEY</strong></td>
+<td style="text-align: left;">The bearer token required to authenticate
+ALL API requests. 64-char random secret.</td>
+<td style="text-align: left;"><code>config.py</code>,
+<code>dependencies.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>APPROVAL_SIGNING_KEY</strong></td>
+<td style="text-align: left;">HMAC-SHA256 key used to mint and verify
+cryptographic approval tokens for write operations.</td>
+<td
+style="text-align: left;"><code>services/approval_tokens.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ApprovalToken</strong></td>
+<td style="text-align: left;">A single-use, time-limited HMAC token
+binding a specific Dot, session, prompt, and scope.</td>
+<td
+style="text-align: left;"><code>services/approval_tokens.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Write Guardrail</strong></td>
+<td style="text-align: left;">The enforcement layer that prevents any
+mutating Dot operation without a valid, unspent approval token.</td>
+<td style="text-align: left;"><code>services/dot_service.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sandbox</strong></td>
+<td style="text-align: left;">An isolated directory where Dot-generated
+code is staged before promotion to production.</td>
+<td
+style="text-align: left;"><code>services/sandbox_manager.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Promotion</strong></td>
+<td style="text-align: left;">The operator-controlled act of copying
+verified sandbox content to a production destination with token
+verification and audit logging.</td>
+<td style="text-align: left;"><code>cli/promote.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Telemetry</strong></td>
+<td style="text-align: left;">Automatic recording of every dot execution
+to the <code>dot_executions</code> SQLite table (start time, duration,
+success/failure).</td>
+<td
+style="text-align: left;"><code>services/observability.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TEST_MODE</strong></td>
+<td style="text-align: left;">A boolean config flag that, when true in
+pytest only, enables test helpers. NEVER disables auth.</td>
+<td style="text-align: left;"><code>config.py</code>,
+<code>dependencies.py</code></td>
+</tr>
+<tr>
+<td
+style="text-align: left;"><strong>DOTS_EXECUTION_ENABLED</strong></td>
+<td style="text-align: left;">Master circuit-breaker flag. When false,
+all dispatch calls return 503. Default: false.</td>
+<td style="text-align: left;"><code>config.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ingress Dispatcher</strong></td>
+<td style="text-align: left;">The component that routes incoming
+messages from any channel to the correct pipeline handler.</td>
+<td
+style="text-align: left;"><code>services/ingress_dispatcher.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ReAct Agent</strong></td>
+<td style="text-align: left;">A Reasoning + Acting agent loop that calls
+tools iteratively until a task is solved.</td>
+<td style="text-align: left;"><code>services/react_agent.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vibe Team</strong></td>
+<td style="text-align: left;">The interactive CLI mode where the
+developer runs specialist Dots via slash commands.</td>
+<td style="text-align: left;"><code>cli/vibe_team.py</code>,
+<code>vibe_team.bat</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>gstack</strong></td>
+<td style="text-align: left;">The Garry Tan-inspired specialist role
+pipeline: Office Hours → CEO Review → Eng Review → Design Review →
+QA.</td>
+<td
+style="text-align: left;"><code>services/dev_team_pipeline.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SKILL.md</strong></td>
+<td style="text-align: left;">A structured markdown file containing a
+Dot’s workflow instructions, loaded at runtime.</td>
+<td style="text-align: left;"><code>services/dots_engine.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 8A</strong></td>
+<td style="text-align: left;">The reliability &amp; security hardening
+phase: TEST_MODE defense, approval tokens, BlockDAG modularization,
+security scan gates.</td>
+<td style="text-align: left;"><code>docs/STATUS.md</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hermes</strong></td>
+<td style="text-align: left;">The underlying AI assistant infrastructure
+(open-source submodule) providing plugin/skill/MCP server
+architecture.</td>
+<td style="text-align: left;"><code>hermes/</code> directory</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>OpenAPI Schema</strong></td>
+<td style="text-align: left;">Auto-generated 3.1.0 spec for all 111 KB
+of API endpoints.</td>
+<td style="text-align: left;"><code>docs/openapi.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>secret_scanner.py</strong></td>
+<td style="text-align: left;">A script that scans all committed files
+for credential patterns. Part of CI.</td>
+<td
+style="text-align: left;"><code>backend/scripts/secret_scanner.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>d41692a</strong></td>
+<td style="text-align: left;">SHA of the first public commit (“Initial
+commit for Hermes AI Automation Engine”, Oct 10 2026).</td>
+<td style="text-align: left;">Git history</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="system-architecture">4. System Architecture</h2>
+<h3 id="top-level-system-view">4.1 Top-Level System View</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">TD</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">INGRESS</span>[<span class="st">&quot;Ingress Channels&quot;</span>]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="dt">TG</span>[<span class="st">&quot;Telegram Bot\n@Preetikaa_bot&quot;</span>]</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">WA</span>[<span class="st">&quot;WhatsApp\nWebhook&quot;</span>]</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">WF</span>[<span class="st">&quot;Web Form\napi/contact.js&quot;</span>]</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">CLI</span>[<span class="st">&quot;Vibe Team CLI\nvibe_team.bat&quot;</span>]</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">CORE</span>[<span class="st">&quot;FALTU Core Engine - FastAPI&quot;</span>]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="dt">ID</span>[<span class="st">&quot;Ingress Dispatcher\ningress_dispatcher.py&quot;</span>]</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">DE</span>[<span class="st">&quot;Dots Engine\ndots_engine.py&quot;</span>]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">RS</span>[<span class="st">&quot;run_dot\ndot_service.py&quot;</span>]</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        <span class="dt">DAG</span>[<span class="st">&quot;BlockDAG Orchestrator\ngraph/block_dag.py&quot;</span>]</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">DOTS</span>[<span class="st">&quot;Dot Agents (31 Registered)&quot;</span>]</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        <span class="dt">D1</span>[<span class="st">&quot;lead\nQualification&quot;</span>]</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>        <span class="dt">D2</span>[<span class="st">&quot;coder\nDeveloper&quot;</span>]</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        <span class="dt">D3</span>[<span class="st">&quot;web_design\nUI/UX&quot;</span>]</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        <span class="dt">D4</span>[<span class="st">&quot;growth\nMarketing&quot;</span>]</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="dt">D5</span>[<span class="st">&quot;instagram\nSocial&quot;</span>]</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        <span class="dt">D6</span>[<span class="st">&quot;reverse_eng\nAnalysis&quot;</span>]</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        <span class="dt">D7</span>[<span class="st">&quot;spatial\nMapping&quot;</span>]</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        <span class="dt">D8</span>[<span class="st">&quot;24 more Dots&quot;</span>]</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">LLM</span>[<span class="st">&quot;LLM Cascade&quot;</span>]</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L1</span>[<span class="st">&quot;Ollama Local\nqwen3:4b\nRTX 3050&quot;</span>]</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L2</span>[<span class="st">&quot;Groq Cloud\nqwen3:8b-27b&quot;</span>]</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L3</span>[<span class="st">&quot;Heuristics\nFallback&quot;</span>]</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">DATA</span>[<span class="st">&quot;Data Layer&quot;</span>]</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        <span class="dt">DB</span>[<span class="st">&quot;SQLite\nai_automation.db&quot;</span>]</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        <span class="dt">SB</span>[<span class="st">&quot;Sandbox\nprojects/.sandbox&quot;</span>]</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        <span class="dt">MEM</span>[<span class="st">&quot;Per-Dot Memory\nSQLite&quot;</span>]</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">SECURITY</span>[<span class="st">&quot;Security Layer&quot;</span>]</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>        <span class="dt">AUTH</span>[<span class="st">&quot;Bearer Token\nAuth - 401&quot;</span>]</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>        <span class="dt">AT</span>[<span class="st">&quot;Approval Tokens\nHMAC-SHA256&quot;</span>]</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>        <span class="dt">WG</span>[<span class="st">&quot;Write Guardrail\nrun_dot&quot;</span>]</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>        <span class="dt">AL</span>[<span class="st">&quot;Audit Ledger\nSHA-256 chain&quot;</span>]</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">DELIVERY</span>[<span class="st">&quot;Delivery&quot;</span>]</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>        <span class="dt">PB</span>[<span class="st">&quot;Project Builder\nproject_builder.py&quot;</span>]</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>        <span class="dt">ACC</span>[<span class="st">&quot;Acceptance Tests\n13-point gates&quot;</span>]</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>        <span class="dt">NOT</span>[<span class="st">&quot;Notifier\nTelegram/Email&quot;</span>]</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    <span class="dt">TG</span> <span class="kw">&amp; </span><span class="dt">WA</span> <span class="kw">&amp; </span><span class="dt">WF</span> <span class="pp">--&gt;</span> <span class="dt">ID</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    <span class="dt">CLI</span> <span class="pp">--&gt;</span> <span class="dt">DE</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ID</span> <span class="pp">--&gt;</span> <span class="dt">DE</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>    <span class="dt">DE</span> <span class="pp">--&gt;</span> <span class="dt">RS</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    <span class="dt">RS</span> <span class="pp">--&gt;</span> <span class="dt">AUTH</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    <span class="dt">AUTH</span> <span class="pp">--&gt;</span> <span class="dt">WG</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    <span class="dt">WG</span> <span class="pp">--&gt;</span> <span class="dt">AT</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>    <span class="dt">WG</span> <span class="pp">--&gt;</span> <span class="dt">DAG</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>    <span class="dt">DAG</span> <span class="pp">--&gt;</span> <span class="dt">D1</span> <span class="kw">&amp; </span><span class="dt">D2</span> <span class="kw">&amp; </span><span class="dt">D3</span> <span class="kw">&amp; </span><span class="dt">D4</span> <span class="kw">&amp; </span><span class="dt">D5</span> <span class="kw">&amp; </span><span class="dt">D6</span> <span class="kw">&amp; </span><span class="dt">D7</span> <span class="kw">&amp; </span><span class="dt">D8</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>    <span class="dt">D1</span> <span class="kw">&amp; </span><span class="dt">D2</span> <span class="kw">&amp; </span><span class="dt">D3</span> <span class="kw">&amp; </span><span class="dt">D4</span> <span class="pp">--&gt;</span> <span class="dt">L1</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>    <span class="dt">L1</span> <span class="pp">--&gt;</span><span class="vs">|fail|</span> <span class="dt">L2</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>    <span class="dt">L2</span> <span class="pp">--&gt;</span><span class="vs">|fail|</span> <span class="dt">L3</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    <span class="dt">RS</span> <span class="pp">--&gt;</span> <span class="dt">DB</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    <span class="dt">PB</span> <span class="pp">--&gt;</span> <span class="dt">SB</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>    <span class="dt">SB</span> <span class="pp">--&gt;</span> <span class="dt">DELIVERY</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>    <span class="dt">DELIVERY</span> <span class="pp">--&gt;</span> <span class="dt">NOT</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>    <span class="dt">WG</span> <span class="pp">--&gt;</span> <span class="dt">AL</span></span></pre></div>
+<h3 id="request-lifecycle-http-api">4.2 Request Lifecycle — HTTP
+API</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sequenceDiagram</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">participant</span><span class="vs"> Client</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="vs">    participant FastAPI</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="vs">    participant Auth</span><span class="kw"> as </span><span class="vs">Auth Check</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">participant</span><span class="vs"> Flag</span><span class="kw"> as </span><span class="vs">Flag Check</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">participant</span><span class="vs"> Validator</span><span class="kw"> as </span><span class="vs">Schema Validator</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">participant</span><span class="vs"> RunDot</span><span class="kw"> as </span><span class="vs">run_dot</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">participant</span><span class="vs"> LLM</span><span class="kw"> as </span><span class="vs">LLM Cascade</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">participant</span><span class="vs"> DB</span><span class="kw"> as </span><span class="vs">SQLite</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">Client</span><span class="pp">-&gt;&gt;</span><span class="dt">FastAPI</span><span class="at">:</span><span class="vs"> POST /api/dots/dispatch</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">FastAPI</span><span class="pp">-&gt;&gt;</span><span class="dt">Auth</span><span class="at">:</span><span class="vs"> Verify Bearer token</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">Auth</span><span class="pp">--&gt;&gt;</span><span class="dt">FastAPI</span><span class="at">:</span><span class="vs"> 401 if no or wrong key</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">FastAPI</span><span class="pp">-&gt;&gt;</span><span class="dt">Flag</span><span class="at">:</span><span class="vs"> DOTS_EXECUTION_ENABLED?</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">Flag</span><span class="pp">--&gt;&gt;</span><span class="dt">FastAPI</span><span class="at">:</span><span class="vs"> 503 if flag is off</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">FastAPI</span><span class="pp">-&gt;&gt;</span><span class="dt">Validator</span><span class="at">:</span><span class="vs"> Validate session_id and body</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">Validator</span><span class="pp">--&gt;&gt;</span><span class="dt">FastAPI</span><span class="at">:</span><span class="vs"> 422 if bad input</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">FastAPI</span><span class="pp">-&gt;&gt;</span><span class="dt">RunDot</span><span class="at">:</span><span class="vs"> execute dot_name with payload</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">RunDot</span><span class="pp">-&gt;&gt;</span><span class="dt">DB</span><span class="at">:</span><span class="vs"> INSERT telemetry start row</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">RunDot</span><span class="pp">-&gt;&gt;</span><span class="dt">LLM</span><span class="at">:</span><span class="vs"> Call qwen3:4b via Ollama</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="dt">LLM</span><span class="pp">--&gt;&gt;</span><span class="dt">RunDot</span><span class="at">:</span><span class="vs"> Response text</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="dt">RunDot</span><span class="pp">-&gt;&gt;</span><span class="dt">DB</span><span class="at">:</span><span class="vs"> UPDATE telemetry end row</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">RunDot</span><span class="pp">--&gt;&gt;</span><span class="dt">FastAPI</span><span class="at">:</span><span class="vs"> 200 result JSON</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="dt">FastAPI</span><span class="pp">--&gt;&gt;</span><span class="dt">Client</span><span class="at">:</span><span class="vs"> 200 response</span></span></pre></div>
+<h3 id="approval-token-flow-for-write-operations">4.3 Approval Token
+Flow for Write Operations</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sequenceDiagram</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">participant</span><span class="vs"> Op</span><span class="kw"> as </span><span class="vs">Operator</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">participant</span><span class="vs"> CLI</span><span class="kw"> as </span><span class="vs">approve.py CLI</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">participant</span><span class="vs"> AT</span><span class="kw"> as </span><span class="vs">approval_tokens.py</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">participant</span><span class="vs"> DS</span><span class="kw"> as </span><span class="vs">dot_service.py</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">participant</span><span class="vs"> AL</span><span class="kw"> as </span><span class="vs">Audit Ledger</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">Op</span><span class="pp">-&gt;&gt;</span><span class="dt">CLI</span><span class="at">:</span><span class="vs"> python -m app.cli.approve --dot coder --scope dot_write</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">CLI</span><span class="pp">-&gt;&gt;</span><span class="dt">AT</span><span class="at">:</span><span class="vs"> mint_token with scope, dot, session, prompt, ttl</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">AT</span><span class="pp">--&gt;&gt;</span><span class="dt">Op</span><span class="at">:</span><span class="vs"> HMAC-SHA256 single-use token</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">Op</span><span class="pp">-&gt;&gt;</span><span class="dt">DS</span><span class="at">:</span><span class="vs"> POST /api/dots/dispatch with approval_id token</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">DS</span><span class="pp">-&gt;&gt;</span><span class="dt">AT</span><span class="at">:</span><span class="vs"> verify_and_consume token</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">AT</span><span class="pp">--&gt;&gt;</span><span class="dt">DS</span><span class="at">:</span><span class="vs"> Valid - marks consumed</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">DS</span><span class="pp">-&gt;&gt;</span><span class="dt">AL</span><span class="at">:</span><span class="vs"> LOG WRITE_ALLOWED</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">DS</span><span class="pp">--&gt;&gt;</span><span class="dt">Op</span><span class="at">:</span><span class="vs"> 200 execution result</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">Note</span> <span class="cn">over</span><span class="dt"> AT:</span><span class="vs"> Second call with same token</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">DS</span><span class="pp">-&gt;&gt;</span><span class="dt">AT</span><span class="at">:</span><span class="vs"> verify_and_consume same token again</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">AT</span><span class="pp">--&gt;&gt;</span><span class="dt">DS</span><span class="at">:</span><span class="vs"> FAIL - already consumed</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">DS</span><span class="pp">--&gt;&gt;</span><span class="dt">Op</span><span class="at">:</span><span class="vs"> 403 ApprovalDenied</span></span></pre></div>
+<hr />
+<h2 id="core-components-deep-dive">5. Core Components Deep Dive</h2>
+<h3 id="backend-application-structure">5.1 Backend Application
+Structure</h3>
+<pre><code>backend/
+├── app/
+│   ├── config.py          Settings (Pydantic), env-var loading, TEST_MODE flag
+│   ├── database.py        SQLite connection, schema migration, WAL mode
+│   ├── dependencies.py    FastAPI dependency injection: auth, rate limiting
+│   ├── models.py          SQLAlchemy ORM: Lead, DotExecution, ApprovalToken, AuditLog
+│   ├── schemas.py         Pydantic request/response schemas; SessionIdStr validator
+│   │
+│   ├── blocks/            Tool Blocks (atomic, testable tool functions)
+│   │   ├── _base.py           BaseBlock ABC, registry, input/output contracts
+│   │   ├── ai_search_blocks.py
+│   │   ├── architecture_blocks.py
+│   │   ├── db_blocks.py
+│   │   ├── developer_blocks.py
+│   │   ├── growth_blocks.py
+│   │   ├── instagram_blocks.py
+│   │   ├── mcp_blocks.py
+│   │   ├── reverse_engineering_blocks.py
+│   │   ├── spatial_blocks.py
+│   │   └── web_design_blocks.py
+│   │
+│   ├── cli/               Operator CLIs (run out-of-process)
+│   │   ├── approve.py         Mint approval tokens for write operations
+│   │   ├── promote.py         Promote sandbox to production with token gate
+│   │   └── vibe_team.py       Interactive Dot runner (Vibe Coder Mode B)
+│   │
+│   ├── graph/             Orchestration layer
+│   │   ├── block_dag.py       BlockDAG, DAGNode, DAGEdge (Phase 8A: modularized)
+│   │   ├── dag_engine.py      Compatibility shim (deprecated, emits warning)
+│   │   ├── engine.py          workflow_graph: canonical lead orchestrator
+│   │   ├── nodes.py           DAG node implementations for each pipeline stage
+│   │   └── state.py           LeadState, pipeline state machine
+│   │
+│   ├── routers/           FastAPI route handlers
+│   │   ├── approvals.py       /api/approvals - token management
+│   │   ├── dots.py            /api/dots/* - canonical dot dispatch API
+│   │   ├── faltu.py           /api/faltu - assistant chat endpoint
+│   │   ├── graph.py           /api/graph/topology and /api/graph/state/{id}
+│   │   ├── leads.py           /api/leads/*
+│   │   ├── observability.py   /api/observability/dots
+│   │   ├── payments.py        /api/payments/*
+│   │   └── projects.py        /api/projects/*
+│   │
+│   └── services/          Business logic layer
+│       ├── dot_service.py     run_dot(): THE single execution gateway
+│       ├── dots_engine.py     Dot registry, intent classification, skill loading
+│       ├── approval_tokens.py HMAC token mint/verify/consume
+│       ├── approval_service.py DB-backed approval lifecycle
+│       ├── ai_engine.py       call_llm() with retry and provider cascade
+│       ├── llm_provider.py    Multi-provider abstraction: Ollama, Groq, OpenAI
+│       ├── react_agent.py     ReAct loop: Reason, Act, Observe
+│       ├── project_builder.py Autonomous code generation (1136 lines)
+│       ├── sandbox_manager.py Isolated staging environment management
+│       ├── telegram_bot.py    Full Telegram bot (886 lines, inline keyboards)
+│       ├── observability.py   Telemetry aggregation and windowed statistics
+│       ├── audit_logger.py    Immutable audit log with SHA-256 chain
+│       ├── acceptance_tests.py 13-point automated acceptance gate
+│       ├── growth/            Growth stack: SEO, analytics, syndication
+│       ├── instagram/         Instagram content creation engine
+│       └── web_design/        Web design dot with Playwright testing
+│           └── skills/
+│               ├── impeccable.py  Impeccable UI quality skill
+│               ├── emil_motion.py Motion design skill (Emil Kowalski-inspired)
+│               └── taste.py       Design taste calibration</pre>
+<h3 id="data-models-entity-relationship">5.2 Data Models (Entity
+Relationship)</h3>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">erDiagram</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">Lead</span> <span class="dt">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        int id <span class="cn">PK</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        string channel</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        string status</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        string stage</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        string contact_name</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        string contact_email</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        string project_description</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        float quoted_price</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        string invoice_id</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        string payment_status</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        datetime created_at</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        datetime updated_at</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        json metadata</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">}</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">DotExecution</span> <span class="dt">{</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>        int id <span class="cn">PK</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>        string dot_name</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>        string session_id</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>        datetime started_at</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>        float duration_ms</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>        bool success</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>        string error_code</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>        json input_summary</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    <span class="dt">}</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ApprovalToken</span> <span class="dt">{</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>        int id <span class="cn">PK</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>        string token_id</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>        string scope</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>        string dot_name</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>        string session_id</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>        string prompt_hash</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>        datetime expires_at</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>        bool consumed</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>        datetime consumed_at</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>    <span class="dt">}</span></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>    <span class="dt">AuditLog</span> <span class="dt">{</span></span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>        int id <span class="cn">PK</span></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>        string event_type</span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>        string dot_name</span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>        string session_id</span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>        json before_state</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>        json after_state</span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>        string sha256_chain</span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>        datetime created_at</span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>    <span class="dt">}</span></span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>    <span class="dt">Lead</span> <span class="pp">||--o{</span> <span class="dt">DotExecution</span> :<span class="vs"> </span><span class="st">&quot;triggers&quot;</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ApprovalToken</span> <span class="pp">||--o|</span> <span class="dt">AuditLog</span> :<span class="vs"> </span><span class="st">&quot;authorizes&quot;</span></span></pre></div>
+<hr />
+<h2 id="the-dots-swarm-multi-agent-design">6. The Dots Swarm —
+Multi-Agent Design</h2>
+<h3 id="what-is-a-dot">6.1 What is a Dot?</h3>
+<p>A <strong>Dot</strong> is the fundamental unit of intelligent work in
+FALTU. Each Dot is:</p>
+<ul>
+<li><strong>Named:</strong> A unique slug like <code>lead</code>,
+<code>coder</code>, <code>web_design</code></li>
+<li><strong>Persona-driven:</strong> A system prompt defining expertise,
+voice, and constraints</li>
+<li><strong>Skill-equipped:</strong> Optionally loads a
+<code>SKILL.md</code> workflow at runtime</li>
+<li><strong>Model-assigned:</strong> Can use a different LLM than other
+Dots</li>
+<li><strong>Tool-wired:</strong> Has access to a specific subset of the
+10 Block categories</li>
+<li><strong>Write-aware:</strong> Declares <code>writes: bool</code> to
+trigger approval gating</li>
+</ul>
+<h3 id="dot-categories">6.2 Dot Categories</h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">TD</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">SALES</span>[<span class="st">&quot;Sales and Lead Management&quot;</span>]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        <span class="dt">lead</span>[<span class="st">&quot;lead - Qualification&quot;</span>]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">outreach</span>[<span class="st">&quot;outreach - Cold contact&quot;</span>]</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">followup</span>[<span class="st">&quot;followup - Follow-up sequences&quot;</span>]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">invoice</span>[<span class="st">&quot;invoice - Quote generation&quot;</span>]</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">BUILD</span>[<span class="st">&quot;Build and Code&quot;</span>]</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        <span class="dt">coder</span>[<span class="st">&quot;coder - General development&quot;</span>]</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">developer</span>[<span class="st">&quot;developer - Full-stack builder&quot;</span>]</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>        <span class="dt">reverse_eng</span>[<span class="st">&quot;reverse_eng - Binary analysis&quot;</span>]</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>        <span class="dt">architect</span>[<span class="st">&quot;architect - System design&quot;</span>]</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">DESIGN</span>[<span class="st">&quot;Design and UX&quot;</span>]</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        <span class="dt">web_design</span>[<span class="st">&quot;web_design - UI/UX generation&quot;</span>]</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>        <span class="dt">spatial</span>[<span class="st">&quot;spatial - Mapping and GIS&quot;</span>]</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>        <span class="dt">figma</span>[<span class="st">&quot;figma - Design systems&quot;</span>]</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">CONTENT</span>[<span class="st">&quot;Content and Growth&quot;</span>]</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>        <span class="dt">instagram</span>[<span class="st">&quot;instagram - Social media&quot;</span>]</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>        <span class="dt">growth</span>[<span class="st">&quot;growth - SEO and analytics&quot;</span>]</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>        <span class="dt">content</span>[<span class="st">&quot;content - Writing&quot;</span>]</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>        <span class="dt">seo</span>[<span class="st">&quot;seo - Search optimization&quot;</span>]</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">OPS</span>[<span class="st">&quot;Operations and DevOps&quot;</span>]</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>        <span class="dt">ops</span>[<span class="st">&quot;ops - DevOps and infra&quot;</span>]</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>        <span class="dt">security</span>[<span class="st">&quot;security - Vulnerability audit&quot;</span>]</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>        <span class="dt">qa</span>[<span class="st">&quot;qa - Quality assurance&quot;</span>]</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>        <span class="dt">deploy</span>[<span class="st">&quot;deploy - Deployment&quot;</span>]</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">RESEARCH</span>[<span class="st">&quot;Research and Analysis&quot;</span>]</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>        <span class="dt">research</span>[<span class="st">&quot;research - Web research&quot;</span>]</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>        <span class="dt">mcp</span>[<span class="st">&quot;mcp - MCP tool use&quot;</span>]</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>        <span class="dt">db</span>[<span class="st">&quot;db - Database queries&quot;</span>]</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>        <span class="dt">ai_search</span>[<span class="st">&quot;ai_search - AI-powered search&quot;</span>]</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">SPECIALIST</span>[<span class="st">&quot;Specialist Autonomous&quot;</span>]</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>        <span class="dt">react_agent</span>[<span class="st">&quot;react_agent - ReAct loop&quot;</span>]</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>        <span class="dt">autopilot</span>[<span class="st">&quot;autopilot - Autonomous tasks&quot;</span>]</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>        <span class="dt">self_improve</span>[<span class="st">&quot;self_improve - Self-improvement&quot;</span>]</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>        <span class="dt">scheduler</span>[<span class="st">&quot;scheduler - Task scheduling&quot;</span>]</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>        <span class="dt">skill_manager</span>[<span class="st">&quot;skill_manager - Skill loading&quot;</span>]</span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>        <span class="dt">context7</span>[<span class="st">&quot;context7 - Doc research&quot;</span>]</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>        <span class="dt">payment</span>[<span class="st">&quot;payment - Payment processing&quot;</span>]</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span></pre></div>
+<h3 id="dot-execution-flow">6.3 Dot Execution Flow</h3>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">TD</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">INPUT</span>[<span class="st">&quot;User Message\nsession_id and dot_name&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">ROUTE</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ROUTE</span>[<span class="st">&quot;Dots Engine\nIntent Classification&quot;</span>]</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ROUTE</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Fast-path keyword match&quot;</span><span class="vs">|</span> <span class="dt">FAST</span>[<span class="st">&quot;Direct dispatch under 5ms&quot;</span>]</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ROUTE</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;LLM classification ambiguous input&quot;</span><span class="vs">|</span> <span class="dt">LLM_CLASS</span>[<span class="st">&quot;qwen3:4b classifier call&quot;</span>]</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">LLM_CLASS</span> <span class="pp">--&gt;</span> <span class="dt">DOTSEL</span>[<span class="st">&quot;Dot selected&quot;</span>]</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">FAST</span> <span class="pp">--&gt;</span> <span class="dt">DOTSEL</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">DOTSEL</span> <span class="pp">--&gt;</span> <span class="dt">LOAD</span>[<span class="st">&quot;Load DotSpec plus SKILL.md workflow&quot;</span>]</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">LOAD</span> <span class="pp">--&gt;</span> <span class="dt">PERSONA</span>[<span class="st">&quot;Assemble persona plus tools plus memory context&quot;</span>]</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">PERSONA</span> <span class="pp">--&gt;</span> <span class="dt">REACT</span>[<span class="st">&quot;ReAct Agent Loop\nReason then Act then Observe&quot;</span>]</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">REACT</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Tool call&quot;</span><span class="vs">|</span> <span class="dt">BLOCKS</span>[<span class="st">&quot;Block Execution\n10 categories&quot;</span>]</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">BLOCKS</span> <span class="pp">--&gt;</span> <span class="dt">REACT</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">REACT</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Done&quot;</span><span class="vs">|</span> <span class="dt">RESPONSE</span>[<span class="st">&quot;Final response&quot;</span>]</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">RESPONSE</span> <span class="pp">--&gt;</span> <span class="dt">TEL</span>[<span class="st">&quot;Write telemetry\ndot_executions table&quot;</span>]</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">TEL</span> <span class="pp">--&gt;</span> <span class="dt">AUDIT</span>[<span class="st">&quot;Audit log if write operation&quot;</span>]</span></pre></div>
+<hr />
+<h2 id="the-lead-to-cash-pipeline-dag">7. The Lead-to-Cash Pipeline
+(DAG)</h2>
+<p>The pipeline is a <strong>linear-with-branches Directed Acyclic
+Graph</strong> where each node is an async Python function. Failed nodes
+do not advance the stage; they emit structured error codes and trigger
+retry logic.</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">TD</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">START</span>([<span class="st">&quot;Lead Arrives\nChannel: Telegram/WA/Web&quot;</span>]) <span class="pp">--&gt;</span> <span class="dt">NEW</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">NEW</span>[<span class="st">&quot;Stage: new\nStore contact info\nRaw classification&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">QUALIFY</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">QUALIFY</span>{<span class="st">&quot;Qualification Node\nlead Dot\nIs this a real project?&quot;</span>}</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">QUALIFY</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Not qualified&quot;</span><span class="vs">|</span> <span class="dt">REJECT</span>[<span class="st">&quot;Stage: rejected\nPolite decline\nNotify lead&quot;</span>]</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">QUALIFY</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Qualified&quot;</span><span class="vs">|</span> <span class="dt">QUOTED</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">QUOTED</span>[<span class="st">&quot;Stage: quoted\nWeb research via react Dot\nScope analysis\nPrice calculation\nGenerate invoice PDF&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">INVOICED</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">INVOICED</span>[<span class="st">&quot;Stage: invoiced\nSend invoice via\nTelegram or Email\nSet payment deadline&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">PAYMENT_GATE</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">PAYMENT_GATE</span>{<span class="st">&quot;Payment Gateway\nStripe or Razorpay\nWebhook confirmation&quot;</span>}</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">PAYMENT_GATE</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Pending&quot;</span><span class="vs">|</span> <span class="dt">PAYMENT_GATE</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">PAYMENT_GATE</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Paid&quot;</span><span class="vs">|</span> <span class="dt">BUILDING</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">BUILDING</span>[<span class="st">&quot;Stage: building\nProject Builder with coder Dot\nCode generation\nSandbox execution\n13-point acceptance tests\nPlaywright UI testing&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">VERIFY</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">VERIFY</span>{<span class="st">&quot;Acceptance Gate\n13 deterministic checks\nAll must pass&quot;</span>}</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    <span class="dt">VERIFY</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Fail&quot;</span><span class="vs">|</span> <span class="dt">REBUILD</span>[<span class="st">&quot;Retry build\nFix specific failures\nMax 3 attempts&quot;</span>]</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="dt">REBUILD</span> <span class="pp">--&gt;</span> <span class="dt">VERIFY</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">VERIFY</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;All 13 PASS&quot;</span><span class="vs">|</span> <span class="dt">DELIVER</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>    <span class="dt">DELIVER</span>[<span class="st">&quot;Stage: delivered\nCloudflare Tunnel\nLive URL generation\nNotify lead\nStore deliverable&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">CLOSE</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    <span class="dt">CLOSE</span>([<span class="st">&quot;Pipeline Complete\nAudit record sealed\nDB entry finalized&quot;</span>])</span></pre></div>
+<h3 id="lead-state-machine">7.1 Lead State Machine</h3>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">stateDiagram-v2</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">[*]</span> <span class="pp">--&gt;</span> <span class="dt">new</span> :<span class="vs"> Lead arrives</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">new</span> <span class="pp">--&gt;</span> <span class="dt">qualified</span> :<span class="vs"> Qualification PASS</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">new</span> <span class="pp">--&gt;</span> <span class="dt">rejected</span> :<span class="vs"> Qualification FAIL</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">qualified</span> <span class="pp">--&gt;</span> <span class="dt">quoted</span> :<span class="vs"> Price computed</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">quoted</span> <span class="pp">--&gt;</span> <span class="dt">invoiced</span> :<span class="vs"> Invoice sent</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">invoiced</span> <span class="pp">--&gt;</span> <span class="dt">paid</span> :<span class="vs"> Payment confirmed</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">paid</span> <span class="pp">--&gt;</span> <span class="dt">building</span> :<span class="vs"> Builder started</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">building</span> <span class="pp">--&gt;</span> <span class="dt">verification</span> :<span class="vs"> Code generated</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">verification</span> <span class="pp">--&gt;</span> <span class="dt">delivered</span> :<span class="vs"> All 13 gates PASS</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">verification</span> <span class="pp">--&gt;</span> <span class="dt">building</span> :<span class="vs"> Gate failure retry</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">building</span> <span class="pp">--&gt;</span> <span class="dt">failed</span> :<span class="vs"> Max retries exceeded</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">delivered</span> <span class="pp">--&gt;</span> <span class="dt">[*]</span> :<span class="vs"> Pipeline closed</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">rejected</span> <span class="pp">--&gt;</span> <span class="dt">[*]</span> :<span class="vs"> Lead archived</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">failed</span> <span class="pp">--&gt;</span> <span class="dt">[*]</span> :<span class="vs"> Error logged</span></span></pre></div>
+<hr />
+<h2 id="llm-multi-tier-fallback-system">8. LLM Multi-Tier Fallback
+System</h2>
+<p>FALTU uses a <strong>three-tier cascade</strong> that prioritizes
+local privacy and falls back to cloud when needed.</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">LR</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">REQ</span>[<span class="st">&quot;LLM Request\ncall_llm()&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">T1</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">T1</span>[<span class="st">&quot;Tier 1 Local Primary&quot;</span>]</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">OLLAMA</span>[<span class="st">&quot;Ollama\nqwen3:4b\nRTX 3050 GPU\nPort 11434&quot;</span>]</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">T2</span>[<span class="st">&quot;Tier 2 Cloud Fallback&quot;</span>]</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>        <span class="dt">GROQ</span>[<span class="st">&quot;Groq Cloud\nqwen3:8b and 27b\nFree tier&quot;</span>]</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">T3</span>[<span class="st">&quot;Tier 3 Heuristic Last Resort&quot;</span>]</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        <span class="dt">HEURISTIC</span>[<span class="st">&quot;Rule-based\nResponse Templates\nNo LLM required&quot;</span>]</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">T1</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Success&quot;</span><span class="vs">|</span> <span class="dt">RESP</span>[<span class="st">&quot;Response&quot;</span>]</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    <span class="dt">T1</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Timeout or Error&quot;</span><span class="vs">|</span> <span class="dt">T2</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">T2</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Success&quot;</span><span class="vs">|</span> <span class="dt">RESP</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">T2</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Quota or Error&quot;</span><span class="vs">|</span> <span class="dt">T3</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    <span class="dt">T3</span> <span class="pp">--&gt;</span> <span class="dt">RESP</span></span></pre></div>
+<h3 id="provider-configuration-table">8.1 Provider Configuration
+Table</h3>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 14%" />
+<col style="width: 28%" />
+<col style="width: 12%" />
+<col style="width: 16%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Provider</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Context Window</th>
+<th style="text-align: left;">Speed</th>
+<th style="text-align: left;">Privacy</th>
+<th style="text-align: left;">Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Ollama (local)</td>
+<td style="text-align: left;"><code>qwen3:4b</code></td>
+<td style="text-align: left;">32K tokens</td>
+<td style="text-align: left;">1–3 seconds</td>
+<td style="text-align: left;">Full local</td>
+<td style="text-align: left;">Zero</td>
+</tr>
+<tr>
+<td style="text-align: left;">Groq Cloud</td>
+<td style="text-align: left;"><code>qwen/qwen3-8b-27b</code></td>
+<td style="text-align: left;">128K tokens</td>
+<td style="text-align: left;">0.3 seconds</td>
+<td style="text-align: left;">Cloud</td>
+<td style="text-align: left;">Free tier</td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;"><code>gpt-4o-mini</code></td>
+<td style="text-align: left;">128K tokens</td>
+<td style="text-align: left;">1 second</td>
+<td style="text-align: left;">Cloud</td>
+<td style="text-align: left;">Paid</td>
+</tr>
+<tr>
+<td style="text-align: left;">Heuristics</td>
+<td style="text-align: left;">Rule-based</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Under 10ms</td>
+<td style="text-align: left;">Full local</td>
+<td style="text-align: left;">Zero</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="security-architecture">9. Security Architecture</h2>
+<h3 id="defense-in-depth-model">9.1 Defense-in-Depth Model</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">TD</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">REQ</span>[<span class="st">&quot;Incoming Request&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">L1</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">L1</span>[<span class="st">&quot;Layer 1 Network&quot;</span>]</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L1A</span>[<span class="st">&quot;CORS Policy\nOrigin whitelist&quot;</span>]</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L1B</span>[<span class="st">&quot;Rate Limiting\n20 req/min sliding window&quot;</span>]</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">L2</span>[<span class="st">&quot;Layer 2 Authentication&quot;</span>]</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L2A</span>[<span class="st">&quot;Bearer Token\nFALTU_AGENT_API_KEY\n64-char CSPRNG\nconstant-time compare&quot;</span>]</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L2B</span>[<span class="st">&quot;401 on missing or wrong key&quot;</span>]</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">L3</span>[<span class="st">&quot;Layer 3 Authorization&quot;</span>]</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L3A</span>[<span class="st">&quot;DOTS_EXECUTION_ENABLED\ncircuit breaker flag&quot;</span>]</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L3B</span>[<span class="st">&quot;503 when disabled&quot;</span>]</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">L4</span>[<span class="st">&quot;Layer 4 Input Validation&quot;</span>]</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L4A</span>[<span class="st">&quot;SessionIdStr regex\na-z A-Z 0-9 underscore dash 8 to 64 chars&quot;</span>]</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L4B</span>[<span class="st">&quot;Pydantic schema\nstrict types&quot;</span>]</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L4C</span>[<span class="st">&quot;422 on bad input&quot;</span>]</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">L5</span>[<span class="st">&quot;Layer 5 Write Authorization&quot;</span>]</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L5A</span>[<span class="st">&quot;ApprovalToken required\nfor writes true Dots&quot;</span>]</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L5B</span>[<span class="st">&quot;HMAC-SHA256 signed\nSingle-use TTL-bound&quot;</span>]</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L5C</span>[<span class="st">&quot;Scope-locked to\ndot plus session plus prompt&quot;</span>]</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L5D</span>[<span class="st">&quot;403 on missing or consumed token&quot;</span>]</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">L6</span>[<span class="st">&quot;Layer 6 Audit&quot;</span>]</span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L6A</span>[<span class="st">&quot;Immutable audit log\nSHA-256 chain&quot;</span>]</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>        <span class="dt">L6B</span>[<span class="st">&quot;Events: WRITE_ALLOWED\nWRITE_DENIED\nWRITE_DRY_RUN&quot;</span>]</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>    <span class="dt">L1</span> <span class="pp">--&gt;</span> <span class="dt">L2</span> <span class="pp">--&gt;</span> <span class="dt">L3</span> <span class="pp">--&gt;</span> <span class="dt">L4</span> <span class="pp">--&gt;</span> <span class="dt">L5</span> <span class="pp">--&gt;</span> <span class="dt">L6</span> <span class="pp">--&gt;</span> <span class="dt">EXEC</span>[<span class="st">&quot;Dot Execution&quot;</span>]</span></pre></div>
+<h3 id="security-checks-passing-phase-8a">9.2 Security Checks Passing —
+Phase 8A</h3>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 24%" />
+<col style="width: 31%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Check ID</th>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">S1</td>
+<td style="text-align: left;">Key hygiene</td>
+<td style="text-align: left;">No literal key in
+<code>compare_digest()</code></td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;">Config</td>
+<td style="text-align: left;"><code>FALTU_AGENT_API_KEY</code> default
+is empty</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S3</td>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;">No default key fallback in JS or HTML</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S4</td>
+<td style="text-align: left;">Scanner</td>
+<td style="text-align: left;">Secret scanner has no substring skip
+list</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S5</td>
+<td style="text-align: left;">CI</td>
+<td style="text-align: left;">All CI steps are blocking, no
+<code>continue-on-error</code></td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S6</td>
+<td style="text-align: left;">Architecture</td>
+<td style="text-align: left;">No app code imports deprecated
+<code>dag_engine</code></td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S7</td>
+<td style="text-align: left;">Promotion</td>
+<td style="text-align: left;">Promote CLI has production callers</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S8</td>
+<td style="text-align: left;">Tokens</td>
+<td style="text-align: left;">Token minting only in allowed files</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S9</td>
+<td style="text-align: left;">Env hygiene</td>
+<td style="text-align: left;">All 3 keys are 64 characters each</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S10</td>
+<td style="text-align: left;">Git</td>
+<td style="text-align: left;">No staged <code>.env</code>,
+<code>.db</code>, or <code>.coverage</code> files</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S11</td>
+<td style="text-align: left;">.gitignore</td>
+<td style="text-align: left;">Covers secrets and state files</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S12</td>
+<td style="text-align: left;">Tests</td>
+<td style="text-align: left;">All new test files exist</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="engineering-phases-timeline">10. Engineering Phases —
+Timeline</h2>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">LR</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P0</span>[<span class="st">&quot;Phase 0\nOct 10 2026\nInitial Commit\nd41692a\nHermes Engine\n86 files&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">P1</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P1</span>[<span class="st">&quot;Phase 1\nFail-Fast\nService Layer\nrun_dot function\n6 error codes\nCRM fallback deleted&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">P2</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P2</span>[<span class="st">&quot;Phase 2\nCanonical HTTP Contract\n/api/dots endpoints\nAuth 401\nFlag 503\nValidation 422&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">P3</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P3</span>[<span class="st">&quot;Phase 3\nTelemetry\ndot_executions table\np50 p95 latency\nerror_rate&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">P4</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P4</span>[<span class="st">&quot;Phase 4\nOne Orchestrator\nworkflow_graph canonical\nRetry logic\nTimeout 120s&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">P5</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P5</span>[<span class="st">&quot;Phase 5\nWrite Guardrails\nwrites flag\ndry_run default\nApproval service\nRate limiting&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">P6</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P6</span>[<span class="st">&quot;Phase 6\nTests and CI\n290 tests\nGitHub Actions\nSemgrep and Trivy&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">P7</span></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P7</span>[<span class="st">&quot;Phase 7\nDeployment\nCloudflare Tunnel\nWindows Service\nRuntime docs&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">P8A</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P8A</span>[<span class="st">&quot;Phase 8A\nNov 4 2026\nSecurity Hardening\nApproval Tokens\nBlockDAG Module\nScan Gates\n33 of 33 PASS&quot;</span>]</span></pre></div>
+<h3 id="commit-timeline">10.1 Commit Timeline</h3>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 15%" />
+<col style="width: 22%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Commit SHA</th>
+<th style="text-align: left;">Date</th>
+<th style="text-align: left;">Message</th>
+<th style="text-align: left;">Key Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>d41692a</code></td>
+<td style="text-align: left;">Oct 10 2026</td>
+<td style="text-align: left;">Initial commit for Hermes AI Automation
+Engine</td>
+<td style="text-align: left;">86 files, full initial codebase, 12,624
+total files</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>07f8526</code></td>
+<td style="text-align: left;">Oct 2026</td>
+<td style="text-align: left;">Baseline checkpoint</td>
+<td style="text-align: left;">Pre-reliability audit snapshot</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ecb3d85</code></td>
+<td style="text-align: left;">Nov 4 2026</td>
+<td style="text-align: left;">feat(reliability): single dot service,
+authenticated routes, telemetry, write guardrails, signed approvals,
+tests</td>
+<td style="text-align: left;">155 files, 26,690 insertions</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>c25fdf0</code></td>
+<td style="text-align: left;">Nov 4 2026</td>
+<td style="text-align: left;">docs: decisions, status, audit
+records</td>
+<td style="text-align: left;">40 doc files, ADR-001 through ADR-003</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>95011cc</code></td>
+<td style="text-align: left;">Nov 4 2026</td>
+<td style="text-align: left;">chore(web): remove default API key
+fallbacks</td>
+<td style="text-align: left;">9 frontend files cleaned</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>8a4a6db</code></td>
+<td style="text-align: left;">Nov 4 2026</td>
+<td style="text-align: left;">chore(scripts): launcher updates</td>
+<td style="text-align: left;">8 launcher scripts</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="reliability-engineering-phase-8a">11. Reliability Engineering
+(Phase 8A)</h2>
+<p>Phase 8A was a focused hardening sprint driven by a formal
+reliability audit. All 11 tasks were completed and verified in a single
+day.</p>
+<h3 id="tasks-completed">11.1 Tasks Completed</h3>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 32%" />
+<col style="width: 26%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">Problem Solved</th>
+<th style="text-align: left;">Key File(s)</th>
+<th style="text-align: left;">Test File(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Task 1</td>
+<td style="text-align: left;">Telemetry endpoint missing
+<code>count</code> key</td>
+<td style="text-align: left;"><code>routers/observability.py</code></td>
+<td
+style="text-align: left;"><code>test_dot_observability_contract.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 2</td>
+<td style="text-align: left;">Block registry smoke test using wrong
+sample inputs</td>
+<td
+style="text-align: left;"><code>tests/test_blocks_registry.py</code></td>
+<td style="text-align: left;"><code>test_blocks_registry.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 3</td>
+<td style="text-align: left;">LLM provider mock cascade not reaching
+mock</td>
+<td style="text-align: left;"><code>services/llm_provider.py</code></td>
+<td style="text-align: left;"><code>test_llm_provider.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 4</td>
+<td style="text-align: left;"><code>session_id</code> validation only in
+HTTP layer, not service</td>
+<td style="text-align: left;"><code>services/session_ids.py</code>,
+<code>schemas.py</code></td>
+<td
+style="text-align: left;"><code>test_session_id_validation.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 5</td>
+<td style="text-align: left;"><code>TEST_MODE=True</code> could bypass
+auth outside pytest</td>
+<td style="text-align: left;"><code>config.py</code>,
+<code>dependencies.py</code>, <code>conftest.py</code></td>
+<td style="text-align: left;"><code>test_test_mode_guard.py</code>,
+<code>test_api_auth.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 6</td>
+<td style="text-align: left;">In-memory approval token set, not
+cryptographic</td>
+<td style="text-align: left;"><code>services/approval_tokens.py</code>,
+<code>services/approval_service.py</code>,
+<code>cli/approve.py</code></td>
+<td style="text-align: left;"><code>test_approval_tokens.py</code>,
+<code>test_dot_guardrails.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 7</td>
+<td style="text-align: left;">Sandbox promotion had no production
+caller</td>
+<td style="text-align: left;"><code>cli/promote.py</code></td>
+<td
+style="text-align: left;"><code>test_sandbox_promotion.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 8</td>
+<td style="text-align: left;"><code>BlockDAG</code> lived in deprecated
+<code>dag_engine.py</code></td>
+<td style="text-align: left;"><code>graph/block_dag.py</code>,
+<code>graph/dag_engine.py</code></td>
+<td style="text-align: left;"><code>test_block_dag_module.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 9</td>
+<td style="text-align: left;">Bandit B104 and B108, Ruff errors, Semgrep
+and Trivy not blocking</td>
+<td style="text-align: left;"><code>config.py</code>,
+<code>services/verification_sandbox.py</code>,
+<code>.github/workflows/ci.yml</code></td>
+<td style="text-align: left;">G1 through G5 gates</td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 10</td>
+<td style="text-align: left;">Docs and audit records not committed</td>
+<td style="text-align: left;"><code>docs/decisions/</code>,
+<code>docs/STATUS.md</code></td>
+<td style="text-align: left;">Manual review</td>
+</tr>
+<tr>
+<td style="text-align: left;">Task 11</td>
+<td style="text-align: left;">Atomic git commits with hygiene
+checks</td>
+<td style="text-align: left;">4 clean commits</td>
+<td style="text-align: left;"><code>verify_8a.ps1 S10 S11</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="final-verification-table-33-of-33-pass">11.2 Final Verification
+Table — 33 of 33 PASS</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">S1</td>
+<td style="text-align: left;">No literal key in compare_digest</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;">Agent key default is empty</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S3</td>
+<td style="text-align: left;">Frontend has no default key fallback</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S4</td>
+<td style="text-align: left;">Scanner has no substring skip list</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S5</td>
+<td style="text-align: left;">All CI steps block on failure</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S6</td>
+<td style="text-align: left;">No deprecated dag_engine import in app
+code</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S7</td>
+<td style="text-align: left;">Promotion CLI has 3 production
+callers</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S8</td>
+<td style="text-align: left;">Token minting only in approved files</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S9</td>
+<td style="text-align: left;">All keys are 64 chars: api=64, agent=64,
+signing=64</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S10</td>
+<td style="text-align: left;">Zero forbidden staged paths</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S11</td>
+<td style="text-align: left;">.gitignore covers secrets and state</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">S12</td>
+<td style="text-align: left;">All new test files present</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P1a</td>
+<td style="text-align: left;">DOTS_EXECUTION_ENABLED default is
+False</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P1b</td>
+<td style="text-align: left;">TEST_MODE default is False</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P2</td>
+<td style="text-align: left;">No key returns 401</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P2</td>
+<td style="text-align: left;">Wrong key returns 401</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P2</td>
+<td style="text-align: left;">Old literal key returns 401</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P2</td>
+<td style="text-align: left;">Valid key returns 200</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P3</td>
+<td style="text-align: left;">Observability count matches
+total_executions</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P4a</td>
+<td style="text-align: left;">Bad session_id in HTTP returns 422</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P4b</td>
+<td style="text-align: left;">Bad session_id in service does not reach
+execution</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P5</td>
+<td style="text-align: left;">TEST_MODE does not bypass auth</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P6a</td>
+<td style="text-align: left;">In-memory token set removed</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P6b</td>
+<td style="text-align: left;">register_approved_token function
+removed</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">P6c</td>
+<td style="text-align: left;">Unsigned token is rejected</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">T1</td>
+<td style="text-align: left;">Full pytest suite: 290 passed</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">T2</td>
+<td style="text-align: left;">LLM provider test without ambient
+keys</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">T3</td>
+<td style="text-align: left;">Secret scanner: PASS No leaked credentials
+found</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">G1</td>
+<td style="text-align: left;">Ruff linter exit 0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">G2</td>
+<td style="text-align: left;">Bandit security scanner exit 0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">G3</td>
+<td style="text-align: left;">Semgrep custom rules exit 0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">G4</td>
+<td style="text-align: left;">Trivy CVE scanner exit 0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">G5</td>
+<td style="text-align: left;">Python compile check exit 0</td>
+<td style="text-align: left;">PASS</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="testing-quality-gates">12. Testing &amp; Quality Gates</h2>
+<h3 id="test-coverage-by-domain">12.1 Test Coverage by Domain</h3>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 32%" />
+<col style="width: 20%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Domain</th>
+<th style="text-align: left;">Test File</th>
+<th style="text-align: left;">Tests</th>
+<th style="text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Dot service layer</td>
+<td style="text-align: left;"><code>test_dot_service.py</code></td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">HTTP auth enforcement</td>
+<td style="text-align: left;"><code>test_api_auth.py</code></td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">Approval tokens</td>
+<td style="text-align: left;"><code>test_approval_tokens.py</code></td>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">Write guardrails</td>
+<td style="text-align: left;"><code>test_dot_guardrails.py</code></td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">Session ID validation</td>
+<td
+style="text-align: left;"><code>test_session_id_validation.py</code></td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">TEST_MODE guard</td>
+<td style="text-align: left;"><code>test_test_mode_guard.py</code></td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observability contract</td>
+<td
+style="text-align: left;"><code>test_dot_observability_contract.py</code></td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">Telemetry</td>
+<td style="text-align: left;"><code>test_dot_telemetry.py</code></td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">BlockDAG module</td>
+<td style="text-align: left;"><code>test_block_dag_module.py</code></td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sandbox promotion</td>
+<td
+style="text-align: left;"><code>test_sandbox_promotion.py</code></td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">Phase 1 through 9 regression</td>
+<td style="text-align: left;">9 phase test files</td>
+<td style="text-align: left;">50+</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dot smoke tests</td>
+<td style="text-align: left;">10 dot-specific test files</td>
+<td style="text-align: left;">60+</td>
+<td style="text-align: left;">All pass</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TOTAL</strong></td>
+<td style="text-align: left;"><strong>48 test files</strong></td>
+<td style="text-align: left;"><strong>290</strong></td>
+<td style="text-align: left;"><strong>0 failures</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ci-pipeline-architecture">12.2 CI Pipeline Architecture</h3>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">LR</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">PUSH</span>[<span class="st">&quot;Developer Push\nto main branch&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">CI</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">subgraph</span> <span class="dt">CI</span>[<span class="st">&quot;GitHub Actions CI Pipeline&quot;</span>]</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>        <span class="dt">S1</span>[<span class="st">&quot;Step 1\nRuff Lint\n--select E9,F backend\nBlocks on failure&quot;</span>]</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">S2</span>[<span class="st">&quot;Step 2\nBandit Security\n--severity high\nBlocks on failure&quot;</span>]</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">S3</span>[<span class="st">&quot;Step 3\nPytest Suite\n290 tests\nBlocks on failure&quot;</span>]</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">S4</span>[<span class="st">&quot;Step 4\nSemgrep\ncustom rules\nBlocks on failure&quot;</span>]</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>        <span class="dt">S5</span>[<span class="st">&quot;Step 5\nTrivy\nCVE scan\nBlocks on failure&quot;</span>]</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">end</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">S1</span> <span class="pp">--&gt;</span> <span class="dt">S2</span> <span class="pp">--&gt;</span> <span class="dt">S3</span> <span class="pp">--&gt;</span> <span class="dt">S4</span> <span class="pp">--&gt;</span> <span class="dt">S5</span></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">S5</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;All green&quot;</span><span class="vs">|</span> <span class="dt">MERGE</span>[<span class="st">&quot;Merge allowed&quot;</span>]</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">S1</span> <span class="kw">&amp; </span><span class="dt">S2</span> <span class="kw">&amp; </span><span class="dt">S3</span> <span class="kw">&amp; </span><span class="dt">S4</span> <span class="kw">&amp; </span><span class="dt">S5</span> <span class="pp">--&gt;</span><span class="vs">|</span><span class="st">&quot;Any red&quot;</span><span class="vs">|</span> <span class="dt">BLOCK</span>[<span class="st">&quot;Merge blocked&quot;</span>]</span></pre></div>
+<hr />
+<h2 id="technology-stack">13. Technology Stack</h2>
+<h3 id="backend-stack">13.1 Backend Stack</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Layer</th>
+<th style="text-align: left;">Technology</th>
+<th style="text-align: left;">Version</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Framework</td>
+<td style="text-align: left;">FastAPI</td>
+<td style="text-align: left;">0.111+</td>
+<td style="text-align: left;">Async HTTP API</td>
+</tr>
+<tr>
+<td style="text-align: left;">ORM</td>
+<td style="text-align: left;">SQLAlchemy</td>
+<td style="text-align: left;">2.0</td>
+<td style="text-align: left;">Database models</td>
+</tr>
+<tr>
+<td style="text-align: left;">Database</td>
+<td style="text-align: left;">SQLite WAL mode</td>
+<td style="text-align: left;">3.x</td>
+<td style="text-align: left;">Persistence and telemetry</td>
+</tr>
+<tr>
+<td style="text-align: left;">Validation</td>
+<td style="text-align: left;">Pydantic v2</td>
+<td style="text-align: left;">2.x</td>
+<td style="text-align: left;">Schema validation</td>
+</tr>
+<tr>
+<td style="text-align: left;">LLM Client</td>
+<td style="text-align: left;">Ollama Python SDK</td>
+<td style="text-align: left;">latest</td>
+<td style="text-align: left;">Local LLM calls</td>
+</tr>
+<tr>
+<td style="text-align: left;">Testing</td>
+<td style="text-align: left;">Pytest + pytest-asyncio</td>
+<td style="text-align: left;">8.x</td>
+<td style="text-align: left;">Full test suite</td>
+</tr>
+<tr>
+<td style="text-align: left;">Linting</td>
+<td style="text-align: left;">Ruff</td>
+<td style="text-align: left;">0.7+</td>
+<td style="text-align: left;">Fast Python linter</td>
+</tr>
+<tr>
+<td style="text-align: left;">Security Scan</td>
+<td style="text-align: left;">Bandit</td>
+<td style="text-align: left;">1.8+</td>
+<td style="text-align: left;">Python security</td>
+</tr>
+<tr>
+<td style="text-align: left;">SAST</td>
+<td style="text-align: left;">Semgrep</td>
+<td style="text-align: left;">1.183.0</td>
+<td style="text-align: left;">Custom rule scanning</td>
+</tr>
+<tr>
+<td style="text-align: left;">CVE Scan</td>
+<td style="text-align: left;">Trivy</td>
+<td style="text-align: left;">0.76.1</td>
+<td style="text-align: left;">Vulnerability scanning</td>
+</tr>
+<tr>
+<td style="text-align: left;">Telegram</td>
+<td style="text-align: left;">python-telegram-bot</td>
+<td style="text-align: left;">20.x</td>
+<td style="text-align: left;">Bot integration</td>
+</tr>
+<tr>
+<td style="text-align: left;">HTTP Client</td>
+<td style="text-align: left;">HTTPX</td>
+<td style="text-align: left;">0.27+</td>
+<td style="text-align: left;">Async HTTP</td>
+</tr>
+<tr>
+<td style="text-align: left;">Process</td>
+<td style="text-align: left;">Uvicorn</td>
+<td style="text-align: left;">0.30+</td>
+<td style="text-align: left;">ASGI server</td>
+</tr>
+</tbody>
+</table>
+<h3 id="frontend-stack">13.2 Frontend Stack</h3>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 41%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Technology</th>
+<th style="text-align: left;">File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Main Dashboard</td>
+<td style="text-align: left;">Vanilla HTML/JS + Tailwind</td>
+<td style="text-align: left;"><code>frontend/brain_hub.html</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Command Center</td>
+<td style="text-align: left;">Vanilla HTML/JS</td>
+<td
+style="text-align: left;"><code>frontend/command_center.html</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">3D Orbital Graph</td>
+<td style="text-align: left;">Three.js + WebGL</td>
+<td
+style="text-align: left;"><code>frontend/orbital_3d_graph.html</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Landing Page</td>
+<td style="text-align: left;">HTML + CSS</td>
+<td style="text-align: left;"><code>index.html</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Contact API</td>
+<td style="text-align: left;">Vercel Serverless</td>
+<td style="text-align: left;"><code>api/contact.js</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="infrastructure">13.3 Infrastructure</h3>
+<table>
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 40%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Technology</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Local GPU</td>
+<td style="text-align: left;">NVIDIA GeForce RTX 3050</td>
+<td style="text-align: left;">Runs Ollama LLM</td>
+</tr>
+<tr>
+<td style="text-align: left;">LLM Server</td>
+<td style="text-align: left;">Ollama</td>
+<td style="text-align: left;">Port 11434</td>
+</tr>
+<tr>
+<td style="text-align: left;">API Server</td>
+<td style="text-align: left;">FastAPI/Uvicorn</td>
+<td style="text-align: left;">Port 8000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tunnel</td>
+<td style="text-align: left;">Cloudflare Tunnel</td>
+<td style="text-align: left;">Exposes local server publicly</td>
+</tr>
+<tr>
+<td style="text-align: left;">Deployment</td>
+<td style="text-align: left;">Vercel for frontend</td>
+<td style="text-align: left;">Static frontend hosting</td>
+</tr>
+<tr>
+<td style="text-align: left;">CI/CD</td>
+<td style="text-align: left;">GitHub Actions</td>
+<td style="text-align: left;">Auto-runs on push</td>
+</tr>
+<tr>
+<td style="text-align: left;">Windows Service</td>
+<td style="text-align: left;">NSSM/BAT</td>
+<td style="text-align: left;"><code>run_system.bat</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">AI Assistant Infra</td>
+<td style="text-align: left;">Hermes submodule</td>
+<td style="text-align: left;">Plugin/MCP/skill architecture</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="project-statistics">14. Project Statistics</h2>
+<h3 id="codebase-scale">14.1 Codebase Scale</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Total files</td>
+<td style="text-align: left;">12,624</td>
+</tr>
+<tr>
+<td style="text-align: left;">Python files</td>
+<td style="text-align: left;">6,448</td>
+</tr>
+<tr>
+<td style="text-align: left;">TypeScript files</td>
+<td style="text-align: left;">2,769</td>
+</tr>
+<tr>
+<td style="text-align: left;">Markdown documentation files</td>
+<td style="text-align: left;">2,024</td>
+</tr>
+<tr>
+<td style="text-align: left;">JavaScript files</td>
+<td style="text-align: left;">1,116</td>
+</tr>
+<tr>
+<td style="text-align: left;">Test files</td>
+<td style="text-align: left;">48</td>
+</tr>
+<tr>
+<td style="text-align: left;">Approximate lines of Python</td>
+<td style="text-align: left;">65,000+</td>
+</tr>
+<tr>
+<td style="text-align: left;">Largest single file</td>
+<td style="text-align: left;"><code>telegram_bot.py</code> at 886
+lines</td>
+</tr>
+<tr>
+<td style="text-align: left;">Most complex service</td>
+<td style="text-align: left;"><code>project_builder.py</code> at 1,136
+lines</td>
+</tr>
+<tr>
+<td style="text-align: left;">Initial commit files</td>
+<td style="text-align: left;">86</td>
+</tr>
+<tr>
+<td style="text-align: left;">Phase 8A additions</td>
+<td style="text-align: left;">155 files, 26,690 insertions</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-surface">14.2 API Surface</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">Endpoint Count</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Dot endpoints</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">GET list, GET detail, POST dispatch, POST
+chat</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lead endpoints</td>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">CRUD plus stage transitions</td>
+</tr>
+<tr>
+<td style="text-align: left;">Payment endpoints</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">Stripe/Razorpay webhooks plus status</td>
+</tr>
+<tr>
+<td style="text-align: left;">Observability endpoints</td>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Telemetry, health, stats</td>
+</tr>
+<tr>
+<td style="text-align: left;">Graph endpoints</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Topology plus state</td>
+</tr>
+<tr>
+<td style="text-align: left;">Project endpoints</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Build, status, artifacts</td>
+</tr>
+<tr>
+<td style="text-align: left;">Total endpoints</td>
+<td style="text-align: left;">40+</td>
+<td style="text-align: left;">Full REST API</td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenAPI schema size</td>
+<td style="text-align: left;">111 KB</td>
+<td style="text-align: left;">Auto-generated 3.1.0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="quality-metrics-at-phase-8a-completion">14.3 Quality Metrics at
+Phase 8A Completion</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Test pass rate</td>
+<td style="text-align: left;">100 percent — 290 of 290</td>
+</tr>
+<tr>
+<td style="text-align: left;">Security checks</td>
+<td style="text-align: left;">33 of 33 PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">Credential exposure in d41692a</td>
+<td style="text-align: left;">Zero — scanner PASS</td>
+</tr>
+<tr>
+<td style="text-align: left;">DB integrity</td>
+<td style="text-align: left;">Byte-identical SHA-256 verified</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ruff lint errors</td>
+<td style="text-align: left;">Zero after fixing 172</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bandit high/critical findings</td>
+<td style="text-align: left;">Zero</td>
+</tr>
+<tr>
+<td style="text-align: left;">Trivy CVEs in app code</td>
+<td style="text-align: left;">Zero</td>
+</tr>
+<tr>
+<td style="text-align: left;">Semgrep violations</td>
+<td style="text-align: left;">Zero</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="known-limitations-future-work">15. Known Limitations &amp;
+Future Work</h2>
+<h3 id="current-limitations">15.1 Current Limitations</h3>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 34%" />
+<col style="width: 28%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Limitation</th>
+<th style="text-align: left;">Severity</th>
+<th style="text-align: left;">Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">L1</td>
+<td style="text-align: left;">Multi-agent readiness not achieved</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">Requires Phase 8B: task runtime over
+<code>run_dot()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">L2</td>
+<td style="text-align: left;">Sandbox promotion has no live production
+workflow</td>
+<td style="text-align: left;">High</td>
+<td style="text-align: left;">CLI exists; no live CI deployment pipeline
+yet</td>
+</tr>
+<tr>
+<td style="text-align: left;">L3</td>
+<td style="text-align: left;">Payment integration is mock only</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;"><code>payment_service.py</code> returns
+mock URLs</td>
+</tr>
+<tr>
+<td style="text-align: left;">L4</td>
+<td style="text-align: left;">WhatsApp provider is not
+production-wired</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">Webhook registered but not live</td>
+</tr>
+<tr>
+<td style="text-align: left;">L5</td>
+<td style="text-align: left;">Figma integration is placeholder</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;"><code>figma_provider.py</code> has stub
+methods</td>
+</tr>
+<tr>
+<td style="text-align: left;">L6</td>
+<td style="text-align: left;">Ollama requires local GPU presence</td>
+<td style="text-align: left;">Low</td>
+<td style="text-align: left;">Groq fallback works without GPU</td>
+</tr>
+<tr>
+<td style="text-align: left;">L7</td>
+<td style="text-align: left;">SQLite not suitable for concurrent
+scale</td>
+<td style="text-align: left;">Low</td>
+<td style="text-align: left;">Fine for single-operator; needs PostgreSQL
+at scale</td>
+</tr>
+<tr>
+<td style="text-align: left;">L8</td>
+<td style="text-align: left;">No horizontal scaling</td>
+<td style="text-align: left;">Low</td>
+<td style="text-align: left;">Single-process design by intent</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proposed-phase-8b-task-runtime">15.2 Proposed Phase 8B: Task
+Runtime</h3>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode mermaid"><code class="sourceCode mermaid"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">flowchart</span> <span class="cn">TD</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">P8B</span>[<span class="st">&quot;Phase 8B: Task Runtime&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">B1</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">B1</span>[<span class="st">&quot;B1: Task Queue\nAsyncio-based task manager\nover run_dot function\nPriority plus cancellation&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">B2</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">B2</span>[<span class="st">&quot;B2: Multi-Agent Coordination\nDot-to-Dot delegation\nShared context bus\nParallel execution&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">B3</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">B3</span>[<span class="st">&quot;B3: Persistent Sessions\nSession state in SQLite\nResume after system restart&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">B4</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">B4</span>[<span class="st">&quot;B4: Live Approval Gate UI\nTelegram inline keyboard\nfor write authorization&quot;</span>] <span class="pp">--&gt;</span> <span class="dt">B5</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">B5</span>[<span class="st">&quot;B5: Production Promotion\nCI-integrated sandbox to prod\nwith automatic rollback&quot;</span>]</span></pre></div>
+<h3 id="scalability-roadmap">15.3 Scalability Roadmap</h3>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 25%" />
+<col style="width: 53%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Phase</th>
+<th style="text-align: left;">Action</th>
+<th style="text-align: left;">Expected Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Phase 9</td>
+<td style="text-align: left;">Replace SQLite with PostgreSQL</td>
+<td style="text-align: left;">Concurrent access, horizontal scale</td>
+</tr>
+<tr>
+<td style="text-align: left;">Phase 10</td>
+<td style="text-align: left;">Kubernetes deployment</td>
+<td style="text-align: left;">Multi-instance, auto-scaling</td>
+</tr>
+<tr>
+<td style="text-align: left;">Phase 11</td>
+<td style="text-align: left;">Model fine-tuning</td>
+<td style="text-align: left;">Domain-specific qwen3 fine-tune on lead
+data</td>
+</tr>
+<tr>
+<td style="text-align: left;">Phase 12</td>
+<td style="text-align: left;">Federated Dots</td>
+<td style="text-align: left;">Dots running on separate machines</td>
+</tr>
+<tr>
+<td style="text-align: left;">Phase 13</td>
+<td style="text-align: left;">Public API</td>
+<td style="text-align: left;">Metered SaaS offering</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="research-directions-paper-outline">16. Research Directions &amp;
+Paper Outline</h2>
+<h3 id="novel-contributions">16.1 Novel Contributions</h3>
+<h4
+id="contribution-1-config-driven-specialist-agent-swarms">Contribution
+1: Config-Driven Specialist Agent Swarms</h4>
+<p>Instead of a monolithic LLM, FALTU uses <strong>31 lightweight,
+config-driven specialist agents</strong> (Dots), each with a focused
+persona and tool set. This enables sub-problem decomposition at the
+agent level, independent model assignment per domain, and parallelism
+without shared mutable state.</p>
+<p><strong>Research question:</strong> Does specialization of small LLMs
+via system-prompt engineering and tool restriction outperform a single
+generalist large LLM on domain-specific tasks?</p>
+<h4
+id="contribution-2-cryptographic-write-authorization-for-autonomous-agents">Contribution
+2: Cryptographic Write Authorization for Autonomous Agents</h4>
+<p>FALTU introduces a novel <strong>single-use HMAC-SHA256 approval
+token</strong> scheme binding every write operation to a specific Dot,
+session, prompt, scope, and TTL. No approval token means no
+mutation.</p>
+<p><strong>Research question:</strong> Can cryptographic, single-use
+authorization tokens replace human-in-the-loop approval workflows for
+autonomous agent systems without sacrificing auditability?</p>
+<h4
+id="contribution-3-immutable-sha-256-audit-chain-for-agent-actions">Contribution
+3: Immutable SHA-256 Audit Chain for Agent Actions</h4>
+<p>Every mutating agent action writes a tamper-evident audit record
+where each entry includes the SHA-256 hash of the previous entry,
+forming an immutable chain analogous to a blockchain audit trail.</p>
+<p><strong>Research question:</strong> Is a local append-only SHA-256
+audit chain sufficient for regulatory compliance of autonomous AI
+actions in a micro-business context?</p>
+<h4
+id="contribution-4-tiered-llm-fallback-with-privacy-preservation">Contribution
+4: Tiered LLM Fallback with Privacy Preservation</h4>
+<p>The local-first cascade (Local GPU → Cloud → Heuristics) keeps
+sensitive business data on-premises by default, falling back to cloud
+only when local capacity is exhausted.</p>
+<p><strong>Research question:</strong> What is the performance cost of
+privacy-preserving local LLM deployment versus cloud LLM in an agentic
+workflow?</p>
+<h4 id="contribution-5-test_mode-defense-in-depth">Contribution 5:
+TEST_MODE Defense-in-Depth</h4>
+<p>Traditional test harnesses disable security for testability. FALTU’s
+<code>TEST_MODE</code> flag does NOT disable auth — it only enables
+test-specific helpers. Auth is always enforced, eliminating the “test
+backdoor” anti-pattern.</p>
+<p><strong>Research question:</strong> Can production-equivalent
+security be maintained in automated test environments without
+sacrificing test completeness?</p>
+<h3 id="suggested-paper-structure">16.2 Suggested Paper Structure</h3>
+<pre><code>Title: F.A.L.T.U: A Config-Driven Multi-Agent Architecture for
+       Autonomous Software Delivery with Cryptographic Write Authorization
+
+Abstract (250 words)
+
+1. Introduction
+   1.1 The Micro-Agency Problem
+   1.2 Hypothesis and Contributions
+   1.3 Paper Organization
+
+2. Related Work
+   2.1 Multi-Agent LLM Systems: AutoGPT, BabyAGI, CrewAI
+   2.2 Agentic Workflow Frameworks: LangGraph, Autogen
+   2.3 Autonomous Software Engineering: Devin, SWE-bench
+   2.4 Agent Authorization and Safety
+
+3. System Architecture
+   3.1 The Dots Swarm Design
+   3.2 The Lead-to-Cash DAG Pipeline
+   3.3 Ingress Channels and Dispatcher
+   3.4 LLM Cascade and Provider Abstraction
+
+4. Security Model
+   4.1 Defense-in-Depth Layers
+   4.2 Cryptographic Write Authorization via Approval Tokens
+   4.3 Immutable Audit Chain
+   4.4 TEST_MODE Defense-in-Depth
+
+5. Reliability Engineering
+   5.1 Telemetry and Observability
+   5.2 BlockDAG Orchestration
+   5.3 Retry Logic and Circuit Breakers
+   5.4 Formal Verification Gates (verify_8a.ps1)
+
+6. Evaluation
+   6.1 Test Suite Results: 290 tests, 0 failures
+   6.2 Security Scan Results: 33 of 33 PASS
+   6.3 LLM Latency Benchmarks: Ollama vs Groq
+   6.4 End-to-End Lead Delivery Time
+
+7. Limitations and Future Work
+   7.1 Current Limitations
+   7.2 Phase 8B: Task Runtime
+   7.3 Scaling to Multi-Operator Use
+
+8. Conclusion
+
+References
+Appendix A: Full API Surface
+Appendix B: Dot Registry - 31 Dots
+Appendix C: verify_8a.ps1 Verification Output</pre>
+<h3 id="key-citations-to-build-on">16.3 Key Citations to Build On</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 74%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Topic</th>
+<th style="text-align: left;">Suggested Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Multi-agent LLM</td>
+<td style="text-align: left;">“AutoGPT: An Autonomous GPT-4 Experiment”
+(2023)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Agent safety</td>
+<td style="text-align: left;">“Constitutional AI: Harmlessness from AI
+Feedback” (Anthropic 2022)</td>
+</tr>
+<tr>
+<td style="text-align: left;">ReAct agents</td>
+<td style="text-align: left;">“ReAct: Synergizing Reasoning and Acting
+in LLMs” (Yao et al. 2022)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Agentic workflows</td>
+<td style="text-align: left;">“LangGraph: Building Stateful Multi-Actor
+Applications” (LangChain 2024)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Autonomous software</td>
+<td style="text-align: left;">“SWE-bench: Can Language Models Resolve
+Real-World GitHub Issues?” (2024)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Small LLM efficiency</td>
+<td style="text-align: left;">“Qwen Technical Report” (Alibaba
+2024)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Local LLM deployment</td>
+<td style="text-align: left;">“Ollama: Local Large Language Models”
+(2023)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="acknowledgements">17. Acknowledgements</h2>
+<p><strong>Creator and Sole Engineer:</strong> Mohd Ashfaq
+(<code>sonuashfaq41@gmail.com</code>)</p>
+<p><strong>AI Assistants Used During Development:</strong></p>
+<ul>
+<li>Google Antigravity (Gemini 2.0/2.5) — primary coding assistant
+throughout development</li>
+<li>Claude Sonnet 4.6 — reliability audit execution and documentary
+writing</li>
+</ul>
+<p><strong>Open Source Foundations Used:</strong></p>
+<ul>
+<li><strong>Hermes</strong> — AI assistant infrastructure (submodule at
+<code>hermes/</code>)</li>
+<li><strong>FastAPI</strong> — web framework</li>
+<li><strong>SQLAlchemy</strong> — ORM</li>
+<li><strong>Ollama</strong> — local LLM runtime</li>
+<li><strong>Qwen3</strong> — primary language model (Alibaba Cloud)</li>
+<li><strong>Pydantic</strong> — data validation</li>
+<li><strong>Pytest</strong> — testing framework</li>
+<li><strong>Semgrep</strong> — static analysis</li>
+<li><strong>Trivy</strong> — vulnerability scanning</li>
+</ul>
+<p><strong>Hardware:</strong></p>
+<ul>
+<li>Local development machine with NVIDIA GeForce RTX 3050 for Ollama
+GPU inference</li>
+</ul>
+<hr />
+<h2 id="appendix-a-environment-variables-reference">Appendix A —
+Environment Variables Reference</h2>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 21%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Required</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>FALTU_AGENT_API_KEY</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">empty</td>
+<td style="text-align: left;">Bearer token for all API requests. 64-char
+CSPRNG.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>APPROVAL_SIGNING_KEY</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">empty</td>
+<td style="text-align: left;">HMAC key for approval tokens. 64-char
+CSPRNG.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>API_SECRET_KEY</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">empty</td>
+<td style="text-align: left;">Legacy session secret. Must be
+rotated.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DOTS_EXECUTION_ENABLED</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">false</td>
+<td style="text-align: left;">Master circuit breaker for dot
+dispatch.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TEST_MODE</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">false</td>
+<td style="text-align: left;">Enables test helpers ONLY inside pytest.
+Never disables auth.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TELEGRAM_BOT_TOKEN</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">empty</td>
+<td style="text-align: left;">Telegram bot API token.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>TELEGRAM_CHAT_ID</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">empty</td>
+<td style="text-align: left;">Authorized Telegram user ID.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GROQ_API_KEY</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">empty</td>
+<td style="text-align: left;">Fallback LLM cloud provider key.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>OLLAMA_BASE_URL</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;"><code>http://localhost:11434</code></td>
+<td style="text-align: left;">Local Ollama endpoint.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>HOST</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;"><code>127.0.0.1</code></td>
+<td style="text-align: left;">Server bind address. Never use
+<code>0.0.0.0</code> in production.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PORT</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;"><code>8000</code></td>
+<td style="text-align: left;">Server port.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DATABASE_URL</code></td>
+<td style="text-align: left;">No</td>
+<td
+style="text-align: left;"><code>sqlite:///./ai_automation.db</code></td>
+<td style="text-align: left;">SQLite connection string.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="appendix-b-all-31-dots-registry-summary">Appendix B — All 31
+Dots Registry Summary</h2>
+<table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 19%" />
+<col style="width: 15%" />
+<col style="width: 26%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">Dot Name</th>
+<th style="text-align: left;">Writes</th>
+<th style="text-align: left;">Primary Skill</th>
+<th style="text-align: left;">Deployment Tier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;"><code>lead</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Lead qualification and scoring</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;"><code>outreach</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Cold email and message drafting</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;"><code>followup</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Follow-up sequence generation</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;"><code>invoice</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Quote and invoice PDF generation</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;"><code>coder</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">General code generation</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;"><code>developer</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Full-stack project building</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;"><code>reverse_eng</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Binary and API reverse engineering</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;"><code>architect</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">System design and ADR writing</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;"><code>web_design</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">HTML/CSS/JS UI generation with Playwright
+testing</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;"><code>spatial</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">GIS and mapping tasks</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;"><code>figma</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Figma design system queries</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;"><code>instagram</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Instagram content creation engine</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;"><code>growth</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Growth strategy and SEO</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">14</td>
+<td style="text-align: left;"><code>content</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Long-form content writing</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;"><code>seo</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">SEO analysis and keywords</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;"><code>ops</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">DevOps and infrastructure</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">17</td>
+<td style="text-align: left;"><code>security</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Vulnerability assessment and OWASP
+audit</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">18</td>
+<td style="text-align: left;"><code>qa</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Test plan and test generation</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">19</td>
+<td style="text-align: left;"><code>deploy</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Deployment configuration generation</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">20</td>
+<td style="text-align: left;"><code>research</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Web research and synthesis</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">21</td>
+<td style="text-align: left;"><code>mcp</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">MCP tool execution</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">22</td>
+<td style="text-align: left;"><code>db</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Database query and analysis</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">23</td>
+<td style="text-align: left;"><code>ai_search</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">AI-powered search</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">24</td>
+<td style="text-align: left;"><code>react_agent</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">ReAct reasoning and acting loop</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">25</td>
+<td style="text-align: left;"><code>autopilot</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Autonomous multi-step task execution</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">26</td>
+<td style="text-align: left;"><code>self_improve</code></td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">System self-improvement analysis</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">27</td>
+<td style="text-align: left;"><code>scheduler</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Task scheduling and calendar
+management</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"><code>skill_manager</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Skill loading and SKILL.md management</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">29</td>
+<td style="text-align: left;"><code>context7</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Documentation deep research</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;"><code>payment</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Payment status and processing</td>
+<td style="text-align: left;">Local</td>
+</tr>
+<tr>
+<td style="text-align: left;">31</td>
+<td style="text-align: left;"><code>faltu_assistant</code></td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">General assistant fallback</td>
+<td style="text-align: left;">Local</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="appendix-c-architecture-decision-records-index">Appendix C —
+Architecture Decision Records Index</h2>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 31%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">ADR</th>
+<th style="text-align: left;">Title</th>
+<th style="text-align: left;">Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ADR-001</td>
+<td style="text-align: left;">CLI and Flags</td>
+<td style="text-align: left;">In-process CLI dispatch;
+<code>DOTS_EXECUTION_ENABLED</code> flag as circuit breaker</td>
+</tr>
+<tr>
+<td style="text-align: left;">ADR-002</td>
+<td style="text-align: left;">Orchestrator Selection</td>
+<td style="text-align: left;"><code>workflow_graph</code> is the single
+canonical orchestrator; <code>dag_engine.py</code> deprecated</td>
+</tr>
+<tr>
+<td style="text-align: left;">ADR-003</td>
+<td style="text-align: left;">Lint Scope</td>
+<td style="text-align: left;">Ruff <code>--select E9,F</code> applied to
+<code>backend/</code> only in CI gate</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>End of F.A.L.T.U Project Documentary</em><br />
+<em>Generated: November 4, 2026 | Phase 8A Complete | FALTU
+v2.1.0</em><br />
+<em>Creator: Mohd Ashfaq | AI Assistant: Antigravity (Google
+Deepmind)</em></p>
+</body>
+</html>

@@ -1,0 +1,121 @@
+# GATE 2027 Daily Digest — 2026-12-10
+
+- NEW: GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/
+-    indexed 7 HTML chunks from https://gate2027.iitm.ac.in/
+- NEW: GATE 2027 Information Brochure -> https://gate2027.iitm.ac.in/static/doc/IB/GATE2027-IB.pdf
+-    saved PDF snapshot (4664631 bytes); install pypdf for text indexing
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/important_dates
+-    indexed 3 HTML chunks from https://gate2027.iitm.ac.in/important_dates
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/exam_papers_and_syllabus
+-    indexed 5 HTML chunks from https://gate2027.iitm.ac.in/exam_papers_and_syllabus
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/question_paper_pattern
+-    indexed 6 HTML chunks from https://gate2027.iitm.ac.in/question_paper_pattern
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/two_paper_combinations
+-    indexed 4 HTML chunks from https://gate2027.iitm.ac.in/two_paper_combinations
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/mock_test_links
+-    indexed 5 HTML chunks from https://gate2027.iitm.ac.in/mock_test_links
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/opportunities
+-    indexed 6 HTML chunks from https://gate2027.iitm.ac.in/opportunities
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/eligibility_criteria
+-    indexed 8 HTML chunks from https://gate2027.iitm.ac.in/eligibility_criteria
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/application_fees
+-    indexed 3 HTML chunks from https://gate2027.iitm.ac.in/application_fees
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/exam_cities
+-    indexed 8 HTML chunks from https://gate2027.iitm.ac.in/exam_cities
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/photograph_and_signature
+-    indexed 6 HTML chunks from https://gate2027.iitm.ac.in/photograph_and_signature
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/required_documents
+-    indexed 5 HTML chunks from https://gate2027.iitm.ac.in/required_documents
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/download
+-    indexed 10 HTML chunks from https://gate2027.iitm.ac.in/download
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/faqs
+-    indexed 51 HTML chunks from https://gate2027.iitm.ac.in/faqs
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/contact_us
+-    indexed 2 HTML chunks from https://gate2027.iitm.ac.in/contact_us
+- NEW: Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/notifications
+-    indexed 7 HTML chunks from https://gate2027.iitm.ac.in/notifications
+- ERROR fetching https://gate2027.iitm.ac.in/XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html: HTTP Error 404: Not Found
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/AE_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/AG_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/AR_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/BM_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/BT_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CE_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CH_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CS_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/CY_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/DA_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/EC_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/EE_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ES_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/EY_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/GE_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/GG_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/IN_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/MA_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/MN_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/MT_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/NM_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/PE_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/PH_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/PI_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/RA_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ST_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XE_GATE2027_CombinedSyllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XH_GATE2027_CombinedSyllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XL_GATE2027_CombinedSyllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/GA_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XE0_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XE1_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XE2_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XE3_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XE4_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XE5_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XE6_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XE7_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XE8_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XE9_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing
+- NEW: Linked from Linked from GATE 2027 Portal Home -> https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/XH0_GATE2027_Syllabus.pdf
+-    saved PDF snapshot (1021 bytes); install pypdf for text indexing

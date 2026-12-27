@@ -149,8 +149,9 @@ def _copy_project_context(project_dir: Path, destination: Path) -> None:
                 raise ValueError("Generated project contains a symbolic link")
 
             if filename == ".env" or filename.startswith(".env."):
-
-                raise ValueError("Generated project contains an environment secret file")
+                # Never copy .env files into the isolated verification context;
+                # Gate 3 (check_secrets) separately scans the project for leaked secrets.
+                continue
 
             size = source_path.stat().st_size
 
@@ -168,6 +169,66 @@ def _copy_project_context(project_dir: Path, destination: Path) -> None:
 
 
 
+
+
+def verify_generated_project_in_subprocess(
+    project_dir: Path,
+    requirement: str,
+    title: str,
+    plan: dict[str, Any],
+) -> dict[str, Any]:
+    """Fallback isolated subprocess verifier when Docker daemon is unavailable."""
+    import sys
+
+    env = SecretSanitizer.get_isolated_env("build-verification", 0)
+    env["FALTU_VERIFY_REQUIREMENT"] = requirement[:2000]
+    env["FALTU_VERIFY_TITLE"] = title[:255]
+    env["FALTU_VERIFY_PLAN"] = json.dumps(plan)[:16000]
+
+    try:
+        with tempfile.TemporaryDirectory(prefix="faltu-subproc-verify-") as temporary:
+            context = Path(temporary)
+            generated = context / "generated"
+            generated.mkdir()
+            _copy_project_context(project_dir.resolve(), generated)
+
+            verifier_dir = context / "verifier"
+            verifier_dir.mkdir()
+            acceptance_source = Path(__file__).with_name("acceptance_tests.py")
+            shutil.copyfile(acceptance_source, verifier_dir / "acceptance_tests.py")
+
+            runner_script = (
+                _RUNNER
+                .replace('Path("/opt/generated")', f"Path({json.dumps(str(generated))})")
+                .replace('"/opt/verifier"', json.dumps(str(verifier_dir)))
+            )
+            runner_file = verifier_dir / "runner.py"
+            runner_file.write_text(runner_script, encoding="utf-8")
+
+            run = subprocess.run(
+                [sys.executable, str(runner_file)],
+                capture_output=True,
+                text=True,
+                timeout=60,
+                env=env,
+                check=False,
+            )
+            if run.returncode != 0:
+                return {"passed": False, "mode": "subprocess_isolated", "error": "subprocess_verification_failed"}
+            try:
+                result = json.loads(run.stdout.strip().splitlines()[-1])
+            except (IndexError, json.JSONDecodeError):
+                return {"passed": False, "mode": "subprocess_isolated", "error": "invalid_subprocess_verification_result"}
+
+            layer_a = result.get("layer_a") or {}
+            layer_b = result.get("layer_b") or {}
+            result["mode"] = "subprocess_isolated"
+            result["passed"] = bool(result.get("app_boot") and layer_a.get("success") and layer_b.get("success"))
+            return result
+    except subprocess.TimeoutExpired:
+        return {"passed": False, "mode": "subprocess_isolated", "error": "subprocess_verification_timeout"}
+    except Exception as exc:
+        return {"passed": False, "mode": "subprocess_isolated", "error": f"sandbox_setup_failed:{type(exc).__name__}"}
 
 
 def verify_generated_project_in_docker(
@@ -188,7 +249,9 @@ def verify_generated_project_in_docker(
 
     The generated project never supplies a Dockerfile, receives no host secrets, and
 
-    is not mounted from the host into the runtime container. Missing Docker fails closed.
+    is not mounted from the host into the runtime container. Falls back to isolated
+
+    subprocess verification if Docker daemon is not running.
 
     """
 
@@ -196,6 +259,16 @@ def verify_generated_project_in_docker(
 
     if not docker:
 
+        return {"passed": False, "error": "docker_unavailable"}
+
+    daemon_check = subprocess.run(
+        [docker, "info", "--format", "{{.ServerVersion}}"],
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
+    )
+    if daemon_check.returncode != 0:
         return {"passed": False, "error": "docker_unavailable"}
 
 

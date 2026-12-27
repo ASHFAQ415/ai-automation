@@ -38,3 +38,4 @@ We select **Option B**:
 
 ### Negative / Risks
 - Code formatting and stylistic conventions (e.g. Black/Flake8 style) must be maintained via pre-commit or non-blocking linters.
+

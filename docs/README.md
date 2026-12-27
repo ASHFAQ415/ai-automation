@@ -11,8 +11,10 @@ This folder contains all technical and commercial documentation for the project.
 
 | File | Contents | When to Read |
 |---|---|---|
+| [PROJECT_SOUL.md](../PROJECT_SOUL.md) | Complete up-to-date nervous system map: all 4 pillars, 15 routers, 35 Dots, Chibi companion, GATE 2027 War Room, and Luffy 3D pipeline | First-stop onboarding & full system orientation |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Master DAG topology, Mermaid diagrams, multi-agent state machine, 13-point verification gates, node specs | Understanding system design or onboarding |
 | [STATUS.md](./STATUS.md) | Phase-by-phase implementation ledger (Phases 0–10), task checklist, metric summary, resumability guide | Checking what's done and what's next |
+| [FALTU_SUPERINTELLIGENCE_PLAN.md](./FALTU_SUPERINTELLIGENCE_PLAN.md) | Strategic roadmap to evolve the project into a deeper reasoning, memory, and verification architecture aligned with the FALTU vision | Planning the next intelligence upgrade |
 | [DEPLOYMENT.md](./DEPLOYMENT.md) | External credential prerequisites, local Windows (NSSM), VPS (systemd/Cloudflare), Podman containers, smoke tests | Setting up or deploying the system |
 | [COMMERCIAL.md](./COMMERCIAL.md) | TOS, SOW template, billing milestones, IP ownership, GST/tax disclaimers, license SBOM, CycloneDX | Commercial engagements and compliance |
 | [INTEGRATIONS.md](./INTEGRATIONS.md) | OSS tool manifest (Trivy, Semgrep, llama.cpp, Prometheus), design skills (Emil Kowalski, Impeccable, Taste-Skill), deliberately excluded tools | Evaluating dependencies or extending the system |

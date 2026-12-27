@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-MF4HEGZXVH"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-MF4HEGZXVH");
+    </script>
+
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no"
+    />
+    <title>GATE 2027</title>
+    <meta
+      name="keywords"
+      content="GATE 2027, GATE2027, gate2027, gate, gate 2027, gate exam, GATE EXAM, IITM, IIT Madras, iit madras"
+    />
+    <meta
+      name="description"
+      content="GATE 2027 | Graduate Aptitude Test in Engineering (GATE)"
+    />
+    <meta name="author" content="IIT Madras" />
+
+    <!-- Favicons -->
+    <link href="static/img/G27_favicon.png" rel="icon" type="image/png" />
+    <link href="static/img/G27_favicon.png" rel="apple-touch-icon" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- AOS Animation CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/header.css" />
+    <link rel="stylesheet" href="/static/css/footer.css" />
+
+    <!-- Page Specific CSS -->
+    
+<link rel="stylesheet" href="/static/css/photograph-and-signature.css" />
+
+
+    <style>
+      @media (max-width: 768px) {
+        .table-scroll {
+          width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .table-scroll table {
+          width: max-content;
+          /* allows scroll if total width exceeds screen */
+          border-collapse: collapse;
+        }
+
+        .table-scroll th,
+        .table-scroll td {
+          min-width: 150px;
+          /* fixed column width */
+          border: 1px solid #ccc;
+          padding: 10px;
+          text-align: left;
+          white-space: nowrap;
+          /* prevent wrapping */
+        }
+      }
+    </style>
+  </head>
+
+  <body class="index-page">
+    <!-- Header Block -->
+    <!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-chip">
+        <i class="bi bi-envelope"></i>
+        &nbsp;helpdesk@gate.iitm.ac.in
+      </div>
+      <div class="topbar-divider"></div>
+      <div class="topbar-chip">
+        <i class="bi bi-telephone"></i>
+        &nbsp;044-22578200
+      </div>
+    </div>
+    <div class="topbar-social">
+      <a href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"  target="_blank"><i class="bi bi-whatsapp me-1"></i></a>
+      <a href="https://www.youtube.com/@GATE27iitm" target="_blank"><i class="bi bi-youtube me-1"></i></a>
+      <a href="https://x.com/GATE27iitm" target="_blank"><i class="bi bi-twitter-x me-1"></i></a>
+      <a href="https://www.instagram.com/gate27iitm/" target="_blank"><i class="bi bi-instagram me-1"></i></a>
+      <a href="https://www.linkedin.com/company/gate27iitm/" target="_blank"><i class="bi bi-linkedin"></i></a>
+      <a href="https://www.facebook.com/Gate27iitm/" target="_blank"><i class="bi bi-facebook me-1"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- IDENTITY BAND -->
+<div class="identity-band">
+  <div class="identity-inner">
+    <!-- HTML -->
+<div class="logo-circle">
+  <div class="flipper">
+    <div class="face">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>
+    <div class="identity-text">
+      <div class="gate-label">
+        <span></span>
+        GATE - 2027
+        <span></span>
+      </div>
+      <div class="gate-title">
+        <em><big>G</big></em>raduate <em><big>A</big></em>ptitude <em><big>T</big></em>est in <em><big>E</big></em>ngineering &nbsp;<big>2027</big>
+      </div>
+      <div class="gate-org">
+        Organizing Institute:&nbsp;
+        <strong>Indian Institute of Technology Madras</strong>
+      </div>
+    </div>
+    <div class="logo-circle">
+  <div class="flipper" id="logoFlipper2">
+    <div class="face face-front org-logo">
+      <img
+        src="static/img/logos/iitm-logo.png"        
+        alt="IITM Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />      
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+    <div class="face face-back">
+      <img
+        src="static/img/logos/GATE27_logo.svg"
+        alt="GATE Logo"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <i class="bi bi-mortarboard-fill d-none"></i>
+    </div>
+  </div>
+</div>   
+</div>
+</div>
+
+<!-- STICKY NAVBAR -->
+<div class="navbar-wrap">
+  <div class="navbar-inner">
+    <!-- brand shown only on mobile -->
+    <div class="nav-brand" id="nav-brand">
+      <div class="nav-brand-logo">
+        <img src="static/img/G27_favicon.png" alt="" />
+      </div>
+      <div>
+        <div class="nav-brand-text">GATE 2027</div>
+        <div class="nav-brand-sub">IIT Madras</div>
+      </div>
+    </div>
+
+    <!-- desktop nav -->
+    <nav class="nav-left">
+      <div class="nav-item">
+        <a href="/">
+          <i class="bi bi-house-fill" style="font-size: 12px"></i>
+          Home
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/important_dates">
+          <i class="bi bi-calendar-check" style="font-size: 12px"></i>
+          Important Dates
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          GATE Papers
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/exam_papers_and_syllabus">
+            <i class="bi bi-file-earmark-text"></i>
+            Test Papers &amp; Syllabus
+          </a>
+          <a href="/question_paper_pattern">
+            <i class="bi bi-layout-text-window"></i>
+            Question Paper Pattern
+          </a>
+          <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+         <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#">
+          Examination
+          <i class="bi bi-chevron-down chev"></i>
+        </a>
+        <div class="dropdown">
+          <a href="/opportunities">
+            <i class="bi bi-briefcase"></i>
+            Opportunities
+          </a>
+          <a href="/eligibility_criteria">
+            <i class="bi bi-person-check"></i>
+            Eligibility Criteria
+          </a>
+          <a href="/application_fees">
+            <i class="bi bi-credit-card"></i>
+            Application Fees
+          </a>
+          <a href="/exam_cities">
+            <i class="bi bi-geo-alt"></i>
+            Exam Cities
+          </a>
+          <a href="/photograph_and_signature">
+            <i class="bi bi-camera"></i>
+            Photograph &amp; Signature
+          </a>
+          <a href="/required_documents">
+            <i class="bi bi-folder2-open"></i>
+            Required Documents
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="/download">
+          <i class="bi bi-download" style="font-size: 12px"></i>
+          Download
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/faqs">
+          <i class="bi bi-question-circle" style="font-size: 12px"></i>
+          FAQs
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="/contact_us">
+          <i class="bi bi-envelope" style="font-size: 12px"></i>
+          Contact
+        </a>
+      </div>
+    </nav>
+
+    <div class="nav-right">
+      <a href="https://goaps.iitm.ac.in/login" target="_blank" class="btn-portal">
+        <i class="bi bi-box-arrow-up-right"></i>
+        Login
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+        <i class="bi bi-list" id="ham-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE COLLAPSIBLE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-inner">
+      <a href="/" class="mob-link">
+        <span>
+          <i
+            class="bi bi-house-fill"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Home
+        </span>
+      </a>
+      <a href="/important_dates" class="mob-link">
+        <span>
+          <i
+            class="bi bi-calendar-check"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Important Dates
+        </span>
+      </a>
+
+      <div
+        class="mob-link"
+        id="mob-papers"
+        onclick="toggleSub('papers-sub', 'mob-papers')"
+      >
+        <span>
+          <i
+            class="bi bi-file-earmark-text"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          GATE Papers
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="papers-sub">
+        <a href="/exam_papers_and_syllabus">
+          <i class="bi bi-file-earmark-text"></i>
+          Test Papers &amp; Syllabus
+        </a>
+        <a href="/question_paper_pattern">
+          <i class="bi bi-layout-text-window"></i>
+          Question Paper Pattern
+        </a>
+        <a href="/two_paper_combinations">
+            <i class="bi bi-shuffle"></i>
+            Two Paper Combination
+          </a>
+          <a href="/mock_test_links">
+            <i class="bi bi-clipboard-check"></i>
+            Mock Test Links
+          </a>
+      </div>
+
+      <div
+        class="mob-link"
+        id="mob-exam"
+        onclick="toggleSub('exam-sub', 'mob-exam')"
+      >
+        <span>
+          <i
+            class="bi bi-mortarboard"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Examination
+        </span>
+        <i class="bi bi-chevron-down chev"></i>
+      </div>
+      <div class="mob-sub" id="exam-sub">
+        <a href="/opportunities">
+          <i class="bi bi-briefcase"></i>
+          Opportunities
+        </a>
+        <a href="/eligibility_criteria">
+          <i class="bi bi-person-check"></i>
+          Eligibility Criteria
+        </a>
+        <a href="/application_fees">
+          <i class="bi bi-credit-card"></i>
+          Application Fees
+        </a>
+        <a href="/exam_cities">
+          <i class="bi bi-geo-alt"></i>
+          Exam Cities
+        </a>
+        <a href="/photograph_and_signature">
+          <i class="bi bi-camera"></i>
+          Photograph &amp; Signature
+        </a>
+        <a href="/required_documents">
+          <i class="bi bi-folder2-open"></i>
+          Required Documents
+        </a>
+      </div>
+
+      <a href="/download" class="mob-link">
+        <span>
+          <i
+            class="bi bi-download"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Download
+        </span>
+      </a>
+      <a href="/faqs" class="mob-link">
+        <span>
+          <i
+            class="bi bi-question-circle"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          FAQs
+        </span>
+      </a>
+      <a href="/contact_us" class="mob-link">
+        <span>
+          <i
+            class="bi bi-envelope"
+            style="margin-right: 8px; color: var(--amber)"
+          ></i>
+          Contact
+        </span>
+      </a>
+
+      <div class="mob-apply">
+       <a href="https://goaps.iitm.ac.in/login" target="_blank">
+          <i class="bi bi-box-arrow-up-right"></i>
+          Login
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <main class="main">
+      <!-- Contant Block -->
+      
+
+<div class="page-header">
+  <div class="page-title text-center">PHOTOGRAPH AND SIGNATURE</div>
+</div>
+
+<div class="container mb-4" data-aos="fade-down" data-aos-delay="100">
+  <div class="dark">
+    <p>
+      GATE 2027 application requires that candidate’s photograph and signature
+      files be uploaded online according to the following specifications.
+    </p>
+  </div>
+  <div class="row">
+    <p>
+      GATE 2027 Admit Card and Score Card will contain the same photograph that
+      you have submitted at the time of application.
+    </p>
+    <hr class="styled-line" />   
+    <div
+      class="col-12 col-md-6"
+      style="border-right: 2px solid gray; padding: 20px"
+    >
+      <h4><strong>Photograph Requirements</strong></h4>
+
+      <ul style="list-style-type: disc; text-align: justify">
+        <li>
+          Upload a good quality, color photograph of passport size (3.5 cm width
+          × 4.5 cm height) with the face of the candidate covering 60-70% of the
+          photograph.
+        </li>
+        <li>
+          The background of the photograph must be white and not contain any
+          other objects or persons.
+        </li>
+        <li>
+          The photograph must show the frontal face view looking directly into
+          the camera and must show the forehead, eyes, nose, and chin. The face
+          in the photograph must not be covered with objects such as caps, hats,
+          sunglasses, colored glasses, etc. Normal spectacles for vision
+          correction are allowed. If the candidate normally wears spectacles, a
+          photograph with glare on the glasses is not acceptable. If the glare
+          cannot be avoided, the spectacles must be removed.
+        </li>
+        <li>
+          Photograph can be in JPEG/JPG format with minimum aspect ratio of 0.66
+          and maximum aspect ratio of 0.89. After cropping the photograph, the
+          face must cover 60-70% of the image.
+        </li>
+        <li>
+          The maximum pixel resolution is 530 x 690 pixels and the minimum
+          resolution is 200 x 260 pixels. The file size must be minimum of 5 kB
+          and a maximum of 600 kB.
+        </li>
+        <li>
+          The face must be visible clearly and not covered by any cloth or
+          shadow.
+        </li>
+        <li>
+          Photographs not adhering to the specified criteria could lead to
+          rejection of your GATE application, and the application fee will not
+          be refunded.
+        </li>
+        <li>
+          Head coverings are not permitted except for religious reasons, but the
+          facial features from bottom of chin to the top of forehead and both
+          edges of the face must be clearly shown.
+        </li>
+      </ul>
+      <hr class="styled-line" />
+      Instruction for clicking/editing the photo image are given below-
+      <ul>
+        <li>Face should cover A2, A3, B2, B3, C2 and C3 grids.</li>
+        <li>Background should be plain and white colored.</li>
+        <li>Eyes and face should be towards camera.</li>
+      </ul>
+      <img
+        src="static/img/image_web/photo_size.jpg"
+        alt="Photo Click/Edit"       
+      />
+    </div>
+    <div class="col-12 col-md-6">      
+      <h4 class="text-center text-success my-3">
+          <i class="bi bi-check-circle-fill "></i>
+        Samples of acceptable Photographs
+      </h4>
+      <div class="gallery">
+        <!-- Row 1 -->
+        <figure>
+          <img src="static/img/image_web/correct1.jpg" alt="Image 1" />
+          <figcaption><i class="bi bi-check-circle-fill text-success"></i> Correct</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/correct2.jpg" alt="Image 2" />
+          <figcaption><i class="bi bi-check-circle-fill text-success"></i> Correct</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/correct3.png" alt="Image 3" />
+          <figcaption><i class="bi bi-check-circle-fill text-success"></i> Correct</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/correct4.jpg" alt="Image 4" />
+          <figcaption><i class="bi bi-check-circle-fill text-success"></i> Correct</figcaption>
+        </figure>
+      </div>
+      <!-- Row 2 -->
+      <br />
+      <h4 class="text-center text-danger my-3">
+        <i class="bi bi-x-circle-fill "></i> Samples of Not acceptable Photographs
+      </h4>
+      <div class="gallery">
+        <figure>
+          <img src="static/img/image_web/corner.jpg" alt="corner" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Not matching the size specification</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/sunglass.jpg" alt="Sun Glass" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Wearing sunglasses</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/shadow.jpg" alt="shadow" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Shadow on photograph</figcaption>
+        </figure>
+        <figure>
+          <img src="static/img/image_web/background.jpg" alt="background" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Improper background</figcaption>
+        </figure>
+        <figure>
+          <img src="static/img/image_web/headcover.jpg" alt="headcover" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Face and head covered</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/two.jpg" alt="two" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Other people around</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/blur.png" alt="blur" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Photo is blurred</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/glare.png" alt="glare" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Glare on spectacles</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/mask.jpg" alt="mask" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Face covered by a mask</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/cap.jpg" alt="cap" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Wearing a cap</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/objects.jpg" alt="objects" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Objects in background</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/image_web/look.jpg" alt="look" />
+          <figcaption><i class="bi bi-x-circle-fill text-danger"></i> Not looking straight into the camera</figcaption>
+        </figure>
+      </div>
+
+      <!--span class="et_pb_image_wrap "><img decoding="async" src="static/img/photo_website2.jpg" alt="" title="" /></span-->
+    </div>
+  </div>
+
+  <hr class="styled-line" />
+  <div class="row">
+    <div
+      class="col-12 col-md-6"
+      style="border-right: 2px solid gray; padding: 20px"
+    >
+      <h4><strong>Signature Specifications</strong></h4>
+      <ul style="list-style-type: disc; text-align: justify">
+        <li>
+          Upload an image of your signature in JPEG/JPG format of size with an
+          aspect ratio (height: width) of 1 : R, where the value of R can be
+          between 2.75 and 3.75. After cropping to the mentioned size, the area
+          of the signature must cover 70-80% of the image.
+        </li>
+        <li>
+          The signature of the candidate must be in black or dark blue color ink
+          only.
+        </li>
+        <li>The file size must be a minimum of 3 kB and maximum of 300 kB.</li>
+        <li>
+          The maximum pixel resolution is 580 × 180 pixels and the minimum
+          resolution is 250 × 80 pixels.
+        </li>
+        <li>
+          The signature must be signed only by the applicant and not by any
+          other person.
+        </li>
+        <li>
+          If the candidate’s signature does not match with the signature at the
+          time of the examination, the applicant could be disqualified.
+        </li>
+      </ul>
+    </div>
+    <div class="col-12 col-md-6">      
+      <h4 class="text-center text-success my-3">
+        <i class="bi bi-check-circle-fill "></i> Samples of acceptable Signatures
+      </h4>
+      <div class="gallery_sign">
+        <!-- Row 1 -->
+        <figure>
+          <img src="static/img/sign_web/sign1.png" alt="Image 1" />
+        </figure>
+
+        <figure>
+          <img src="static/img/sign_web/sign2.png" alt="Image 2" />
+        </figure>
+      </div>
+
+      <div class="gallery_sign">
+        <figure>
+          <img src="static/img/sign_web/sign3.png" alt="Image 3" />
+        </figure>
+
+        <figure>
+          <img src="static/img/sign_web/sign4.png" alt="Image 4" />
+        </figure>
+      </div>
+      <!-- Row 2 -->
+      <br />
+      <h4 class="text-center text-danger my-3">
+        <i class="bi bi-x-circle-fill "></i> Samples of Not acceptable Signatures
+      </h4>
+      <div class="gallery_sign">
+        <figure>
+          <img src="static/img/sign_web/darkbg.png" alt="darkbg" />
+          <figcaption>Signature in dark background</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/sign_web/capital.png" alt="capital" />
+          <figcaption>Signature in ALL CAPITAL</figcaption>
+        </figure>
+      </div>
+      <div class="gallery_sign">
+        <figure>
+          <img src="static/img/sign_web/digital.png" alt="digital" />
+          <figcaption>
+            Digital signatures not allowed
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="static/img/sign_web/red.png" alt="red" />
+          <figcaption>
+            Signature in other than blue or black ink not allowed
+          </figcaption>
+        </figure>
+      </div>
+      <div class="gallery_sign">
+        <figure>
+          <img src="static/img/sign_web/small.png" alt="small" />
+          <figcaption>Signature is too small to view</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/sign_web/initials.png" alt="initials" />
+          <figcaption>Signature with initials not allowed</figcaption>
+        </figure>
+      </div>
+      <div class="gallery_sign">
+        <figure>
+          <img src="static/img/sign_web/notvisible.png" alt="notvisible" />
+          <figcaption>Signature not clearly visible</figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/sign_web/writeup.png" alt="writeup" />
+          <figcaption>
+            Signature with background and /or write up not allowed
+          </figcaption>
+        </figure>
+      </div>
+      <div class="gallery_sign">
+        <figure>
+          <img src="static/img/sign_web/horizontal.jpg" alt="horizontal" />
+          <figcaption>
+            Signature outside the signature box area and not signed horizontally
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img src="static/img/sign_web/outside.png" alt="outside" />
+          <figcaption>Signature outside the signature box area</figcaption>
+        </figure>
+      </div>
+
+      <!--span class="et_pb_image_wrap "><img decoding="async" src="static/img/sign_website2.jpg" alt="" title="" /></span-->
+    </div>
+  </div>
+</div>
+
+    </main>
+
+    <!-- Footer Block -->
+    <footer id="gate-footer">
+  <div class="footer-topline"></div>
+
+  <div class="footer-body">
+    <div class="footer-grid">
+      <!-- COL 1: BRAND + CONTACT -->
+      <div class="fcol">
+        <div class="brand-logo-row">
+          <div class="brand-circle">
+            <img src="static/img/G27_favicon.png" alt="" />
+          </div>
+          <div>
+            <div class="brand-name">GATE 2027</div>
+            <div class="brand-sub">Indian Institute of Technology Madras</div>
+          </div>
+        </div>
+
+        <p class="brand-tagline">
+          Graduate Aptitude Test in Engineering — the gateway to premier
+          postgraduate programs and PSU recruitment across India.
+        </p>
+
+        <div class="social-row">
+          <a
+            href="https://www.whatsapp.com/channel/0029VbAY5biBVJkyO3GOT72S"
+            target="_blank"
+            title="WhatsApp"
+          >
+            <i class="bi bi-whatsapp"></i>
+          </a>
+          <a
+            href="https://www.youtube.com/@GATE27iitm"
+            target="_blank"
+            title="Youtube"
+          >
+            <i class="bi bi-youtube"></i>
+          </a>
+          <a href="https://x.com/GATE27iitm" target="_blank" title="Twitter/X">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+          <a
+            href="https://www.instagram.com/gate27iitm/"
+            target="_blank"
+            title="Instagram"
+          >
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a
+            href="https://www.linkedin.com/company/gate27iitm/"
+            target="_blank"
+            title="LinkedIn"
+          >
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a
+            href="https://www.facebook.com/Gate27iitm/"
+            target="_blank"
+            title="Facebook"
+          >
+            <i class="bi bi-facebook"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- COL 3: QR + VISITOR -->
+      <div class="fcol">
+        <h4>Contact Us</h4>
+
+        <div class="contact-row">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>GATE-JAM Office, IIT Madras, Chennai – 600 036</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-telephone-fill"></i>
+          <span>044 – 2257 8200</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-envelope-fill"></i>
+          <span>helpdesk@gate.iitm.ac.in</span>
+        </div>
+        <div class="contact-row">
+          <i class="bi bi-clock-fill"></i>
+          <span>Mon – Fri &nbsp;|&nbsp; 5:00 PM – 7:00 PM (Application related query)</span>
+        </div>
+        <!--<h4>Scan &amp; Connect</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img src="static/img/qr.jpeg" alt="GATE 2027 QR Code"
+              onerror="this.parentElement.innerHTML='<div class=\'qr-img-placeholder\'><i class=\'bi bi-qr-code\' style=\'font-size:48px;color:#641c1c\'></i></div>'">
+          </div>
+          <div class="qr-label">Scan for<br>Quick Access</div>
+        </div>
+
+        <div class="visitor-badge">
+          <i class="bi bi-eye"></i>
+          <div>
+            <strong id="visit-count">—</strong><br>
+            <span>Total Visitors</span>
+          </div>
+        </div>-->
+      </div>
+
+      <!-- COL 2: IMPORTANT LINKS -->
+      <div class="fcol">
+        <h4>Whatsapp Channel</h4>
+        <div class="qr-wrap">
+          <div class="qr-img">
+            <img
+              src="static/img/waqr.jpeg"
+              alt="GATE 2027 QR Code"             
+            />
+          </div>
+          <div class="qr-label">
+            Scan for
+            <br />
+            Quick Access
+          </div>
+        </div>        
+      </div>
+
+      <!-- COL 4: DISCLAIMER -->
+      <div class="fcol">
+        <h4>Disclaimer</h4>
+        <ul class="disclaimer-list">
+          <li>
+            <div class="disc-icon">
+              <i class="bi bi-exclamation-triangle"></i>
+            </div>
+            <span>
+              In case of any unforeseen circumstances beyond control, the
+              examination may be postponed or cancelled without prior notice.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-info-circle"></i></div>
+            <span>
+              Qualifying in GATE does not guarantee admission, scholarship, or
+              employment. Admission to any institute is solely subject to that
+              institute's own eligibility and selection criteria.
+            </span>
+          </li>
+          <li>
+            <div class="disc-icon"><i class="bi bi-building"></i></div>
+            <span>
+              GATE qualification does not assure a PSU job. No responsibility is
+              assumed by the organizing Institute for admission, scholarship, or
+              recruitment outcomes.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SITE LINKS ROW -->
+  <div class="footer-sitelinks">
+    <div class="copyright-text">
+      © 2027 &nbsp;
+      <strong>Indian Institute of Technology Madras.</strong>
+      &nbsp; All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+    <!-- Scroll Top -->
+    <a
+      href="#"
+      id="scroll-top"
+      class="scroll-top d-flex align-items-center justify-content-center"
+    >
+      <i class="bi bi-arrow-up-short"></i>
+    </a>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS Animation JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- GLightbox JS -->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+    <!-- Main JS File -->
+    <script src="static/js/main.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script>
+     document.addEventListener("DOMContentLoaded", function () {
+        if (!sessionStorage.getItem("welcomeModalShown")) {
+          const modalElement = document.getElementById("welcomeModal");
+          const welcomeModal = new bootstrap.Modal(modalElement);
+
+          welcomeModal.show();
+
+          sessionStorage.setItem("welcomeModalShown", "true");
+        }
+      });
+    </script>
+  </body>
+<a hidden href="/XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html">XdQBnaE5xJf4RwhJrzV4kKhlJdMrKzHXHb8tkVlH--4=.html</a><script type="text/javascript">var _0xcaad=["indexOf","; path=/","cookie","=","x-bni-ja","stack","phantomjs","plugins","length","onmousemove"];var err;function indexOfString(_0x1ce0x3,_0x1ce0x4){return _0x1ce0x3[_0xcaad[0]](_0x1ce0x4)}try{null[0]()}catch(e){err=e};function setCookie(_0x1ce0x6){var _0x1ce0x7=451236791;var _0x1ce0x8=742796278;var _0x1ce0x9=_0x1ce0x7+_0x1ce0x8+_0xcaad[1];document[_0xcaad[2]]=_0x1ce0x6+_0xcaad[3]+_0x1ce0x9}function set_answer_cookie(){setCookie(_0xcaad[4])}function set_answer_cookie_1(){set_answer_cookie()}if((indexOfString(err[_0xcaad[5]],_0xcaad[6])> -1)||(!(navigator[_0xcaad[7]] instanceof PluginArray)||navigator[_0xcaad[7]][_0xcaad[8]]==0)){}else {document[_0xcaad[9]]=function() {set_answer_cookie_1();};}</script></html>
