@@ -495,8 +495,11 @@ flowchart TD
 
 - **Search-result / page-body extraction (`page_text`, `page_links`):** **Implemented** in `background.js`, `browser_bridge.py`, `adapter.py` (with `is_privacy_sensitive_window` + `SiteTrustManager`), `TOOL_REGISTRY`, and `plan_executor.py`. Live Chibi routing is behind default-OFF `CHIBI_GENERAL_PLANNER_ENABLED`.
 - **Messaging egress from `computer_use/` (`send_message`):** **Implemented** for `telegram` (hard-wired owner chat, post-upstream SHA-256 approval), `file` (fixed outputs dir, sanitized filenames), and `clipboard` (elevated `IRREVERSIBLE` tier). **`whatsapp` and `email` remain `UNSUPPORTED`** and are reported honestly.
-- **Audit anchor:** `BridgeRuntime` currently writes plain SHA-256 `HashChainedAudit` without passing an external head-hash anchor path.
-- **Desktop UIA (Goal B Phase 2):** Not yet implemented.
+- **Audit anchor:** **Wired** in `contracts/audit_chain.py`, `computer_use/plan_executor.py`, `computer_use/controller.py`, `faltu_browser_bridge/bridge/adapter.py`, and `desktop_dongle/chibi/main.py` using HMAC chaining and external head-hash anchor paths outside the repo (`~/.gemini/secrets/cu_audit_hmac.key`, `~/.gemini/audit/cu_audit.anchor`, falling back to `None` on `OSError` in restricted sandboxes).
+- **Single entry point (`computer_use/pipeline.py`):** **Implemented & wired** across Chibi `chat()`/`formCommand()`, Telegram `/do` (auth fails closed when `TELEGRAM_CHAT_ID` is empty or `chat_id` mismatches), and CLI `vibe_team.py --do` (`ROOT_DIR` fixed).
+- **Capability contracts (`ToolSpec`), memory (`LocalMemoryStore`), and cloud consent (`CloudConsentGate`):** **Implemented & wired** (incl. `file_ops`: `file_list`, `file_move`, `file_zip`; 10 read-only Dot wrappers `dot.<name>`).
+- **Remaining ranked capability gaps (`computer_use/evals/phase5_baseline.json`):** `email` (4), `desktop_ui` (4), `calendar` (3), `whatsapp` (2), `scheduling` (2).
+- **Live checks not yet verified in sandbox:** Qt `QWebEngineView` approval card click, OS-level `Ctrl+Alt+S` keypress, real Telegram `/do` polling, and live Ollama `qwen3:4b` vs. Groq scoring on `suite_50` (`live_model_verified: false`).
 - **Advanced DOM widgets:** React-Select dropdowns, same-origin iframes, and open shadow DOM are not yet handled in `background.js`.
 
 ### 11.5 Generalized Automation Pipeline (Implemented Behind `CHIBI_GENERAL_PLANNER_ENABLED` — Default OFF)

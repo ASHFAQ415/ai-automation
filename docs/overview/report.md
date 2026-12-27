@@ -2,7 +2,9 @@
 
 > **Scope:** Everything in `ai automation/` **except `ecc/`** (also excluding `.git/`, `node_modules/`, `.venv/`, `__pycache__/`, `.next/`, `out/`)  
 > **Creator & Executive Owner:** Mohd Ashfaq  
-> **Platform Version:** `2.5.0` (6 Integrated Zones: Swarm Backend + Chibi Companion + GATE 2027 War Room + GATE 2027 Study Studio App + Luffy 3D Pipeline + Computer Use L1–L4 & Browser Bridge v2 MV3)  
+> **Platform Version:** `2.6.0` (6 Integrated Zones + Hardened General-Purpose Core Phases 0–6 on `core/general-agent`, `b140c8f`)  
+> **Last Updated:** `2026-12-27`  
+> **Verified Test Status:** **`196 passed, 32 deselected`** (`computer_use/evals` hermetic suite in `14.32s`) · CI Unicode & personal-path checks **exit 0** · **`8` pre-existing stale backend tests** remain untouched  
 > **Verified Disk Footprint:** **`21,905` files** (`2199.32 MB`)  
 > **Live Surface:** **`35` Dots** · **`15` REST routers** · **`17` block modules (`0` IDs)** · **`17` Computer Use tools** · **`67` backend test files** · **`16` CU eval files** · **`35` local skills** · **`3,033` GATE flashcards**
 
@@ -45,10 +47,12 @@ flowchart TD
     end
 
     subgraph CU["Zone 5: Computer Use & Browser Bridge v2"]
-        PLAN["General Planner (default ON) + plan_executor.py"]
-        POL["evaluate_policy() + HMAC Tokens + StopSignal"]
+        PIPE["Single Entry Point (computer_use/pipeline.py)"]
+        PLAN["General Planner (default OFF) + plan_executor.py"]
+        POL["evaluate_policy() + HMAC Tokens + StopSignal (Ctrl+Alt+S) + CloudConsentGate"]
+        MEM["LocalMemoryStore (cu_memory.sqlite, secret-refusing)"]
         BR["faltu_browser_bridge/ (MV3 WS 127.0.0.1:8765)"]
-        CUDB["cu_chibi_state.sqlite (SHA-256 HashChainedAudit)"]
+        CUDB["cu_chibi_state.sqlite (HMAC HashChainedAudit + external anchor)"]
     end
 
     subgraph Assets["Zones 2, 3, 4 & 6"]
@@ -60,7 +64,8 @@ flowchart TD
 
     TG & WA & WEB & CHIBI & CLI --> API --> DAG & DOTSVC --> SWARM --> LLM
     SWARM --> DB
-    CHIBI --> PLAN --> POL --> BR
+    CHIBI --> PIPE --> PLAN --> POL --> BR
+    PIPE --> MEM
     POL --> CUDB
     GATE --> GAPP
     GATE --> CHIBI
