@@ -393,6 +393,62 @@ def render_capability_manifest(registry: dict[str, ToolSpec] | None = None) -> s
     return "\n".join(lines)
 
 
+class DotTaskArgs(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    task: str = Field(..., min_length=1, max_length=4000)
+
+
+def build_readonly_dot_capability(
+    dot_name: str,
+    *,
+    runner: Callable[[str, str], str] | None = None,
+    timeout_s: float = 60.0,
+) -> ToolSpec:
+    """Wrap one allowlisted read-only backend Dot as a T0 ToolSpec (dry_run=True forced)."""
+    key = (dot_name or "").strip().lower()
+    if key not in READ_ONLY_DOTS:
+        raise ValueError(
+            f"Dot '{dot_name}' is not in READ_ONLY_DOTS; write/unknown Dots cannot be wrapped automatically."
+        )
+
+    def _invoke(args: dict[str, Any]) -> str:
+        task_text = str(args.get("task", ""))
+        if runner is not None:
+            return str(runner(key, task_text))
+        from computer_use.plan_executor import _default_run_dot
+
+        return str(_default_run_dot(key, task_text))
+
+    return ToolSpec(
+        name=f"dot.{key}",
+        tier=ToolTier.T0_READ_ONLY,
+        risk_tier=RiskTier.READ_ONLY,
+        description=f"Run read-only backend Dot '{key}' in-process (dry_run=True forced).",
+        schema_cls=DotTaskArgs,
+        output_schema=TextOutput,
+        verify_description="Non-empty text response from read-only Dot with dry_run=True.",
+        verify_fn=lambda _args, out: (bool(str(out).strip()), f"Dot '{key}' returned empty output."),
+        undo_strategy="none (read-only)",
+        timeout_s=timeout_s,
+        test_ref="computer_use/evals/test_phase2_capabilities.py",
+        mutating=False,
+        handler=_invoke,
+    )
+
+
+def register_readonly_dot_capabilities(
+    *,
+    runner: Callable[[str, str], str] | None = None,
+) -> list[str]:
+    """Register all 10 read-only backend Dots into TOOL_REGISTRY as dot.<name>."""
+    names: list[str] = []
+    for dot_name in sorted(READ_ONLY_DOTS):
+        spec = build_readonly_dot_capability(dot_name, runner=runner)
+        register_tool(spec)
+        names.append(spec.name)
+    return names
+
+
 def validate_tool_args(name: str, payload: dict) -> tuple[bool, str]:
     spec = get_tool(name)
     if spec is None:

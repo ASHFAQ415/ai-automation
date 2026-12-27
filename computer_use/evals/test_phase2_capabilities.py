@@ -95,3 +95,37 @@ def test_dynamic_capability_runs_and_verifies_without_planner_or_executor_edits(
     finally:
         TOOL_REGISTRY.pop(tool_name, None)
 
+
+def test_readonly_dot_capability_wrappers_and_write_dot_rejection():
+    import pytest
+    from computer_use.tools.registry import (
+        READ_ONLY_DOTS,
+        ToolTier,
+        build_readonly_dot_capability,
+        register_readonly_dot_capabilities,
+    )
+
+    assert len(READ_ONLY_DOTS) == 10
+    for forbidden in ("build", "github_dev", "deploy", "nonexistent"):
+        with pytest.raises(ValueError):
+            build_readonly_dot_capability(forbidden)
+
+    created: list[str] = []
+    try:
+        created = register_readonly_dot_capabilities()
+        assert len(created) == 10
+        for dot_name in READ_ONLY_DOTS:
+            cap_name = f"dot.{dot_name}"
+            assert cap_name in TOOL_REGISTRY
+            spec = TOOL_REGISTRY[cap_name]
+            assert spec.tier == ToolTier.T0_READ_ONLY
+            assert spec.mutating is False
+            assert spec.timeout_s > 0
+            assert "read-only" in spec.undo_strategy.lower()
+            assert spec.verify_description.strip()
+            assert spec.test_ref.strip()
+    finally:
+        for cap_name in created:
+            TOOL_REGISTRY.pop(cap_name, None)
+
+
