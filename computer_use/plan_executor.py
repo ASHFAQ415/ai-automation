@@ -344,7 +344,22 @@ def _default_llm_transform(data: str, instruction: str, timeout: float = 45.0) -
                 f"Local Ollama unavailable for llm_transform (cloud fallback disabled by default): {exc}"
             ) from exc
 
-    # Cloud fallback runs ONLY when CHIBI_LLM_TRANSFORM_CLOUD is explicitly enabled
+    # Cloud fallback runs ONLY when CHIBI_LLM_TRANSFORM_CLOUD is explicitly enabled AND consented.
+    from computer_use.model_consent import CloudConsentDenied, CloudConsentGate
+
+    cloud_model = os.getenv("COMPUTER_USE_PLANNER_MODEL", "llama-3.3-70b-versatile")
+    try:
+        CloudConsentGate().authorize(
+            provider="groq",
+            model=cloud_model,
+            prompt_text=prompt,
+            has_untrusted_page_text=True,
+            opt_in_enabled=True,
+            consent_callback=None,
+        )
+    except CloudConsentDenied as exc:
+        raise RuntimeError(f"Cloud llm_transform blocked without explicit consent: {exc}") from exc
+
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
     if not groq_key:
         raise RuntimeError("CHIBI_LLM_TRANSFORM_CLOUD is enabled but GROQ_API_KEY is empty.")
@@ -352,7 +367,7 @@ def _default_llm_transform(data: str, instruction: str, timeout: float = 45.0) -
         "https://api.groq.com/openai/v1/chat/completions",
         headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
         json={
-            "model": os.getenv("COMPUTER_USE_PLANNER_MODEL", "llama-3.3-70b-versatile"),
+            "model": cloud_model,
             "temperature": 0.0,
             "messages": [{"role": "user", "content": prompt}],
         },

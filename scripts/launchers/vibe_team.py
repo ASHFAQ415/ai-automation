@@ -33,10 +33,12 @@ from app.cli.vibe_team import main
 def run_cli_do(task_text: str):
     """Route a CLI --do <task> request through the canonical F.A.L.T.U pipeline."""
     from computer_use.auth import get_or_create_secret, issue_approval_token
+    from computer_use.memory import LocalMemoryStore
     from computer_use.pipeline import PipelineRequest, run_pipeline
     from computer_use.stop_signal import StopSignal
 
     stop = StopSignal(flag_file=ROOT_DIR / "logs" / "dev" / "STOP.flag")
+    mem_store = LocalMemoryStore(ROOT_DIR / "logs" / "dev" / "cu_memory.sqlite")
 
     def _cli_approval(act, preview_text: str) -> str | None:
         print("\n=== APPROVAL REQUIRED ===")
@@ -58,7 +60,7 @@ def run_cli_do(task_text: str):
         allowed_roots=[ROOT_DIR],
         db_path=ROOT_DIR / "logs" / "dev" / "cu_cli_state.sqlite",
     )
-    return run_pipeline(req, stop_signal=stop, approval_callback=_cli_approval)
+    return run_pipeline(req, stop_signal=stop, approval_callback=_cli_approval, memory_store=mem_store)
 
 
 if __name__ == "__main__":

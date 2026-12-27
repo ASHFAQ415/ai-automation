@@ -692,6 +692,9 @@ class Bridge(QObject):
                     db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
                     task_id=f"chibi-{rid}",
                 )
+                from computer_use.memory import LocalMemoryStore
+
+                mem_store = LocalMemoryStore(ROOT / "logs" / "dev" / "cu_memory.sqlite")
                 res = run_pipeline(
                     req,
                     stop_signal=stop,
@@ -703,6 +706,7 @@ class Bridge(QObject):
                     page_links_fn=(lambda scope="", max_items=80: self._bridge_runtime.extract_page_links([ROOT], scope=scope, max_items=max_items)) if self._bridge_runtime else None,
                     audit_hmac_key=_audit_key,
                     audit_anchor_path=_audit_anchor,
+                    memory_store=mem_store,
                 )
                 self._emit(
                     type="chat_reply",
@@ -899,9 +903,13 @@ class Bridge(QObject):
                         )
                     return
 
-            # 2) Multi-step validated command parser (never silently drops unsupported clauses)
-            plan = parse_multi_step_command(raw_cmd, workspace_root=ROOT)
-            if plan.has_unsupported:
+            # 2) Multi-step validated command parser (never silently drops unsupported clauses).
+            # Recognized Goal A form intents fall straight through to step (3) behind human approval.
+            _GOAL_A_INTENTS = frozenset(
+                {"scan_page", "check_info", "explain_blockers", "fill_job_application", "fill_missing", "upload_resume"}
+            )
+            plan = parse_multi_step_command(raw_cmd, workspace_root=ROOT) if intent.intent not in _GOAL_A_INTENTS else None
+            if plan is not None and plan.has_unsupported:
                 unsup_list = ", ".join(f'"{u}"' for u in plan.unsupported_clauses)
                 card_label = (
                     "PARTIAL — some steps not supported yet"
@@ -917,7 +925,7 @@ class Bridge(QObject):
                 self._emit(type="form_status", busy=False, text=f"{plan.final_status}: {unsup_list}")
                 return
 
-            if plan.supported_steps:
+            if plan is not None and plan.supported_steps:
                 step = plan.supported_steps[0]
                 summary = plan.summary or f"{step.action_type} on {step.target_app}"
                 rid = f"fc_{int(time.time() * 1000)}"
@@ -1099,6 +1107,43 @@ class Bridge(QObject):
                 self._emit(type="form_status", busy=False, text="Action stopped.")
 
         threading.Thread(target=work, daemon=True).start()
+
+    @pyqtSlot(str, result=str)
+    def listMemory(self, kind: str = "") -> str:
+        from computer_use.memory import LocalMemoryStore
+
+        store = LocalMemoryStore(ROOT / "logs" / "dev" / "cu_memory.sqlite")
+        entries = store.list_entries(kind=kind or None)  # type: ignore[arg-type]
+        return json.dumps([e.model_dump(mode="json") for e in entries])
+
+    @pyqtSlot(str, str, result=str)
+    def savePreference(self, key: str, value: str) -> str:
+        from computer_use.memory import LocalMemoryStore, SecretRejectedError
+
+        store = LocalMemoryStore(ROOT / "logs" / "dev" / "cu_memory.sqlite")
+        try:
+            entry = store.set_preference(key, value)
+            return json.dumps({"ok": True, "entry": entry.model_dump(mode="json")})
+        except SecretRejectedError as exc:
+            return json.dumps({"ok": False, "error": str(exc)})
+
+    @pyqtSlot(str, str, result=str)
+    def updateMemory(self, entry_id: str, value: str) -> str:
+        from computer_use.memory import LocalMemoryStore, SecretRejectedError
+
+        store = LocalMemoryStore(ROOT / "logs" / "dev" / "cu_memory.sqlite")
+        try:
+            entry = store.update_entry(entry_id, value)
+            return json.dumps({"ok": True, "entry": entry.model_dump(mode="json")})
+        except (SecretRejectedError, KeyError) as exc:
+            return json.dumps({"ok": False, "error": str(exc)})
+
+    @pyqtSlot(str, result=str)
+    def deleteMemory(self, entry_id: str) -> str:
+        from computer_use.memory import LocalMemoryStore
+
+        store = LocalMemoryStore(ROOT / "logs" / "dev" / "cu_memory.sqlite")
+        return json.dumps({"ok": store.delete_entry(entry_id)})
 
     @pyqtSlot()
     def today(self):

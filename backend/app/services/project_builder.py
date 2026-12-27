@@ -1047,7 +1047,7 @@ if __name__ == "__main__":
               card.innerHTML = `
                 <div>
                   <div class="slot-subject">${{item.subject}}</div>
-                  <div class="slot-teacher">👨‍🏫 ${{item.teacher}}</div>
+                  <div class="slot-teacher">Teacher: ${{item.teacher}}</div>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                   <span class="slot-room">📍 ${{item.room}}</span>
@@ -1393,7 +1393,7 @@ if __name__ == "__main__":
               <span>👤 ${{t.customer_name}} (${{t.customer_email}})</span>
               <span class="category-chip">${{t.category}}</span>
               <span>⏱️ SLA: ${{t.sla_hours}}h</span>
-              <span>👨‍💻 ${{t.assigned_agent}}</span>
+              <span>Agent: ${{t.assigned_agent}}</span>
               <span>🕒 ${{t.created_at}}</span>
             </div>
           </div>

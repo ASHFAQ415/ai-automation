@@ -811,6 +811,32 @@ def is_authorized(user_id: int | str) -> bool:
     return str(user_id or "").strip() == auth_id
 
 
+async def handle_memory_command(arg_text: str, chat_id: int):
+    """View or delete local memory entries via /memory [delete <id>]."""
+    from pathlib import Path
+    import sys
+
+    repo_root = Path(__file__).resolve().parents[3]
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
+    from computer_use.memory import LocalMemoryStore
+
+    store = LocalMemoryStore(repo_root / "logs" / "dev" / "cu_memory.sqlite")
+    parts = (arg_text or "").split()
+    if len(parts) == 2 and parts[0].lower() == "delete":
+        ok = store.delete_entry(parts[1])
+        await send_tg_message(chat_id, f"Deleted: `{ok}`" if ok else "Entry not found.")
+        return
+    entries = store.list_entries()[:15]
+    if not entries:
+        await send_tg_message(chat_id, "Local memory is empty.")
+        return
+    lines = ["*Local Memory (latest 15):*"]
+    for e in entries:
+        lines.append(f"- `{e.id[:8]}` [{e.kind}] *{e.key}*: {e.value[:120]}")
+    await send_tg_message(chat_id, "\n".join(lines))
+
+
 async def handle_do_command(task_text: str, chat_id: int):
     """Route /do <task> through the canonical F.A.L.T.U pipeline (approval_callback=None)."""
     if not task_text:
@@ -823,6 +849,7 @@ async def handle_do_command(task_text: str, chat_id: int):
         repo_root = Path(__file__).resolve().parents[3]
         if str(repo_root) not in sys.path:
             sys.path.insert(0, str(repo_root))
+        from computer_use.memory import LocalMemoryStore
         from computer_use.pipeline import PipelineRequest, run_pipeline
         from computer_use.stop_signal import StopSignal
 
@@ -834,7 +861,8 @@ async def handle_do_command(task_text: str, chat_id: int):
             db_path=repo_root / "logs" / "dev" / "cu_telegram_state.sqlite",
         )
         stop = StopSignal(flag_file=repo_root / "logs" / "dev" / "STOP.flag")
-        res = run_pipeline(req, stop_signal=stop, approval_callback=None)
+        mem_store = LocalMemoryStore(repo_root / "logs" / "dev" / "cu_memory.sqlite")
+        res = run_pipeline(req, stop_signal=stop, approval_callback=None, memory_store=mem_store)
         parts = [f"*{res.status}*: {res.summary}"]
         if res.did:
             parts.append("Did: " + ", ".join(res.did))
@@ -956,6 +984,8 @@ async def process_update(update: dict[str, Any]):
             await handle_design_command(prompt, chat_id)
         elif lower_text == "/do" or lower_text.startswith("/do "):
             await handle_do_command(text[3:].strip(), chat_id)
+        elif lower_text == "/memory" or lower_text.startswith("/memory "):
+            await handle_memory_command(text[7:].strip(), chat_id)
         else:
             # Conversational Chat about work with Hermes
             await handle_work_chat(text, chat_id)
