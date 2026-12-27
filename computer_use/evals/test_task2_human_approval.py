@@ -61,7 +61,10 @@ def test_gp_deny_issues_no_token_and_sends_nothing(monkeypatch, tmp_path: Path) 
     import computer_use.auth as auth_mod
     import computer_use.plan_executor as pe_mod
     import computer_use.planner as planner_mod
+    import computer_use.stop_signal as ss_mod
 
+    monkeypatch.setattr(ss_mod.StopSignal, "register_hotkey", lambda self, *_a, **_k: (setattr(self, "hotkey_registered", True) or True))
+    monkeypatch.setattr(ss_mod.StopSignal, "unregister_hotkey", lambda self: setattr(self, "hotkey_registered", False))
     monkeypatch.setenv("CHIBI_GENERAL_PLANNER_ENABLED", "1")
     monkeypatch.setattr(auth_mod, "get_or_create_secret", lambda: b"test-secret-bytes-task2-only")
     monkeypatch.setattr(planner_mod, "plan_general_command", lambda _cmd: _telegram_plan())
@@ -142,7 +145,10 @@ def test_gp_approve_runs_once_and_double_approve_ignored(monkeypatch, tmp_path: 
     import computer_use.auth as auth_mod
     import computer_use.plan_executor as pe_mod
     import computer_use.planner as planner_mod
+    import computer_use.stop_signal as ss_mod
 
+    monkeypatch.setattr(ss_mod.StopSignal, "register_hotkey", lambda self, *_a, **_k: (setattr(self, "hotkey_registered", True) or True))
+    monkeypatch.setattr(ss_mod.StopSignal, "unregister_hotkey", lambda self: setattr(self, "hotkey_registered", False))
     monkeypatch.setenv("CHIBI_GENERAL_PLANNER_ENABLED", "1")
     monkeypatch.setattr(auth_mod, "get_or_create_secret", lambda: b"test-secret-bytes-task2-only")
     monkeypatch.setattr(planner_mod, "plan_general_command", lambda _cmd: _telegram_plan("approved exact text"))

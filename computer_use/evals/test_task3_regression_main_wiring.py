@@ -166,7 +166,10 @@ def test_approved_preview_sha256_matches_sent_body(monkeypatch, tmp_path: Path) 
     import computer_use.auth as auth_mod
     import computer_use.plan_executor as pe_mod
     import computer_use.planner as planner_mod
+    import computer_use.stop_signal as ss_mod
 
+    monkeypatch.setattr(ss_mod.StopSignal, "register_hotkey", lambda self, *_a, **_k: (setattr(self, "hotkey_registered", True) or True))
+    monkeypatch.setattr(ss_mod.StopSignal, "unregister_hotkey", lambda self: setattr(self, "hotkey_registered", False))
     exact_body = "Line 1\n<script>alert(1)</script>\nFinal item"
     monkeypatch.setenv("CHIBI_GENERAL_PLANNER_ENABLED", "1")
     monkeypatch.setattr(auth_mod, "get_or_create_secret", lambda: b"task3-secret-bytes")

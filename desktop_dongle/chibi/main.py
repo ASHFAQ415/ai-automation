@@ -575,106 +575,113 @@ class Bridge(QObject):
                 self._emit(type="form_status", busy=False, text=f"Plan rejected: {val_msg[:80]}")
                 return True
 
-            stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag")
-            secret = get_or_create_secret()
+            stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag", require_hotkey=True)
+            stop.register_hotkey()
+            try:
+                secret = get_or_create_secret()
 
-            if not hasattr(self, "_pending_gp_approvals"):
-                self._pending_gp_approvals = {}
+                if not hasattr(self, "_pending_gp_approvals"):
+                    self._pending_gp_approvals = {}
 
-            def _request_human_approval(act, preview_text: str) -> str | None:
-                """Emit a plain-text Approve/Deny card and wait on worker thread (never blocks Qt UI)."""
-                if stop.is_stopped():
-                    return None
-                approval_id = f"{rid}-{act.step_id or 'step'}-{uuid.uuid4().hex[:8]}"
-                payload = getattr(act, "payload", {}) or {}
-                if act.action_type == "send_message":
-                    ch = str(payload.get("channel", "")).strip().lower()
-                    fname = str(payload.get("filename", "")).strip()
-                    destination = f"{ch} ({fname})" if (ch == "file" and fname) else (ch or act.target_app)
-                elif act.action_type == "browser_search":
-                    destination = str(payload.get("site", "google"))
-                else:
-                    destination = str(act.target_app or "local")
+                def _request_human_approval(act, preview_text: str) -> str | None:
+                    """Emit a plain-text Approve/Deny card and wait on worker thread (never blocks Qt UI)."""
+                    if stop.is_stopped():
+                        return None
+                    if stop.require_hotkey and not stop.hotkey_registered:
+                        self._emit(type="form_status", busy=False, text="Blocked: Ctrl+Alt+S Stop hotkey unavailable.")
+                        return None
+                    approval_id = f"{rid}-{act.step_id or 'step'}-{uuid.uuid4().hex[:8]}"
+                    payload = getattr(act, "payload", {}) or {}
+                    if act.action_type == "send_message":
+                        ch = str(payload.get("channel", "")).strip().lower()
+                        fname = str(payload.get("filename", "")).strip()
+                        destination = f"{ch} ({fname})" if (ch == "file" and fname) else (ch or act.target_app)
+                    elif act.action_type == "browser_search":
+                        destination = str(payload.get("site", "google"))
+                    else:
+                        destination = str(act.target_app or "local")
 
-                entry = {"event": threading.Event(), "approved": False}
-                self._pending_gp_approvals[approval_id] = entry
-                try:
-                    self._emit(
-                        type="gp_approval_request",
-                        approval_id=approval_id,
-                        rid=rid,
-                        tool=str(act.action_type),
-                        destination=destination,
-                        preview=str(preview_text),
-                        timeout_s=int(GP_APPROVAL_TIMEOUT_S),
-                    )
-                    deadline = time.monotonic() + float(GP_APPROVAL_TIMEOUT_S)
+                    entry = {"event": threading.Event(), "approved": False}
+                    self._pending_gp_approvals[approval_id] = entry
+                    try:
+                        self._emit(
+                            type="gp_approval_request",
+                            approval_id=approval_id,
+                            rid=rid,
+                            tool=str(act.action_type),
+                            destination=destination,
+                            preview=str(preview_text),
+                            timeout_s=int(GP_APPROVAL_TIMEOUT_S),
+                        )
+                        deadline = time.monotonic() + float(GP_APPROVAL_TIMEOUT_S)
+                        while time.monotonic() < deadline:
+                            if stop.is_stopped():
+                                self._pending_gp_approvals.pop(approval_id, None)
+                                return None
+                            if entry["event"].wait(timeout=0.05):
+                                break
+                        else:
+                            self._pending_gp_approvals.pop(approval_id, None)
+                            self._emit(type="form_status", busy=False, text="Approval timed out — nothing sent.")
+                            return None
+                        if not entry.get("approved") or stop.is_stopped():
+                            return None
+                        return issue_approval_token(act, secret=secret, ttl_seconds=120)
+                    except Exception:
+                        self._pending_gp_approvals.pop(approval_id, None)
+                        return None
+
+                def _navigate_and_wait(url: str, timeout: float = 12.0) -> dict:
+                    from urllib.parse import urlparse
+
+                    if self._bridge_runtime is None:
+                        raise RuntimeError("Chrome bridge is not connected.")
+                    res = self._bridge_runtime._call(self._bridge_runtime.bridge.navigate(url), timeout=20.0)
+                    target_host = urlparse(url).netloc.lower().removeprefix("www.")
+                    deadline = time.monotonic() + timeout
                     while time.monotonic() < deadline:
                         if stop.is_stopped():
-                            self._pending_gp_approvals.pop(approval_id, None)
-                            return None
-                        if entry["event"].wait(timeout=0.05):
-                            break
-                    else:
-                        self._pending_gp_approvals.pop(approval_id, None)
-                        self._emit(type="form_status", busy=False, text="Approval timed out — nothing sent.")
-                        return None
-                    if not entry.get("approved") or stop.is_stopped():
-                        return None
-                    return issue_approval_token(act, secret=secret, ttl_seconds=120)
-                except Exception:
-                    self._pending_gp_approvals.pop(approval_id, None)
-                    return None
+                            raise RuntimeError("Stopped while waiting for navigation.")
+                        try:
+                            st = self._bridge_runtime._call(self._bridge_runtime.bridge.status(), timeout=5.0)
+                            tab_url = str((st.get("tab") or {}).get("url", ""))
+                            cur_host = urlparse(tab_url).netloc.lower().removeprefix("www.")
+                            if target_host and (cur_host == target_host or cur_host.endswith("." + target_host)):
+                                # Brief settle so search results DOM renders before page_text.
+                                for _ in range(4):
+                                    if stop.is_stopped():
+                                        raise RuntimeError("Stopped while waiting for page render.")
+                                    time.sleep(0.25)
+                                return res
+                        except RuntimeError:
+                            raise
+                        except Exception:
+                            pass
+                        time.sleep(0.25)
+                    raise RuntimeError(f"Navigation timed out waiting for {target_host or url}.")
 
-            def _navigate_and_wait(url: str, timeout: float = 12.0) -> dict:
-                from urllib.parse import urlparse
-
-                if self._bridge_runtime is None:
-                    raise RuntimeError("Chrome bridge is not connected.")
-                res = self._bridge_runtime._call(self._bridge_runtime.bridge.navigate(url), timeout=20.0)
-                target_host = urlparse(url).netloc.lower().removeprefix("www.")
-                deadline = time.monotonic() + timeout
-                while time.monotonic() < deadline:
-                    if stop.is_stopped():
-                        raise RuntimeError("Stopped while waiting for navigation.")
-                    try:
-                        st = self._bridge_runtime._call(self._bridge_runtime.bridge.status(), timeout=5.0)
-                        tab_url = str((st.get("tab") or {}).get("url", ""))
-                        cur_host = urlparse(tab_url).netloc.lower().removeprefix("www.")
-                        if target_host and (cur_host == target_host or cur_host.endswith("." + target_host)):
-                            # Brief settle so search results DOM renders before page_text.
-                            for _ in range(4):
-                                if stop.is_stopped():
-                                    raise RuntimeError("Stopped while waiting for page render.")
-                                time.sleep(0.25)
-                            return res
-                    except RuntimeError:
-                        raise
-                    except Exception:
-                        pass
-                    time.sleep(0.25)
-                raise RuntimeError(f"Navigation timed out waiting for {target_host or url}.")
-
-            ex = GeneralPlanExecutor(
-                db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
-                allowed_roots=[ROOT],
-                stop_signal=stop,
-                hmac_secret=secret,
-                navigate_fn=_navigate_and_wait if self._bridge_runtime else None,
-                page_text_fn=(lambda scope="", max_chars=8000: self._bridge_runtime.extract_page_text([ROOT], scope=scope, max_chars=max_chars)) if self._bridge_runtime else None,
-                page_links_fn=(lambda scope="", max_items=80: self._bridge_runtime.extract_page_links([ROOT], scope=scope, max_items=max_items)) if self._bridge_runtime else None,
-                approval_callback=_request_human_approval,
-            )
-            res = ex.execute(task_id=f"chibi-{rid}", plan=plan)
-            self._emit(
-                type="chat_reply",
-                id=rid,
-                ok=(res.final_status == "SUCCEEDED"),
-                text=f"{res.final_status}: {res.summary}",
-                dot="computer_use",
-            )
-            self._emit(type="form_status", busy=False, text=f"{res.final_status}: {res.summary[:100]}")
-            return True
+                ex = GeneralPlanExecutor(
+                    db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
+                    allowed_roots=[ROOT],
+                    stop_signal=stop,
+                    hmac_secret=secret,
+                    navigate_fn=_navigate_and_wait if self._bridge_runtime else None,
+                    page_text_fn=(lambda scope="", max_chars=8000: self._bridge_runtime.extract_page_text([ROOT], scope=scope, max_chars=max_chars)) if self._bridge_runtime else None,
+                    page_links_fn=(lambda scope="", max_items=80: self._bridge_runtime.extract_page_links([ROOT], scope=scope, max_items=max_items)) if self._bridge_runtime else None,
+                    approval_callback=_request_human_approval,
+                )
+                res = ex.execute(task_id=f"chibi-{rid}", plan=plan)
+                self._emit(
+                    type="chat_reply",
+                    id=rid,
+                    ok=(res.final_status == "SUCCEEDED"),
+                    text=f"{res.final_status}: {res.summary}",
+                    dot="computer_use",
+                )
+                self._emit(type="form_status", busy=False, text=f"{res.final_status}: {res.summary[:100]}")
+                return True
+            finally:
+                stop.unregister_hotkey()
         except Exception as exc:
             self._emit(type="form_status", busy=False, text=f"Planner fallback: {str(exc)[:80]}")
             return False
