@@ -226,10 +226,17 @@ class BridgeRuntime:
         stop_signal: StopSignal,
         on_connection_change: Optional[Callable[[bool], None]] = None,
         pair_mode: bool = False,
+        audit_hmac_key: bytes | None = None,
+        audit_anchor_path: Path | None = None,
     ) -> None:
         self.db_path = db_path
         self.stop_signal = stop_signal
-        self.audit = HashChainedAudit(db_path=db_path, table_name="cu_audit")
+        self.audit = HashChainedAudit(
+            db_path=db_path,
+            table_name="cu_audit",
+            hmac_key=audit_hmac_key,
+            anchor_path=audit_anchor_path,
+        )
         self._on_conn = on_connection_change or (lambda _ok: None)
         self.bridge = BrowserBridge(pair_mode=pair_mode, on_event=self._handle_bridge_event)
         self._loop: Optional[asyncio.AbstractEventLoop] = None

@@ -433,13 +433,20 @@ class GeneralPlanExecutor:
         run_dot_fn: Callable[[str, str], str] | None = None,
         approval_callback: Callable[[ProposedAction, str], str | None] | None = None,
         extra_handlers: dict[str, Callable[[dict[str, Any], dict[str, str]], str]] | None = None,
+        audit_hmac_key: bytes | None = None,
+        audit_anchor_path: Path | None = None,
     ) -> None:
         self.db_path = db_path
         self.allowed_roots = allowed_roots
         self.stop_signal = stop_signal
         self.outputs_dir = (outputs_dir or (allowed_roots[0] / "logs" / "dev" / "outputs")).resolve()
         self.hmac_secret = hmac_secret
-        self.audit = HashChainedAudit(db_path=db_path, table_name="cu_audit")
+        self.audit = HashChainedAudit(
+            db_path=db_path,
+            table_name="cu_audit",
+            hmac_key=audit_hmac_key,
+            anchor_path=audit_anchor_path,
+        )
         self.idem = IdempotencyStore(db_path=db_path)
 
         self.page_text_fn = page_text_fn

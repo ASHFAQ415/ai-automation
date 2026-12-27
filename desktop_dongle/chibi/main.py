@@ -409,6 +409,7 @@ class Bridge(QObject):
         """Start FALTU Browser Bridge (MV3 extension over localhost WebSocket, no port 9222)."""
         try:
             from computer_use.stop_signal import StopSignal
+            from contracts.audit_chain import default_audit_anchor_path, get_or_create_audit_key
             from faltu_browser_bridge.bridge.adapter import BridgeRuntime
 
             stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag")
@@ -416,6 +417,8 @@ class Bridge(QObject):
                 db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
                 stop_signal=stop,
                 on_connection_change=lambda ok: self._emit(type="bridge_status", connected=bool(ok)),
+                audit_hmac_key=get_or_create_audit_key(),
+                audit_anchor_path=default_audit_anchor_path(),
             )
             self._bridge_runtime.start()
         except Exception as exc:
@@ -578,7 +581,14 @@ class Bridge(QObject):
             stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag", require_hotkey=True)
             stop.register_hotkey()
             try:
+                from contracts.audit_chain import default_audit_anchor_path, get_or_create_audit_key
                 secret = get_or_create_secret()
+                try:
+                    _audit_key = get_or_create_audit_key()
+                    _audit_anchor = default_audit_anchor_path()
+                except OSError:
+                    _audit_key = None
+                    _audit_anchor = None
 
                 if not hasattr(self, "_pending_gp_approvals"):
                     self._pending_gp_approvals = {}
@@ -669,6 +679,8 @@ class Bridge(QObject):
                     page_text_fn=(lambda scope="", max_chars=8000: self._bridge_runtime.extract_page_text([ROOT], scope=scope, max_chars=max_chars)) if self._bridge_runtime else None,
                     page_links_fn=(lambda scope="", max_items=80: self._bridge_runtime.extract_page_links([ROOT], scope=scope, max_items=max_items)) if self._bridge_runtime else None,
                     approval_callback=_request_human_approval,
+                    audit_hmac_key=_audit_key,
+                    audit_anchor_path=_audit_anchor,
                 )
                 res = ex.execute(task_id=f"chibi-{rid}", plan=plan)
                 self._emit(

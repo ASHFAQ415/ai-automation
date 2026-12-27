@@ -26,13 +26,20 @@ class ComputerUseController:
         stop_signal: StopSignal | None = None,
         hmac_secret: bytes | None = None,
         dry_run: bool = True,
+        audit_hmac_key: bytes | None = None,
+        audit_anchor_path: Path | None = None,
     ) -> None:
         self.db_path = db_path
         self.allowed_roots = allowed_roots
         self.stop_signal = stop_signal or StopSignal()
         self._hmac_secret = hmac_secret
         self.dry_run = dry_run
-        self.audit = HashChainedAudit(db_path=db_path, table_name="cu_audit")
+        self.audit = HashChainedAudit(
+            db_path=db_path,
+            table_name="cu_audit",
+            hmac_key=audit_hmac_key,
+            anchor_path=audit_anchor_path,
+        )
         self._init_db()
 
     def _init_db(self) -> None:

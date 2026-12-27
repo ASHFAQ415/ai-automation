@@ -4,12 +4,41 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import os
+import secrets
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
 GENESIS_HASH = "GENESIS"
 BACKEND_GENESIS_HASH = "0" * 64
+
+
+def default_audit_key_path() -> Path:
+    """External HMAC key path kept outside the repository."""
+    return Path.home() / ".gemini" / "secrets" / "cu_audit_hmac.key"
+
+
+def default_audit_anchor_path() -> Path:
+    """External head-hash anchor file kept outside the repository."""
+    return Path.home() / ".gemini" / "audit" / "cu_audit.anchor"
+
+
+def get_or_create_audit_key(key_path: Path | None = None) -> bytes:
+    """Load or generate a 32-byte HMAC key stored outside the repository."""
+    path = key_path or default_audit_key_path()
+    if path.exists():
+        raw = path.read_bytes().strip()
+        if len(raw) >= 16:
+            return raw
+    path.parent.mkdir(parents=True, exist_ok=True)
+    key = secrets.token_hex(32).encode("ascii")
+    path.write_bytes(key)
+    try:
+        os.chmod(path, 0o600)
+    except OSError:
+        pass
+    return key
 
 
 def compute_chained_sha256(parts: list[str]) -> str:
