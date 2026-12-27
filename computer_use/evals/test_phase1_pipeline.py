@@ -248,3 +248,44 @@ def test_telegram_do_command_routes_through_run_pipeline_without_auto_approve(mo
     assert any("PARTIAL" in m for m in sent_msgs)
 
 
+def test_vibe_team_root_dir_and_do_route_fail_closed(monkeypatch):
+    import importlib.util
+    import computer_use.pipeline as pipeline_mod
+
+    repo_root = Path(__file__).resolve().parents[2]
+    vt_path = repo_root / "scripts" / "launchers" / "vibe_team.py"
+    spec = importlib.util.spec_from_file_location("vibe_team_p1d", vt_path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    assert mod.ROOT_DIR == repo_root, f"Expected ROOT_DIR={repo_root}, got {mod.ROOT_DIR}"
+    assert (mod.BACKEND_DIR / "app").is_dir()
+
+    captured: list[dict] = []
+
+    def _fake_pipeline(req, **kwargs):
+        cb = kwargs.get("approval_callback")
+        captured.append({"source": req.source, "text": req.text, "cb": cb})
+        # Simulate non-TTY / EOF input: approval callback must deny (return None).
+        res_tok = cb(object(), "preview") if cb else None
+        captured[-1]["token_on_eof"] = res_tok
+        return pipeline_mod.PipelineResult(
+            task_id="cli-1d",
+            source=req.source,
+            status="PARTIAL",
+            summary="CLI routed.",
+        )
+
+    monkeypatch.setattr(pipeline_mod, "run_pipeline", _fake_pipeline)
+    monkeypatch.setattr("builtins.input", lambda _prompt="": (_ for _ in ()).throw(EOFError()))
+
+    assert hasattr(mod, "run_cli_do"), "vibe_team.py must expose run_cli_do(task_text)"
+    res = mod.run_cli_do("search python")
+    assert res.status == "PARTIAL"
+    assert len(captured) == 1
+    assert captured[0]["source"] == "cli"
+    assert captured[0]["token_on_eof"] is None
+
+
+
