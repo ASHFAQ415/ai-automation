@@ -1,7 +1,7 @@
 # ⚡ Autonomous AI Lead-to-Sales & Project Builder Engine
 
 [![Python Version](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
-[![Tests](https://img.shields.io/badge/pytest-100%25%20passing-success.svg)](./run_tests.bat)
+[![Tests](https://img.shields.io/badge/tests-see%20docs%2FSTATUS.md-yellow.svg)](./docs/STATUS.md)
 [![Local LLM](https://img.shields.io/badge/local%20gpu-NVIDIA%20RTX%203050-green.svg)](https://ollama.ai)
 [![Dots](https://img.shields.io/badge/architecture-35%20Autonomous%20Dots-purple.svg)](./backend/app/services/dots_engine.py)
 [![Computer Use](https://img.shields.io/badge/computer__use-L1--L4%20%2B%20Goal%20A%2FB-cyan.svg)](./computer_use/)

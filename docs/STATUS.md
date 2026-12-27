@@ -109,7 +109,7 @@
 
 | # | Gap | Current Behavior | Impact |
 | :--- | :--- | :--- | :--- |
-| 1 | **Search-result / page-body extraction** | 🟡 **closed behind a default-OFF flag, pending manual verification** | `page_text` & `page_links` added to `background.js`, `browser_bridge.py`, `adapter.py` (`is_privacy_sensitive_window` + `SiteTrustManager`), `TOOL_REGISTRY`, and `plan_executor.py` (with `is_valid_css_scope`). Behind default-OFF `CHIBI_GENERAL_PLANNER_ENABLED`. |
+| 1 | **Search-result / page-body extraction** | 🟡 **closed behind a default-OFF flag, pending manual verification** | `page_text` & `page_links` added to `background.js`, `browser_bridge.py`, `adapter.py` (`is_privacy_sensitive_window` + `SiteTrustManager`), `TOOL_REGISTRY`, and `plan_executor.py` (with `is_valid_css_scope`). Behind default-OFF `CHIBI_GENERAL_PLANNER_ENABLED`; when enabled, mutating steps now require a plain-text Approve/Deny card and active `Ctrl+Alt+S` Stop hotkey (fail-closed). |
 | 2 | **Chibi / `computer_use/` → Telegram, file, or clipboard send** | 🟡 **closed behind a default-OFF flag, pending manual verification** | `send_message(telegram|file|clipboard)` added in `TOOL_REGISTRY`, `policy.py`, and `plan_executor.py` (post-upstream exact-message SHA-256 approval, hard-wired owner Telegram chat, fixed sanitized outputs dir, elevated `clipboard` risk tier). **Still unsupported:** `WhatsApp`, `email`, `Desktop UIA`, `React-Select/iframe/shadow DOM`. |
 | 3 | **Empty `GROQ_API_KEY` in `backend/.env`** | `computer_use/vision.py` returns `VISION_UNAVAILABLE` (no silent fallback). | Cloud vision fallback is inactive until a key is set. |
 | 4 | **Win11 Store Notepad stub-PID handoff** | Passes `10/10` × 3 sessions in clean sandbox; can fail if another Notepad window is already open. | Live desktop Notepad test sensitive to existing user windows. |
@@ -126,7 +126,8 @@
 - **REST Routers (`backend/app/routers/`):** `15` router modules (excluding `__init__.py`)
 - **ReAct Block Modules (`backend/app/blocks/`):** `17` modules (excluding `__init__.py`)
 - **Backend Test Files (`backend/tests/`):** `67` `test_*.py` files
-- **Computer Use Eval Files (`computer_use/evals/`):** `15` `test_*.py` files (**`121 passed, 32 deselected`** under `-m "not gui and not live_model"`; **`2 passed`** under `-m gui`; first-run `live_model` baseline: **`18/20 passed (90.0%)`**, retry of 2 failed cases after planner/validator guards: **`2/2 passed (19.82s)`**, untuned holdout (`test_live_model_holdout.py`): **`9/10 passed (90.0%)` — first run; validator adjusted afterward (CSS scope handling), prompt not tuned** — single failure caught by `is_valid_css_scope()` on `scope='{{steps.step1.output}}'`).
+- **Computer Use Eval Files (`computer_use/evals/`):** `19` `test_*.py` files (**`144 passed, 32 deselected`** under `-m "not gui and not live_model"` on `fix/human-approval`; includes Task 1–5 hardening tests).
+- **Backend Test Run (`TEST_MODE=true pytest backend/tests`):** `471 passed, 8 failed, 2 skipped` after fixing `career` Dot (`ai_search_query` -> `web_search_query`). Previously `470 passed, 9 failed, 2 skipped`.
 - **Channel-Swap Guard Note:** Word-boundary check against `UNSUPPORTED_MESSAGE_CHANNELS` is intentionally conservative — commands containing a quoted unsupported channel word (e.g. `'send "email me later" to telegram'`) are currently rejected as a false positive.
 - **Still Unsupported:** `WhatsApp`, `email`, `Desktop UIA` (Goal B Phase 2), and `React-Select / same-origin iframe / shadow DOM` widgets.
 - **BUG B Note:** BUG B was not reproduced; the idempotency store is hardening only. (`test_bug_b_probe_single_command_emits_no_duplicate_steps` passed on original code; SQLite `cu_idempotency` lives in `computer_use/plan_executor.py`.)
@@ -134,7 +135,7 @@
   - `test_api_auth.py::test_dashboard_clients_do_not_fetch_admin_key_from_api` (tracked; passes on `HEAD`; working tree deleted `frontend/app.js` in favor of `src/`)
   - `test_dot_routes.py::test_unknown_name_returns_404_dot_not_found` (tracked; passes on `HEAD`; uncommitted `backend/` change)
   - `test_dots_engine.py::test_dot_api_registry_and_dispatch_contract` (tracked; passes on `HEAD`; uncommitted `backend/` change)
-  - `test_dots_smoke.py::test_every_dot_blocks_exist_in_registry` (tracked; passes on `HEAD`; **real missing block**: uncommitted `dots_engine.py:1056` gives `career` `ai_search_query`, which does not exist in `backend/app/blocks/*.py`)
+  - `test_dots_smoke.py::test_every_dot_blocks_exist_in_registry` (**FIXED in Task 6**: `dots_engine.py:1056` changed `ai_search_query` -> `web_search_query`)
   - `test_self_improving_dot_hub.py::test_self_improving_dot_specification` (tracked; passes on `HEAD`; uncommitted title rename in `dots_engine.py`)
   - `test_anime_studio_blocks.py::test_dots_empowered_with_anime_blocks` (untracked test file; expects `len(DOTS)==32`, now `35`)
   - `test_desktop_dongle.py::test_startup_registration_functions` (untracked test file; expects legacy launcher name)

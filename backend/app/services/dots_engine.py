@@ -1053,7 +1053,7 @@ DOTS: dict[str, DotSpec] = {
             "Always match roles to Ashfaq's high-velocity stack: Python, FastAPI, Autonomous AI Agents, React, and Fullstack systems.\n"
             "Highlight company, compensation, equity, location/remote policy, and direct application links."
         ),
-        block_ids=("job_search", "ai_search_query"),
+        block_ids=("job_search", "web_search_query"),
         default_model_provider="ollama",
         preferred_model="qwen3:4b",
         max_steps=5,
