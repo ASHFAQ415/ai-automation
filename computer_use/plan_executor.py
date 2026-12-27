@@ -556,7 +556,7 @@ class GeneralPlanExecutor:
             if step.tool == "send_message" and str(resolved_args.get("channel", "")).lower() == "clipboard":
                 risk_tier = RiskTier.IRREVERSIBLE
             target_app = "browser" if step.tool in ("page_text", "page_links", "browser_search", "playwright_browse") else "workspace"
-            is_mutating = step.tool in ("send_message", "write_note", "notepad_gui_write", "browser_search", "playwright_browse")
+            is_mutating = spec.mutating if spec is not None else True
 
             action = ProposedAction(
                 action_type=step.tool,
@@ -693,6 +693,13 @@ class GeneralPlanExecutor:
                             raise RuntimeError("Clipboard write failed.")
                         self._audit("plan-executor", "SEND_CLIPBOARD", "clipboard", {"task_id": task_id, "step_id": step.id, "body_sha256_16": body_sha, "chars": len(body)})
                         outputs[step.id] = f"Copied {len(body)} chars to clipboard."
+                elif spec is not None and spec.handler is not None:
+                    raw_out = spec.handler(resolved_args)
+                    if spec.verify_fn is not None:
+                        v_ok, v_msg = spec.verify_fn(resolved_args, raw_out)
+                        if not v_ok:
+                            raise RuntimeError(f"Verification failed: {v_msg}")
+                    outputs[step.id] = str(raw_out)[:MAX_STEP_OUTPUT_CHARS]
                 else:
                     raise RuntimeError(f"No executor registered for tool '{step.tool}'.")
 
