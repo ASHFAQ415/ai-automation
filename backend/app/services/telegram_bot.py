@@ -804,9 +804,46 @@ async def handle_work_chat(user_msg: str, chat_id: int):
 # ---------------------------------------------------------------------------
 
 def is_authorized(user_id: int | str) -> bool:
-    """Verify update is from configured authorized user."""
-    auth_id = str(settings.TELEGRAM_CHAT_ID).strip()
-    return str(user_id).strip() == auth_id
+    """Verify update is from configured authorized user (fails closed if unset)."""
+    auth_id = str(settings.TELEGRAM_CHAT_ID or "").strip()
+    if not auth_id:
+        return False
+    return str(user_id or "").strip() == auth_id
+
+
+async def handle_do_command(task_text: str, chat_id: int):
+    """Route /do <task> through the canonical F.A.L.T.U pipeline (approval_callback=None)."""
+    if not task_text:
+        await send_tg_message(chat_id, "Usage: `/do <task>` (read-only only until inline approval is enabled)")
+        return
+    try:
+        from pathlib import Path
+        import sys
+
+        repo_root = Path(__file__).resolve().parents[3]
+        if str(repo_root) not in sys.path:
+            sys.path.insert(0, str(repo_root))
+        from computer_use.pipeline import PipelineRequest, run_pipeline
+        from computer_use.stop_signal import StopSignal
+
+        req = PipelineRequest(
+            source="telegram",
+            text=task_text,
+            user_id=str(chat_id),
+            allowed_roots=[repo_root],
+            db_path=repo_root / "logs" / "dev" / "cu_telegram_state.sqlite",
+        )
+        stop = StopSignal(flag_file=repo_root / "logs" / "dev" / "STOP.flag")
+        res = run_pipeline(req, stop_signal=stop, approval_callback=None)
+        parts = [f"*{res.status}*: {res.summary}"]
+        if res.did:
+            parts.append("Did: " + ", ".join(res.did))
+        if res.cant_do:
+            parts.append("Can't do / blocked: " + "; ".join(res.cant_do[:5]))
+        await send_tg_message(chat_id, "\n".join(parts))
+    except Exception as exc:
+        logger.exception("Telegram /do pipeline error")
+        await send_tg_message(chat_id, f"⚠️ Pipeline error: {str(exc)[:200]}")
 
 
 async def process_update(update: dict[str, Any]):
@@ -819,7 +856,7 @@ async def process_update(update: dict[str, Any]):
         sender_id = cb.get("from", {}).get("id")
         chat_id = cb.get("message", {}).get("chat", {}).get("id", sender_id)
 
-        if not is_authorized(sender_id):
+        if not (is_authorized(sender_id) and is_authorized(chat_id)):
             await answer_callback_query(cb_id, "Access Denied: Private Hermes Instance")
             return
 
@@ -857,8 +894,8 @@ async def process_update(update: dict[str, Any]):
         if not text:
             return
 
-        if not is_authorized(sender_id):
-            logger.warning("Unauthorized access attempt from Telegram ID: %s", sender_id)
+        if not (is_authorized(sender_id) and is_authorized(chat_id)):
+            logger.warning("Unauthorized access attempt from Telegram ID: %s (chat %s)", sender_id, chat_id)
             await send_tg_message(chat_id, "🔒 *Access Denied.*\nThis Hermes Bot instance is private to Ashfaq.")
             return
 
@@ -917,6 +954,8 @@ async def process_update(update: dict[str, Any]):
         elif lower_text.startswith("/design"):
             prompt = text[7:].strip()
             await handle_design_command(prompt, chat_id)
+        elif lower_text == "/do" or lower_text.startswith("/do "):
+            await handle_do_command(text[3:].strip(), chat_id)
         else:
             # Conversational Chat about work with Hermes
             await handle_work_chat(text, chat_id)

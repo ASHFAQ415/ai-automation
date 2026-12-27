@@ -177,3 +177,74 @@ def test_chibi_try_general_planner_uses_run_pipeline(tmp_path: Path, monkeypatch
     assert calls[0]["source"] == "chibi_chat"
     assert calls[0]["has_approval"] is True
 
+
+def test_telegram_is_authorized_fails_closed_when_empty_or_mismatched_chat(monkeypatch):
+    import sys
+
+    backend_dir = str(Path(__file__).resolve().parents[2] / "backend")
+    if backend_dir not in sys.path:
+        sys.path.insert(0, backend_dir)
+    import app.services.telegram_bot as tg_mod
+
+    monkeypatch.setattr(tg_mod.settings, "TELEGRAM_CHAT_ID", "")
+    assert tg_mod.is_authorized("") is False
+    assert tg_mod.is_authorized("12345") is False
+
+    monkeypatch.setattr(tg_mod.settings, "TELEGRAM_CHAT_ID", "99999")
+    assert tg_mod.is_authorized("99999") is True
+    assert tg_mod.is_authorized("12345") is False
+
+
+def test_telegram_do_command_routes_through_run_pipeline_without_auto_approve(monkeypatch):
+    import asyncio
+    import sys
+
+    backend_dir = str(Path(__file__).resolve().parents[2] / "backend")
+    if backend_dir not in sys.path:
+        sys.path.insert(0, backend_dir)
+    import app.services.telegram_bot as tg_mod
+    import computer_use.pipeline as pipeline_mod
+
+    monkeypatch.setattr(tg_mod.settings, "TELEGRAM_CHAT_ID", "99999")
+    sent_msgs: list[str] = []
+    pipeline_calls: list[dict] = []
+
+    async def _fake_send(_chat_id, text, **_kw):
+        sent_msgs.append(text)
+        return True
+
+    def _fake_pipeline(req, **kwargs):
+        pipeline_calls.append({"source": req.source, "text": req.text, "approval": kwargs.get("approval_callback")})
+        return pipeline_mod.PipelineResult(
+            task_id="tg-1c",
+            source=req.source,
+            status="PARTIAL",
+            summary="Did read-only; mutating denied.",
+            did=[],
+            cant_do=["send_message: Missing approval_token."],
+        )
+
+    monkeypatch.setattr(tg_mod, "send_tg_message", _fake_send)
+    monkeypatch.setattr(pipeline_mod, "run_pipeline", _fake_pipeline)
+
+    # 1) Mismatched chat_id must be rejected even if sender_id matches.
+    asyncio.run(
+        tg_mod.process_update(
+            {"message": {"from": {"id": 99999}, "chat": {"id": 11111}, "text": "/do search python"}}
+        )
+    )
+    assert not pipeline_calls, "Mismatched chat_id must never reach run_pipeline"
+
+    # 2) Authorized sender_id + chat_id routes through run_pipeline with approval_callback=None.
+    asyncio.run(
+        tg_mod.process_update(
+            {"message": {"from": {"id": 99999}, "chat": {"id": 99999}, "text": "/do search python"}}
+        )
+    )
+    assert len(pipeline_calls) == 1
+    assert pipeline_calls[0]["source"] == "telegram"
+    assert pipeline_calls[0]["text"] == "search python"
+    assert pipeline_calls[0]["approval"] is None
+    assert any("PARTIAL" in m for m in sent_msgs)
+
+
