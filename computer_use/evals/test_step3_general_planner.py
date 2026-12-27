@@ -79,9 +79,10 @@ def test_chibi_chat_and_form_command_gated_by_flag(monkeypatch) -> None:
     from computer_use.flags import FeatureFlags
 
     monkeypatch.delenv("CHIBI_GENERAL_PLANNER_ENABLED", raising=False)
-    assert FeatureFlags.general_planner_enabled() is True
-    monkeypatch.setenv("CHIBI_GENERAL_PLANNER_ENABLED", "0")
     assert FeatureFlags.general_planner_enabled() is False
+    monkeypatch.setenv("CHIBI_GENERAL_PLANNER_ENABLED", "1")
+    assert FeatureFlags.general_planner_enabled() is True
+    monkeypatch.delenv("CHIBI_GENERAL_PLANNER_ENABLED", raising=False)
 
     main_py = Path(__file__).resolve().parents[2] / "desktop_dongle" / "chibi" / "main.py"
     src = main_py.read_text(encoding="utf-8")
@@ -92,6 +93,30 @@ def test_chibi_chat_and_form_command_gated_by_flag(monkeypatch) -> None:
     assert "parse_operator_plan(" in src
     assert "parse_multi_step_command(" in src
     assert "auto_model_call(" in src
+
+
+def test_try_general_planner_does_not_run_when_flag_unset(monkeypatch) -> None:
+    """Task 1: with CHIBI_GENERAL_PLANNER_ENABLED unset, _try_general_planner must bail immediately."""
+    import importlib.util
+    import types
+    import computer_use.planner as planner_mod
+    import computer_use.plan_executor as pe_mod
+
+    monkeypatch.delenv("CHIBI_GENERAL_PLANNER_ENABLED", raising=False)
+    called = []
+    monkeypatch.setattr(planner_mod, "plan_general_command", lambda *_a, **_kw: called.append("plan"))
+    monkeypatch.setattr(pe_mod, "GeneralPlanExecutor", lambda *_a, **_kw: called.append("exec"))
+
+    main_py = Path(__file__).resolve().parents[2] / "desktop_dongle" / "chibi" / "main.py"
+    spec = importlib.util.spec_from_file_location("chibi_main_t1", main_py)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    dummy = types.SimpleNamespace(_emit=lambda **_kw: called.append("emit"), _bridge_runtime=None)
+    result = mod.Bridge._try_general_planner(dummy, "r1", "search X and send to telegram")
+    assert result is False
+    assert called == []
 
 
 def test_partial_whatsapp_card_never_shows_succeeded(tmp_path: Path) -> None:

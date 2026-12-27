@@ -42,8 +42,8 @@ class FeatureFlags:
 
     @staticmethod
     def general_planner_enabled() -> bool:
-        """Enable the new registry-driven general planner/executor path (ON by default; set to 0 to fall back)."""
-        return _env_flag("CHIBI_GENERAL_PLANNER_ENABLED", True)
+        """Enable the new registry-driven general planner/executor path (OFF by default)."""
+        return _env_flag("CHIBI_GENERAL_PLANNER_ENABLED", False)
 
     @staticmethod
     def llm_transform_cloud_enabled() -> bool:

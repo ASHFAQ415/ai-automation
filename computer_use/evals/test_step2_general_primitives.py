@@ -66,10 +66,10 @@ def _make_exec(tmp_path: Path, **overrides) -> tuple[GeneralPlanExecutor, list[t
 def test_default_off_flags(monkeypatch) -> None:
     monkeypatch.delenv("CHIBI_GENERAL_PLANNER_ENABLED", raising=False)
     monkeypatch.delenv("CHIBI_LLM_TRANSFORM_CLOUD", raising=False)
-    assert FeatureFlags.general_planner_enabled() is True
-    monkeypatch.setenv("CHIBI_GENERAL_PLANNER_ENABLED", "0")
     assert FeatureFlags.general_planner_enabled() is False
     assert FeatureFlags.llm_transform_cloud_enabled() is False
+    monkeypatch.setenv("CHIBI_GENERAL_PLANNER_ENABLED", "1")
+    assert FeatureFlags.general_planner_enabled() is True
 
 
 def test_full_pipeline_post_upstream_exact_message_approval(tmp_path: Path) -> None:
