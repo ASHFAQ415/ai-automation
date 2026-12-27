@@ -415,6 +415,30 @@ def _default_run_dot(dot_name: str, task: str) -> str:
     return str(res.response)[:MAX_STEP_OUTPUT_CHARS]
 
 
+def _check_replan_scope_lock(orig_plan: GeneralPlan, new_plan: GeneralPlan) -> tuple[bool, str]:
+    """Ensure a replan never widens tools or send_message channels beyond the original plan."""
+    orig_tools = {s.tool for s in orig_plan.steps}
+    new_tools = {s.tool for s in new_plan.steps}
+    extra_tools = sorted(new_tools - orig_tools)
+    if extra_tools:
+        return False, f"Replan cannot add new tool(s) beyond original request: {', '.join(extra_tools)}."
+
+    orig_channels = {
+        str((s.args or {}).get("channel", "")).strip().lower()
+        for s in orig_plan.steps
+        if s.tool == "send_message"
+    }
+    new_channels = {
+        str((s.args or {}).get("channel", "")).strip().lower()
+        for s in new_plan.steps
+        if s.tool == "send_message"
+    }
+    extra_channels = sorted(new_channels - orig_channels)
+    if extra_channels:
+        return False, f"Replan cannot switch/add send_message channel(s): {', '.join(extra_channels)}."
+    return True, "ok"
+
+
 class GeneralPlanExecutor:
     """Executes validated GeneralPlan DAGs with policy, post-upstream approval & idempotency."""
 
@@ -437,6 +461,8 @@ class GeneralPlanExecutor:
         audit_hmac_key: bytes | None = None,
         audit_anchor_path: Path | None = None,
         max_readonly_retries: int = 2,
+        replan_fn: Callable[[GeneralPlan, str], GeneralPlan | None] | None = None,
+        max_replans: int = 1,
     ) -> None:
         self.db_path = db_path
         self.allowed_roots = allowed_roots
@@ -461,6 +487,8 @@ class GeneralPlanExecutor:
         self.approval_callback = approval_callback
         self.extra_handlers = extra_handlers or {}
         self.max_readonly_retries = max(0, min(int(max_readonly_retries), 5))
+        self.replan_fn = replan_fn
+        self.max_replans = max(0, min(int(max_replans), 3))
 
     def _audit(self, actor: str, action: str, target: str, detail: dict[str, Any]) -> None:
         try:
@@ -468,7 +496,7 @@ class GeneralPlanExecutor:
         except Exception:
             pass
 
-    def execute(self, task_id: str, plan: GeneralPlan) -> PlanExecutionResult:
+    def execute(self, task_id: str, plan: GeneralPlan, _replan_depth: int = 0) -> PlanExecutionResult:
         ok_val, val_msg, ordered = validate_plan(plan)
         if not ok_val:
             return PlanExecutionResult(
@@ -769,6 +797,31 @@ class GeneralPlanExecutor:
         else:
             final_status = "SUCCEEDED"
             summary = f"Did: {', '.join(ran_ok)}."
+
+        if (
+            final_status == "FAILED"
+            and self.replan_fn is not None
+            and _replan_depth < self.max_replans
+            and not self.stop_signal.is_stopped()
+        ):
+            new_plan = self.replan_fn(plan, summary)
+            if new_plan is not None:
+                ok_new, new_msg, _ = validate_plan(new_plan)
+                if not ok_new:
+                    self._audit("plan-executor", "REPLAN_BLOCKED", task_id, {"reason": new_msg[:160]})
+                    summary = f"{summary} | Replan blocked: {new_msg}"
+                else:
+                    ok_scope, scope_msg = _check_replan_scope_lock(plan, new_plan)
+                    if not ok_scope:
+                        self._audit("plan-executor", "REPLAN_BLOCKED", task_id, {"reason": scope_msg[:160]})
+                        summary = f"{summary} | Replan blocked (scope lock): {scope_msg}"
+                    else:
+                        self._audit("plan-executor", "REPLAN_ACCEPTED", task_id, {"depth": _replan_depth + 1})
+                        return self.execute(
+                            task_id=f"{task_id}-replan{_replan_depth + 1}",
+                            plan=new_plan,
+                            _replan_depth=_replan_depth + 1,
+                        )
 
         return PlanExecutionResult(
             task_id=task_id,
