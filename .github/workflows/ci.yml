@@ -50,6 +50,14 @@ jobs:
         run: |
           python backend/scripts/secret_scanner.py
 
+      - name: Run Unicode Safety Check
+        run: |
+          python scripts/ci/check_unicode_safety.py
+
+      - name: Run Personal Path Check
+        run: |
+          python scripts/ci/check_no_personal_paths.py
+
       - name: Run Trivy Vulnerability Scanner (Filesystem & Dependencies)
         uses: aquasecurity/trivy-action@master
         with:
