@@ -493,26 +493,70 @@
       const w = waiting[e.id];
       if (w) { w.typing.remove(); delete waiting[e.id]; }
       if (!Object.keys(waiting).length) { $("send").disabled = false; window.chibi.think(false); }
-      const card = addMsg(
-        "bot",
-        '<span class="via">computer_use · approval required</span>'
-        + md("**" + (e.summary || "Run action") + "** (`" + (e.action_type || "") + "` → `" + (e.target_app || "") + "`)")
-        + '<div class="cu-actions" style="display:flex;gap:8px;margin-top:8px;">'
-        + '<button class="cu-approve" style="padding:4px 10px;border-radius:6px;border:none;background:#22c55e;color:#08120c;font-weight:600;cursor:pointer;">Approve & Run</button>'
-        + '<button class="cu-cancel" style="padding:4px 10px;border-radius:6px;border:1px solid #475569;background:transparent;color:#cbd5e1;cursor:pointer;">Cancel</button>'
-        + "</div>"
-      );
-      const approveBtn = card.querySelector(".cu-approve");
-      const cancelBtn = card.querySelector(".cu-cancel");
+
+      const card = document.createElement("div");
+      card.className = "msg bot cu-approval-card";
+
+      const hdr = document.createElement("span");
+      hdr.className = "via";
+      hdr.textContent = "computer_use · approval required";
+      card.appendChild(hdr);
+
+      const desc = document.createElement("div");
+      desc.style.cssText = "font-size:12px;margin-top:4px;white-space:pre-wrap;word-break:break-word;";
+      const summaryEl = document.createElement("strong");
+      summaryEl.textContent = String(e.summary || "Run action");
+      desc.appendChild(summaryEl);
+      desc.appendChild(document.createTextNode(" ("));
+      const actEl = document.createElement("code");
+      actEl.textContent = String(e.action_type || "");
+      desc.appendChild(actEl);
+      desc.appendChild(document.createTextNode(" → "));
+      const appEl = document.createElement("code");
+      appEl.textContent = String(e.target_app || "");
+      desc.appendChild(appEl);
+      desc.appendChild(document.createTextNode(")"));
+      card.appendChild(desc);
+
+      const row = document.createElement("div");
+      row.className = "cu-actions";
+      row.style.cssText = "display:flex;gap:8px;margin-top:8px;";
+
+      const approveBtn = document.createElement("button");
+      approveBtn.type = "button";
+      approveBtn.className = "cu-approve";
+      approveBtn.style.cssText = "padding:4px 10px;border-radius:6px;border:none;background:#22c55e;color:#08120c;font-weight:600;cursor:pointer;";
+      approveBtn.textContent = "Approve & Run";
+
+      const cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
+      cancelBtn.className = "cu-cancel";
+      cancelBtn.style.cssText = "padding:4px 10px;border-radius:6px;border:1px solid #475569;background:transparent;color:#cbd5e1;cursor:pointer;";
+      cancelBtn.textContent = "Cancel";
+
+      row.appendChild(approveBtn);
+      row.appendChild(cancelBtn);
+      card.appendChild(row);
+
       const handleDecision = (ok) => {
         approveBtn.disabled = true; cancelBtn.disabled = true;
-        const typing = addMsg("bot", '<span class="typing"><i></i><i></i><i></i></span>');
+        const typing = document.createElement("div");
+        typing.className = "msg bot";
+        const dots = document.createElement("span");
+        dots.className = "typing";
+        for (let i = 0; i < 3; i++) dots.appendChild(document.createElement("i"));
+        typing.appendChild(dots);
+        $("messages").appendChild(typing);
+        $("messages").scrollTop = $("messages").scrollHeight;
         waiting[e.id] = { typing, dot: "computer_use" };
         $("send").disabled = true; window.chibi.think(true);
         if (bridge && bridge.approveCuAction) bridge.approveCuAction(e.id, ok);
       };
       approveBtn.onclick = () => handleDecision(true);
       cancelBtn.onclick = () => handleDecision(false);
+
+      $("messages").appendChild(card);
+      $("messages").scrollTop = $("messages").scrollHeight;
     } else if (e.type === "chat_reply") {
       const w = waiting[e.id]; if (!w) return; delete waiting[e.id];
       w.typing.remove();
