@@ -384,6 +384,72 @@ def fetch_today() -> dict:
 GP_APPROVAL_TIMEOUT_S = 120.0
 
 
+def _emit_and_wait_human_approval(
+    bridge,
+    rid: str,
+    act,
+    preview_text: str,
+    *,
+    stop,
+    destination_override: str | None = None,
+) -> bool:
+    """Emit a plain-text Approve/Deny card and wait on worker thread (never blocks Qt UI).
+
+    Returns True ONLY when the human explicitly clicked Approve and Stop is not active.
+    """
+    import uuid
+
+    if not hasattr(bridge, "_pending_gp_approvals"):
+        bridge._pending_gp_approvals = {}
+    if stop.is_stopped():
+        return False
+    if stop.require_hotkey and not stop.hotkey_registered:
+        bridge._emit(type="form_status", busy=False, text="Blocked: Ctrl+Alt+S Stop hotkey unavailable.")
+        return False
+    approval_id = f"{rid}-{act.step_id or 'step'}-{uuid.uuid4().hex[:8]}"
+    payload = getattr(act, "payload", {}) or {}
+    if destination_override is not None:
+        destination = destination_override
+    elif act.action_type == "send_message":
+        ch = str(payload.get("channel", "")).strip().lower()
+        fname = str(payload.get("filename", "")).strip()
+        destination = f"{ch} ({fname})" if (ch == "file" and fname) else (ch or act.target_app)
+    elif act.action_type == "browser_search":
+        destination = str(payload.get("site", "google"))
+    else:
+        destination = str(act.target_app or "local")
+
+    entry = {"event": threading.Event(), "approved": False}
+    bridge._pending_gp_approvals[approval_id] = entry
+    try:
+        bridge._emit(
+            type="gp_approval_request",
+            approval_id=approval_id,
+            rid=rid,
+            tool=str(act.action_type),
+            destination=destination,
+            preview=str(preview_text),
+            timeout_s=int(GP_APPROVAL_TIMEOUT_S),
+        )
+        deadline = time.monotonic() + float(GP_APPROVAL_TIMEOUT_S)
+        while time.monotonic() < deadline:
+            if stop.is_stopped():
+                bridge._pending_gp_approvals.pop(approval_id, None)
+                return False
+            if entry["event"].wait(timeout=0.05):
+                break
+        else:
+            bridge._pending_gp_approvals.pop(approval_id, None)
+            bridge._emit(type="form_status", busy=False, text="Approval timed out — nothing sent.")
+            return False
+        if not entry.get("approved") or stop.is_stopped():
+            return False
+        return True
+    except Exception:
+        bridge._pending_gp_approvals.pop(approval_id, None)
+        return False
+
+
 class Bridge(QObject):
     event = pyqtSignal(str)
     _dispatch_signal = pyqtSignal(str)
@@ -559,7 +625,6 @@ class Bridge(QObject):
 
     def _try_general_planner(self, rid: str, raw_cmd: str) -> bool:
         """Step 3c: unified general planner path, active ONLY when CHIBI_GENERAL_PLANNER_ENABLED=1."""
-        import uuid
         from computer_use.flags import FeatureFlags
 
         if not FeatureFlags.general_planner_enabled():
@@ -590,57 +655,6 @@ class Bridge(QObject):
                     _audit_key = None
                     _audit_anchor = None
 
-                if not hasattr(self, "_pending_gp_approvals"):
-                    self._pending_gp_approvals = {}
-
-                def _request_human_approval(act, preview_text: str) -> str | None:
-                    """Emit a plain-text Approve/Deny card and wait on worker thread (never blocks Qt UI)."""
-                    if stop.is_stopped():
-                        return None
-                    if stop.require_hotkey and not stop.hotkey_registered:
-                        self._emit(type="form_status", busy=False, text="Blocked: Ctrl+Alt+S Stop hotkey unavailable.")
-                        return None
-                    approval_id = f"{rid}-{act.step_id or 'step'}-{uuid.uuid4().hex[:8]}"
-                    payload = getattr(act, "payload", {}) or {}
-                    if act.action_type == "send_message":
-                        ch = str(payload.get("channel", "")).strip().lower()
-                        fname = str(payload.get("filename", "")).strip()
-                        destination = f"{ch} ({fname})" if (ch == "file" and fname) else (ch or act.target_app)
-                    elif act.action_type == "browser_search":
-                        destination = str(payload.get("site", "google"))
-                    else:
-                        destination = str(act.target_app or "local")
-
-                    entry = {"event": threading.Event(), "approved": False}
-                    self._pending_gp_approvals[approval_id] = entry
-                    try:
-                        self._emit(
-                            type="gp_approval_request",
-                            approval_id=approval_id,
-                            rid=rid,
-                            tool=str(act.action_type),
-                            destination=destination,
-                            preview=str(preview_text),
-                            timeout_s=int(GP_APPROVAL_TIMEOUT_S),
-                        )
-                        deadline = time.monotonic() + float(GP_APPROVAL_TIMEOUT_S)
-                        while time.monotonic() < deadline:
-                            if stop.is_stopped():
-                                self._pending_gp_approvals.pop(approval_id, None)
-                                return None
-                            if entry["event"].wait(timeout=0.05):
-                                break
-                        else:
-                            self._pending_gp_approvals.pop(approval_id, None)
-                            self._emit(type="form_status", busy=False, text="Approval timed out — nothing sent.")
-                            return None
-                        if not entry.get("approved") or stop.is_stopped():
-                            return None
-                        return issue_approval_token(act, secret=secret, ttl_seconds=120)
-                    except Exception:
-                        self._pending_gp_approvals.pop(approval_id, None)
-                        return None
-
                 def _navigate_and_wait(url: str, timeout: float = 12.0) -> dict:
                     from urllib.parse import urlparse
 
@@ -669,6 +683,11 @@ class Bridge(QObject):
                             pass
                         time.sleep(0.25)
                     raise RuntimeError(f"Navigation timed out waiting for {target_host or url}.")
+
+                def _request_human_approval(act, preview_text: str) -> str | None:
+                    if not _emit_and_wait_human_approval(self, rid, act, preview_text, stop=stop):
+                        return None
+                    return issue_approval_token(act, secret=secret, ttl_seconds=120)
 
                 ex = GeneralPlanExecutor(
                     db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
@@ -810,8 +829,9 @@ class Bridge(QObject):
     def formCommand(self, raw_cmd: str):
         """Handle natural-language commands from the Floating AI Command Assistant."""
         def work():
-            from computer_use.auth import get_or_create_secret, issue_approval_token
+            from computer_use.auth import get_or_create_secret
             from computer_use.flags import FeatureFlags
+            from computer_use.stop_signal import StopSignal
             from computer_use.form_automation import UserProfileManager, parse_command_intent
             from computer_use.models import ProposedAction, RiskTier
             from computer_use.router import parse_multi_step_command
@@ -1000,7 +1020,6 @@ class Bridge(QObject):
                     fill_only_missing=(intent.intent == "fill_missing"),
                 )
                 if actions:
-                    self._emit(type="form_status", busy=True, text=f"Filling {len(actions)} field(s)...")
                     secret = get_or_create_secret()
                     has_upload = any(a.get("type") == "upload_file" for a in actions)
                     p_act = ProposedAction(
@@ -1009,10 +1028,47 @@ class Bridge(QObject):
                         mutating=True,
                         risk_tier=RiskTier.IRREVERSIBLE,
                     )
-                    tok = issue_approval_token(p_act, secret=secret, ttl_seconds=120)
-                    self._bridge_runtime.apply_actions(
-                        scan, actions, allowed_roots=[ROOT], hmac_secret=secret, approval_token=tok
-                    )
+                    field_labels = {
+                        str(f.get("fid", "")): str(f.get("label") or f.get("name") or f.get("fid") or "field")
+                        for f in (scan.get("fields") or [])
+                    }
+                    lines = [f"URL: {tab_url}", f"Actions: {len(actions)} (Submit stays manual)"]
+                    for a in actions:
+                        atype = str(a.get("type", "fill"))
+                        label = field_labels.get(str(a.get("fid", "")), str(a.get("fid", "")))
+                        if atype == "upload_file":
+                            lines.append(f"- upload: {label} ({Path(str(a.get('path', ''))).name})")
+                        else:
+                            lines.append(f"- {atype}: {label}")
+                    preview = "\n".join(lines)
+                    stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag", require_hotkey=True)
+                    stop.register_hotkey()
+                    def _request_human_approval(act, preview_text: str) -> str | None:
+                        from computer_use.auth import issue_approval_token
+
+                        if not _emit_and_wait_human_approval(
+                            self,
+                            f"form_{int(time.time() * 1000)}",
+                            act,
+                            preview_text,
+                            stop=stop,
+                            destination_override=tab_url,
+                        ):
+                            return None
+                        return issue_approval_token(act, secret=secret, ttl_seconds=120)
+
+                    try:
+                        self._emit(type="form_status", busy=False, text=f"Approve filling {len(actions)} field(s)...")
+                        tok = _request_human_approval(p_act, preview)
+                        if tok is None:
+                            self._emit(type="form_status", busy=False, text="Form fill not approved — nothing changed.")
+                            return
+                        self._emit(type="form_status", busy=True, text=f"Filling {len(actions)} field(s)...")
+                        self._bridge_runtime.apply_actions(
+                            scan, actions, allowed_roots=[ROOT], hmac_secret=secret, approval_token=tok
+                        )
+                    finally:
+                        stop.unregister_hotkey()
 
                 self._emit(type="form_status", busy=True, text="Verifying filled values...")
                 verify_scan = self._bridge_runtime.scan_active_tab(allowed_roots=[ROOT])
