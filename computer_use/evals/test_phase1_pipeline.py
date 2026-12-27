@@ -127,3 +127,53 @@ def test_pipeline_stops_immediately_when_stop_signal_active(tmp_path: Path):
     )
     assert res.status == "STOPPED"
     assert not called, "Planner must not even run when StopSignal is already active"
+
+
+def test_chibi_try_general_planner_uses_run_pipeline(tmp_path: Path, monkeypatch):
+    import importlib.util
+    import types
+    import computer_use.auth as auth_mod
+    import computer_use.pipeline as pipeline_mod
+    import computer_use.stop_signal as ss_mod
+
+    monkeypatch.setenv("CHIBI_GENERAL_PLANNER_ENABLED", "1")
+    monkeypatch.setattr(auth_mod, "get_or_create_secret", lambda: b"phase1b-secret-bytes")
+    monkeypatch.setattr(
+        ss_mod.StopSignal,
+        "register_hotkey",
+        lambda self, *_a, **_k: (setattr(self, "hotkey_registered", True) or True),
+    )
+    monkeypatch.setattr(ss_mod.StopSignal, "unregister_hotkey", lambda self: None)
+
+    calls: list[dict] = []
+
+    def _fake_run_pipeline(req, **kwargs):
+        calls.append({"source": req.source, "text": req.text, "has_approval": kwargs.get("approval_callback") is not None})
+        return pipeline_mod.PipelineResult(
+            task_id="t-1b",
+            source=req.source,
+            status="SUCCEEDED",
+            summary="Delegated cleanly.",
+        )
+
+    monkeypatch.setattr(pipeline_mod, "run_pipeline", _fake_run_pipeline)
+
+    main_py = Path(__file__).resolve().parents[2] / "desktop_dongle" / "chibi" / "main.py"
+    spec = importlib.util.spec_from_file_location("chibi_main_p1b", main_py)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    monkeypatch.setattr(mod, "ROOT", tmp_path)
+
+    emitted: list[dict] = []
+    dummy = types.SimpleNamespace(
+        _emit=lambda **kw: emitted.append(kw),
+        _bridge_runtime=None,
+        _pending_gp_approvals={},
+    )
+    ok = mod.Bridge._try_general_planner(dummy, "r-1b", "search python docs", source="chibi_chat")
+    assert ok is True
+    assert len(calls) == 1
+    assert calls[0]["source"] == "chibi_chat"
+    assert calls[0]["has_approval"] is True
+

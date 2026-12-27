@@ -623,26 +623,22 @@ class Bridge(QObject):
         entry["approved"] = bool(approved)
         entry["event"].set()
 
-    def _try_general_planner(self, rid: str, raw_cmd: str) -> bool:
-        """Step 3c: unified general planner path, active ONLY when CHIBI_GENERAL_PLANNER_ENABLED=1."""
+    def _try_general_planner(self, rid: str, raw_cmd: str, *, source: str = "chibi_chat") -> bool:
+        """Step 3c: unified general planner path via computer_use.pipeline.run_pipeline.
+
+        Active ONLY when CHIBI_GENERAL_PLANNER_ENABLED=1.
+        """
         from computer_use.flags import FeatureFlags
 
         if not FeatureFlags.general_planner_enabled():
             return False
         try:
             from computer_use.auth import get_or_create_secret, issue_approval_token
-            from computer_use.plan_executor import GeneralPlanExecutor, validate_plan
+            from computer_use.pipeline import PipelineRequest, run_pipeline
             from computer_use.planner import plan_general_command
             from computer_use.stop_signal import StopSignal
 
             self._emit(type="form_status", busy=True, text="Planning steps...")
-            plan = plan_general_command(raw_cmd)
-            ok_val, val_msg, _ = validate_plan(plan)
-            if not ok_val:
-                self._emit(type="chat_reply", id=rid, ok=False, text=f"Plan rejected: {val_msg}", dot="computer_use")
-                self._emit(type="form_status", busy=False, text=f"Plan rejected: {val_msg[:80]}")
-                return True
-
             stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag", require_hotkey=True)
             stop.register_hotkey()
             try:
@@ -654,6 +650,11 @@ class Bridge(QObject):
                 except OSError:
                     _audit_key = None
                     _audit_anchor = None
+
+                def _request_human_approval(act, preview_text: str) -> str | None:
+                    if not _emit_and_wait_human_approval(self, rid, act, preview_text, stop=stop):
+                        return None
+                    return issue_approval_token(act, secret=secret, ttl_seconds=120)
 
                 def _navigate_and_wait(url: str, timeout: float = 12.0) -> dict:
                     from urllib.parse import urlparse
@@ -684,32 +685,33 @@ class Bridge(QObject):
                         time.sleep(0.25)
                     raise RuntimeError(f"Navigation timed out waiting for {target_host or url}.")
 
-                def _request_human_approval(act, preview_text: str) -> str | None:
-                    if not _emit_and_wait_human_approval(self, rid, act, preview_text, stop=stop):
-                        return None
-                    return issue_approval_token(act, secret=secret, ttl_seconds=120)
-
-                ex = GeneralPlanExecutor(
-                    db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
+                req = PipelineRequest(
+                    source=source,  # type: ignore[arg-type]
+                    text=raw_cmd,
                     allowed_roots=[ROOT],
+                    db_path=ROOT / "logs" / "dev" / "cu_chibi_state.sqlite",
+                    task_id=f"chibi-{rid}",
+                )
+                res = run_pipeline(
+                    req,
                     stop_signal=stop,
+                    approval_callback=_request_human_approval,
                     hmac_secret=secret,
+                    planner_fn=plan_general_command,
                     navigate_fn=_navigate_and_wait if self._bridge_runtime else None,
                     page_text_fn=(lambda scope="", max_chars=8000: self._bridge_runtime.extract_page_text([ROOT], scope=scope, max_chars=max_chars)) if self._bridge_runtime else None,
                     page_links_fn=(lambda scope="", max_items=80: self._bridge_runtime.extract_page_links([ROOT], scope=scope, max_items=max_items)) if self._bridge_runtime else None,
-                    approval_callback=_request_human_approval,
                     audit_hmac_key=_audit_key,
                     audit_anchor_path=_audit_anchor,
                 )
-                res = ex.execute(task_id=f"chibi-{rid}", plan=plan)
                 self._emit(
                     type="chat_reply",
                     id=rid,
-                    ok=(res.final_status == "SUCCEEDED"),
-                    text=f"{res.final_status}: {res.summary}",
+                    ok=(res.status == "SUCCEEDED"),
+                    text=f"{res.status}: {res.summary}",
                     dot="computer_use",
                 )
-                self._emit(type="form_status", busy=False, text=f"{res.final_status}: {res.summary[:100]}")
+                self._emit(type="form_status", busy=False, text=f"{res.status}: {res.summary[:100]}")
                 return True
             finally:
                 stop.unregister_hotkey()
@@ -723,7 +725,7 @@ class Bridge(QObject):
 
         if FeatureFlags.general_planner_enabled() and dot in ("", "intelligence", "cu"):
             def _gp_work():
-                if self._try_general_planner(rid, text):
+                if self._try_general_planner(rid, text, source="chibi_chat"):
                     return
                 ok, reply = chat_with_dot(dot or DEFAULT_DOT, text)
                 self._emit(type="chat_reply", id=rid, ok=ok, text=reply, dot=dot)
@@ -858,7 +860,7 @@ class Bridge(QObject):
                 return
 
             # 0) Unified General Planner path (ONLY when CHIBI_GENERAL_PLANNER_ENABLED=1)
-            if self._try_general_planner(f"fc_{int(time.time() * 1000)}", raw_cmd):
+            if self._try_general_planner(f"fc_{int(time.time() * 1000)}", raw_cmd, source="chibi_form"):
                 return
 
             # 1) Goal B Browser Operator (handles compound commands like "open youtube and play endgame movie")
