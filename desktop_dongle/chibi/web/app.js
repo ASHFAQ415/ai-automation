@@ -441,6 +441,53 @@
       if (e.badges && e.badges.length) {
         addMsg("bot", '<span class="via">' + esc(e.badges.join(" · ")) + "</span>");
       }
+    } else if (e.type === "gp_approval_request") {
+      if (!panelOpen) openPanel();
+      const card = document.createElement("div");
+      card.className = "msg bot gp-approval-card";
+
+      const hdr = document.createElement("span");
+      hdr.className = "via";
+      hdr.textContent = "computer_use · approval required (expires in " + (e.timeout_s || 120) + "s)";
+      card.appendChild(hdr);
+
+      const meta = document.createElement("div");
+      meta.style.cssText = "font-size:12px;margin-top:4px;font-weight:600;word-break:break-word;";
+      meta.textContent = "Tool: " + String(e.tool || "") + "  →  Destination: " + String(e.destination || "");
+      card.appendChild(meta);
+
+      const pre = document.createElement("pre");
+      pre.style.cssText = "margin-top:6px;max-height:180px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:rgba(15,23,42,0.75);border:1px solid #334155;border-radius:6px;padding:6px;font-size:11px;color:#e2e8f0;";
+      pre.textContent = String(e.preview || "");
+      card.appendChild(pre);
+
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;gap:8px;margin-top:8px;";
+      const approveBtn = document.createElement("button");
+      approveBtn.type = "button";
+      approveBtn.className = "gp-approve";
+      approveBtn.style.cssText = "padding:4px 10px;border-radius:6px;border:none;background:#22c55e;color:#08120c;font-weight:600;cursor:pointer;";
+      approveBtn.textContent = "Approve";
+
+      const denyBtn = document.createElement("button");
+      denyBtn.type = "button";
+      denyBtn.className = "gp-deny";
+      denyBtn.style.cssText = "padding:4px 10px;border-radius:6px;border:1px solid #475569;background:transparent;color:#cbd5e1;cursor:pointer;";
+      denyBtn.textContent = "Deny";
+
+      const decide = (ok) => {
+        approveBtn.disabled = true;
+        denyBtn.disabled = true;
+        if (bridge && bridge.approveGeneralAction) bridge.approveGeneralAction(e.approval_id, ok);
+      };
+      approveBtn.onclick = () => decide(true);
+      denyBtn.onclick = () => decide(false);
+      row.appendChild(approveBtn);
+      row.appendChild(denyBtn);
+      card.appendChild(row);
+
+      $("messages").appendChild(card);
+      $("messages").scrollTop = $("messages").scrollHeight;
     } else if (e.type === "cu_approval_request") {
       if (!panelOpen) openPanel();
       const w = waiting[e.id];

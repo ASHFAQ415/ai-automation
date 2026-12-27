@@ -381,6 +381,9 @@ def fetch_today() -> dict:
 # --------------------------------------------------------------------------- #
 # Qt <-> JS bridge
 # --------------------------------------------------------------------------- #
+GP_APPROVAL_TIMEOUT_S = 120.0
+
+
 class Bridge(QObject):
     event = pyqtSignal(str)
     _dispatch_signal = pyqtSignal(str)
@@ -390,6 +393,7 @@ class Bridge(QObject):
         self.window = window
         self.boot = boot
         self._pending_cu: dict[str, tuple[object, str]] = {}
+        self._pending_gp_approvals: dict[str, dict] = {}
         self._eyes_enabled: bool = False
         self._eyes_stop = threading.Event()
         self._eyes_thread: threading.Thread | None = None
@@ -527,8 +531,32 @@ class Bridge(QObject):
         steps, summary = routed
         return steps[0], summary
 
+    def _cancel_all_gp_approvals(self) -> None:
+        """Deny and wake every pending general-planner approval card immediately."""
+        pending = getattr(self, "_pending_gp_approvals", None)
+        if not pending:
+            return
+        for aid in list(pending.keys()):
+            entry = pending.pop(aid, None)
+            if entry is not None:
+                entry["approved"] = False
+                entry["event"].set()
+
+    @pyqtSlot(str, bool)
+    def approveGeneralAction(self, approval_id: str, approved: bool) -> None:
+        """Single-use human decision slot for general-planner Approve/Deny cards."""
+        pending = getattr(self, "_pending_gp_approvals", None)
+        if not pending:
+            return
+        entry = pending.pop(approval_id, None)
+        if entry is None:
+            return
+        entry["approved"] = bool(approved)
+        entry["event"].set()
+
     def _try_general_planner(self, rid: str, raw_cmd: str) -> bool:
         """Step 3c: unified general planner path, active ONLY when CHIBI_GENERAL_PLANNER_ENABLED=1."""
+        import uuid
         from computer_use.flags import FeatureFlags
 
         if not FeatureFlags.general_planner_enabled():
@@ -549,6 +577,54 @@ class Bridge(QObject):
 
             stop = StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag")
             secret = get_or_create_secret()
+
+            if not hasattr(self, "_pending_gp_approvals"):
+                self._pending_gp_approvals = {}
+
+            def _request_human_approval(act, preview_text: str) -> str | None:
+                """Emit a plain-text Approve/Deny card and wait on worker thread (never blocks Qt UI)."""
+                if stop.is_stopped():
+                    return None
+                approval_id = f"{rid}-{act.step_id or 'step'}-{uuid.uuid4().hex[:8]}"
+                payload = getattr(act, "payload", {}) or {}
+                if act.action_type == "send_message":
+                    ch = str(payload.get("channel", "")).strip().lower()
+                    fname = str(payload.get("filename", "")).strip()
+                    destination = f"{ch} ({fname})" if (ch == "file" and fname) else (ch or act.target_app)
+                elif act.action_type == "browser_search":
+                    destination = str(payload.get("site", "google"))
+                else:
+                    destination = str(act.target_app or "local")
+
+                entry = {"event": threading.Event(), "approved": False}
+                self._pending_gp_approvals[approval_id] = entry
+                try:
+                    self._emit(
+                        type="gp_approval_request",
+                        approval_id=approval_id,
+                        rid=rid,
+                        tool=str(act.action_type),
+                        destination=destination,
+                        preview=str(preview_text),
+                        timeout_s=int(GP_APPROVAL_TIMEOUT_S),
+                    )
+                    deadline = time.monotonic() + float(GP_APPROVAL_TIMEOUT_S)
+                    while time.monotonic() < deadline:
+                        if stop.is_stopped():
+                            self._pending_gp_approvals.pop(approval_id, None)
+                            return None
+                        if entry["event"].wait(timeout=0.05):
+                            break
+                    else:
+                        self._pending_gp_approvals.pop(approval_id, None)
+                        self._emit(type="form_status", busy=False, text="Approval timed out — nothing sent.")
+                        return None
+                    if not entry.get("approved") or stop.is_stopped():
+                        return None
+                    return issue_approval_token(act, secret=secret, ttl_seconds=120)
+                except Exception:
+                    self._pending_gp_approvals.pop(approval_id, None)
+                    return None
 
             def _navigate_and_wait(url: str, timeout: float = 12.0) -> dict:
                 from urllib.parse import urlparse
@@ -587,7 +663,7 @@ class Bridge(QObject):
                 navigate_fn=_navigate_and_wait if self._bridge_runtime else None,
                 page_text_fn=(lambda scope="", max_chars=8000: self._bridge_runtime.extract_page_text([ROOT], scope=scope, max_chars=max_chars)) if self._bridge_runtime else None,
                 page_links_fn=(lambda scope="", max_items=80: self._bridge_runtime.extract_page_links([ROOT], scope=scope, max_items=max_items)) if self._bridge_runtime else None,
-                approval_callback=lambda act, _preview: issue_approval_token(act, secret=secret, ttl_seconds=120),
+                approval_callback=_request_human_approval,
             )
             res = ex.execute(task_id=f"chibi-{rid}", plan=plan)
             self._emit(
@@ -706,6 +782,7 @@ class Bridge(QObject):
         """Emergency Stop button in Chibi UI."""
         from computer_use.stop_signal import StopSignal
         StopSignal(flag_file=ROOT / "logs" / "dev" / "STOP.flag").request_stop()
+        self._cancel_all_gp_approvals()
         if self._bridge_runtime is not None:
             self._bridge_runtime.stop()
         self._emit(type="form_status", busy=False, text="Stopped.")
@@ -977,6 +1054,7 @@ class Bridge(QObject):
         """Cleanly exit Chibi + workspace backend so nothing pops back up while gaming."""
         self._eyes_enabled = False
         self._eyes_stop.set()
+        self._cancel_all_gp_approvals()
         if sys.platform == "win32" and self._popup_hotkey_thread_id:
             try:
                 import ctypes
@@ -1047,6 +1125,11 @@ class Companion(QWebEngineView):
             POS_FILE.write_text(json.dumps({"x": x, "y": y}), encoding="utf-8")
         except Exception:
             pass
+
+    def closeEvent(self, event):
+        if hasattr(self, "bridge") and hasattr(self.bridge, "_cancel_all_gp_approvals"):
+            self.bridge._cancel_all_gp_approvals()
+        super().closeEvent(event)
 
     def move_by(self, dx: int, dy: int):
         p = self.pos()
