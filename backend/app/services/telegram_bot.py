@@ -837,18 +837,97 @@ async def handle_memory_command(arg_text: str, chat_id: int):
     await send_tg_message(chat_id, "\n".join(lines))
 
 
+_PENDING_TG_APPROVALS: dict[str, dict[str, Any]] = {}
+TG_APPROVAL_TIMEOUT_S = 120.0
+
+
+def resolve_tg_approval(approval_id: str, *, approved: bool) -> bool:
+    """Single-use resolver for a pending Telegram /do approval card."""
+    entry = _PENDING_TG_APPROVALS.pop(str(approval_id or ""), None)
+    if entry is None:
+        return False
+    entry["approved"] = bool(approved)
+    ev = entry.get("event")
+    if ev is not None:
+        ev.set()
+    return True
+
+
+def _make_tg_approval_callback(*, chat_id: int, loop, stop, secret: bytes):
+    """Build a worker-thread approval callback sending a plain-text inline Approve/Deny card."""
+    import hashlib
+    import threading
+    import time
+    import uuid
+    from computer_use.auth import issue_approval_token
+
+    def _cb(act, preview_text: str) -> str | None:
+        if stop.is_stopped():
+            return None
+        approval_id = uuid.uuid4().hex[:16]
+        preview_raw = str(preview_text or "")
+        sha16 = hashlib.sha256(preview_raw.encode("utf-8")).hexdigest()[:16]
+        text = (
+            f"APPROVAL REQUIRED\n"
+            f"Tool: {getattr(act, 'action_type', '')}\n"
+            f"Target: {getattr(act, 'target_app', '')}\n"
+            f"SHA-256: {sha16}\n"
+            f"---\n{preview_raw[:3200]}"
+        )
+        markup = {
+            "inline_keyboard": [[
+                {"text": "Approve", "callback_data": f"cu_approve:{approval_id}"},
+                {"text": "Deny", "callback_data": f"cu_deny:{approval_id}"},
+            ]]
+        }
+        entry = {"event": threading.Event(), "approved": False}
+        _PENDING_TG_APPROVALS[approval_id] = entry
+        try:
+            fut = asyncio.run_coroutine_threadsafe(
+                send_tg_message(chat_id, text, parse_mode=None, reply_markup=markup),
+                loop,
+            )
+            if not fut.result(timeout=15.0):
+                _PENDING_TG_APPROVALS.pop(approval_id, None)
+                return None
+            deadline = time.monotonic() + float(TG_APPROVAL_TIMEOUT_S)
+            while time.monotonic() < deadline:
+                if stop.is_stopped():
+                    _PENDING_TG_APPROVALS.pop(approval_id, None)
+                    return None
+                if entry["event"].wait(timeout=0.05):
+                    break
+            else:
+                _PENDING_TG_APPROVALS.pop(approval_id, None)
+                return None
+            if not entry.get("approved") or stop.is_stopped():
+                return None
+            return issue_approval_token(act, secret=secret, ttl_seconds=120)
+        except Exception:
+            _PENDING_TG_APPROVALS.pop(approval_id, None)
+            return None
+
+    return _cb
+
+
 async def handle_do_command(task_text: str, chat_id: int):
-    """Route /do <task> through the canonical F.A.L.T.U pipeline (approval_callback=None)."""
+    """Route /do <task> through the canonical F.A.L.T.U pipeline.
+
+    Default is read-only (approval_callback=None). Set TELEGRAM_DO_INLINE_APPROVAL=1
+    to enable single-use plain-text inline Approve/Deny buttons.
+    """
     if not task_text:
-        await send_tg_message(chat_id, "Usage: `/do <task>` (read-only only until inline approval is enabled)")
+        await send_tg_message(chat_id, "Usage: `/do <task>` (read-only by default)")
         return
     try:
+        import os
         from pathlib import Path
         import sys
 
         repo_root = Path(__file__).resolve().parents[3]
         if str(repo_root) not in sys.path:
             sys.path.insert(0, str(repo_root))
+        from computer_use.auth import get_or_create_secret
         from computer_use.memory import LocalMemoryStore
         from computer_use.pipeline import PipelineRequest, run_pipeline
         from computer_use.stop_signal import StopSignal
@@ -862,7 +941,16 @@ async def handle_do_command(task_text: str, chat_id: int):
         )
         stop = StopSignal(flag_file=repo_root / "logs" / "dev" / "STOP.flag")
         mem_store = LocalMemoryStore(repo_root / "logs" / "dev" / "cu_memory.sqlite")
-        res = run_pipeline(req, stop_signal=stop, approval_callback=None, memory_store=mem_store)
+        inline_on = os.getenv("TELEGRAM_DO_INLINE_APPROVAL", "").strip().lower() in ("1", "true", "yes")
+        if inline_on:
+            loop = asyncio.get_running_loop()
+            secret = get_or_create_secret()
+            cb = _make_tg_approval_callback(chat_id=chat_id, loop=loop, stop=stop, secret=secret)
+            res = await asyncio.to_thread(
+                run_pipeline, req, stop_signal=stop, approval_callback=cb, hmac_secret=secret, memory_store=mem_store
+            )
+        else:
+            res = run_pipeline(req, stop_signal=stop, approval_callback=None, memory_store=mem_store)
         parts = [f"*{res.status}*: {res.summary}"]
         if res.did:
             parts.append("Did: " + ", ".join(res.did))
@@ -889,6 +977,13 @@ async def process_update(update: dict[str, Any]):
             return
 
         await answer_callback_query(cb_id, "Processing...")
+
+        if data.startswith("cu_approve:"):
+            resolve_tg_approval(data.split(":", 1)[1], approved=True)
+            return
+        if data.startswith("cu_deny:"):
+            resolve_tg_approval(data.split(":", 1)[1], approved=False)
+            return
 
         if data.startswith("approve:"):
             lead_id = int(data.split(":")[1])
