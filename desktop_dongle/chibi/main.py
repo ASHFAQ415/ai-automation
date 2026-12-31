@@ -1145,6 +1145,26 @@ class Bridge(QObject):
         store = LocalMemoryStore(ROOT / "logs" / "dev" / "cu_memory.sqlite")
         return json.dumps({"ok": store.delete_entry(entry_id)})
 
+    @pyqtSlot(result=str)
+    def getProfile(self) -> str:
+        import computer_use.form_automation.profile as prof_mod
+
+        mgr = prof_mod.UserProfileManager(prof_mod.DEFAULT_PROFILE_PATH)
+        prof = mgr.load()
+        return json.dumps(prof.model_dump(mode="json"))
+
+    @pyqtSlot(str, str, result=str)
+    def updateProfileField(self, key: str, value: str) -> str:
+        import computer_use.form_automation.profile as prof_mod
+        from computer_use.form_automation.models import DataOrigin
+
+        clean_key = str(key or "").strip()
+        if not clean_key:
+            return json.dumps({"ok": False, "error": "Field name is required."})
+        mgr = prof_mod.UserProfileManager(prof_mod.DEFAULT_PROFILE_PATH)
+        prof = mgr.update_field(clean_key, str(value or ""), origin=DataOrigin.USER_PROVIDED)
+        return json.dumps({"ok": True, "profile": prof.model_dump(mode="json")})
+
     @pyqtSlot()
     def today(self):
         threading.Thread(target=lambda: self._emit(type="today", **fetch_today()), daemon=True).start()

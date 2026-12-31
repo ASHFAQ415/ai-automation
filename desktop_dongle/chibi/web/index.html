@@ -104,6 +104,18 @@
       </div>
       <div id="memStatus" class="hint" style="min-height:16px;"></div>
       <div id="memList" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div>
+
+      <div class="section-title" style="margin-top:16px;">
+        <h3>Profile &amp; Provenance</h3>
+      </div>
+      <p class="hint">Stored outside the repo with restricted permissions. Empty values stay marked missing.</p>
+      <div style="display:flex;gap:6px;margin-bottom:8px;">
+        <input id="profKey" type="text" placeholder="Field (e.g. full_name)" style="flex:1;min-width:0;">
+        <input id="profVal" type="text" placeholder="Value" style="flex:1;min-width:0;">
+        <button class="pill-btn" id="profSave" type="button">Save</button>
+      </div>
+      <div id="profStatus" class="hint" style="min-height:16px;"></div>
+      <div id="profList" style="display:flex;flex-direction:column;gap:6px;margin-top:6px;"></div>
     </div>
   </div>
 

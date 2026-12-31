@@ -87,7 +87,7 @@
     document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === t));
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "view-" + t.dataset.tab));
     if (t.dataset.tab === "today" || t.dataset.tab === "gate") refreshToday();
-    if (t.dataset.tab === "memory") refreshMemory();
+    if (t.dataset.tab === "memory") { refreshMemory(); refreshProfile(); }
   }));
 
   // ---------------------------------------------------------------- chat
@@ -767,6 +767,67 @@
     });
   };
   // end memory UI
+
+  // ---------------------------------------------------------------- profile UI (plain text only)
+  function renderProfile(profile) {
+    const list = $("profList");
+    if (!list) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    const fields = (profile && profile.fields) || {};
+    const keys = Object.keys(fields).sort();
+    if (!keys.length) {
+      const empty = document.createElement("div");
+      empty.className = "hint";
+      empty.textContent = "No profile fields saved yet.";
+      list.appendChild(empty);
+      return;
+    }
+    keys.forEach((k) => {
+      const entry = fields[k] || {};
+      const card = document.createElement("div");
+      card.style.cssText = "border:1px solid rgba(148,163,184,0.22);border-radius:8px;padding:6px 8px;background:rgba(15,23,42,0.55);";
+      const lbl = document.createElement("div");
+      lbl.style.cssText = "font-size:11px;color:#94a3b8;margin-bottom:3px;";
+      lbl.textContent = String(k) + " · " + String(entry.origin || "missing");
+      const val = document.createElement("div");
+      val.style.cssText = "font-size:12px;color:#e2e8f0;word-break:break-word;";
+      val.textContent = String(entry.value || "(missing)");
+      card.appendChild(lbl);
+      card.appendChild(val);
+      list.appendChild(card);
+    });
+    if (profile && profile.primary_resume) {
+      const resRow = document.createElement("div");
+      resRow.className = "hint";
+      resRow.textContent = "Primary resume: " + String(profile.primary_resume).split(/[\\/]/).pop();
+      list.appendChild(resRow);
+    }
+  }
+
+  function refreshProfile() {
+    if (!bridge || !bridge.getProfile) return;
+    bridge.getProfile((raw) => {
+      try { renderProfile(JSON.parse(raw || "{}")); }
+      catch (_err) { if ($("profStatus")) $("profStatus").textContent = "Failed to load profile."; }
+    });
+  }
+
+  if ($("profSave")) $("profSave").onclick = () => {
+    const k = ($("profKey") ? $("profKey").value : "").trim();
+    const v = ($("profVal") ? $("profVal").value : "");
+    if (!k) { if ($("profStatus")) $("profStatus").textContent = "Enter a profile field name."; return; }
+    if (!bridge || !bridge.updateProfileField) return;
+    bridge.updateProfileField(k, v, (raw) => {
+      const res = JSON.parse(raw || "{}");
+      if ($("profStatus")) $("profStatus").textContent = res.ok ? "Saved." : String(res.error || "Failed.");
+      if (res.ok) {
+        if ($("profKey")) $("profKey").value = "";
+        if ($("profVal")) $("profVal").value = "";
+        renderProfile(res.profile);
+      }
+    });
+  };
+  // end profile UI
 
   if (window.chibi) {
     window.chibi.onLanded = () => {
