@@ -18,6 +18,7 @@
       <button class="tab on" data-tab="chat">Chat</button>
       <button class="tab" data-tab="today">Today</button>
       <button class="tab" data-tab="gate">GATE</button>
+      <button class="tab" data-tab="memory">Memory</button>
       <button class="tab" data-tab="dots">Dots</button>
     </nav>
     <div class="actions">
@@ -89,6 +90,23 @@
     </div>
   </div>
 
+  <div class="view" id="view-memory">
+    <div class="today">
+      <div class="section-title" style="border-top:none;padding-top:0;margin-top:0">
+        <h3>Local Memory</h3>
+        <button class="pill-btn" id="memRefresh" type="button">Refresh</button>
+      </div>
+      <p class="hint">Preferences and past task outcomes stored locally. Secrets are rejected automatically.</p>
+      <div style="display:flex;gap:6px;margin-bottom:8px;">
+        <input id="memKey" type="text" placeholder="Preference key" style="flex:1;min-width:0;">
+        <input id="memVal" type="text" placeholder="Value" style="flex:1;min-width:0;">
+        <button class="pill-btn" id="memSave" type="button">Save</button>
+      </div>
+      <div id="memStatus" class="hint" style="min-height:16px;"></div>
+      <div id="memList" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div>
+    </div>
+  </div>
+
   <div class="view" id="view-dots">
     <p class="hint">Pick who you talk to. The choice sticks until you change it.</p>
     <div id="dotGrid"></div>
@@ -111,6 +129,7 @@
     <button class="fc-pill" data-fc="Scan this page">Scan Page</button>
     <button class="fc-pill" data-fc="Fill this job application using my saved profile">Fill Form</button>
     <button class="fc-pill" data-fc="help">Help</button>
+    <button class="fc-pill" id="floatCmdStop" type="button" style="color:#fda4af;border-color:#7f1d1d;">Stop</button>
   </div>
 </div>
 

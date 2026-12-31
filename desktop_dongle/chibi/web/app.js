@@ -87,6 +87,7 @@
     document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === t));
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "view-" + t.dataset.tab));
     if (t.dataset.tab === "today" || t.dataset.tab === "gate") refreshToday();
+    if (t.dataset.tab === "memory") refreshMemory();
   }));
 
   // ---------------------------------------------------------------- chat
@@ -659,6 +660,10 @@
       else send(cmd, "intelligence");
     };
     if ($("floatCmdRun")) $("floatCmdRun").onclick = () => runFloatCmd();
+    if ($("floatCmdStop")) $("floatCmdStop").onclick = () => {
+      if (bridge && bridge.stopCuJob) bridge.stopCuJob();
+      if ($("floatCmdStatus")) $("floatCmdStatus").textContent = "Stopping current task…";
+    };
     if (fInput) fInput.addEventListener("keydown", (ev) => { if (ev.key === "Enter") runFloatCmd(); });
     fc.querySelectorAll(".fc-pill").forEach((b) => {
       b.onclick = () => runFloatCmd(b.getAttribute("data-fc"));
@@ -671,6 +676,97 @@
     if ($("reviewRecheck")) $("reviewRecheck").onclick = () => runFloatCmd("check my form information");
     if ($("reviewEdit")) $("reviewEdit").onclick = () => { $("reviewModal").hidden = true; openPanel(); };
   })();
+
+  // ---------------------------------------------------------------- memory UI (plain text only)
+  function renderMemory(entries) {
+    const list = $("memList");
+    if (!list) return;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    if (!entries || !entries.length) {
+      const empty = document.createElement("div");
+      empty.className = "hint";
+      empty.textContent = "No memory entries yet.";
+      list.appendChild(empty);
+      return;
+    }
+    entries.forEach((item) => {
+      const card = document.createElement("div");
+      card.style.cssText = "border:1px solid rgba(148,163,184,0.22);border-radius:8px;padding:8px;background:rgba(15,23,42,0.55);";
+
+      const head = document.createElement("div");
+      head.style.cssText = "display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#94a3b8;margin-bottom:4px;";
+      const keyEl = document.createElement("strong");
+      keyEl.style.color = "#e2e8f0";
+      keyEl.textContent = "[" + String(item.kind || "") + "] " + String(item.key || "");
+      head.appendChild(keyEl);
+      card.appendChild(head);
+
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;gap:6px;align-items:center;";
+      const valInput = document.createElement("input");
+      valInput.type = "text";
+      valInput.value = String(item.value || "");
+      valInput.style.cssText = "flex:1;min-width:0;font-size:11px;";
+
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "pill-btn";
+      saveBtn.textContent = "Update";
+      saveBtn.onclick = () => {
+        if (!bridge || !bridge.updateMemory) return;
+        bridge.updateMemory(String(item.id || ""), valInput.value, (raw) => {
+          const res = JSON.parse(raw || "{}");
+          if ($("memStatus")) $("memStatus").textContent = res.ok ? "Updated." : String(res.error || "Update failed.");
+          if (res.ok) refreshMemory();
+        });
+      };
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "pill-btn";
+      delBtn.textContent = "Delete";
+      delBtn.onclick = () => {
+        if (!bridge || !bridge.deleteMemory) return;
+        bridge.deleteMemory(String(item.id || ""), (raw) => {
+          const res = JSON.parse(raw || "{}");
+          if ($("memStatus")) $("memStatus").textContent = res.ok ? "Deleted." : "Entry not found.";
+          refreshMemory();
+        });
+      };
+
+      row.appendChild(valInput);
+      row.appendChild(saveBtn);
+      row.appendChild(delBtn);
+      card.appendChild(row);
+      list.appendChild(card);
+    });
+  }
+
+  function refreshMemory() {
+    if (!bridge || !bridge.listMemory) return;
+    bridge.listMemory("", (raw) => {
+      try { renderMemory(JSON.parse(raw || "[]")); }
+      catch (_err) { if ($("memStatus")) $("memStatus").textContent = "Failed to load memory."; }
+    });
+  }
+
+  if ($("memRefresh")) $("memRefresh").onclick = refreshMemory;
+  if ($("memSave")) $("memSave").onclick = () => {
+    const k = ($("memKey") ? $("memKey").value : "").trim();
+    const v = ($("memVal") ? $("memVal").value : "");
+    if (!k) { if ($("memStatus")) $("memStatus").textContent = "Enter a preference key."; return; }
+    if (!bridge || !bridge.savePreference) return;
+    bridge.savePreference(k, v, (raw) => {
+      const res = JSON.parse(raw || "{}");
+      if ($("memStatus")) $("memStatus").textContent = res.ok ? "Saved." : String(res.error || "Rejected.");
+      if (res.ok) {
+        if ($("memKey")) $("memKey").value = "";
+        if ($("memVal")) $("memVal").value = "";
+        refreshMemory();
+      }
+    });
+  };
+  // end memory UI
 
   if (window.chibi) {
     window.chibi.onLanded = () => {
