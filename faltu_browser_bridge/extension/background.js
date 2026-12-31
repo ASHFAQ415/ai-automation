@@ -1,7 +1,8 @@
 // FALTU Browser Bridge — MV3 background service worker.
-// Talks to the companion over ws://127.0.0.1 and can only do four things:
-// scan the active tab, set_text, select_option, set_checked, upload_file.
-// There is intentionally NO click / submit / navigate action.
+// Talks to the companion over ws://127.0.0.1 and exposes allowlisted commands:
+// scan, page_text, page_links, navigate, click_element, media, scroll, go_back,
+// new_tab, switch_tab, and apply (set_text/select_option/set_checked/upload_file).
+// Final submit, password, and reset controls are deterministically blocked in-DOM.
 
 const BRIDGE_URL = "ws://127.0.0.1:8765";
 let ws = null;
@@ -367,6 +368,19 @@ function extractPageLinks(scope, maxItems) {
 function applyClick(fid) {
   const el = document.querySelector(`[data-faltu-id="${CSS.escape(String(fid))}"]`);
   if (!el) return { ok: false, error: "element not found" };
+  if (el.disabled) return { ok: false, error: "element is disabled" };
+  const tag = (el.tagName || "").toUpperCase();
+  const type = (el.type || "").toLowerCase();
+  if (["submit", "password", "reset", "hidden"].includes(type)) {
+    return { ok: false, error: `blocked control type: ${type}` };
+  }
+  if (tag === "BUTTON" && !type && el.closest && el.closest("form")) {
+    return { ok: false, error: "blocked implicit form submit button" };
+  }
+  const label = String(el.innerText || el.getAttribute("aria-label") || el.value || "").trim().toLowerCase();
+  if (/\b(submit\s+application|submit\s+form|submit|finish\s+application|send\s+application|place\s+order|pay\s+now|confirm\s+order)\b/.test(label)) {
+    return { ok: false, error: "blocked final submit/order action — must be clicked manually" };
+  }
   const prev = el.style.outline;
   el.style.outline = "2px solid #22d3ee";
   el.scrollIntoView({ behavior: "smooth", block: "center" });
